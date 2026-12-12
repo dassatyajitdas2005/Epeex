@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasUserDoc() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return hasUserDoc() && userDoc().role == 'admin';
+    }
+
+    function hasActiveProSubscription() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/subscriptions/$(request.auth.uid))
+        && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isProOrAdmin() {
+      return isAdmin()
+        || (hasUserDoc() && userDoc().role == 'pro')
+        || hasActiveProSubscription();
+    }
+
+    // --- USERS ---
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // New user signup can only initialize as 'free'
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'free'
+        && request.resource.data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt']);
+
+      // Users cannot elevate their own role
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email;
+
+      // Admins may view and manage user profile metadata, except direct client payment tampering
+      allow delete: if isAdmin();
+    }
+
+    // --- MODULES ---
+    match /modules/{moduleId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // --- CHAPTERS ---
+    match /chapters/{chapterId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    function allModulesTemporarilyUnlocked() {
+      return exists(/databases/$(database)/documents/appSettings/global)
+        && get(/databases/$(database)/documents/appSettings/global).data.accessRules.freeModuleLimit >= 24;
+    }
+
+    // --- LESSONS ---
+    // Free published lessons are readable publicly; Pro lessons require Pro/Admin access
+    // (or pre-launch unlock when appSettings/global.accessRules.freeModuleLimit >= 24)
+    match /lessons/{lessonId} {
+      allow read: if isAdmin()
+        || (resource.data.status == 'published'
+            && (resource.data.accessTier == 'free'
+                || isProOrAdmin()
+                || allModulesTemporarilyUnlocked()));
+      allow write: if isAdmin();
+    }
+
+    // --- USER PROGRESS ---
+    match /userProgress/{progressId} {
+      allow read: if isSignedIn() && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && progressId == (request.auth.uid + '_' + request.resource.data.lessonId);
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // --- BOOKMARKS ---
+    match /bookmarks/{bookmarkId} {
+      allow read: if isSignedIn() && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && bookmarkId == (request.auth.uid + '_' + request.resource.data.lessonId);
+      allow delete: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if false;
+    }
+
+    // --- SUBSCRIPTIONS (SERVER-WRITTEN ONLY) ---
+    match /subscriptions/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false; // Strictly updated via verified server/webhook Admin SDK
+    }
+
+    // --- PAYMENTS (SERVER-WRITTEN ONLY) ---
+    match /payments/{paymentId} {
+      allow read: if (isSignedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow write: if false; // Strictly created/updated via verified Razorpay server handlers
+    }
+
+    // --- APP SETTINGS ---
+    match /appSettings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
