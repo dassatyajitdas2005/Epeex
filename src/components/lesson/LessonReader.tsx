@@ -4,17 +4,20 @@ import {
   ArrowDown,
   ArrowRight,
   BookMarked,
+  BookOpen,
   Building2,
   Check,
   CheckCircle2,
+  ChevronDown,
   Compass,
   ExternalLink,
   Info,
   ListChecks,
   Scale,
+  Sparkles,
   Target,
 } from 'lucide-react';
-import { Card, InlineRichText } from '@/components/ui/Primitives';
+import { Card, InlineRichText, ProgressBar } from '@/components/ui/Primitives';
 import { cn } from '@/lib/utils';
 import type { ContentBlock, LessonReference } from '@/types';
 
@@ -22,6 +25,7 @@ interface LessonReaderProps {
   blocks: ContentBlock[];
   summary?: string[];
   references: LessonReference[];
+  studyMode?: boolean;
 }
 
 interface SectionGroup {
@@ -145,8 +149,60 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
   blocks,
   summary,
   references,
+  studyMode = false,
 }) => {
   const groups = groupContentBlocks(blocks);
+  const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>(() => {
+    try {
+      const saved = localStorage.getItem('epeex_reader_font_scale');
+      if (saved === 'sm' || saved === 'md' || saved === 'lg') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'md';
+  });
+
+  const handleFontScale = (next: 'sm' | 'md' | 'lg') => {
+    setFontScale(next);
+    try {
+      localStorage.setItem('epeex_reader_font_scale', next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+  const [collapsedIds, setCollapsedIds] = useState<Record<string, boolean>>({});
+  const [revisedIds, setRevisedIds] = useState<Record<string, boolean>>({});
+
+  const sectionGroups = groups.filter((g) => Boolean(g.title));
+  const revisedCount = sectionGroups.filter((g) => revisedIds[g.id]).length;
+  const revisedPct =
+    sectionGroups.length > 0
+      ? Math.round((revisedCount / sectionGroups.length) * 100)
+      : 0;
+
+  const toggleCollapse = (id: string) => {
+    setCollapsedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleRevised = (id: string) => {
+    setRevisedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const expandAll = () => setCollapsedIds({});
+  const collapseAll = () => {
+    const next: Record<string, boolean> = {};
+    sectionGroups.forEach((g) => {
+      next[g.id] = true;
+    });
+    setCollapsedIds(next);
+  };
+
+  const textScaleClass =
+    fontScale === 'sm'
+      ? 'text-[14.5px] leading-[1.65]'
+      : fontScale === 'lg'
+        ? 'text-[17px] sm:text-[18px] leading-[1.75]'
+        : 'text-[15.5px] sm:text-[16px] leading-[1.7]';
 
   const renderInnerBlock = (block: ContentBlock) => {
     switch (block.type) {
@@ -154,7 +210,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         return (
           <h3
             key={block.id}
-            className="pt-2 font-display text-base sm:text-[17px] font-bold text-[#0F1E3E] border-t border-slate-100 first:border-t-0 first:pt-0"
+            className="pt-2.5 font-display text-base sm:text-[17px] font-bold text-[#B45309] border-t border-slate-100 first:border-t-0 first:pt-0"
           >
             {block.text}
           </h3>
@@ -162,7 +218,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
 
       case 'paragraph':
         return (
-          <p key={block.id} className="text-[15.5px] sm:text-[16px] leading-[1.7] text-slate-700">
+          <p key={block.id} className={cn('text-slate-700', textScaleClass)}>
             <InlineRichText text={block.text} />
           </p>
         );
@@ -243,7 +299,10 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               {block.items.map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 text-[15px] leading-relaxed text-slate-700"
+                  className={cn(
+                    'flex items-start gap-3 text-slate-700 [&_strong]:text-[#B45309] [&_strong]:font-bold',
+                    textScaleClass
+                  )}
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FF] text-xs font-bold text-[#1D6CE0] mt-0.5">
                     {idx + 1}
@@ -259,9 +318,12 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             {block.items.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2.5 text-[15px] leading-relaxed text-slate-700"
+                className={cn(
+                  'flex items-start gap-2.5 text-slate-700 [&_strong]:text-[#B45309] [&_strong]:font-bold',
+                  textScaleClass
+                )}
               >
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#1D6CE0] shrink-0" />
+                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#D97706] shrink-0" />
                 <span><InlineRichText text={item} /></span>
               </li>
             ))}
@@ -328,13 +390,243 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           </figure>
         );
 
+      case 'cards':
+        return (
+          <div key={block.id} className="space-y-2.5">
+            {block.items.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-start gap-3.5 rounded-xl border border-[#DCE6F2] bg-[#F7FAFE] p-3.5"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0C1D4A] text-xs font-extrabold text-white mt-0.5">
+                  {idx + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-bold text-[#0F1E3E]">{item.title}</p>
+                  <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <InlineRichText text={item.description} />
+                  </p>
+                  {item.highlight && (
+                    <p className="mt-1 text-xs font-semibold text-[#0E7490]">{item.highlight}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+
+      case 'chips':
+        return (
+          <div key={block.id} className="space-y-2">
+            {block.label && (
+              <p className="text-xs font-bold text-[#0F1E3E]">{block.label}</p>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {block.items.map((chip, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center rounded-full border border-[#C9DDFB] bg-[#EEF5FF] px-3 py-1 text-xs font-semibold text-[#0F1E3E]"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'compare': {
+        const toneMap = {
+          green: {
+            wrap: 'border-[#BBF7D0] bg-[#F0FDF4]',
+            head: 'bg-[#DCFCE7] text-[#166534]',
+            divider: 'divide-[#DCFCE7]',
+          },
+          rose: {
+            wrap: 'border-[#FECDD3] bg-[#FFF5F6]',
+            head: 'bg-[#FFE4E6] text-[#9F1239]',
+            divider: 'divide-[#FFE4E6]',
+          },
+          blue: {
+            wrap: 'border-[#BFDBFE] bg-[#EFF6FF]',
+            head: 'bg-[#DBEAFE] text-[#1E3A8A]',
+            divider: 'divide-[#DBEAFE]',
+          },
+        };
+        const leftStyle = toneMap[block.leftTone ?? 'green'];
+        const rightStyle = toneMap[block.rightTone ?? 'rose'];
+
+        return (
+          <div key={block.id} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className={cn('rounded-xl border overflow-hidden', leftStyle.wrap)}>
+              <div className={cn('px-3.5 py-2 text-xs font-bold text-center', leftStyle.head)}>
+                {block.leftTitle}
+              </div>
+              <ul className={cn('divide-y', leftStyle.divider)}>
+                {block.leftItems.map((item, idx) => (
+                  <li key={idx} className="px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+                    <InlineRichText text={item} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={cn('rounded-xl border overflow-hidden', rightStyle.wrap)}>
+              <div className={cn('px-3.5 py-2 text-xs font-bold text-center', rightStyle.head)}>
+                {block.rightTitle}
+              </div>
+              <ul className={cn('divide-y', rightStyle.divider)}>
+                {block.rightItems.map((item, idx) => (
+                  <li key={idx} className="px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+                    <InlineRichText text={item} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+      }
+
+      case 'formula':
+        return (
+          <div
+            key={block.id}
+            className="rounded-xl bg-[#091A42] p-4 sm:p-5 text-white shadow-sm space-y-2"
+          >
+            <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">
+              {block.label}
+            </p>
+            <div className="space-y-1.5 font-mono text-xs sm:text-[13.5px] leading-relaxed">
+              {block.lines.map((line, idx) => (
+                <div key={idx} className="flex flex-wrap items-baseline gap-x-2">
+                  {line.label && (
+                    <span className="text-[#7DD3FC] font-semibold">{line.label}</span>
+                  )}
+                  <span
+                    className={cn(
+                      line.tone === 'green'
+                        ? 'text-[#6EE7B7] font-semibold'
+                        : line.tone === 'blue'
+                          ? 'text-[#93C5FD]'
+                          : 'text-white'
+                    )}
+                  >
+                    {line.expression}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
       default:
         return null;
     }
   };
 
+  const fontControl = (
+    <div
+      className="inline-flex items-center rounded-lg border border-[#DCE6F2] bg-[#F7FAFE] p-0.5 text-[11px] font-bold"
+      role="group"
+      aria-label="Font size"
+    >
+      {(['sm', 'md', 'lg'] as const).map((sz) => (
+        <button
+          key={sz}
+          type="button"
+          onClick={() => handleFontScale(sz)}
+          className={cn(
+            'px-2.5 py-1 rounded-md transition-colors cursor-pointer',
+            fontScale === sz
+              ? 'bg-[#1D6CE0] text-white'
+              : 'text-slate-600 hover:text-[#0F1E3E]'
+          )}
+          title={
+            sz === 'sm' ? 'Small text' : sz === 'md' ? 'Medium text' : 'Large text'
+          }
+        >
+          {sz === 'sm' ? 'A-' : sz === 'md' ? 'A' : 'A+'}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <article className="space-y-4">
+      {!studyMode && (
+        <div className="flex items-center justify-end gap-2">
+          <span className="text-[11px] font-semibold text-slate-500">Text size</span>
+          {fontControl}
+        </div>
+      )}
+
+      {studyMode && sectionGroups.length > 0 && (
+        <Card className="p-4 sm:p-5 border-[#C9DDFB] bg-white space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C1D4A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <Sparkles className="h-3 w-3 text-blue-200" />
+                Smart Study Mode
+              </span>
+              <span className="text-xs font-semibold text-slate-600">
+                {revisedCount} / {sectionGroups.length} parts revised
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {fontControl}
+
+              <button
+                type="button"
+                onClick={
+                  Object.values(collapsedIds).some(Boolean) ? expandAll : collapseAll
+                }
+                className="inline-flex items-center gap-1 rounded-lg border border-[#DCE6F2] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#1D6CE0] hover:bg-[#EEF5FF] cursor-pointer"
+              >
+                <BookOpen className="h-3 w-3" />
+                {Object.values(collapsedIds).some(Boolean)
+                  ? 'Expand All'
+                  : 'Collapse All'}
+              </button>
+            </div>
+          </div>
+
+          <ProgressBar
+            value={revisedPct}
+            colorClass="bg-emerald-500"
+            heightClass="h-1.5"
+          />
+
+          {/* Quick Section Jump Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {sectionGroups.map((sec, idx) => {
+              const isRev = Boolean(revisedIds[sec.id]);
+              const shortLabel = sec.title?.split('—')[0]?.trim() || `Part ${idx + 1}`;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => {
+                    setCollapsedIds((prev) => ({ ...prev, [sec.id]: false }));
+                    document
+                      .getElementById(sec.id)
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className={cn(
+                    'shrink-0 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer',
+                    isRev
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                      : 'border-[#DCE6F2] bg-[#F7FAFE] text-[#0F1E3E] hover:border-[#1D6CE0] hover:text-[#1D6CE0]'
+                  )}
+                >
+                  {isRev && <Check className="h-3 w-3 text-emerald-600" />}
+                  <span>{shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Card>
+      )}
+
       {groups.map((group) => {
         const single = group.items.length === 1 ? group.items[0] : null;
 
@@ -412,9 +704,8 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               }
             >
               <div
-                className={`flex items-center gap-2 ${
-                  isLegal ? 'text-amber-800' : 'text-[#0E7490]'
-                }`}
+                className={`flex items-center gap-2 ${isLegal ? 'text-amber-800' : 'text-[#0E7490]'
+                  }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.06em]">
@@ -472,19 +763,67 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           );
         }
 
+        const isCollapsed = studyMode && Boolean(collapsedIds[group.id]);
+        const isRevised = studyMode && Boolean(revisedIds[group.id]);
+
         return (
-          <Card key={group.id} className="p-5 sm:p-6 space-y-3.5">
-            <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
-              {group.label}
-            </span>
-            {group.title && (
-              <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
-                {group.title}
-              </h2>
+          <Card
+            key={group.id}
+            id={group.id}
+            className={cn(
+              'p-5 sm:p-6 space-y-3.5 scroll-mt-20 transition-colors',
+              isRevised && 'border-emerald-200 bg-[#FAFFFC]'
             )}
-            <div className="space-y-3.5">
-              {group.items.map((item) => renderInnerBlock(item))}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
+                  {group.label}
+                </span>
+                {group.title && (
+                  <h2 className="mt-0.5 font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+                    {group.title}
+                  </h2>
+                )}
+              </div>
+
+              {studyMode && group.title && (
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleRevised(group.id)}
+                    className={cn(
+                      'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer',
+                      isRevised
+                        ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                        : 'border-[#DCE6F2] bg-white text-slate-600 hover:border-[#1D6CE0] hover:text-[#1D6CE0]'
+                    )}
+                  >
+                    <Check className="h-3 w-3" />
+                    <span>{isRevised ? 'Revised' : 'Mark Revised'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleCollapse(group.id)}
+                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                    aria-label={isCollapsed ? 'Expand section' : 'Collapse section'}
+                  >
+                    <ChevronDown
+                      className={cn(
+                        'h-4 w-4 transition-transform duration-150',
+                        isCollapsed && '-rotate-90'
+                      )}
+                    />
+                  </button>
+                </div>
+              )}
             </div>
+
+            {!isCollapsed && (
+              <div className="space-y-3.5">
+                {group.items.map((item) => renderInnerBlock(item))}
+              </div>
+            )}
           </Card>
         );
       })}

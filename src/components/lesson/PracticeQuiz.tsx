@@ -5,53 +5,112 @@ import { cn } from '@/lib/utils';
 import type { QuizQuestion } from '@/types';
 
 interface PracticeQuizProps {
+  lessonId: string;
+  userId?: string;
   questions: QuizQuestion[];
+}
+
+interface SavedQuizState {
+  currentIdx: number;
+  selectedOption: number | null;
+  score: number;
+  finished: boolean;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
-export const PracticeQuiz: React.FC<PracticeQuizProps> = ({ questions }) => {
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-  const [finished, setFinished] = useState(false);
+function getStorageKey(lessonId: string, userId?: string): string {
+  return `epeex_quiz_v1_${userId ?? 'guest'}_${lessonId}`;
+}
 
-  // Reset quiz whenever the user navigates to a different lesson's questions
+function readSavedQuiz(key: string, questionCount: number): SavedQuizState {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) {
+      return { currentIdx: 0, selectedOption: null, score: 0, finished: false };
+    }
+    const parsed = JSON.parse(raw) as SavedQuizState;
+    const validIdx =
+      typeof parsed.currentIdx === 'number' &&
+      parsed.currentIdx >= 0 &&
+      parsed.currentIdx < questionCount;
+    return {
+      currentIdx: validIdx ? parsed.currentIdx : 0,
+      selectedOption: typeof parsed.selectedOption === 'number' ? parsed.selectedOption : null,
+      score: typeof parsed.score === 'number' ? Math.min(parsed.score, questionCount) : 0,
+      finished: Boolean(parsed.finished),
+    };
+  } catch {
+    return { currentIdx: 0, selectedOption: null, score: 0, finished: false };
+  }
+}
+
+export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
+  lessonId,
+  userId,
+  questions,
+}) => {
+  const storageKey = getStorageKey(lessonId, userId);
+
+  const [quizState, setQuizState] = useState<SavedQuizState>(() =>
+    readSavedQuiz(storageKey, questions.length)
+  );
+
+  // Load saved quiz state only when switching lessons or user changes (never reset on re-render/complete)
   useEffect(() => {
-    setCurrentIdx(0);
-    setSelectedOption(null);
-    setScore(0);
-    setFinished(false);
-  }, [questions]);
+    setQuizState(readSavedQuiz(storageKey, questions.length));
+  }, [storageKey, questions.length]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(quizState));
+    } catch {
+      // ignore storage quota failures
+    }
+  }, [storageKey, quizState]);
 
   if (!questions || questions.length === 0) return null;
 
-  const currentQuestion = questions[currentIdx];
+  const { currentIdx, selectedOption, score, finished } = quizState;
+  const currentQuestion = questions[currentIdx] ?? questions[0];
   const isAnswered = selectedOption !== null;
   const progressPct = Math.round(((currentIdx + (finished ? 1 : 0)) / questions.length) * 100);
+  const scorePct = Math.round((score / questions.length) * 100);
+  const incorrectCount = Math.max(0, questions.length - score);
 
   const handleSelect = (optIdx: number) => {
     if (isAnswered) return;
-    setSelectedOption(optIdx);
-    if (optIdx === currentQuestion.correctIndex) {
-      setScore((prev) => prev + 1);
-    }
+    const isRight = optIdx === currentQuestion.correctIndex;
+    setQuizState((prev) => ({
+      ...prev,
+      selectedOption: optIdx,
+      score: isRight ? prev.score + 1 : prev.score,
+    }));
   };
 
   const handleNext = () => {
     if (currentIdx + 1 < questions.length) {
-      setCurrentIdx((prev) => prev + 1);
-      setSelectedOption(null);
+      setQuizState((prev) => ({
+        ...prev,
+        currentIdx: prev.currentIdx + 1,
+        selectedOption: null,
+      }));
     } else {
-      setFinished(true);
+      setQuizState((prev) => ({
+        ...prev,
+        finished: true,
+      }));
     }
   };
 
   const handleReset = () => {
-    setCurrentIdx(0);
-    setSelectedOption(null);
-    setScore(0);
-    setFinished(false);
+    const fresh: SavedQuizState = {
+      currentIdx: 0,
+      selectedOption: null,
+      score: 0,
+      finished: false,
+    };
+    setQuizState(fresh);
   };
 
   return (
@@ -74,27 +133,44 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({ questions }) => {
         <div className="flex items-center gap-3">
           <ProgressBar value={progressPct} colorClass="bg-[#1D6CE0]" heightClass="h-1.5" />
           <span className="text-xs font-bold text-slate-600 shrink-0">
-            {finished ? `${questions.length} / ${questions.length}` : `${currentIdx + 1} / ${questions.length}`}
+            {finished
+              ? `${questions.length} / ${questions.length}`
+              : `${currentIdx + 1} / ${questions.length}`}
           </span>
         </div>
 
         {finished ? (
-          <div className="rounded-2xl border border-[#DCE6F2] bg-[#F7FAFE] p-5 text-center space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1D6CE0]">
-              Quiz Completed
-            </p>
-            <h4 className="font-display text-2xl font-extrabold text-[#0F1E3E]">
-              You scored {score} / {questions.length}
+          <div className="rounded-2xl border border-[#DCE6F2] bg-white p-6 text-center space-y-3">
+            <h4 className="font-display text-3xl font-extrabold text-[#0F1E3E] tracking-tight">
+              {score} / {questions.length} <span className="text-slate-400">·</span> {scorePct}%
             </h4>
             <p className="text-sm text-slate-600">
-              {score === questions.length
-                ? 'Great job! You mastered the core concepts of this lesson.'
-                : 'Review the lesson summary above and try again anytime to lock in every concept.'}
+              {scorePct >= 80
+                ? 'Excellent result. Well done.'
+                : scorePct >= 50
+                  ? 'Good effort! Review any missed concepts above.'
+                  : 'Review the lesson summary above and retake the quiz anytime.'}
             </p>
-            <Button type="button" variant="secondary" size="sm" onClick={handleReset}>
-              <RotateCcw className="h-3.5 w-3.5" />
-              Retake Quiz
-            </Button>
+
+            <div className="flex items-center justify-center gap-2.5 pt-1">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {score} Correct
+              </span>
+              {incorrectCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-bold text-rose-700">
+                  <XCircle className="h-3.5 w-3.5" />
+                  {incorrectCount} Incorrect
+                </span>
+              )}
+            </div>
+
+            <div className="pt-2">
+              <Button type="button" variant="secondary" size="sm" onClick={handleReset}>
+                <RotateCcw className="h-3.5 w-3.5" />
+                Retake Quiz
+              </Button>
+            </div>
           </div>
         ) : (
           <div className="rounded-2xl border border-[#E4ECF6] bg-white p-4 sm:p-5 space-y-4">

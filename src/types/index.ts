@@ -149,6 +149,33 @@ export type ContentBlock =
       type: 'checklist';
       title?: string;
       items: string[];
+    }
+  | {
+      id: string;
+      type: 'cards';
+      items: { title: string; description: string; highlight?: string }[];
+    }
+  | {
+      id: string;
+      type: 'chips';
+      label?: string;
+      items: string[];
+    }
+  | {
+      id: string;
+      type: 'compare';
+      leftTitle: string;
+      leftTone?: 'green' | 'rose' | 'blue';
+      leftItems: string[];
+      rightTitle: string;
+      rightTone?: 'green' | 'rose' | 'blue';
+      rightItems: string[];
+    }
+  | {
+      id: string;
+      type: 'formula';
+      label: string;
+      lines: { label?: string; expression: string; tone?: 'blue' | 'green' | 'white' }[];
     };
 
 export interface Lesson {

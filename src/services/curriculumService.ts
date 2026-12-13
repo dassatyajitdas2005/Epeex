@@ -1,13 +1,10 @@
 import {
   collection,
-  deleteDoc,
   doc,
   getDoc,
   getDocs,
   orderBy,
   query,
-  setDoc,
-  writeBatch,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '@/lib/firebase';
 import {
@@ -52,7 +49,6 @@ export async function fetchCurriculumSnapshot(includeDrafts = false): Promise<Cu
       : DEFAULT_APP_SETTINGS;
 
     if (modSnap.empty) {
-      // Firestore is connected but curriculum has not been seeded yet
       return {
         modules: INITIAL_MODULES.filter((m) => includeDrafts || m.status === 'published'),
         chapters: INITIAL_CHAPTERS.filter((c) => includeDrafts || c.status === 'published'),
@@ -92,82 +88,4 @@ export async function fetchCurriculumSnapshot(includeDrafts = false): Promise<Cu
       isFirestoreSeeded: false,
     };
   }
-}
-
-function assertDb() {
-  if (!isFirebaseConfigured || !db) {
-    throw new Error('Firebase is not configured. Add VITE_FIREBASE_* keys to write changes to Firestore.');
-  }
-  return db;
-}
-
-export async function seedCurriculumToFirestore(): Promise<void> {
-  const firestore = assertDb();
-  const batch = writeBatch(firestore);
-
-  for (const mod of INITIAL_MODULES) {
-    batch.set(doc(firestore, 'modules', mod.moduleId), mod);
-  }
-  for (const chap of INITIAL_CHAPTERS) {
-    batch.set(doc(firestore, 'chapters', chap.chapterId), chap);
-  }
-  for (const les of INITIAL_LESSONS) {
-    batch.set(doc(firestore, 'lessons', les.lessonId), les);
-  }
-  batch.set(doc(firestore, 'appSettings', 'global'), DEFAULT_APP_SETTINGS);
-
-  await batch.commit();
-}
-
-export async function saveModule(mod: Module): Promise<void> {
-  const firestore = assertDb();
-  await setDoc(doc(firestore, 'modules', mod.moduleId), {
-    ...mod,
-    updatedAt: new Date().toISOString(),
-  });
-}
-
-export async function removeModule(moduleId: string): Promise<void> {
-  const firestore = assertDb();
-  await deleteDoc(doc(firestore, 'modules', moduleId));
-}
-
-export async function saveChapter(chapter: Chapter): Promise<void> {
-  const firestore = assertDb();
-  await setDoc(doc(firestore, 'chapters', chapter.chapterId), chapter);
-}
-
-export async function removeChapter(chapterId: string): Promise<void> {
-  const firestore = assertDb();
-  await deleteDoc(doc(firestore, 'chapters', chapterId));
-}
-
-export async function saveLesson(lesson: Lesson): Promise<void> {
-  const firestore = assertDb();
-  await setDoc(doc(firestore, 'lessons', lesson.lessonId), {
-    ...lesson,
-    updatedAt: new Date().toISOString(),
-  });
-}
-
-export async function removeLesson(lessonId: string): Promise<void> {
-  const firestore = assertDb();
-  await deleteDoc(doc(firestore, 'lessons', lessonId));
-}
-
-export async function reorderEntities(
-  collectionName: 'modules' | 'chapters' | 'lessons',
-  orderedIds: string[]
-): Promise<void> {
-  const firestore = assertDb();
-  const batch = writeBatch(firestore);
-  orderedIds.forEach((id, index) => {
-    batch.update(doc(firestore, collectionName, id), { order: index + 1 });
-  });
-  await batch.commit();
-}
-
-export async function saveAppSettings(settings: AppSettings): Promise<void> {
-  const firestore = assertDb();
-  await setDoc(doc(firestore, 'appSettings', 'global'), settings);
 }

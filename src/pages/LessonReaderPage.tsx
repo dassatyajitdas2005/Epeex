@@ -9,11 +9,13 @@ import { ReadingProgress } from '@/components/lesson/ReadingProgress';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton';
 import { Button, Card } from '@/components/ui/Primitives';
+import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 
 export const LessonReaderPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
+  const { firebaseUser } = useAuth();
   const {
     modules,
     chapters,
@@ -176,6 +178,10 @@ export const LessonReaderPage: React.FC = () => {
               blocks={lesson.contentBlocks}
               summary={lesson.summary}
               references={lesson.references}
+              studyMode={
+                lesson.lessonId.endsWith('-07') ||
+                lesson.title.toLowerCase().includes('revision')
+              }
             />
 
             {/* Completion Bar right after Summary */}
@@ -189,7 +195,11 @@ export const LessonReaderPage: React.FC = () => {
 
             {/* Interactive Practice Quiz at the end of every lesson */}
             {lesson.quiz && lesson.quiz.length > 0 && (
-              <PracticeQuiz questions={lesson.quiz} />
+              <PracticeQuiz
+                lessonId={lesson.lessonId}
+                userId={firebaseUser?.uid}
+                questions={lesson.quiz}
+              />
             )}
           </>
         )}
