@@ -1,19 +1,18 @@
 import React from 'react';
-import { Bell, Sparkles } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { formatReadableDate } from '@/lib/utils';
 
 interface WelcomeCardProps {
   displayName: string;
   photoURL?: string;
-  isConfigured: boolean;
+  isConfigured?: boolean;
   onNotificationClick?: () => void;
 }
 
 export const WelcomeCard: React.FC<WelcomeCardProps> = ({
   displayName,
   photoURL,
-  isConfigured,
   onNotificationClick,
 }) => {
   const navigate = useNavigate();
@@ -50,16 +49,6 @@ export const WelcomeCard: React.FC<WelcomeCardProps> = ({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        {!isConfigured && (
-          <button
-            type="button"
-            onClick={() => navigate('/profile')}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 cursor-pointer"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Local Preview
-          </button>
-        )}
         <button
           type="button"
           onClick={onNotificationClick}

@@ -111,11 +111,11 @@ export const LessonReaderPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#EFF5FB] text-[#0F1E3E] pb-10">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#111827] pb-10">
       <ReadingProgress />
 
-      {/* Navy Topic Header matching Reference Screenshots */}
-      <header className="relative overflow-hidden bg-gradient-to-r from-[#0A1E4F] via-[#122D6E] to-[#1A3F8E] text-white sticky top-0 z-30 shadow-md">
+      {/* Slate Topic Header */}
+      <header className="relative overflow-hidden bg-gradient-to-r from-[#1E293B] to-[#334155] text-white sticky top-0 z-30 shadow-md">
         <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/5" />
         <div className="relative mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 sm:px-6 py-3.5">
           <div className="flex items-center gap-3 min-w-0">
@@ -130,7 +130,7 @@ export const LessonReaderPage: React.FC = () => {
               <ChevronLeft className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200 truncate">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F] truncate">
                 {module ? `Module ${module.order} · Lesson ${topicPosition}` : 'Lesson'} ·{' '}
                 {lesson.readingTime} min read
               </p>

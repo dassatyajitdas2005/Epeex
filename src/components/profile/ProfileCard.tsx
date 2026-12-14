@@ -27,7 +27,7 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
     <Card className="p-5 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="h-14 w-14 shrink-0 rounded-2xl bg-[#EEF5FF] text-[#1D6CE0] font-display text-lg font-extrabold flex items-center justify-center overflow-hidden border border-[#C9DDFB]">
+          <div className="h-14 w-14 shrink-0 rounded-2xl bg-[#FFF1F1] text-[#FF5A5F] font-display text-lg font-extrabold flex items-center justify-center overflow-hidden border border-[#FFD6D8]">
             {profile?.photoURL ? (
               <img src={profile.photoURL} alt={displayName} className="h-full w-full object-cover" />
             ) : (

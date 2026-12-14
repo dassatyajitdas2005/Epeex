@@ -114,9 +114,9 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
   };
 
   return (
-    <Card className="overflow-hidden border-[#DCE6F2]">
-      {/* Dark Navy Quiz Header */}
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] px-5 py-4 text-white">
+    <Card className="overflow-hidden border-[#E5E7EB]">
+      {/* Slate Quiz Header */}
+      <div className="bg-gradient-to-br from-[#1E293B] to-[#334155] px-5 py-4 text-white">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-base sm:text-lg font-extrabold">Practice Quiz</h3>
@@ -131,7 +131,7 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
       <div className="p-5 space-y-4">
         {/* Progress bar + Counter */}
         <div className="flex items-center gap-3">
-          <ProgressBar value={progressPct} colorClass="bg-[#1D6CE0]" heightClass="h-1.5" />
+          <ProgressBar value={progressPct} colorClass="bg-[#FF5A5F]" heightClass="h-1.5" />
           <span className="text-xs font-bold text-slate-600 shrink-0">
             {finished
               ? `${questions.length} / ${questions.length}`
@@ -175,7 +175,7 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
         ) : (
           <div className="rounded-2xl border border-[#E4ECF6] bg-white p-4 sm:p-5 space-y-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
                 Question {currentIdx + 1}
               </p>
               <h4 className="mt-1.5 font-display text-base sm:text-lg font-bold text-[#0F1E3E] leading-snug">
@@ -189,7 +189,7 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
                 const isCorrect = optIdx === currentQuestion.correctIndex;
 
                 let optionStyle =
-                  'border-[#DCE6F2] bg-white hover:border-[#9CC2F6] hover:bg-[#F7FAFE] text-[#0F1E3E]';
+                  'border-[#E5E7EB] bg-white hover:border-[#FF5A5F]/50 hover:bg-[#FFF1F1]/40 text-[#111827]';
                 let letterStyle = 'bg-[#F1F5FA] text-slate-600 border-[#DCE6F2]';
 
                 if (isAnswered) {

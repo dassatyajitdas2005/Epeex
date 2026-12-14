@@ -67,47 +67,43 @@ export const LearnPage: React.FC = () => {
   }, [publishedModules, selectedWeek]);
 
   return (
-    <AppShell title="Learn" hideHeader>
-      {/* Navy Course Header Banner */}
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-7">
+    <AppShell title="Learn">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+        {/* Charcoal Course Header Card */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
                 12 Weeks Entrepreneurship Course
               </p>
               <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Learn Entrepreneurship
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-blue-100/90">
+              <p className="mt-1 text-xs sm:text-sm text-slate-300">
                 Course Overview & 24 structured modules across 12 weeks
               </p>
             </div>
 
-            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-blue-50">
+            <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
               {publishedModules.length} Modules
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Course Overview Card */}
         <button
           type="button"
           onClick={() => navigate('/learn/overview')}
-          className="w-full text-left rounded-2xl border border-[#C9DDFB] bg-white p-4 sm:p-5 shadow-[0_2px_10px_-2px_rgba(15,30,62,0.06)] hover:border-[#1D6CE0] transition-all flex items-center justify-between gap-3 cursor-pointer group"
+          className="w-full text-left rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-5 shadow-[0_2px_10px_-2px_rgba(17,24,39,0.06)] hover:border-[#FF5A5F]/50 transition-all flex items-center justify-between gap-3 cursor-pointer group"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0C1D4A] text-white">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E293B] text-white">
               <BookOpen className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#1D6CE0]">
+              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
                 12 Weeks Course
               </span>
-              <h2 className="font-display text-base font-extrabold text-[#0F1E3E] group-hover:text-[#1D6CE0] transition-colors">
+              <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
                 Course Overview
               </h2>
               <p className="text-xs text-slate-500 truncate">
@@ -116,7 +112,7 @@ export const LearnPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FF] text-[#1D6CE0] group-hover:bg-[#1D6CE0] group-hover:text-white transition-colors">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F] group-hover:bg-[#FF5A5F] group-hover:text-white transition-colors">
             <ChevronRight className="h-4 w-4" />
           </div>
         </button>
@@ -131,8 +127,8 @@ export const LearnPage: React.FC = () => {
               className={cn(
                 'shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold border transition-colors cursor-pointer',
                 selectedWeek === week
-                  ? 'bg-[#0F1E3E] text-white border-[#0F1E3E]'
-                  : 'bg-white text-slate-600 border-[#DCE6F2] hover:border-slate-300'
+                  ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                  : 'bg-white text-slate-600 border-[#E5E7EB] hover:border-slate-300'
               )}
             >
               {week}
@@ -157,7 +153,7 @@ export const LearnPage: React.FC = () => {
               <section key={week} className="space-y-3">
                 {/* Centered Week Section Pill */}
                 <div className="flex justify-center">
-                  <span className="inline-flex items-center rounded-full border border-[#C9DDFB] bg-[#EEF5FF] px-3.5 py-1 text-xs font-bold text-[#0C1D4A]">
+                  <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1 text-xs font-bold text-[#1E293B]">
                     {week}
                   </span>
                 </div>
@@ -182,7 +178,7 @@ export const LearnPage: React.FC = () => {
                         key={mod.moduleId}
                         type="button"
                         onClick={() => navigate(`/learn/module/${mod.moduleId}`)}
-                        className="relative overflow-hidden w-full text-left rounded-2xl border border-[#DCE6F2] bg-white p-4 shadow-[0_2px_8px_-2px_rgba(15,30,62,0.05)] hover:border-[#9CC2F6] transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                        className="relative overflow-hidden w-full text-left rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-[#FF5A5F]/50 transition-all cursor-pointer flex items-center justify-between gap-3 group"
                       >
                         {pct > 0 && lessonCount > 0 && (
                           <div
@@ -197,7 +193,7 @@ export const LearnPage: React.FC = () => {
                               'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-sm font-extrabold',
                               isCompleted
                                 ? 'bg-emerald-100 text-emerald-700'
-                                : 'bg-[#EEF5FF] text-[#1D6CE0]'
+                                : 'bg-[#FFF1F1] text-[#FF5A5F]'
                             )}
                           >
                             {isCompleted ? (
@@ -211,7 +207,7 @@ export const LearnPage: React.FC = () => {
                             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                               Module {mod.order}
                             </p>
-                            <h3 className="font-display text-[15px] font-bold text-[#0F1E3E] group-hover:text-[#1D6CE0] transition-colors leading-snug">
+                            <h3 className="font-display text-[15px] font-bold text-[#111827] group-hover:text-[#FF5A5F] transition-colors leading-snug">
                               {mod.title}
                             </h3>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -247,7 +243,7 @@ export const LearnPage: React.FC = () => {
                             'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors',
                             isCompleted
                               ? 'bg-emerald-100 text-emerald-700'
-                              : 'bg-[#EEF5FF] text-[#1D6CE0] group-hover:bg-[#1D6CE0] group-hover:text-white'
+                              : 'bg-[#FFF1F1] text-[#FF5A5F] group-hover:bg-[#FF5A5F] group-hover:text-white'
                           )}
                         >
                           <ChevronRight className="h-4 w-4" />

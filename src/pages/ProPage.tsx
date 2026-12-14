@@ -37,7 +37,6 @@ export const ProPage: React.FC = () => {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
 
   const isPro = effectiveRole === 'pro' || effectiveRole === 'admin';
-  const isRazorpayConfigured = Boolean(import.meta.env.VITE_RAZORPAY_KEY_ID);
 
   useEffect(() => {
     if (firebaseUser?.uid) {
@@ -83,7 +82,7 @@ export const ProPage: React.FC = () => {
           name: profile?.displayName ?? '',
           email: profile?.email ?? firebaseUser.email ?? '',
         },
-        theme: { color: '#1D6CE0' },
+        theme: { color: '#FF5A5F' },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -131,7 +130,7 @@ export const ProPage: React.FC = () => {
     <AppShell title="Epeex Pro">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1D6CE0]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
             <Crown className="h-4 w-4" />
             Membership
           </div>
@@ -155,16 +154,6 @@ export const ProPage: React.FC = () => {
           >
             <Info className="h-4.5 w-4.5 shrink-0 mt-0.5" />
             <span>{statusMessage.text}</span>
-          </Card>
-        )}
-
-        {(!isConfigured || !isRazorpayConfigured) && (
-          <Card className="p-4 border-amber-200 bg-amber-50/70 text-xs sm:text-sm text-amber-900">
-            <p className="font-bold">Payment Integration Notice</p>
-            <p className="mt-1 leading-relaxed">
-              Razorpay keys and Firebase Admin secrets are not yet configured in this local environment. Pro content will never unlock from client-side mock events—configure{' '}
-              <code className="font-mono text-xs bg-amber-100 px-1 rounded">.env.local</code> and Vercel environment variables to activate live Razorpay server verification.
-            </p>
           </Card>
         )}
 
@@ -225,7 +214,7 @@ export const ProPage: React.FC = () => {
         {firebaseUser && (
           <Card className="p-5 sm:p-6">
             <div className="flex items-center gap-2">
-              <Receipt className="h-4.5 w-4.5 text-purple-700" />
+              <Receipt className="h-4.5 w-4.5 text-[#FF5A5F]" />
               <h2 className="font-display text-base font-bold text-slate-900">
                 Payment History
               </h2>

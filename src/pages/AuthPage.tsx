@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Compass, Lock, Mail, User } from 'lucide-react';
+import { ArrowLeft, Lock, Mail, User } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
@@ -60,9 +60,11 @@ export const AuthPage: React.FC = () => {
 
         <Card className="p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0C1D4A] text-white">
-              <Compass className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo-open-dark.png"
+              alt="Epeex"
+              className="h-10 w-auto object-contain"
+            />
             <div>
               <h1 className="font-display text-xl font-extrabold text-slate-900">
                 {mode === 'login'
@@ -74,14 +76,6 @@ export const AuthPage: React.FC = () => {
               <p className="text-xs text-slate-500">Learn to Build. Build to Grow.</p>
             </div>
           </div>
-
-          {!isConfigured && (
-            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 leading-relaxed">
-              <strong>Firebase Auth Not Configured:</strong> Add your{' '}
-              <code className="font-mono">VITE_FIREBASE_*</code> environment variables in{' '}
-              <code className="font-mono">.env.local</code> to enable real signup and login.
-            </div>
-          )}
 
           {error && (
             <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800">

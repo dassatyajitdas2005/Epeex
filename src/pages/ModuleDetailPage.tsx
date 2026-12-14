@@ -73,10 +73,10 @@ export const ModuleDetailPage: React.FC = () => {
     currentModule.order > settings.accessRules.freeModuleLimit;
 
   return (
-    <AppShell title={`Module ${currentModule.order}`} hideHeader>
-      {/* Navy Module Header */}
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-6 flex items-center gap-3.5">
+    <AppShell title={`Module ${currentModule.order}`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+        {/* Charcoal Module Header Card */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md flex items-center gap-3.5">
           <button
             type="button"
             onClick={() => navigate('/learn')}
@@ -86,7 +86,7 @@ export const ModuleDetailPage: React.FC = () => {
             <ChevronLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
               Module {currentModule.order} · {weekLabel}
             </p>
             <h1 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">
@@ -94,12 +94,9 @@ export const ModuleDetailPage: React.FC = () => {
             </h1>
           </div>
         </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">
         <Card className="p-5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
               Module {currentModule.order} Overview
             </p>
             <Badge variant="blue">{weekLabel}</Badge>
@@ -148,7 +145,7 @@ export const ModuleDetailPage: React.FC = () => {
                     'w-full text-left rounded-2xl border p-4 transition-all flex items-center justify-between gap-3 cursor-pointer shadow-[0_2px_8px_-2px_rgba(15,30,62,0.04)]',
                     isCompleted
                       ? 'bg-[#F0FDF4] border-emerald-200 hover:border-emerald-300'
-                      : 'bg-white border-[#DCE6F2] hover:border-[#9CC2F6]'
+                      : 'bg-white border-[#E5E7EB] hover:border-[#FF5A5F]/50'
                   )}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -157,7 +154,7 @@ export const ModuleDetailPage: React.FC = () => {
                         'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold',
                         isCompleted
                           ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-[#EEF5FF] text-[#1D6CE0]'
+                          : 'bg-[#FFF1F1] text-[#FF5A5F]'
                       )}
                     >
                       {isCompleted ? <Check className="h-5 w-5" /> : index + 1}
@@ -165,7 +162,7 @@ export const ModuleDetailPage: React.FC = () => {
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-display text-[15px] font-bold text-[#0F1E3E] leading-snug">
+                        <h2 className="font-display text-[15px] font-bold text-[#111827] leading-snug">
                           {lesson.title}
                         </h2>
                         {locked && (
@@ -186,7 +183,7 @@ export const ModuleDetailPage: React.FC = () => {
                       'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
                       isCompleted
                         ? 'bg-emerald-100 text-emerald-700'
-                        : 'bg-[#EEF5FF] text-[#1D6CE0]'
+                        : 'bg-[#FFF1F1] text-[#FF5A5F]'
                     )}
                   >
                     <ChevronRight className="h-4 w-4" />

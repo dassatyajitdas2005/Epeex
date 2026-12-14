@@ -20,7 +20,6 @@ export const ProfilePage: React.FC = () => {
     profile,
     subscription,
     effectiveRole,
-    isConfigured,
     logout,
     updateUserProfile,
   } = useAuth();
@@ -70,7 +69,7 @@ export const ProfilePage: React.FC = () => {
         />
 
         {feedback && (
-          <Card className="p-3.5 border-purple-200 bg-purple-50 text-xs sm:text-sm text-purple-900">
+          <Card className="p-3.5 border-[#FFD6D8] bg-[#FFF1F1] text-xs sm:text-sm text-[#111827]">
             {feedback}
           </Card>
         )}
@@ -131,7 +130,7 @@ export const ProfilePage: React.FC = () => {
             <p className="text-xs text-slate-500">Topics Done</p>
           </Card>
           <Card className="p-4 text-center">
-            <BookOpen className="h-5 w-5 text-[#1D6CE0] mx-auto" />
+            <BookOpen className="h-5 w-5 text-[#FF5A5F] mx-auto" />
             <p className="mt-2 font-display text-xl font-extrabold text-[#0F1E3E]">
               {overallProgress.completedModules}
             </p>
@@ -177,7 +176,7 @@ export const ProfilePage: React.FC = () => {
                         </p>
                       )}
                     </div>
-                    <span className="text-xs font-semibold text-purple-700 shrink-0">Read</span>
+                    <span className="text-xs font-semibold text-[#FF5A5F] shrink-0">Read</span>
                   </Link>
                 );
               })}
@@ -193,7 +192,7 @@ export const ProfilePage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#F5F9FE] p-4 border border-[#DCE6F2]">
             <div className="flex items-center gap-3">
-              <Crown className="h-5 w-5 text-[#1D6CE0] shrink-0" />
+              <Crown className="h-5 w-5 text-[#FF5A5F] shrink-0" />
               <div>
                 <p className="text-sm font-bold text-[#0F1E3E]">
                   {effectiveRole === 'pro' || effectiveRole === 'admin'
@@ -211,12 +210,6 @@ export const ProfilePage: React.FC = () => {
               {effectiveRole === 'pro' ? 'Manage Plan' : 'Upgrade to Pro'}
             </Button>
           </div>
-
-          {!isConfigured && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
-              <strong>Firebase Setup Pending:</strong> Progress and bookmarks are currently stored locally in your browser. Configure <code className="font-mono">.env.local</code> with Firebase credentials to enable cloud accounts and multi-device sync.
-            </div>
-          )}
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {profile ? (

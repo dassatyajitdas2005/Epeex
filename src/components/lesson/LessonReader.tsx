@@ -260,7 +260,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             className="rounded-xl border border-[#C9DDFB] bg-[#F5F9FE] p-4 space-y-3"
           >
             {block.title && (
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
                 {block.title}
               </p>
             )}
@@ -269,9 +269,9 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 {block.steps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-[#DCE6F2] bg-white p-3 shadow-2xs flex items-start gap-2.5"
+                    className="rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-2xs flex items-start gap-2.5"
                   >
-                    <span className="inline-flex h-5 px-2 shrink-0 items-center justify-center rounded-full bg-[#EEF5FF] text-[10px] font-extrabold text-[#1D6CE0] mt-0.5">
+                    <span className="inline-flex h-5 px-2 shrink-0 items-center justify-center rounded-full bg-[#FFF1F1] text-[10px] font-extrabold text-[#FF5A5F] mt-0.5">
                       Step {idx + 1}
                     </span>
                     <div className="min-w-0">
@@ -291,8 +291,8 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-stretch gap-2">
                 {block.steps.map((step, idx) => (
                   <React.Fragment key={idx}>
-                    <div className="flex-1 min-w-0 rounded-xl border border-[#DCE6F2] bg-white p-3 shadow-2xs">
-                      <span className="inline-flex h-5 px-2 items-center justify-center rounded-full bg-[#EEF5FF] text-[10px] font-extrabold text-[#1D6CE0]">
+                    <div className="flex-1 min-w-0 rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-2xs">
+                      <span className="inline-flex h-5 px-2 items-center justify-center rounded-full bg-[#FFF1F1] text-[10px] font-extrabold text-[#FF5A5F]">
                         Step {idx + 1}
                       </span>
                       <p className="mt-1.5 font-display text-sm font-bold text-[#0F1E3E]">
@@ -305,7 +305,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                       )}
                     </div>
                     {idx < block.steps.length - 1 && (
-                      <div className="flex items-center justify-center text-[#1D6CE0] shrink-0 py-0.5 sm:px-0.5">
+                      <div className="flex items-center justify-center text-[#FF5A5F] shrink-0 py-0.5 sm:px-0.5">
                         <ArrowDown className="h-4 w-4 sm:hidden" />
                         <ArrowRight className="h-4 w-4 hidden sm:block" />
                       </div>
@@ -329,7 +329,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                     textScaleClass
                   )}
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EEF5FF] text-xs font-bold text-[#1D6CE0] mt-0.5">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-xs font-bold text-[#FF5A5F] mt-0.5">
                     {idx + 1}
                   </span>
                   <span><InlineRichText text={item} /></span>
@@ -423,7 +423,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 key={idx}
                 className="flex items-start gap-3.5 rounded-xl border border-[#DCE6F2] bg-[#F7FAFE] p-3.5"
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0C1D4A] text-xs font-extrabold text-white mt-0.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-xs font-extrabold text-white mt-0.5">
                   {idx + 1}
                 </span>
                 <div className="min-w-0">
@@ -515,7 +515,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         return (
           <div
             key={block.id}
-            className="rounded-xl bg-[#091A42] p-4 sm:p-5 text-white shadow-sm space-y-2"
+            className="rounded-xl bg-[#1E293B] p-4 sm:p-5 text-white shadow-sm space-y-2"
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">
               {block.label}
@@ -553,7 +553,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
 
   const fontControl = (
     <div
-      className="inline-flex items-center rounded-lg border border-[#DCE6F2] bg-[#F7FAFE] p-0.5 text-[11px] font-bold"
+      className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-[#FAF8F5] p-0.5 text-[11px] font-bold"
       role="group"
       aria-label="Font size"
     >
@@ -565,8 +565,8 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           className={cn(
             'px-2.5 py-1 rounded-md transition-colors cursor-pointer',
             fontScale === sz
-              ? 'bg-[#1D6CE0] text-white'
-              : 'text-slate-600 hover:text-[#0F1E3E]'
+              ? 'bg-[#FF5A5F] text-white'
+              : 'text-slate-600 hover:text-[#111827]'
           )}
           title={
             sz === 'sm' ? 'Small text' : sz === 'md' ? 'Medium text' : 'Large text'
@@ -588,11 +588,11 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
       )}
 
       {studyMode && sectionGroups.length > 0 && (
-        <Card className="p-4 sm:p-5 border-[#C9DDFB] bg-white space-y-3.5">
+        <Card className="p-4 sm:p-5 border-[#E5E7EB] bg-white space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C1D4A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                <Sparkles className="h-3 w-3 text-blue-200" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E293B] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <Sparkles className="h-3 w-3 text-[#FF5A5F]" />
                 Smart Study Mode
               </span>
               <span className="text-xs font-semibold text-slate-600">
@@ -608,7 +608,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 onClick={
                   Object.values(collapsedIds).some(Boolean) ? expandAll : collapseAll
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-[#DCE6F2] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#1D6CE0] hover:bg-[#EEF5FF] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#FF5A5F] hover:bg-[#FFF1F1] cursor-pointer"
               >
                 <BookOpen className="h-3 w-3" />
                 {Object.values(collapsedIds).some(Boolean)
@@ -856,9 +856,9 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         );
       })}
 
-      {/* Dark Navy Lesson Summary Card — shown at the end of every lesson */}
+      {/* Slate Lesson Summary Card — shown at the end of every lesson */}
       {summary && summary.length > 0 && (
-        <Card className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] p-5 sm:p-6 text-white border-none shadow-md">
+        <Card className="bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md">
           <h2 className="font-display text-lg font-extrabold text-white">
             Lesson Summary & Key Takeaways
           </h2>
@@ -866,7 +866,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             {summary.map((point, idx) => (
               <li
                 key={idx}
-                className="py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-blue-50/95"
+                className="py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-slate-100"
               >
                 <InlineRichText text={point} />
               </li>

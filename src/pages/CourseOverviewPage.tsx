@@ -23,10 +23,10 @@ export const CourseOverviewPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <AppShell title="Course Overview" hideHeader>
-      {/* Navy Top Header */}
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-7">
+    <AppShell title="Course Overview">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+        {/* Charcoal Top Header Card */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
               <button
@@ -38,7 +38,7 @@ export const CourseOverviewPage: React.FC = () => {
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
                   {COURSE_OVERVIEW.totalWeeks} Weeks Course · {COURSE_OVERVIEW.totalModules} Modules
                 </p>
                 <h1 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">
@@ -55,9 +55,6 @@ export const CourseOverviewPage: React.FC = () => {
             {COURSE_OVERVIEW.description}
           </p>
         </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-6">
         {/* 12-Week Structure Breakdown */}
         <Card className="p-5 space-y-3.5">
           <div className="flex items-center gap-2 text-[#1D6CE0]">

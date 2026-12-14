@@ -23,7 +23,7 @@ export const ReadingProgress: React.FC = () => {
   return (
     <div className="fixed top-0 inset-x-0 z-50 h-1 bg-slate-200/70">
       <div
-        className="h-full bg-purple-600 transition-all duration-150"
+        className="h-full bg-[#FF5A5F] transition-all duration-150"
         style={{ width: `${scrollPct}%` }}
       />
     </div>

@@ -28,10 +28,10 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
   onUpgrade,
 }) => {
   return (
-    <Card className="p-6 border-[#C9DDFB]">
+    <Card className="p-6 border-[#E5E7EB]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0C1D4A] text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E293B] text-white">
             <Star className="h-5 w-5" />
           </div>
           <div>
@@ -87,7 +87,7 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         )}
 
         <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#1D6CE0]" />
+          <ShieldCheck className="h-3.5 w-3.5 text-[#FF5A5F]" />
           <span>Payments verified server-side via Razorpay API & webhooks</span>
         </div>
       </div>

@@ -76,22 +76,19 @@ export const QueryPage: React.FC = () => {
   }, [publishedLessons, query]);
 
   return (
-    <AppShell title="Query" hideHeader>
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-7">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
+    <AppShell title="Topic Query">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
             Instant Lookup & Tools
           </p>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold">
             Topic Query
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-blue-100/90">
+          <p className="mt-1 text-xs sm:text-sm text-slate-300">
             Search any business concept, term, or formula across all chapters.
           </p>
         </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Search Box */}
         <Card className="p-4 space-y-3">
           <div className="relative">
@@ -146,7 +143,7 @@ export const QueryPage: React.FC = () => {
                         {mod.title}
                       </h3>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#1D6CE0] shrink-0" />
+                    <ChevronRight className="h-4 w-4 text-[#FF5A5F] shrink-0" />
                   </button>
                 ))}
                 {searchResults.map((les) => {
@@ -171,7 +168,7 @@ export const QueryPage: React.FC = () => {
                         {les.description}
                       </p>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#1D6CE0] shrink-0" />
+                    <ChevronRight className="h-4 w-4 text-[#FF5A5F] shrink-0" />
                   </button>
                 );
               })}
@@ -182,7 +179,7 @@ export const QueryPage: React.FC = () => {
 
         {/* Practical Break-Even Calculator */}
         <Card className="p-5 space-y-4">
-          <div className="flex items-center gap-2 text-[#1D6CE0]">
+          <div className="flex items-center gap-2 text-[#FF5A5F]">
             <Calculator className="h-4.5 w-4.5" />
             <span className="text-xs font-bold uppercase tracking-wider">
               Quick Break-Even Calculator
@@ -228,7 +225,7 @@ export const QueryPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#EEF5FF] border border-[#C9DDFB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="rounded-xl bg-[#FFF1F1] border border-[#FFD6D8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <p className="text-xs text-slate-600">
                 Contribution Margin:{' '}
@@ -244,7 +241,7 @@ export const QueryPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/learn/module/mod-06')}
-              className="text-xs font-bold text-[#1D6CE0] hover:underline text-left sm:text-right cursor-pointer"
+              className="text-xs font-bold text-[#FF5A5F] hover:underline text-left sm:text-right cursor-pointer"
             >
               Open Finance Module (Module 6) →
             </button>

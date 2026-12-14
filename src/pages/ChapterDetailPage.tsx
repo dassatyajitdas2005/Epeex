@@ -64,9 +64,9 @@ export const ChapterDetailPage: React.FC = () => {
   }
 
   return (
-    <AppShell title={chapter.title} hideHeader>
-      <div className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-6 flex items-center gap-3.5">
+    <AppShell title={chapter.title}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md flex items-center gap-3.5">
           <button
             type="button"
             onClick={() =>
@@ -78,7 +78,7 @@ export const ChapterDetailPage: React.FC = () => {
             <ChevronLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
               {module ? `Chapter ${module.order}` : 'Section'}
             </p>
             <h1 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">
@@ -86,9 +86,6 @@ export const ChapterDetailPage: React.FC = () => {
             </h1>
           </div>
         </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">
         <Card className="p-5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0]">
             Overview
