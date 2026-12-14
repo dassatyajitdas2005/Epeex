@@ -60,7 +60,7 @@ function groupContentBlocks(blocks: ContentBlock[]): SectionGroup[] {
       block.type === 'terminology' ||
       block.type === 'takeaway' ||
       block.type === 'objectives' ||
-      block.type === 'checklist'
+      (block.type === 'checklist' && !current)
     ) {
       if (current && current.items.length > 0) {
         groups.push(current);
@@ -264,31 +264,56 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 {block.title}
               </p>
             )}
-            <div className="flex flex-col sm:flex-row sm:items-stretch gap-2">
-              {block.steps.map((step, idx) => (
-                <React.Fragment key={idx}>
-                  <div className="flex-1 rounded-xl border border-[#DCE6F2] bg-white p-3 shadow-2xs">
-                    <span className="inline-flex h-5 px-2 items-center justify-center rounded-full bg-[#EEF5FF] text-[10px] font-extrabold text-[#1D6CE0]">
+            {block.steps.length > 4 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {block.steps.map((step, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl border border-[#DCE6F2] bg-white p-3 shadow-2xs flex items-start gap-2.5"
+                  >
+                    <span className="inline-flex h-5 px-2 shrink-0 items-center justify-center rounded-full bg-[#EEF5FF] text-[10px] font-extrabold text-[#1D6CE0] mt-0.5">
                       Step {idx + 1}
                     </span>
-                    <p className="mt-1.5 font-display text-sm font-bold text-[#0F1E3E]">
-                      {step.label}
-                    </p>
-                    {step.detail && (
-                      <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
-                        {step.detail}
+                    <div className="min-w-0">
+                      <p className="font-display text-sm font-bold text-[#0F1E3E] leading-snug">
+                        {step.label}
                       </p>
-                    )}
-                  </div>
-                  {idx < block.steps.length - 1 && (
-                    <div className="flex items-center justify-center text-[#1D6CE0] shrink-0 py-0.5 sm:px-0.5">
-                      <ArrowDown className="h-4 w-4 sm:hidden" />
-                      <ArrowRight className="h-4 w-4 hidden sm:block" />
+                      {step.detail && (
+                        <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                          {step.detail}
+                        </p>
+                      )}
                     </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row sm:items-stretch gap-2">
+                {block.steps.map((step, idx) => (
+                  <React.Fragment key={idx}>
+                    <div className="flex-1 min-w-0 rounded-xl border border-[#DCE6F2] bg-white p-3 shadow-2xs">
+                      <span className="inline-flex h-5 px-2 items-center justify-center rounded-full bg-[#EEF5FF] text-[10px] font-extrabold text-[#1D6CE0]">
+                        Step {idx + 1}
+                      </span>
+                      <p className="mt-1.5 font-display text-sm font-bold text-[#0F1E3E]">
+                        {step.label}
+                      </p>
+                      {step.detail && (
+                        <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                          {step.detail}
+                        </p>
+                      )}
+                    </div>
+                    {idx < block.steps.length - 1 && (
+                      <div className="flex items-center justify-center text-[#1D6CE0] shrink-0 py-0.5 sm:px-0.5">
+                        <ArrowDown className="h-4 w-4 sm:hidden" />
+                        <ArrowRight className="h-4 w-4 hidden sm:block" />
+                      </div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
           </div>
         );
 
@@ -517,6 +542,9 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             </div>
           </div>
         );
+
+      case 'checklist':
+        return <StudyChecklistCard key={block.id} title={block.title} items={block.items} />;
 
       default:
         return null;
