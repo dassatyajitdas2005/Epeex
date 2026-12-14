@@ -7,7 +7,7 @@ export const BottomNavigation: React.FC = () => {
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#DCE6F2] bg-white sm:hidden pb-safe shadow-[0_-4px_18px_rgba(15,30,62,0.06)]"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#E5E7EB] bg-white sm:hidden pb-safe shadow-[0_-4px_18px_rgba(17,24,39,0.06)]"
     >
       <div className="grid grid-cols-5 h-16 max-w-md mx-auto items-center px-1">
         <NavLink
@@ -16,7 +16,7 @@ export const BottomNavigation: React.FC = () => {
           className={({ isActive }) =>
             cn(
               'flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors',
-              isActive ? 'text-[#1D6CE0]' : 'text-slate-500 hover:text-[#0F1E3E]'
+              isActive ? 'text-[#FF5A5F]' : 'text-slate-500 hover:text-[#0F1E3E]'
             )
           }
         >
@@ -33,7 +33,7 @@ export const BottomNavigation: React.FC = () => {
           className={({ isActive }) =>
             cn(
               'flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors',
-              isActive ? 'text-[#1D6CE0]' : 'text-slate-500 hover:text-[#0F1E3E]'
+              isActive ? 'text-[#FF5A5F]' : 'text-slate-500 hover:text-[#0F1E3E]'
             )
           }
         >
@@ -57,8 +57,8 @@ export const BottomNavigation: React.FC = () => {
                 className={cn(
                   'flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-transform active:scale-95 border-4 border-white',
                   isActive
-                    ? 'bg-[#0C1D4A] text-white shadow-blue-900/25'
-                    : 'bg-[#1D6CE0] text-white shadow-blue-600/30'
+                    ? 'bg-[#111827] text-white shadow-slate-900/25'
+                    : 'bg-[#FF5A5F] text-white shadow-rose-500/30'
                 )}
               >
                 <Code2 className="h-5 w-5" strokeWidth={2.2} />
@@ -66,7 +66,7 @@ export const BottomNavigation: React.FC = () => {
               <span
                 className={cn(
                   'mt-0.5 text-[11px] font-semibold',
-                  isActive ? 'text-[#1D6CE0]' : 'text-slate-600'
+                  isActive ? 'text-[#FF5A5F]' : 'text-slate-600'
                 )}
               >
                 Query
@@ -80,7 +80,7 @@ export const BottomNavigation: React.FC = () => {
           className={({ isActive }) =>
             cn(
               'flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors',
-              isActive ? 'text-[#1D6CE0]' : 'text-slate-500 hover:text-[#0F1E3E]'
+              isActive ? 'text-[#FF5A5F]' : 'text-slate-500 hover:text-[#0F1E3E]'
             )
           }
         >
@@ -97,7 +97,7 @@ export const BottomNavigation: React.FC = () => {
           className={({ isActive }) =>
             cn(
               'flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors',
-              isActive ? 'text-[#1D6CE0]' : 'text-slate-500 hover:text-[#0F1E3E]'
+              isActive ? 'text-[#FF5A5F]' : 'text-slate-500 hover:text-[#0F1E3E]'
             )
           }
         >

@@ -1,42 +1,43 @@
 import React from 'react';
-import { Compass, Search, Star } from 'lucide-react';
+import { Search, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { Badge } from '@/components/ui/Primitives';
 
 interface TopHeaderProps {
   title?: string;
 }
 
 export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
-  const { effectiveRole, isConfigured } = useAuth();
+  const { effectiveRole } = useAuth();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#DCE6F2] bg-white/95 backdrop-blur-md">
-      <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <div className="fixed top-0 left-0 right-0 sm:left-20 lg:left-60 z-30 bg-[#FAF8F5]">
+      <div
+        aria-hidden="true"
+        className="hidden sm:block absolute top-0 left-0 w-8 h-8 bg-[#1E293B] pointer-events-none"
+      />
+      <header className="relative h-14 border-b border-[#E5E7EB] bg-white sm:rounded-tl-[28px]">
+        <div className="flex h-14 w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5 min-w-0">
           <Link to="/" className="flex sm:hidden items-center gap-2 shrink-0">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0C1D4A] text-white">
-              <Compass className="h-4 w-4" />
-            </div>
-            <span className="font-display text-sm font-extrabold text-[#0F1E3E]">Epeex</span>
+            <img
+              src="/logo-open-dark.png"
+              alt="Epeex"
+              className="h-8 w-auto object-contain"
+            />
+            <span className="font-display text-base font-extrabold text-[#0F1E3E]">Epeex</span>
           </Link>
           {title && (
-            <span className="hidden sm:inline font-display text-sm font-bold text-[#0F1E3E] truncate">
+            <span className="hidden sm:inline font-display text-base font-bold text-[#111827] truncate">
               {title}
             </span>
-          )}
-          {!isConfigured && (
-            <Badge variant="amber" className="hidden md:inline-flex">
-              Local Preview
-            </Badge>
           )}
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             to="/query"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE6F2] bg-[#F5F9FE] px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-[#EEF5FF] hover:text-[#1D6CE0] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-[#FFF1F1] hover:text-[#FF5A5F] transition-colors"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Quick Search</span>
@@ -45,7 +46,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
           {effectiveRole !== 'pro' && effectiveRole !== 'admin' && (
             <Link
               to="/pro"
-              className="inline-flex items-center gap-1 rounded-xl bg-[#EEF5FF] border border-[#C9DDFB] px-2.5 py-1.5 text-xs font-bold text-[#1D6CE0] hover:bg-[#DFECFF] transition-colors"
+              className="inline-flex items-center gap-1 rounded-xl bg-[#FFF1F1] border border-[#FFD6D8] px-2.5 py-1.5 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
             >
               <Star className="h-3.5 w-3.5" />
               <span>Pro</span>
@@ -53,6 +54,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
           )}
         </div>
       </div>
-    </header>
+      </header>
+    </div>
   );
 };
