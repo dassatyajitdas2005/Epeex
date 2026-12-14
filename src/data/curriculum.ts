@@ -1,6 +1,7 @@
 import type { AppSettings, Chapter, Lesson, Module } from '@/types';
 import { MODULE_01_CHAPTERS, MODULE_01_LESSONS } from './lessons/module01';
 import { MODULE_02_CHAPTERS, MODULE_02_LESSONS } from './lessons/module02';
+import { MODULE_03_CHAPTERS, MODULE_03_LESSONS } from './lessons/module03';
 import { MODULES_24 } from './modules24';
 
 export const INITIAL_MODULES: Module[] = [...MODULES_24].sort((a, b) => a.order - b.order);
@@ -8,11 +9,13 @@ export const INITIAL_MODULES: Module[] = [...MODULES_24].sort((a, b) => a.order 
 export const INITIAL_CHAPTERS: Chapter[] = [
   ...MODULE_01_CHAPTERS,
   ...MODULE_02_CHAPTERS,
+  ...MODULE_03_CHAPTERS,
 ].sort((a, b) => a.order - b.order);
 
 export const INITIAL_LESSONS: Lesson[] = [
   ...MODULE_01_LESSONS,
   ...MODULE_02_LESSONS,
+  ...MODULE_03_LESSONS,
 ].sort((a, b) => a.order - b.order);
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
