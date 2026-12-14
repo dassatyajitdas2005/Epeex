@@ -15,11 +15,11 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants = {
     primary:
-      'bg-[#1D6CE0] text-white hover:bg-[#1759BD] active:bg-[#144CA3] shadow-sm shadow-blue-700/15 disabled:bg-blue-300',
+      'bg-[#FF5A5F] text-white hover:bg-[#E0484D] active:bg-[#CC3B40] shadow-sm shadow-rose-500/15 disabled:bg-rose-300',
     secondary:
-      'bg-[#EEF5FF] text-[#1D6CE0] hover:bg-[#DFECFF] active:bg-[#CFE2FF] border border-[#C9DDFB]',
+      'bg-[#FFF1F1] text-[#FF5A5F] hover:bg-[#FFE4E5] active:bg-[#FFD6D8] border border-[#FFD6D8]',
     outline:
-      'bg-white text-[#0F1E3E] hover:bg-slate-50 border border-[#DCE6F2] shadow-2xs',
+      'bg-white text-[#111827] hover:bg-slate-50 border border-[#E5E7EB] shadow-2xs',
     ghost: 'bg-transparent text-slate-700 hover:bg-slate-100',
     danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-sm',
   };
@@ -33,7 +33,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6CE0] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 cursor-pointer',
+        'inline-flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A5F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 cursor-pointer',
         variants[variant],
         sizes[size],
         className
@@ -52,7 +52,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      'bg-white rounded-2xl border border-[#DCE6F2] shadow-[0_2px_10px_-3px_rgba(15,30,62,0.06)]',
+      'bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_2px_10px_-3px_rgba(17,24,39,0.06)]',
       className
     )}
     {...props}
@@ -73,9 +73,9 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   const styles = {
     neutral: 'bg-slate-100 text-slate-700 border-slate-200/80',
-    purple: 'bg-[#EEF5FF] text-[#1D6CE0] border-[#C9DDFB]',
+    purple: 'bg-[#FFF1F1] text-[#E0484D] border-[#FFD6D8]',
     orange: 'bg-amber-50 text-amber-800 border-amber-200/80',
-    blue: 'bg-[#EEF5FF] text-[#1D6CE0] border-[#C9DDFB]',
+    blue: 'bg-[#FFF1F1] text-[#E0484D] border-[#FFD6D8]',
     green: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
     amber: 'bg-amber-50 text-amber-800 border-amber-200/80',
     danger: 'bg-rose-50 text-rose-700 border-rose-200/80',

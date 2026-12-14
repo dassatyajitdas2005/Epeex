@@ -4,16 +4,16 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-vp-bg: #EFF5FB;
+  --color-vp-bg: #FAF8F5;
   --color-vp-surface: #FFFFFF;
-  --color-vp-ink: #0F1E3E;
-  --color-vp-navy: #0C1D4A;
-  --color-vp-blue: #1D6CE0;
-  --color-vp-blue-soft: #EEF5FF;
+  --color-vp-ink: #111827;
+  --color-vp-navy: #111827;
+  --color-vp-blue: #FF5A5F;
+  --color-vp-blue-soft: #FFF1F1;
   --color-vp-green: #10B981;
   --color-vp-green-soft: #ECFDF5;
   --color-vp-muted: #64748B;
-  --color-vp-border: #DCE6F2;
+  --color-vp-border: #E5E7EB;
 }
 
 @layer base {
@@ -26,11 +26,38 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
   }
 }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.sidebar-active-pill {
+  position: relative;
+  margin-right: -2px;
+}
+
+.sidebar-active-pill::before,
+.sidebar-active-pill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.sidebar-active-pill::before {
+  top: -20px;
+  background: radial-gradient(circle at 0 0, transparent 20px, #FAF8F5 20.5px);
+}
+
+.sidebar-active-pill::after {
+  bottom: -20px;
+  background: radial-gradient(circle at 0 22px, transparent 20px, #FAF8F5 20.5px);
 }
 
 ::-webkit-scrollbar {
