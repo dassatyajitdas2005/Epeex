@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { InstallAppBanner } from '@/components/ui/InstallAppBanner';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CurriculumProvider } from '@/contexts/CurriculumContext';
 import { AuthPage } from '@/pages/AuthPage';
@@ -17,6 +18,7 @@ export function App() {
     <BrowserRouter>
       <AuthProvider>
         <CurriculumProvider>
+          <InstallAppBanner />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/learn" element={<LearnPage />} />
