@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -74 283 274" fill="none">
   <style>
     .ep { fill: #000000; }
+    .ep-stroke { stroke: #000000; }
     @media (prefers-color-scheme: dark) {
       .ep { fill: #FFFFFF; }
+      .ep-stroke { stroke: #FFFFFF; }
     }
   </style>
   <!-- E -->
-  <path class="ep" d="M8 5C4.5 5 2 7.5 2 11V29C2 32.5 4.5 35 8 35H29V29H9V23H26V17H9V11H29V5H8Z" />
+  <path class="ep" d="M26 0 H124.5 V24.5 H24.5 V50.5 H124.5 V75 H24.5 V101.5 H124.5 V126 H26 A26 26 0 0 1 0 100 V26 A26 26 0 0 1 26 0 Z" />
   <!-- P -->
-  <path class="ep" d="M33 5V35H40V23H53C57.5 23 61 19.5 61 14C61 8.5 57.5 5 53 5H33ZM40 11H52C53.7 11 55 12.3 55 14C55 15.7 53.7 17 52 17H40V11Z" />
-  <!-- Coral EEX badge -->
-  <rect x="40" y="25" width="22" height="10" rx="1.5" fill="#FF5A5F" />
-  <text x="51" y="32.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="7.5" fill="#FFFFFF" letter-spacing="0.5">EEX</text>
+  <path class="ep" fill-rule="evenodd" d="M133 0 H233 A26 26 0 0 1 259 26 V49 A26 26 0 0 1 233 75 H157.5 V126 H133 Z M157.5 24.5 V50.5 H233 V24.5 Z" />
+  <!-- Joint Coral EEX Badge -->
+  <rect x="157.5" y="90.5" width="74" height="35.5" fill="#FF5A5F" />
+  <!-- Geometric EEX -->
+  <path class="ep" d="M170.6 99.25 H183.5 V102.45 H170.2 V106.65 H182.18 V109.85 H170.2 V114.05 H183.5 V117.25 H170.6 A3.6 3.6 0 0 1 167 113.65 V102.85 A3.6 3.6 0 0 1 170.6 99.25 Z" />
+  <path class="ep" d="M190.1 99.25 H203 V102.45 H189.7 V106.65 H201.68 V109.85 H189.7 V114.05 H203 V117.25 H190.1 A3.6 3.6 0 0 1 186.5 113.65 V102.85 A3.6 3.6 0 0 1 190.1 99.25 Z" />
+  <line class="ep-stroke" x1="207" y1="100.85" x2="222" y2="115.65" stroke-width="3.2" stroke-linecap="round" />
+  <line class="ep-stroke" x1="222" y1="100.85" x2="207" y2="115.65" stroke-width="3.2" stroke-linecap="round" />
 </svg>

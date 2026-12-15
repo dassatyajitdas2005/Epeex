@@ -6,6 +6,37 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+function isMobileOrTabletDevice(): boolean {
+  const nav = window.navigator as Navigator & {
+    userAgentData?: { mobile?: boolean };
+  };
+  const ua = nav.userAgent || '';
+
+  if (/Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua)) {
+    return true;
+  }
+
+  // iPadOS 13+ identifies as Macintosh in UA while exposing touch hardware
+  if (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1) {
+    return true;
+  }
+
+  if (nav.userAgentData?.mobile === true) {
+    return true;
+  }
+
+  // Catch Android tablets even when "Desktop site" masks the UA string as Linux x86_64
+  if (
+    !/(Windows NT|Macintosh|CrOS)/i.test(ua) &&
+    nav.maxTouchPoints > 1 &&
+    window.matchMedia('(pointer: coarse)').matches
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 export const InstallAppBanner: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
@@ -18,10 +49,10 @@ export const InstallAppBanner: React.FC = () => {
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-    if (isStandalone) return;
+    if (isStandalone || !isMobileOrTabletDevice()) return;
 
     const ua = window.navigator.userAgent;
-    const iosDevice = /iPad|iPhone|iPod/.test(ua);
+    const iosDevice = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
     setIsIos(iosDevice);
     setVisible(true);
 
