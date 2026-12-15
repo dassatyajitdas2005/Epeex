@@ -18,6 +18,7 @@ import { Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { getModuleWeekGroup } from '@/lib/utils';
+import { getDailyFounderQuote } from '@/data/founderQuotes';
 import type { WeekRange } from '@/types';
 
 const WEEK_BLOCKS: Array<{ week: WeekRange; rangeLabel: string; summary: string }> = [
@@ -217,6 +218,7 @@ export const HomePage: React.FC = () => {
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset =
     ringCircumference - (overallProgress.percentage / 100) * ringCircumference;
+  const dailyQuote = getDailyFounderQuote(now);
 
   return (
     <AppShell title="Home">
@@ -231,10 +233,10 @@ export const HomePage: React.FC = () => {
               <Quote className="h-4 w-4 shrink-0 text-slate-400 mt-0.5 rotate-180" />
               <div>
                 <p className="text-xs sm:text-sm italic text-slate-600 leading-relaxed">
-                  In business, conviction matters more than perfection. Build fast, learn faster, and never let fear stop your first step.
+                  {dailyQuote.text}
                 </p>
                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  — Ashneer Grover · Doglapan
+                  — {dailyQuote.author} · {dailyQuote.company}
                 </p>
               </div>
             </div>
