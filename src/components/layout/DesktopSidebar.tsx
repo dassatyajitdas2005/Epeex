@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BookOpen, Code2, Crown, Home, Star, User } from 'lucide-react';
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -14,11 +14,25 @@ const NAV_ITEMS = [
 
 export const DesktopSidebar: React.FC = () => {
   const { effectiveRole, profile } = useAuth();
+  const asideRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = asideRef.current;
+    if (!el) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+    };
+
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, []);
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Primary navigation"
-      className="hidden sm:flex sm:flex-col sm:fixed sm:-top-px sm:bottom-0 sm:left-0 z-40 sm:w-20 lg:w-60 shrink-0 bg-[#1E293B] text-white pt-px"
+      className="hidden lg:flex lg:flex-col lg:fixed lg:-top-px lg:bottom-0 lg:left-0 z-40 lg:w-60 shrink-0 bg-[#1E293B] text-white pt-px"
     >
       {/* Brand */}
       <div className="flex items-center px-3 lg:px-4 h-14 border-b border-white/10">

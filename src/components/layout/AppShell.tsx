@@ -18,7 +18,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     <div className="min-h-screen flex bg-[#FAF8F5] text-[#111827] overflow-x-clip">
       <DesktopSidebar />
 
-      <div className="flex-1 flex flex-col min-w-0 sm:ml-20 lg:ml-60 bg-[#FAF8F5] min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 lg:ml-60 bg-[#FAF8F5] min-h-screen">
         {!hideHeader && (
           <>
             <TopHeader title={title} />
@@ -26,7 +26,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           </>
         )}
 
-        <main className={`flex-1 pb-24 sm:pb-10 w-full ${!hideHeader ? 'pt-2' : ''}`}>
+        <main className={`flex-1 pb-24 lg:pb-10 w-full ${!hideHeader ? 'pt-2' : ''}`}>
           {children}
         </main>
       </div>

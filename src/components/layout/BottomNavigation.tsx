@@ -7,9 +7,9 @@ export const BottomNavigation: React.FC = () => {
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#E5E7EB] bg-white sm:hidden pb-safe shadow-[0_-4px_18px_rgba(17,24,39,0.06)]"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#E5E7EB] bg-white lg:hidden pb-safe shadow-[0_-4px_18px_rgba(17,24,39,0.06)]"
     >
-      <div className="grid grid-cols-5 h-16 max-w-md mx-auto items-center px-1">
+      <div className="grid grid-cols-5 h-16 max-w-lg mx-auto items-center px-1">
         <NavLink
           to="/"
           end
