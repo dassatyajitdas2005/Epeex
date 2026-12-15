@@ -18,7 +18,7 @@ export const DesktopSidebar: React.FC = () => {
   return (
     <aside
       aria-label="Primary navigation"
-      className="hidden sm:flex sm:flex-col sm:fixed sm:inset-y-0 sm:left-0 z-30 sm:w-20 lg:w-60 shrink-0 bg-[#1E293B] text-white"
+      className="hidden sm:flex sm:flex-col sm:fixed sm:-top-px sm:bottom-0 sm:left-0 z-40 sm:w-20 lg:w-60 shrink-0 bg-[#1E293B] text-white pt-px"
     >
       {/* Brand */}
       <div className="flex items-center px-3 lg:px-4 h-14 border-b border-white/10">

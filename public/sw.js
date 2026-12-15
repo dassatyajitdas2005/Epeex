@@ -1,4 +1,4 @@
-const CACHE_NAME = 'epeex-shell-v1';
+const CACHE_NAME = 'epeex-shell-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

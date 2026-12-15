@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -6,13 +6,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-const DISMISS_KEY = 'epeex_install_banner_dismissed';
-
 export const InstallAppBanner: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
   const [isIos, setIsIos] = useState(false);
   const [helpText, setHelpText] = useState<string | null>(null);
+  const dismissedInVisitRef = useRef(false);
 
   useEffect(() => {
     const isStandalone =
@@ -20,12 +19,6 @@ export const InstallAppBanner: React.FC = () => {
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
     if (isStandalone) return;
-
-    try {
-      if (localStorage.getItem(DISMISS_KEY) === '1') return;
-    } catch {
-      // ignore storage access issues
-    }
 
     const ua = window.navigator.userAgent;
     const iosDevice = /iPad|iPhone|iPod/.test(ua);
@@ -35,7 +28,9 @@ export const InstallAppBanner: React.FC = () => {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setVisible(true);
+      if (!dismissedInVisitRef.current) {
+        setVisible(true);
+      }
     };
 
     const handleAppInstalled = () => {
@@ -55,12 +50,8 @@ export const InstallAppBanner: React.FC = () => {
   if (!visible) return null;
 
   const handleDismiss = () => {
+    dismissedInVisitRef.current = true;
     setVisible(false);
-    try {
-      localStorage.setItem(DISMISS_KEY, '1');
-    } catch {
-      // ignore
-    }
   };
 
   const handleInstall = async () => {

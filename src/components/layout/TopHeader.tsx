@@ -11,10 +11,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
   const { effectiveRole } = useAuth();
 
   return (
-    <div className="fixed top-0 left-0 right-0 sm:left-20 lg:left-60 z-30 bg-[#FAF8F5]">
+    <div className="fixed -top-px left-0 right-0 sm:left-20 lg:left-60 z-30 bg-[#FAF8F5] pt-px">
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute top-0 left-0 w-8 h-8 bg-[#1E293B] pointer-events-none"
+        className="hidden sm:block absolute top-0 -left-0.5 w-9 h-9 bg-[#1E293B] pointer-events-none"
       />
       <header className="relative h-14 border-b border-[#E5E7EB] bg-white sm:rounded-tl-[28px]">
         <div className="flex h-14 w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">

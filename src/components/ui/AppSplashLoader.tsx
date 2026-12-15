@@ -1,0 +1,66 @@
+import React, { useEffect, useState } from 'react';
+
+export const AppSplashLoader: React.FC = () => {
+  const [fading, setFading] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = window.setTimeout(() => {
+      setFading(true);
+    }, 2700);
+
+    const hideTimer = window.setTimeout(() => {
+      setHidden(true);
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
+
+  if (hidden) return null;
+
+  return (
+    <div
+      role="status"
+      aria-label="Loading Epeex"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF8F5] transition-opacity duration-300 ${
+        fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
+    >
+      {/* 4-dot coral comet orbital loader matching user reference */}
+      <svg
+        className="h-24 w-24 animate-spin"
+        style={{ animationDuration: '1.15s' }}
+        viewBox="0 0 120 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="cometTail" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF5A5F" stopOpacity="0" />
+            <stop offset="100%" stopColor="#FF5A5F" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+        {[0, 90, 180, 270].map((deg) => (
+          <g key={deg} transform={`rotate(${deg} 60 60)`}>
+            {/* Tapered curved comet tail */}
+            <path
+              d="M 24 44 A 38 38 0 0 1 56 20 L 58 26 A 32 32 0 0 0 26 45 Z"
+              fill="url(#cometTail)"
+            />
+            {/* Coral dot head */}
+            <circle cx="58" cy="23" r="6.5" fill="#FF5A5F" />
+          </g>
+        ))}
+      </svg>
+
+      <img
+        src="/logo-open-dark.png"
+        alt="Epeex"
+        className="mt-6 h-10 w-auto object-contain"
+      />
+    </div>
+  );
+};
