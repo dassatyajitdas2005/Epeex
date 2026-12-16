@@ -131,8 +131,14 @@ export const LessonReaderPage: React.FC = () => {
             </button>
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F] truncate">
-                {module ? `Module ${module.order} · Lesson ${topicPosition}` : 'Lesson'} ·{' '}
-                {lesson.readingTime} min read
+                {module
+                  ? `Module ${module.order} · ${
+                      lesson.title.toLowerCase().includes('revision')
+                        ? 'Smart Revision'
+                        : `Lesson ${topicPosition}`
+                    }`
+                  : 'Lesson'}
+                {lesson.readingTime > 0 ? ` · ${lesson.readingTime} min read` : ''}
               </p>
               <h1 className="font-display text-base sm:text-xl font-extrabold leading-tight truncate">
                 {lesson.title}

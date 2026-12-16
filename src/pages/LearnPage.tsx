@@ -18,6 +18,12 @@ const WEEK_FILTERS: Array<'All' | WeekRange> = [
   'Weeks 9 - 12',
 ];
 
+const WEEK_PHASE_LABELS: Record<WeekRange, string> = {
+  'Weeks 1 - 4': 'Entrepreneurial Foundation & Business Building',
+  'Weeks 5 - 8': 'Business Building & Business Management',
+  'Weeks 9 - 12': 'Business Management & Leadership & Growth',
+};
+
 export const LearnPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -153,8 +159,12 @@ export const LearnPage: React.FC = () => {
               <section key={week} className="space-y-3">
                 {/* Centered Week Section Pill */}
                 <div className="flex justify-center">
-                  <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1 text-xs font-bold text-[#1E293B]">
-                    {week}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1 text-xs font-bold text-[#1E293B]">
+                    <span>{week}</span>
+                    <span className="text-slate-300">·</span>
+                    <span className="font-bold text-[#111827]">
+                      {WEEK_PHASE_LABELS[week]}
+                    </span>
                   </span>
                 </div>
 
@@ -205,7 +215,7 @@ export const LearnPage: React.FC = () => {
 
                           <div className="min-w-0">
                             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                              Module {mod.order}
+                              Module {mod.order} · {mod.estimatedDuration}
                             </p>
                             <h3 className="font-display text-[15px] font-bold text-[#111827] group-hover:text-[#FF5A5F] transition-colors leading-snug">
                               {mod.title}
@@ -213,8 +223,8 @@ export const LearnPage: React.FC = () => {
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                               <span>
                                 {lessonCount > 0
-                                  ? `${lessonCount} ${lessonCount === 1 ? 'lesson' : 'lessons'}`
-                                  : 'Lessons coming soon'}
+                                  ? `${lessonCount} ${lessonCount === 1 ? 'section' : 'sections'}`
+                                  : 'Sections coming soon'}
                               </span>
                               {pct > 0 && lessonCount > 0 && (
                                 <span

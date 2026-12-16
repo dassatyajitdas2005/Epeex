@@ -35,6 +35,7 @@ export interface Module {
   description: string;
   order: number;
   level: JourneyStage;
+  phase?: string;
   weekGroup?: WeekRange;
   difficultyLevel?: DifficultyLevel;
   status: PublishStatus;

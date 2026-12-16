@@ -21,6 +21,198 @@ import { Card, InlineRichText, ProgressBar } from '@/components/ui/Primitives';
 import { cn } from '@/lib/utils';
 import type { ContentBlock, LessonReference } from '@/types';
 
+const CELEBRATION_RE =
+  /\b(congratulat\w*|milestone|hats off|your next chapter|completed?)\b/i;
+
+function isCelebrationNote(label?: string, text?: string): boolean {
+  return CELEBRATION_RE.test(label ?? '') || CELEBRATION_RE.test(text ?? '');
+}
+
+function Quote66Doodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 34"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-9 h-7 select-none pointer-events-none', className)}
+    >
+      {/* Amber offset shadow layer */}
+      <path
+        d="M11.5 5.5C6.2 8.7 3.8 13.7 3.8 19.6c0 5.3 3.2 8.9 7.6 8.9 3.7 0 6.4-2.7 6.4-6.3 0-3.4-2.5-5.9-5.8-5.9-1.1 0-2.1.3-2.9.8.5-3.4 2.4-6.4 5.8-8.6L11.5 5.5zm19.5 0c-5.3 3.2-7.7 8.2-7.7 14.1 0 5.3 3.2 8.9 7.6 8.9 3.7 0 6.4-2.7 6.4-6.3 0-3.4-2.5-5.9-5.8-5.9-1.1 0-2.1.3-2.9.8.5-3.4 2.4-6.4 5.8-8.6L31 5.5z"
+        fill="#FBBF24"
+        transform="translate(2.5, 2)"
+      />
+      {/* Crisp dark ink outline */}
+      <path
+        d="M11.5 5.5C6.2 8.7 3.8 13.7 3.8 19.6c0 5.3 3.2 8.9 7.6 8.9 3.7 0 6.4-2.7 6.4-6.3 0-3.4-2.5-5.9-5.8-5.9-1.1 0-2.1.3-2.9.8.5-3.4 2.4-6.4 5.8-8.6L11.5 5.5zm19.5 0c-5.3 3.2-7.7 8.2-7.7 14.1 0 5.3 3.2 8.9 7.6 8.9 3.7 0 6.4-2.7 6.4-6.3 0-3.4-2.5-5.9-5.8-5.9-1.1 0-2.1.3-2.9.8.5-3.4 2.4-6.4 5.8-8.6L31 5.5z"
+        stroke="#0F1E3E"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function BrushUnderlineDoodle({
+  color = '#00C4A7',
+  className,
+}: {
+  color?: string;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 10"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={cn('w-24 h-2 mt-1 select-none pointer-events-none', className)}
+    >
+      <path
+        d="M2 6.5C32 3.2 76 2.8 117 5.2"
+        stroke={color}
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CelebrationRaysDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 40"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-14 h-9 select-none pointer-events-none', className)}
+    >
+      {/* Golden starburst rays */}
+      <path
+        d="M16 24L8 12M28 20L27 6M40 23L50 11"
+        stroke="#F59E0B"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {/* Mint sparkle star */}
+      <path
+        d="M54 22l1.8 4.2 4.2 1.8-4.2 1.8L54 34l-1.8-4.2L48 28l4.2-1.8L54 22z"
+        fill="#00C4A7"
+      />
+      {/* Coral accent dot */}
+      <circle cx="8" cy="30" r="2.5" fill="#FF5A5F" />
+    </svg>
+  );
+}
+
+function SparkleAccentDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-11 h-11 select-none pointer-events-none', className)}
+    >
+      <path
+        d="M32 6l2.1 5.4 5.4 2.1-5.4 2.1L32 21l-2.1-5.4-5.4-2.1 5.4-2.1L32 6z"
+        fill="#00C4A7"
+      />
+      <path
+        d="M14 22l1.4 3.6 3.6 1.4-3.6 1.4L14 32l-1.4-3.6L9 27l3.6-1.4L14 22z"
+        fill="#FBBF24"
+      />
+      <circle cx="38" cy="33" r="2.2" fill="#FF5A5F" />
+    </svg>
+  );
+}
+
+function StarPointDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-4 h-4 shrink-0 select-none pointer-events-none', className)}
+    >
+      {/* Offset golden-amber star fill */}
+      <path
+        d="M18 4.5l3.9 7.9 8.7 1.3-6.3 6.1 1.5 8.7L18 24.4l-7.8 4.1 1.5-8.7-6.3-6.1 8.7-1.3L18 4.5z"
+        fill="#FBBF24"
+        transform="translate(1.8, 1.5)"
+      />
+      {/* Crisp dark-ink hand-drawn outline */}
+      <path
+        d="M18 4.5l3.9 7.9 8.7 1.3-6.3 6.1 1.5 8.7L18 24.4l-7.8 4.1 1.5-8.7-6.3-6.1 8.7-1.3L18 4.5z"
+        stroke="#0F1E3E"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function StarRibbonBadge({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        'inline-flex h-10 w-9 items-center justify-center rounded-b-full bg-white/95 shadow-sm border border-amber-200/70',
+        className
+      )}
+    >
+      <StarPointDoodle className="w-5 h-5" />
+    </div>
+  );
+}
+
+function TealCircleDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 44"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none select-none absolute -inset-x-2 -inset-y-1 w-[calc(100%+16px)] h-[calc(100%+8px)]',
+        className
+      )}
+    >
+      <path
+        d="M104 9C83 2.5 29 3 13 15.5c-13 10.2-2 23 30 24.5 34 1.6 68-6.5 69-19.5.7-9-13-14.5-33-15.5"
+        stroke="#00C4A7"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CircledHeadingText({
+  text,
+  enableCircle,
+}: {
+  text: string;
+  enableCircle: boolean;
+}) {
+  if (!enableCircle) return <>{text}</>;
+  const words = text.trim().split(/\s+/);
+  const last = words[words.length - 1] ?? '';
+  if (words.length < 3 || last.replace(/[^a-zA-Z0-9]/g, '').length < 4) {
+    return <>{text}</>;
+  }
+  const prefix = words.slice(0, -1).join(' ');
+  return (
+    <>
+      {prefix}{' '}
+      <span className="relative inline-block px-1">
+        <span className="relative z-10">{last}</span>
+        <TealCircleDoodle />
+      </span>
+    </>
+  );
+}
+
 interface LessonReaderProps {
   blocks: ContentBlock[];
   summary?: string[];
@@ -223,35 +415,60 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           </p>
         );
 
-      case 'note':
+      case 'note': {
+        if (isCelebrationNote(block.label, block.text)) {
+          return (
+            <div
+              key={block.id}
+              className="relative overflow-hidden rounded-2xl border border-[#FDE68A] bg-gradient-to-br from-[#FFFBEB] via-white to-[#ECFDF5] px-5 py-4 text-[14.5px] leading-relaxed text-[#0F1E3E] shadow-xs"
+            >
+              <CelebrationRaysDoodle className="absolute right-3 top-2 opacity-90" />
+              {block.label && (
+                <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#BE123C] mb-2">
+                  {block.label}
+                </span>
+              )}
+              <div className="pr-10 [&_strong]:bg-[#FEF3C7] [&_strong]:px-1 [&_strong]:py-0.5 [&_strong]:rounded [&_strong]:text-[#92400E]">
+                <InlineRichText text={block.text} />
+              </div>
+            </div>
+          );
+        }
         if (block.variant === 'amber') {
           return (
             <div
               key={block.id}
-              className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-[14.5px] leading-relaxed text-[#78350F]"
+              className="relative mt-3 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#78350F]"
             >
+              <Quote66Doodle className="absolute -top-3.5 left-4" />
               {block.label && (
-                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#B45309] mb-1">
+                <span className="inline-block rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#B45309] mb-1.5">
                   {block.label}
                 </span>
               )}
-              <InlineRichText text={block.text} />
+              <div className="[&_strong]:bg-[#FDE68A]/70 [&_strong]:px-1 [&_strong]:rounded [&_strong]:text-[#78350F]">
+                <InlineRichText text={block.text} />
+              </div>
             </div>
           );
         }
         return (
           <div
             key={block.id}
-            className="border-l-4 border-[#1D6CE0] bg-[#EFF6FF] px-4 py-3 rounded-r-xl text-[14.5px] leading-relaxed text-[#0F1E3E] italic"
+            className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#00C4A7] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]"
           >
+            <Quote66Doodle className="absolute -top-3.5 left-4" />
             {block.label && (
-              <span className="not-italic block text-[10px] font-extrabold uppercase tracking-wider text-[#1D6CE0] mb-1">
+              <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#BE123C] mb-1.5">
                 {block.label}
               </span>
             )}
-            <InlineRichText text={block.text} />
+            <div className="[&_strong]:bg-[#CCFBF1]/80 [&_strong]:px-1 [&_strong]:rounded [&_strong]:text-[#0F1E3E]">
+              <InlineRichText text={block.text} />
+            </div>
           </div>
         );
+      }
 
       case 'flow':
         return (
@@ -655,7 +872,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         </Card>
       )}
 
-      {groups.map((group) => {
+      {groups.map((group, groupIdx) => {
         const single = group.items.length === 1 ? group.items[0] : null;
 
         if (single?.type === 'objectives') {
@@ -775,15 +992,26 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           return (
             <Card
               key={group.id}
-              className="bg-gradient-to-br from-[#0C1D4A] to-[#173578] p-5 text-white border-none"
+              className="relative overflow-hidden bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md"
             >
-              <h3 className="font-display text-base font-extrabold">
-                {single.title ?? 'Lesson Summary'}
-              </h3>
+              <SparkleAccentDoodle className="absolute right-3 top-3 opacity-85" />
+              <div className="flex items-start gap-3 pr-10">
+                <StarRibbonBadge className="-mt-5 shrink-0" />
+                <div>
+                  <h2 className="font-display text-lg font-extrabold text-white">
+                    {single.title ?? 'Lesson Summary & Key Takeaways'}
+                  </h2>
+                  <BrushUnderlineDoodle color="#00C4A7" className="w-20" />
+                </div>
+              </div>
               <ul className="mt-3 divide-y divide-white/15">
                 {single.points.map((pt, idx) => (
-                  <li key={idx} className="py-2.5 first:pt-0 last:pb-0 text-sm text-blue-50">
-                    <InlineRichText text={pt} />
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-slate-100"
+                  >
+                    <StarPointDoodle className="mt-1" />
+                    <span><InlineRichText text={pt} /></span>
                   </li>
                 ))}
               </ul>
@@ -805,13 +1033,20 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
-                  {group.label}
-                </span>
-                {group.title && (
-                  <h2 className="mt-0.5 font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
-                    {group.title}
-                  </h2>
+                {group.title ? (
+                  <>
+                    <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+                      <CircledHeadingText
+                        text={group.title}
+                        enableCircle={groupIdx % 2 === 1}
+                      />
+                    </h2>
+                    {groupIdx % 2 === 0 && <BrushUnderlineDoodle color="#00C4A7" />}
+                  </>
+                ) : (
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
+                    {group.label}
+                  </span>
                 )}
               </div>
 
@@ -858,17 +1093,25 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
 
       {/* Slate Lesson Summary Card — shown at the end of every lesson */}
       {summary && summary.length > 0 && (
-        <Card className="bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md">
-          <h2 className="font-display text-lg font-extrabold text-white">
-            Lesson Summary & Key Takeaways
-          </h2>
+        <Card className="relative overflow-hidden bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md">
+          <SparkleAccentDoodle className="absolute right-3 top-3 opacity-85" />
+          <div className="flex items-start gap-3 pr-10">
+            <StarRibbonBadge className="-mt-5 shrink-0" />
+            <div>
+              <h2 className="font-display text-lg font-extrabold text-white">
+                Lesson Summary & Key Takeaways
+              </h2>
+              <BrushUnderlineDoodle color="#00C4A7" className="w-20" />
+            </div>
+          </div>
           <ul className="mt-3 divide-y divide-white/15">
             {summary.map((point, idx) => (
               <li
                 key={idx}
-                className="py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-slate-100"
+                className="flex items-start gap-2.5 py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-slate-100"
               >
-                <InlineRichText text={point} />
+                <StarPointDoodle className="mt-1" />
+                <span><InlineRichText text={point} /></span>
               </li>
             ))}
           </ul>

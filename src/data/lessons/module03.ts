@@ -1,3305 +1,1304 @@
-import type { Chapter, Lesson } from '@/types';
-import { createChapter } from '../curriculumHelpers';
+import type { Lesson } from '@/types';
 
-export const MODULE_03_CHAPTERS: Chapter[] = [
-  createChapter({
-    chapterId: 'ch-03-01',
-    moduleId: 'mod-03',
-    title: 'Vision, Mission, Goals, Strategy & Culture',
-    description:
-      'Six core lessons covering company purpose, company values, vision and mission, company goals, company performance, and company reporting.',
-    order: 1,
-  }),
-];
+export const MODULE_03_LESSON_01: Partial<Lesson> = {
+  title: 'Recognising Problems & Unmet Needs',
+  description:
+    'Learn how entrepreneurs uncover real problems, separate symptoms from root causes, spot unmet needs, and document problems clearly.',
+  readingTime: 11,
+  contentBlocks: [
+    {
+      id: 'm3-l1-obj',
+      type: 'objectives',
+      items: [
+        'Explain why problems are the starting point of many business opportunities.',
+        'Distinguish between a visible problem, its underlying cause and its consequences.',
+        'Recognise unmet needs and everyday customer frustrations.',
+        'Identify problems through observation, personal experience and existing workarounds.',
+        'Understand the difference between a real problem and an assumed problem.',
+        'Use a structured framework to document and describe a problem clearly.',
+      ],
+    },
 
-export const MODULE_03_LESSONS: Lesson[] = [
-  // Lesson 1: Company Purpose
-  {
-    lessonId: 'les-03-01',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Company Purpose',
-    slug: 'company-purpose',
-    description:
-      'Core Focus: Understanding why a company exists beyond simply making money.',
-    readingTime: 8,
-    order: 1,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l1-obj',
-        type: 'objectives',
-        items: [
-          'Understand what company purpose is and why an organisation exists beyond simply making money.',
-          'Identify the four qualities of a strong company purpose: Meaningful, Long-Term, Inspiring, and Authentic.',
-          'Recognise how purpose guides decisions, builds trust, and aligns employees.',
-          'Distinguish between Purpose on Paper and Purpose in Practice (avoiding purpose-washing).',
-          'Draft a personal entrepreneurial purpose statement.',
-        ],
-      },
-      {
-        id: 'm3l1-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Is Company Purpose?',
-      },
-      {
-        id: 'm3l1-s1-p1',
-        type: 'paragraph',
-        text: 'Company purpose is the fundamental reason an organisation exists and the broader contribution it aims to make to customers, society and the world.',
-      },
-      {
-        id: 'm3l1-s1-q',
-        type: 'note',
-        variant: 'blue',
-        label: 'Central Question',
-        text: '"Why does this company exist, and what meaningful difference does it aim to create?"',
-      },
-      {
-        id: 'm3l1-s1-p2',
-        type: 'paragraph',
-        text: 'A company’s purpose should be:',
-      },
-      {
-        id: 'm3l1-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Meaningful:** Focused on creating value beyond daily transactions.',
-          '**Long-Term:** Able to guide the organisation through different business cycles.',
-          '**Inspiring:** Giving employees and stakeholders a reason to believe in the organisation.',
-          '**Authentic:** Reflected in actual business decisions and behaviour.',
-        ],
-      },
-      {
-        id: 'm3l1-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** A soap company could describe its business as Product-focused ("We manufacture and sell soaps.") or Purpose-focused ("We aim to improve everyday hygiene and well-being."). The second statement explains the broader contribution behind the product.',
-      },
-      {
-        id: 'm3l1-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Why Does Company Purpose Matter?',
-      },
-      {
-        id: 'm3l1-s2-p',
-        type: 'paragraph',
-        text: 'A clear purpose acts as a **strategic compass** (a guide for important decisions). It helps an organisation:',
-      },
-      {
-        id: 'm3l1-s2-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Guide Business Decisions:** Helps leaders decide which opportunities, products and strategies support the company’s long-term direction.',
-          '**Build Customer Trust:** Customers can better understand what the company stands for and why its products or services matter.',
-          '**Align Employees:** Employees understand how their individual work contributes to a larger organisational objective.',
-          '**Strengthen Partnerships:** Suppliers, investors and business partners can understand the company’s broader direction.',
-          '**Support Long-Term Growth:** A meaningful purpose can help a company identify new opportunities and remain relevant as markets change.',
-        ],
-      },
-      {
-        id: 'm3l1-s2-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Key Insight',
-        text: 'Purpose becomes valuable when it influences real business decisions, not simply when it is written in a company document.',
-      },
-      {
-        id: 'm3l1-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. What Makes a Strong Company Purpose?',
-      },
-      {
-        id: 'm3l1-s3-p1',
-        type: 'paragraph',
-        text: 'A strong purpose should go beyond describing products, services or financial targets. Consider these differences:',
-      },
-      {
-        id: 'm3l1-s3-table',
-        type: 'table',
-        headers: ['Weak Purpose', 'Stronger Purpose'],
-        rows: [
-          ['We sell medicines.', 'We aim to improve access to better healthcare.'],
-          [
-            'We manufacture cars.',
-            'We aim to make mobility more accessible and sustainable.',
-          ],
-          [
-            'We provide software.',
-            'We aim to help people and businesses achieve more through technology.',
-          ],
-        ],
-      },
-      {
-        id: 'm3l1-s3-p2',
-        type: 'paragraph',
-        text: 'A purpose should connect the company’s capabilities with a meaningful contribution.',
-      },
-      {
-        id: 'm3l1-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Real-World Company Purpose Examples',
-      },
-      {
-        id: 'm3l1-s4-p1',
-        type: 'paragraph',
-        text: 'These examples show how established organisations communicate their broader purpose:',
-      },
-      {
-        id: 'm3l1-s4-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          "**Dr. Reddy's Laboratories:** Focuses on accelerating access to affordable and innovative medicines.",
-          "**Pfizer:** Focuses on breakthroughs that change patients' lives.",
-          '**Infosys:** Emphasises amplifying human potential and creating opportunities.',
-          '**Microsoft:** Its mission focuses on empowering every person and organisation to achieve more.',
-          '**IKEA:** Its vision is to create a better everyday life for the many people.',
-        ],
-      },
-      {
-        id: 'm3l1-s4-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Learning Point',
-        text: 'Different industries have different purposes, but strong statements connect business capabilities with the value they create for people. (Note: These are concise descriptions or paraphrases of the organisations’ published statements, not all exact quotations.)',
-      },
-      {
-        id: 'm3l1-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Purpose Must Become Part of Daily Business',
-      },
-      {
-        id: 'm3l1-s5-p1',
-        type: 'paragraph',
-        text: 'A purpose statement has little value if the organisation does not follow it. For example, if a pharmaceutical company’s purpose is to improve access to affordable healthcare, its decisions should reflect that commitment through areas such as:',
-      },
-      {
-        id: 'm3l1-s5-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Product quality and patient safety.',
-          'Responsible pricing and accessibility.',
-          'Ethical business practices.',
-          'Research and innovation.',
-          'Responsible relationships with healthcare professionals.',
-        ],
-      },
-      {
-        id: 'm3l1-s5-p2',
-        type: 'paragraph',
-        text: 'This requires commitment from leadership and employees at every level.',
-      },
-      {
-        id: 'm3l1-s5-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Purpose on Paper vs Purpose in Practice',
-      },
-      {
-        id: 'm3l1-s5-table',
-        type: 'table',
-        headers: ['Purpose on Paper', 'Purpose in Practice'],
-        rows: [
-          ['Written company statement', 'Reflected in decisions'],
-          ['Communicated by leaders', 'Followed by employees'],
-          ['Brand communication', 'Actual customer experience'],
-          ['Organisational promise', 'Measurable actions'],
-        ],
-      },
-      {
-        id: 'm3l1-s5-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important — Purpose-Washing',
-        text: 'When a company communicates a positive purpose but its actions contradict that promise, it risks losing trust. This is sometimes called purpose-washing.',
-      },
-      {
-        id: 'm3l1-s6-h',
-        type: 'heading',
-        level: 2,
-        text: "6. Personal Purpose: An Entrepreneur's Perspective",
-      },
-      {
-        id: 'm3l1-s6-p1',
-        type: 'paragraph',
-        text: 'The concept of purpose also applies to individuals. An entrepreneur should think beyond immediate income, academic results or short-term business targets. Consider three questions:',
-      },
-      {
-        id: 'm3l1-s6-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          'What kind of problem do I want to solve?',
-          'Who will benefit from my work?',
-          'What positive contribution do I want to make over the long term?',
-        ],
-      },
-      {
-        id: 'm3l1-s6-ex-h',
-        type: 'heading',
-        level: 3,
-        text: 'Practical Exercise',
-      },
-      {
-        id: 'm3l1-s6-ex-p',
-        type: 'paragraph',
-        text: 'Create a dedicated journal for your entrepreneurial journey. Write a short personal purpose statement using this structure:',
-      },
-      {
-        id: 'm3l1-s6-formula',
-        type: 'formula',
-        label: 'PERSONAL PURPOSE TEMPLATE',
-        lines: [
-          {
-            label: 'Template:',
-            expression: 'I want to use my ______ to help ______ by creating ______.',
-            tone: 'blue',
-          },
-          {
-            label: 'Example:',
-            expression:
-              'I want to use technology and business knowledge to help small businesses grow through accessible digital solutions.',
-            tone: 'green',
-          },
-        ],
-      },
-      {
-        id: 'm3l1-s6-p2',
-        type: 'paragraph',
-        text: 'Review and refine your statement as you gain experience.',
-      },
-      {
-        id: 'm3l1-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Important Business Vocabulary',
-      },
-      {
-        id: 'm3l1-s8-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Purpose', 'The fundamental reason something exists'],
-          ['Stakeholder', 'A person or group affected by a business'],
-          ['Strategic Compass', 'A guide for important business decisions'],
-          ['Aspiration', 'A meaningful long-term ambition'],
-          ['Authenticity', 'Being genuine and consistent'],
-          ['Alignment', 'Working towards a shared direction'],
-          ['Purpose-Washing', 'Claiming a positive purpose without supporting actions'],
-          ['Societal Impact', 'The effect of an organisation on society'],
-        ],
-      },
-      {
-        id: 'm3l1-insight',
-        type: 'note',
-        variant: 'blue',
-        label: 'PRO ENTREPRENEUR INSIGHT',
-        text: 'Do not define your company only by what it sells. Define it by the meaningful value it aims to create. Products can change, markets can evolve and strategies can be replaced. A clear and authentic purpose can provide a lasting direction through those changes.',
-      },
-    ],
-    summary: [
-      'Company purpose explains why an organisation exists.',
-      'It goes beyond products, services and short-term financial targets.',
-      'It guides strategic decisions and stakeholder relationships.',
-      'A strong purpose should be meaningful, authentic and long-term.',
-      'Employees and leaders must translate purpose into everyday actions.',
-      'Purpose should connect business activities with meaningful value for people and society.',
-      'LESSON 01 COMPLETE — COMPANY PURPOSE',
-    ],
-    quiz: [
-      {
-        id: 'q-03-01-1',
-        question: 'What central question does company purpose answer?',
-        options: [
-          'What is our monthly electricity bill?',
-          'Why does this company exist, and what meaningful difference does it aim to create?',
-          'How many desks are in our office?',
-          'What colour should our logo be?',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Company purpose explains the fundamental reason an organisation exists and the broader contribution it aims to make.',
-      },
-      {
-        id: 'q-03-01-2',
-        question: 'Which of the following is an example of a stronger, purpose-focused statement?',
-        options: [
-          'We sell medicines.',
-          'We manufacture cars.',
-          'We aim to improve access to better healthcare.',
-          'We provide software.',
-        ],
-        correctIndex: 2,
-        explanation:
-          'A strong purpose goes beyond describing products or services and connects capabilities with meaningful value.',
-      },
-      {
-        id: 'q-03-01-3',
-        question: 'What does "purpose-washing" mean?',
-        options: [
-          'Cleaning factory equipment regularly.',
-          'Communicating a positive purpose while business actions contradict that promise.',
-          'Writing a personal journal.',
-          'Aligning employees around shared goals.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Purpose-washing occurs when a company claims a positive purpose without supporting actions, risking stakeholder trust.',
-      },
-      {
-        id: 'q-03-01-4',
-        question: 'Which four qualities should a strong company purpose have?',
-        options: [
-          'Meaningful, Long-Term, Inspiring, and Authentic.',
-          'Short-term, Secret, Expensive, and Complex.',
-          'Product-only, Temporary, Rigid, and Unclear.',
-          'Random, Legal-only, Quiet, and Internal.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'A company’s purpose should be meaningful, long-term, inspiring, and authentic.',
-      },
-      {
-        id: 'q-03-01-5',
-        question: 'Why is company purpose described as a "strategic compass"?',
-        options: [
-          'Because it only measures warehouse distance.',
-          'Because it guides important decisions, products, and long-term direction.',
-          'Because it replaces all financial accounting.',
-          'Because it is only used for shipping.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A clear purpose helps leaders evaluate opportunities, align employees, and stay relevant as markets evolve.',
-      },
-    ],
-    references: [],
-  },
+    // Introduction
+    {
+      id: 'm3-l1-intro-h',
+      type: 'heading',
+      level: 2,
+      text: 'Introduction',
+    },
+    {
+      id: 'm3-l1-intro-p1',
+      type: 'paragraph',
+      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.",
+    },
+    {
+      id: 'm3-l1-intro-p2',
+      type: 'paragraph',
+      text: 'Every successful business begins with an understanding of something that needs to be improved. Sometimes it is a major problem affecting millions of people. Sometimes it is a small inconvenience that people experience every day. Entrepreneurs learn to notice these situations—observing how people live, work, purchase, communicate and solve everyday problems.',
+    },
+    {
+      id: 'm3-l1-intro-p3',
+      type: 'paragraph',
+      text: 'In this lesson, we will explore how to recognise meaningful problems, identify unmet needs and develop the habit of observing the world with an entrepreneurial perspective.',
+    },
 
-  // Lesson 2: Company Values
-  {
-    lessonId: 'les-03-02',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Company Values',
-    slug: 'company-values',
-    description:
-      'Understand what company values are, why they matter, how they work in real business, and how to build strong values.',
-    readingTime: 8,
-    order: 2,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l2-obj',
-        type: 'objectives',
-        items: [
-          'Define company values and explain how they guide behaviour and decisions.',
-          'Recognise common core values and how they appear in practice.',
-          'Compare company values with measurable business goals.',
-          'Learn how Tata Group, Microsoft, and MIT Sloan define and apply their values.',
-          'Follow practical steps to build strong company values.',
-        ],
-      },
-      {
-        id: 'm3l2-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Are Company Values?',
-      },
-      {
-        id: 'm3l2-s1-p1',
-        type: 'paragraph',
-        text: '**Company values** are the fundamental principles and beliefs that guide how a company and its employees behave, make decisions, and work with others.',
-      },
-      {
-        id: 'm3l2-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'In Simple Words',
-        text: 'Values define how a company does business, not just what it wants to achieve. They create a common standard for decision-making across the organisation.',
-      },
-      {
-        id: 'm3l2-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Why Do Company Values Matter?',
-      },
-      {
-        id: 'm3l2-s2-p',
-        type: 'paragraph',
-        text: 'Strong company values help an organisation:',
-      },
-      {
-        id: 'm3l2-s2-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Guide Decisions:** Help employees choose the right actions, especially in difficult situations.',
-          '**Build Trust:** Create confidence among customers, employees, suppliers, and investors.',
-          '**Shape Culture:** Establish expected behaviour across the workplace.',
-          '**Improve Teamwork:** Encourage respect, responsibility, and collaboration.',
-          '**Protect Reputation:** Help the company maintain ethical standards and long-term credibility.',
-        ],
-      },
-      {
-        id: 'm3l2-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Common Types of Company Values',
-      },
-      {
-        id: 'm3l2-s3-table',
-        type: 'table',
-        headers: ['Core Value', 'What It Means in Practice'],
-        rows: [
-          ['Integrity', 'Being honest and doing what is right.'],
-          ['Customer Focus', 'Understanding and prioritising customer needs.'],
-          ['Innovation', 'Finding better ways to solve problems.'],
-          ['Respect', 'Treating people fairly and professionally.'],
-          ['Accountability', 'Taking responsibility for decisions and actions.'],
-          ['Excellence', 'Maintaining high standards in work and quality.'],
-          ['Collaboration', 'Working together to achieve shared results.'],
-          ['Sustainability', 'Considering long-term environmental and social impact.'],
-        ],
-      },
-      {
-        id: 'm3l2-s3-p',
-        type: 'paragraph',
-        text: 'A company does not need to adopt every value. It should select the principles that genuinely reflect how it wants to operate.',
-      },
-      {
-        id: 'm3l2-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. How Company Values Work in Real Business',
-      },
-      {
-        id: 'm3l2-s4-p1',
-        type: 'paragraph',
-        text: 'Values become meaningful when they influence everyday actions.',
-      },
-      {
-        id: 'm3l2-s4-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Example: A Company That Believes in Customer Focus',
-      },
-      {
-        id: 'm3l2-s4-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'It listens carefully to customer complaints.',
-          'It improves products based on feedback.',
-          'It avoids misleading advertisements.',
-          'It prioritises customer satisfaction over short-term sales.',
-        ],
-      },
-      {
-        id: 'm3l2-s4-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'The Key Idea',
-        text: 'A value is meaningful only when people can see it in the company’s behaviour.',
-      },
-      {
-        id: 'm3l2-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Real-World Company Examples',
-      },
-      {
-        id: 'm3l2-s5-tata-h',
-        type: 'heading',
-        level: 3,
-        text: 'Tata Group',
-      },
-      {
-        id: 'm3l2-s5-tata-p1',
-        type: 'paragraph',
-        text: 'Tata identifies five core values:',
-      },
-      {
-        id: 'm3l2-s5-tata-chips',
-        type: 'chips',
-        items: ['Integrity', 'Responsibility', 'Excellence', 'Pioneering', 'Unity'],
-      },
-      {
-        id: 'm3l2-s5-tata-p2',
-        type: 'paragraph',
-        text: 'These values provide a shared ethical foundation across the group.',
-      },
-      {
-        id: 'm3l2-s5-ms-h',
-        type: 'heading',
-        level: 3,
-        text: 'Microsoft',
-      },
-      {
-        id: 'm3l2-s5-ms-p1',
-        type: 'paragraph',
-        text: 'Microsoft emphasises values such as:',
-      },
-      {
-        id: 'm3l2-s5-ms-chips',
-        type: 'chips',
-        items: ['Respect', 'Integrity', 'Accountability'],
-      },
-      {
-        id: 'm3l2-s5-ms-p2',
-        type: 'paragraph',
-        text: 'These principles support its workplace culture and business conduct.',
-      },
-      {
-        id: 'm3l2-s5-mit-h',
-        type: 'heading',
-        level: 3,
-        text: 'MIT Sloan',
-      },
-      {
-        id: 'm3l2-s5-mit-p1',
-        type: 'paragraph',
-        text: 'MIT Sloan highlights:',
-      },
-      {
-        id: 'm3l2-s5-mit-chips',
-        type: 'chips',
-        items: [
-          'Excellence and curiosity',
-          'Openness and respect',
-          'Belonging and community',
-        ],
-      },
-      {
-        id: 'm3l2-s5-mit-p2',
-        type: 'paragraph',
-        text: 'Its values help shape how its academic and professional community works together.',
-      },
-      {
-        id: 'm3l2-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Values vs Business Goals',
-      },
-      {
-        id: 'm3l2-s6-table',
-        type: 'table',
-        headers: ['Company Values', 'Business Goals'],
-        rows: [
-          ['Guide behaviour and decisions.', 'Define measurable results.'],
-          ['Focus on how the company operates.', 'Focus on what the company wants to achieve.'],
-          ['Example: Customer trust.', 'Example: Increase sales by 15%.'],
-        ],
-      },
-      {
-        id: 'm3l2-s6-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'A company should not sacrifice its core principles simply to achieve short-term financial results.',
-      },
-      {
-        id: 'm3l2-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. How to Build Strong Company Values',
-      },
-      {
-        id: 'm3l2-s7-p1',
-        type: 'paragraph',
-        text: 'A founder or leadership team can establish meaningful values by:',
-      },
-      {
-        id: 'm3l2-s7-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          'Identifying the principles the company genuinely believes in.',
-          'Connecting those principles with its business activities.',
-          'Explaining the expected behaviour behind each value.',
-          'Demonstrating those values through leadership decisions.',
-          'Reinforcing them during recruitment, teamwork, and daily operations.',
-        ],
-      },
-      {
-        id: 'm3l2-s7-p2',
-        type: 'paragraph',
-        text: 'Values should be reviewed when the organisation changes significantly, while protecting the principles that define its identity.',
-      },
-      {
-        id: 'm3l2-vocab-h',
-        type: 'heading',
-        level: 2,
-        text: 'Important Vocabulary',
-      },
-      {
-        id: 'm3l2-vocab-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Integrity', 'Being honest and morally responsible.'],
-          ['Accountability', 'Accepting responsibility for actions.'],
-          ['Ethics', 'Principles that guide right and wrong behaviour.'],
-          ['Culture', 'Shared behaviours and beliefs within an organisation.'],
-          ['Sustainability', 'Meeting present needs while considering future impact.'],
-          ['Stakeholders', 'People or groups affected by a company’s activities.'],
-        ],
-      },
-    ],
-    summary: [
-      'Company values define how an organisation behaves and makes decisions.',
-      'They influence workplace culture, relationships, and business conduct.',
-      'Values must be demonstrated through actions, not just written statements.',
-      'Leadership must follow the same principles expected from employees.',
-      'Strong values build trust and support sustainable business success.',
-      'LESSON 02 COMPLETE — COMPANY VALUES',
-    ],
-    quiz: [
-      {
-        id: 'q-03-02-1',
-        question: 'In simple words, what do company values define?',
-        options: [
-          'Only the company’s annual revenue target.',
-          'How a company does business, behaves, and makes decisions.',
-          'The office furniture budget.',
-          'The number of holidays in a year.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Company values define how a company behaves, makes decisions, and works with others, not just what it wants to achieve.',
-      },
-      {
-        id: 'q-03-02-2',
-        question: 'Which five core values does the Tata Group identify?',
-        options: [
-          'Integrity, Responsibility, Excellence, Pioneering, and Unity.',
-          'Speed, Secrecy, Profit, Discount, and Competition.',
-          'Only Marketing and Sales.',
-          'Stock price, Dividends, Loans, Rent, and Tax.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Tata Group identifies five core values: Integrity, Responsibility, Excellence, Pioneering, and Unity.',
-      },
-      {
-        id: 'q-03-02-3',
-        question: 'How do Company Values differ from Business Goals?',
-        options: [
-          'Values guide behaviour and how the company operates, while goals define measurable results.',
-          'Values are only for customers, while goals are only for suppliers.',
-          'Business goals never use numbers.',
-          'There is no difference between values and goals.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Company values guide behaviour and decisions (how the company operates), whereas business goals define measurable results (what it wants to achieve).',
-      },
-      {
-        id: 'q-03-02-4',
-        question: 'When does a company value become truly meaningful?',
-        options: [
-          'Only when it is printed on a poster.',
-          'When people can see it demonstrated in the company’s everyday behaviour and decisions.',
-          'Only when competitors copy it.',
-          'When it is kept secret from employees.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A value is meaningful only when it influences everyday actions, leadership decisions, and customer interactions.',
-      },
-      {
-        id: 'q-03-02-5',
-        question: 'Should a company sacrifice its core values to hit short-term financial targets?',
-        options: [
-          'Yes, always.',
-          'No, a company should not sacrifice its core principles simply for short-term financial results.',
-          'Only at the end of the year.',
-          'Only in startups.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Sacrificing core principles for short-term gains damages trust, culture, and long-term reputation.',
-      },
-    ],
-    references: [],
-  },
+    // 01. Why Do Entrepreneurs Look for Problems?
+    {
+      id: 'm3-l1-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. Why Do Entrepreneurs Look for Problems?',
+    },
+    {
+      id: 'm3-l1-s1-p1',
+      type: 'paragraph',
+      text: 'Most people experience problems and simply try to avoid them. Entrepreneurs look more closely and ask:',
+    },
+    {
+      id: 'm3-l1-s1-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Why does this problem happen?',
+        'Who experiences it most often?',
+        'How are people currently dealing with it?',
+        'What makes the existing solution inconvenient?',
+        'Is there a better way to solve it?',
+      ],
+    },
+    {
+      id: 'm3-l1-s1-p2',
+      type: 'paragraph',
+      text: 'A problem creates an opportunity to improve an existing situation. However, not every problem automatically becomes a business opportunity—it first needs to be understood properly.',
+    },
+    {
+      id: 'm3-l1-s1-ex',
+      type: 'example',
+      company: 'Student Internships',
+      title: 'Investigating Before Building',
+      text: 'Imagine students regularly struggle to find reliable information about internships. A normal response is checking scattered websites and social groups. An entrepreneurial response investigates why information is scattered, whether students miss deadlines, whether listings are trustworthy, and whether companies struggle to reach suitable students—understanding the problem before building an app.',
+    },
+    {
+      id: 'm3-l1-s1-n1',
+      type: 'note',
+      label: 'Key Insight',
+      variant: 'blue',
+      text: 'Do not begin by asking, "What product should I build?" **Begin by asking, "What problem deserves to be solved?"**',
+    },
 
-  // Lesson 3: Vision & Mission
-  {
-    lessonId: 'les-03-03',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Vision & Mission',
-    slug: 'vision-and-mission',
-    description:
-      'Understand what company vision and mission mean, how they differ from purpose, and how companies use them to guide decisions.',
-    readingTime: 9,
-    order: 3,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l3-obj',
-        type: 'objectives',
-        items: [
-          'What a company vision and mission mean.',
-          'How vision differs from mission and purpose.',
-          'How companies use them to guide decisions.',
-          'How to identify and create effective vision and mission statements.',
-        ],
-      },
-      {
-        id: 'm3l3-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '01. Understanding Company Vision',
-      },
-      {
-        id: 'm3l3-s1-p1',
-        type: 'paragraph',
-        text: '**Definition:** A vision statement describes the future a company wants to create or what it aims to become over the long term.',
-      },
-      {
-        id: 'm3l3-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Central Question',
-        text: '“Where do we want to go?” A vision gives the company a clear future direction and inspires employees to work towards a shared ambition.',
-      },
-      {
-        id: 'm3l3-s1-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Key Characteristics',
-      },
-      {
-        id: 'm3l3-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Future-focused:** Describes what the company wants to become.',
-          '**Inspirational:** Encourages people to achieve something meaningful.',
-          '**Clear:** Easy to understand and remember.',
-          '**Ambitious:** Encourages growth and progress.',
-          '**Long-term:** Provides direction beyond immediate business targets.',
-        ],
-      },
-      {
-        id: 'm3l3-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** A technology company may have a vision of making digital education accessible to every student. This describes the future it wants to help create, not simply the software it sells today.',
-      },
-      {
-        id: 'm3l3-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '02. Understanding Company Mission',
-      },
-      {
-        id: 'm3l3-s2-p1',
-        type: 'paragraph',
-        text: '**Definition:** A mission statement explains what a company does, whom it serves, and the value it aims to deliver. It answers three important questions:',
-      },
-      {
-        id: 'm3l3-s2-q',
-        type: 'list',
-        style: 'bullet',
-        items: ['What do we do?', 'Who do we serve?', 'What value do we provide?'],
-      },
-      {
-        id: 'm3l3-s2-p2',
-        type: 'paragraph',
-        text: 'A mission connects the company’s purpose with its present business activities.',
-      },
-      {
-        id: 'm3l3-s2-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Key Characteristics',
-      },
-      {
-        id: 'm3l3-s2-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Customer-focused:** Identifies the people or organizations it serves.',
-          '**Action-oriented:** Explains the company’s main activities.',
-          '**Value-driven:** Describes the benefit it provides.',
-          '**Practical:** Guides everyday business decisions.',
-          '**Distinctive:** Communicates what the company aims to deliver.',
-        ],
-      },
-      {
-        id: 'm3l3-s2-ex',
-        type: 'paragraph',
-        text: '**Example:** A digital education company may have a mission to provide affordable online learning tools that help students develop practical skills. This explains its current work and the customers it serves.',
-      },
-      {
-        id: 'm3l3-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '03. Vision vs Mission vs Purpose',
-      },
-      {
-        id: 'm3l3-s3-p',
-        type: 'paragraph',
-        text: 'These three concepts are connected, but they answer different questions.',
-      },
-      {
-        id: 'm3l3-s3-table',
-        type: 'table',
-        headers: ['Concept', 'Main Question', 'Focus'],
-        rows: [
-          ['Purpose', 'Why do we exist?', 'Reason for existence'],
-          ['Vision', 'Where do we want to go?', 'Desired future'],
-          ['Mission', 'What do we do and for whom?', 'Present activities and value'],
-        ],
-      },
-      {
-        id: 'm3l3-s3-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Remember',
-        text: 'Purpose defines the reason. Vision defines the destination. Mission defines the company’s present role in moving towards that destination.',
-      },
-      {
-        id: 'm3l3-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '04. Real-World Business Examples',
-      },
-      {
-        id: 'm3l3-s4-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Darwinbox – HR Technology',
-      },
-      {
-        id: 'm3l3-s4-1p',
-        type: 'paragraph',
-        text: '**Company Overview:** Darwinbox is a technology company that provides a Human Capital Management (HCM) platform to help enterprises manage their workforce.',
-      },
-      {
-        id: 'm3l3-s4-1list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Published Mission:** “To build the most agile, human-first, and intelligent HCM platform for enterprises.”',
-          '**Vision – Strategic Interpretation:** To make workplace management more intelligent, connected and employee-friendly through technology.',
-          '**Business Insight:** Darwinbox demonstrates how a technology company can focus on solving a specific business problem: making employee management easier and improving the workplace experience.',
-        ],
-      },
-      {
-        id: 'm3l3-s4-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Bain & Company – Management Consulting',
-      },
-      {
-        id: 'm3l3-s4-2p',
-        type: 'paragraph',
-        text: '**Company Overview:** Bain & Company is a global management consulting firm that helps organizations improve performance, solve business problems and make strategic decisions.',
-      },
-      {
-        id: 'm3l3-s4-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Published Mission:** “To help our clients create such high levels of economic value that together we set new standards of excellence in our respective industries.”',
-          '**Vision – Strategic Interpretation:** To become a trusted consulting partner that helps organizations achieve lasting results and improve their competitive position.',
-          '**Business Insight:** Bain’s approach highlights an important principle: consulting is not only about giving recommendations; it is also about helping clients achieve measurable business results.',
-        ],
-      },
-      {
-        id: 'm3l3-s4-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Microsoft – Technology',
-      },
-      {
-        id: 'm3l3-s4-3p',
-        type: 'paragraph',
-        text: '**Company Overview:** Microsoft develops software, cloud services, AI solutions and other technologies for individuals and organizations.',
-      },
-      {
-        id: 'm3l3-s4-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Published Mission:** “To empower every person and every organization on the planet to achieve more.”',
-          '**Vision – Strategic Interpretation:** A world where technology enables people and organizations to achieve more.',
-          '**Business Insight:** Microsoft connects its technology products with a broader goal: improving human and organizational capabilities.',
-        ],
-      },
-      {
-        id: 'm3l3-s4-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important Clarification',
-        text: 'The published mission statements above are based on company sources. The vision descriptions labelled Strategic Interpretation are simplified learning interpretations, not official quotations.',
-      },
-      {
-        id: 'm3l3-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '05. How Vision and Mission Work Together',
-      },
-      {
-        id: 'm3l3-s5-p1',
-        type: 'paragraph',
-        text: 'Consider a fictional technology startup that develops digital learning software:',
-      },
-      {
-        id: 'm3l3-s5-formula',
-        type: 'formula',
-        label: 'ALIGNED PURPOSE, VISION & MISSION',
-        lines: [
-          { label: 'Purpose:', expression: 'To make quality education more accessible.', tone: 'blue' },
-          {
-            label: 'Vision:',
-            expression:
-              'A future where every student can access practical and affordable learning opportunities.',
-            tone: 'white',
-          },
-          {
-            label: 'Mission:',
-            expression:
-              'To develop easy-to-use digital learning platforms that help students gain knowledge and professional skills.',
-            tone: 'green',
-          },
-        ],
-      },
-      {
-        id: 'm3l3-s5-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Purpose explains why the company exists.',
-          'Vision describes the future it wants to create.',
-          'Mission explains what it does today.',
-        ],
-      },
-      {
-        id: 'm3l3-s5-p2',
-        type: 'paragraph',
-        text: 'When these three elements are aligned, employees can connect their everyday work with the company’s long-term direction.',
-      },
-      {
-        id: 'm3l3-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '06. Creating Effective Vision and Mission Statements',
-      },
-      {
-        id: 'm3l3-s6-p1',
-        type: 'paragraph',
-        text: 'Before creating these statements, founders should think carefully about their business.',
-      },
-      {
-        id: 'm3l3-s6-v-h',
-        type: 'heading',
-        level: 3,
-        text: 'To Create a Vision, Ask:',
-      },
-      {
-        id: 'm3l3-s6-v-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'What future do we want to create?',
-          'What impact do we want to make?',
-          'What should our company become?',
-        ],
-      },
-      {
-        id: 'm3l3-s6-m-h',
-        type: 'heading',
-        level: 3,
-        text: 'To Create a Mission, Ask:',
-      },
-      {
-        id: 'm3l3-s6-m-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'What products or services will we provide?',
-          'Who are our target customers?',
-          'What problem will we solve?',
-          'What value will customers receive?',
-        ],
-      },
-      {
-        id: 'm3l3-s6-err-h',
-        type: 'heading',
-        level: 3,
-        text: 'Common Mistakes to Avoid',
-      },
-      {
-        id: 'm3l3-s6-err-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Using complicated words without a clear meaning.',
-          'Copying another company’s statements.',
-          'Making unrealistic promises.',
-          'Focusing only on revenue or market size.',
-          'Writing statements that do not reflect actual business activities.',
-        ],
-      },
-      {
-        id: 'm3l3-s6-p2',
-        type: 'paragraph',
-        text: 'A statement is meaningful only when the company follows it through its decisions and actions.',
-      },
-      {
-        id: 'm3l3-vocab-h',
-        type: 'heading',
-        level: 2,
-        text: 'Important Business Vocabulary',
-      },
-      {
-        id: 'm3l3-vocab-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Aspiration', 'A strong desire to achieve something.'],
-          ['Strategic Direction', 'The long-term path followed by a company.'],
-          ['Stakeholder', 'A person or group affected by business activities.'],
-          ['Alignment', 'Different activities working towards the same objective.'],
-          ['Competitive Position', 'How a company stands compared with its competitors.'],
-          ['Execution', 'Turning plans into actual actions.'],
-          [
-            'HCM',
-            'Human Capital Management; managing an organization’s employees and workforce processes.',
-          ],
-        ],
-      },
-      {
-        id: 'm3l3-insight',
-        type: 'note',
-        variant: 'blue',
-        label: 'Pro Entrepreneur Insight',
-        text: 'A business should not define itself only by what it sells. A strong entrepreneur thinks about three things: Why does the business exist? Where should it go? What must it do today to reach that future? That is how purpose, vision and mission become the foundation of a company’s strategic direction.',
-      },
-    ],
-    summary: [
-      'Vision describes the future a company wants to achieve.',
-      'Mission explains what the company does, whom it serves and what value it provides.',
-      'Purpose explains why the company exists.',
-      'Vision provides long-term direction, while mission guides present activities.',
-      'Darwinbox, Bain & Company and Microsoft demonstrate how different industries connect their business activities with larger ambitions.',
-      'Strong statements must be reflected in real business decisions, not just written on a website.',
-      'LESSON 03 COMPLETE — VISION & MISSION',
-    ],
-    quiz: [
-      {
-        id: 'q-03-03-1',
-        question: 'Which question does a company Vision statement primarily answer?',
-        options: [
-          'Where do we want to go?',
-          'How much rent did we pay last month?',
-          'What is our office pin code?',
-          'Who is our courier vendor?',
-        ],
-        correctIndex: 0,
-        explanation:
-          'A Vision statement describes the desired future and answers "Where do we want to go?"',
-      },
-      {
-        id: 'q-03-03-2',
-        question: 'Which three questions does a Mission statement answer?',
-        options: [
-          'What do we do, who do we serve, and what value do we provide?',
-          'Who are our competitors, what is our tax ID, and where is our bank?',
-          'Only how much profit we made last year.',
-          'Only who owns the building.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'A Mission statement explains present activities, target customers, and the value delivered.',
-      },
-      {
-        id: 'q-03-03-3',
-        question: 'How do Purpose, Vision, and Mission differ in focus?',
-        options: [
-          'Purpose = reason for existence, Vision = desired future, Mission = present activities and value.',
-          'They all mean the exact same thing.',
-          'Mission is only for 20 years ahead, while Vision is for today.',
-          'Purpose is only about short-term discounts.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Purpose defines why we exist, Vision defines the future destination, and Mission defines present role and value.',
-      },
-      {
-        id: 'q-03-03-4',
-        question: 'What does HCM stand for in the Darwinbox example?',
-        options: [
-          'High Cost Marketing.',
-          'Human Capital Management.',
-          'Home Care Medicine.',
-          'Hardware Control Module.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'HCM stands for Human Capital Management—managing an organization’s employees and workforce processes.',
-      },
-      {
-        id: 'q-03-03-5',
-        question: 'Which of the following is a common mistake to avoid when writing Vision and Mission statements?',
-        options: [
-          'Making them clear and customer-focused.',
-          'Copying another company’s statements or writing unrealistic promises that do not match real actions.',
-          'Aligning them with company purpose.',
-          'Keeping them easy to remember.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Copying other companies, using vague jargon, or writing statements unrelated to actual business actions makes them ineffective.',
-      },
-    ],
-    references: [],
-  },
+    // 02. Understanding the Three Layers of a Problem
+    {
+      id: 'm3-l1-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. Understanding the Three Layers of a Problem',
+    },
+    {
+      id: 'm3-l1-s2-p1',
+      type: 'paragraph',
+      text: 'A visible problem is not always the actual problem. Entrepreneurs must look beyond what they initially see across three layers:',
+    },
+    {
+      id: 'm3-l1-s2-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Problem Symptom',
+          description: 'The visible sign that something is not working properly.',
+        },
+        {
+          title: '2. Root Cause',
+          description: 'The underlying reason why the problem exists.',
+        },
+        {
+          title: '3. Consequence',
+          description: 'The negative result created by the problem.',
+        },
+      ],
+    },
+    {
+      id: 'm3-l1-s2-ex',
+      type: 'example',
+      company: 'Small Retail Pharmacy',
+      title: 'Symptom vs Root Cause vs Consequence',
+      text: 'Symptom: The pharmacy frequently runs out of certain medicines. Root Cause: Stock records are not updated regularly and demand is not monitored properly. Consequence: Customers cannot find needed medicines and the pharmacy loses sales. Buying more stock only treats the symptom; a simple inventory tracking system solves the root cause.',
+    },
+    {
+      id: 'm3-l1-s2-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'amber',
+      text: 'Solving a symptom may provide temporary relief. **Understanding the root cause can lead to a more effective solution.**',
+    },
 
-  // Lesson 4: Company Goals
-  {
-    lessonId: 'les-03-04',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Company Goals',
-    slug: 'company-goals',
-    description:
-      'Core Focus: How companies set, measure and achieve business goals.',
-    readingTime: 9,
-    order: 4,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l4-obj',
-        type: 'objectives',
-        items: [
-          'Understand what company goals are and why they matter.',
-          'Identify the seven main types of company goals.',
-          'Apply the SMART framework to turn vague ambitions into measurable goals.',
-          'Use OKRs (Objectives, Key Results, and Initiatives) to align teams.',
-          'Follow a practical 7-step process to set, track, and adjust company goals.',
-        ],
-      },
-      {
-        id: 'm3l4-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '01. What Are Company Goals?',
-      },
-      {
-        id: 'm3l4-s1-p1',
-        type: 'paragraph',
-        text: 'Company goals are specific results an organisation wants to achieve within a defined period. They provide direction to employees, departments and management by explaining what the company needs to accomplish.',
-      },
-      {
-        id: 'm3l4-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** A technology startup may set these goals:',
-      },
-      {
-        id: 'm3l4-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Increase its customer base.',
-          'Launch a new software product.',
-          'Expand into new markets.',
-          'Improve customer satisfaction.',
-          'Increase annual revenue.',
-        ],
-      },
-      {
-        id: 'm3l4-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Simple Understanding',
-        text: 'Vision describes the desired future, while company goals define the results that move the organisation towards that future.',
-      },
-      {
-        id: 'm3l4-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '02. Why Are Company Goals Important?',
-      },
-      {
-        id: 'm3l4-s2-p',
-        type: 'paragraph',
-        text: 'Well-defined goals help businesses:',
-      },
-      {
-        id: 'm3l4-s2-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Provide Direction:** Employees understand what the company is working towards.',
-          '**Set Priorities:** Management can identify which activities deserve the most attention and resources.',
-          '**Measure Progress:** Companies can compare actual results with expected targets.',
-          '**Improve Accountability:** Teams and individuals understand their responsibilities.',
-          '**Support Growth:** Goals help organisations turn long-term ambitions into achievable results.',
-          '**Improve Decision-Making:** Management can evaluate whether business activities support important objectives.',
-        ],
-      },
-      {
-        id: 'm3l4-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '03. Types of Company Goals',
-      },
-      {
-        id: 'm3l4-s3-p',
-        type: 'paragraph',
-        text: 'Companies establish different goals depending on their business priorities.',
-      },
-      {
-        id: 'm3l4-s3-table',
-        type: 'table',
-        headers: ['Goal Type', 'Main Focus', 'Example'],
-        rows: [
-          ['Financial Goals', 'Revenue, profit and costs', 'Increase annual revenue by 15%.'],
-          ['Customer Goals', 'Satisfaction and retention', 'Improve customer retention.'],
-          ['Growth Goals', 'Market and business expansion', 'Enter two new markets.'],
-          ['Operational Goals', 'Efficiency and productivity', 'Reduce delivery time by 20%.'],
-          ['Innovation Goals', 'New products and technology', 'Launch a new AI-powered feature.'],
-          ['Employee Goals', 'Workforce development', 'Provide professional training to employees.'],
-          ['Sustainability Goals', 'Environmental and social impact', 'Reduce operational emissions.'],
-        ],
-      },
-      {
-        id: 'm3l4-s3-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Key Insight',
-        text: 'Different goals support different parts of the organisation, but they should contribute to a common business direction.',
-      },
-      {
-        id: 'm3l4-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '04. Understanding SMART Goals',
-      },
-      {
-        id: 'm3l4-s4-p',
-        type: 'paragraph',
-        text: 'SMART is a popular framework for creating clear and measurable goals. It stands for:',
-      },
-      {
-        id: 'm3l4-s4-table',
-        type: 'table',
-        headers: ['Element', 'Meaning', 'Business Example'],
-        rows: [
-          ['S – Specific', 'Clearly defines what must be achieved.', 'Increase online sales.'],
-          ['M – Measurable', 'Includes a way to measure progress.', 'Increase sales by 15%.'],
-          ['A – Achievable', 'Realistic with available resources.', 'Set a target based on current capacity.'],
-          ['R – Relevant', 'Supports business priorities.', 'Focus on sales growth in a profitable market.'],
-          ['T – Time-bound', 'Includes a deadline.', 'Achieve it within 12 months.'],
-        ],
-      },
-      {
-        id: 'm3l4-s4-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Weak Goal vs SMART Goal',
-      },
-      {
-        id: 'm3l4-s4-compare',
-        type: 'compare',
-        leftTitle: 'Weak Goal',
-        leftTone: 'rose',
-        leftItems: [
-          'We want to increase sales.',
-          'No clear percentage or metric',
-          'No defined timeframe',
-        ],
-        rightTitle: 'SMART Goal',
-        rightTone: 'green',
-        rightItems: [
-          'Increase online sales by 15% within the next 12 months through improved digital marketing and customer retention.',
-          'Clearly defines the expected result (15%)',
-          'Defines the timeframe (next 12 months)',
-        ],
-      },
-      {
-        id: 'm3l4-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '05. Understanding OKRs: Objectives and Key Results',
-      },
-      {
-        id: 'm3l4-s5-p',
-        type: 'paragraph',
-        text: 'OKR is a goal-setting framework used by organisations to align teams around important priorities and measurable outcomes. It has three connected elements:',
-      },
-      {
-        id: 'm3l4-s5-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Objective:** What does the company want to achieve? An objective should be clear, meaningful and ambitious.',
-          '**Key Results:** How will the company measure whether the objective has been achieved? Key results should contain measurable outcomes.',
-          '**Initiatives:** What actions will help achieve the key results? These are the projects and activities teams perform.',
-        ],
-      },
-      {
-        id: 'm3l4-s5-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Practical Example',
-      },
-      {
-        id: 'm3l4-s5-formula',
-        type: 'formula',
-        label: 'OKR PRACTICAL EXAMPLE',
-        lines: [
-          {
-            label: 'Objective:',
-            expression: 'Become a leading customer-friendly HR technology platform.',
-            tone: 'blue',
-          },
-          {
-            label: 'Key Result 1:',
-            expression: 'Increase active enterprise customers by 25%.',
-            tone: 'green',
-          },
-          {
-            label: 'Key Result 2:',
-            expression: 'Improve customer satisfaction score to 90%.',
-            tone: 'green',
-          },
-          {
-            label: 'Key Result 3:',
-            expression: 'Reduce customer support response time to under two hours.',
-            tone: 'green',
-          },
-          {
-            label: 'Initiatives:',
-            expression: 'Improve product features · Introduce customer training · Strengthen technical support',
-            tone: 'white',
-          },
-        ],
-      },
-      {
-        id: 'm3l4-s5-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Objectives describe what you want to achieve; key results measure success; initiatives describe the work that helps achieve it.',
-      },
-      {
-        id: 'm3l4-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '06. Real-World Business Examples',
-      },
-      {
-        id: 'm3l4-s6-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Darwinbox – HR Technology',
-      },
-      {
-        id: 'm3l4-s6-1p',
-        type: 'paragraph',
-        text: 'Darwinbox provides HR technology solutions to enterprises. Possible strategic goal areas for a business like Darwinbox include:',
-      },
-      {
-        id: 'm3l4-s6-1list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Expanding into international markets.',
-          'Increasing enterprise customer adoption.',
-          'Improving employee experience through technology.',
-          'Developing new AI-powered HR capabilities.',
-        ],
-      },
-      {
-        id: 'm3l4-s6-1note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Business Insight',
-        text: 'Technology companies need goals that balance product innovation, customer growth and service quality. (These are illustrative goal areas, not claims about Darwinbox’s internal targets.)',
-      },
-      {
-        id: 'm3l4-s6-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Microsoft – Technology',
-      },
-      {
-        id: 'm3l4-s6-2p',
-        type: 'paragraph',
-        text: 'Microsoft operates across cloud computing, software, AI and other technology markets. Its business goal areas can include:',
-      },
-      {
-        id: 'm3l4-s6-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Expanding cloud and AI capabilities.',
-          'Increasing product adoption.',
-          'Improving cybersecurity.',
-          'Developing new technology solutions.',
-        ],
-      },
-      {
-        id: 'm3l4-s6-2note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Business Insight',
-        text: 'Large technology companies must continuously adapt their goals as technology and customer needs change. (These are illustrative strategic goal areas, not Microsoft’s confidential internal targets.)',
-      },
-      {
-        id: 'm3l4-s6-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Amazon – E-commerce & Cloud',
-      },
-      {
-        id: 'm3l4-s6-3p',
-        type: 'paragraph',
-        text: 'Amazon operates in e-commerce, cloud computing, digital services and other markets. Its business priorities include:',
-      },
-      {
-        id: 'm3l4-s6-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Improving customer experience.',
-          'Increasing operational efficiency.',
-          'Expanding technology infrastructure.',
-          'Developing new services.',
-        ],
-      },
-      {
-        id: 'm3l4-s6-3note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Business Insight',
-        text: 'Customer experience and operational efficiency can become important strategic priorities for large-scale businesses.',
-      },
-      {
-        id: 'm3l4-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '07. Company Goals vs Objectives vs Initiatives',
-      },
-      {
-        id: 'm3l4-s7-p1',
-        type: 'paragraph',
-        text: 'These terms are related but serve different roles.',
-      },
-      {
-        id: 'm3l4-s7-table',
-        type: 'table',
-        headers: ['Term', 'Meaning', 'Example'],
-        rows: [
-          ['Goal', 'Desired business result.', 'Grow the customer base.'],
-          ['Objective', 'A focused outcome the company wants to achieve.', 'Strengthen customer acquisition.'],
-          ['Key Result', 'A measurable indicator of success.', 'Acquire 10,000 new customers.'],
-          ['Initiative', 'Action taken to achieve the result.', 'Launch a referral programme.'],
-        ],
-      },
-      {
-        id: 'm3l4-s7-p2',
-        type: 'paragraph',
-        text: 'Different organisations may use these terms differently, but this framework helps understand how strategy becomes action.',
-      },
-      {
-        id: 'm3l4-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '08. How Companies Set and Track Goals',
-      },
-      {
-        id: 'm3l4-s8-p',
-        type: 'paragraph',
-        text: 'A practical goal-setting process involves:',
-      },
-      {
-        id: 'm3l4-s8-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Review Direction:** Understand the company’s purpose, vision and mission.',
-          '**Identify Priorities:** Select the most important areas for improvement.',
-          '**Set Targets:** Define measurable expected results.',
-          '**Assign Responsibility:** Decide which teams or leaders own each goal.',
-          '**Allocate Resources:** Provide the required budget, people and technology.',
-          '**Monitor Progress:** Review results regularly using relevant data.',
-          '**Adjust When Needed:** Change actions or targets when business conditions require it.',
-        ],
-      },
-      {
-        id: 'm3l4-s8-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'Setting goals is not enough. Companies must regularly review progress and take corrective action.',
-      },
-      {
-        id: 'm3l4-vocab-h',
-        type: 'heading',
-        level: 2,
-        text: 'Important Business Vocabulary',
-      },
-      {
-        id: 'm3l4-vocab-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Target', 'A specific result to achieve'],
-          ['Objective', 'A result an organisation wants to accomplish'],
-          ['KPI', 'Key Performance Indicator; a measure of performance'],
-          ['OKR', 'Objectives and Key Results'],
-          ['Milestone', 'An important stage in a project'],
-          ['Accountability', 'Responsibility for achieving results'],
-          ['Resource Allocation', 'Distributing money, people and tools'],
-          ['Productivity', 'Output produced using available resources'],
-          ['Retention', 'Keeping existing customers or employees'],
-          ['Corrective Action', 'Action taken to fix a problem'],
-        ],
-      },
-      {
-        id: 'm3l4-insight',
-        type: 'note',
-        variant: 'blue',
-        label: 'PRO ENTREPRENEUR INSIGHT',
-        text: 'A vision without goals remains an ambition. Goals turn that ambition into measurable progress. Strong entrepreneurs do not simply say they want to grow. They define what growth means, measure the results, assign responsibility and continuously improve their execution.',
-      },
-    ],
-    summary: [
-      'Company goals define the results an organisation wants to achieve.',
-      'Goals convert long-term direction into actionable targets.',
-      'Companies set financial, customer, growth, operational and innovation goals.',
-      'SMART helps make goals clear and measurable.',
-      'OKRs connect ambitious objectives with measurable key results.',
-      'Initiatives are the actions used to achieve those results.',
-      'Regular monitoring and accountability help companies stay on track.',
-      'LESSON 04 COMPLETE — COMPANY GOALS',
-    ],
-    quiz: [
-      {
-        id: 'q-03-04-1',
-        question: 'In the SMART framework, what do the five letters stand for?',
-        options: [
-          'Simple, Massive, Active, Rapid, Total.',
-          'Specific, Measurable, Achievable, Relevant, Time-bound.',
-          'Sales, Marketing, Accounts, Revenue, Tax.',
-          'Strategic, Monthly, Annual, Reliable, Tested.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound.',
-      },
-      {
-        id: 'q-03-04-2',
-        question: 'In the OKR framework, what are "Initiatives"?',
-        options: [
-          'The projects and actions teams perform to help achieve the key results.',
-          'Only the company’s legal name.',
-          'The office rent receipts.',
-          'Unmeasured wishes with no deadline.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Objectives state what you want to achieve, Key Results measure success, and Initiatives are the actions taken to achieve them.',
-      },
-      {
-        id: 'q-03-04-3',
-        question: 'Which of the following is a SMART goal?',
-        options: [
-          'We want to increase sales.',
-          'Increase online sales by 15% within the next 12 months through improved digital marketing and customer retention.',
-          'Become a big company soon.',
-          'Make customers happier someday.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'It specifies what (online sales), how much (15%), and by when (within the next 12 months).',
-      },
-      {
-        id: 'q-03-04-4',
-        question: 'What is the main focus of Operational Goals?',
-        options: [
-          'Efficiency and productivity (for example, reducing delivery time by 20%).',
-          'Only designing a company logo.',
-          'Paying dividends to shareholders.',
-          'Filing trademark applications.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Operational goals focus on efficiency, speed, quality, and productivity in daily operations.',
-      },
-      {
-        id: 'q-03-04-5',
-        question: 'Why is setting goals alone not enough for a company?',
-        options: [
-          'Companies must also assign responsibility, allocate resources, monitor progress, and take corrective action.',
-          'Because goals expire after one day.',
-          'Because employees should not know the company’s goals.',
-          'Because goals replace all products.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Without regular progress monitoring, clear ownership, and corrective action, goals remain unachieved.',
-      },
-    ],
-    references: [],
-  },
+    // 03. What Are Unmet Needs?
+    {
+      id: 'm3-l1-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. What Are Unmet Needs?',
+    },
+    {
+      id: 'm3-l1-s3-p1',
+      type: 'paragraph',
+      text: 'An **unmet need** is something people require or expect but cannot satisfy properly through currently available solutions. It does not always mean no solution exists—sometimes existing solutions are too expensive, difficult to access, complicated to use, too slow or inconvenient, unreliable, or unsuitable for a specific group.',
+    },
+    {
+      id: 'm3-l1-s3-ex',
+      type: 'example',
+      company: 'Rural Healthcare Access',
+      title: 'Identifying the Real Gap',
+      text: 'A patient in a remote area may have a nearby healthcare centre but still struggle to access specialist medical advice. The unmet need is not simply the absence of a hospital—it is the difficulty of reaching qualified specialists without travelling long distances.',
+    },
+    {
+      id: 'm3-l1-s3-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Functional Needs',
+          description:
+            'People need something to work better or help complete a task—e.g., a shopkeeper needing an easier way to track daily sales and inventory.',
+        },
+        {
+          title: 'Convenience Needs',
+          description:
+            'People want to save time, effort or unnecessary steps—e.g., comparing available services without visiting several locations.',
+        },
+        {
+          title: 'Accessibility Needs',
+          description:
+            'People need access to hard-to-reach offerings—e.g., small businesses in remote areas needing affordable digital payment and management tools.',
+        },
+      ],
+    },
+    {
+      id: 'm3-l1-s3-p2',
+      type: 'paragraph',
+      text: 'One problem can involve more than one type of unmet need.',
+    },
 
-  // Lesson 5: Company Performance
-  {
-    lessonId: 'les-03-05',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Company Performance',
-    slug: 'company-performance',
-    description:
-      'Understand how businesses measure and improve performance across finance, customers, operations, employees, and innovation.',
-    readingTime: 11,
-    order: 5,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l5-obj',
-        type: 'objectives',
-        items: [
-          'Define company performance and explain how it compares actual results against company goals.',
-          'Evaluate performance across five key areas: Financial, Customer, Operational, Employee, and Innovation & Growth.',
-          'Select meaningful Key Performance Indicators (KPIs) across departments.',
-          'Apply the Balanced Scorecard (Kaplan & Norton) and distinguish Leading vs Lagging indicators.',
-          'Follow the 7-step Performance Management cycle and avoid common measurement mistakes.',
-        ],
-      },
-      {
-        id: 'm3l5-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Is Company Performance?',
-      },
-      {
-        id: 'm3l5-s1-p1',
-        type: 'paragraph',
-        text: '**Company Performance** refers to how effectively a company achieves its business goals and uses its resources to create value. It shows whether a company is growing, earning profits, satisfying customers, managing operations efficiently, and building long-term success.',
-      },
-      {
-        id: 'm3l5-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'In Simple Terms',
-        text: 'Company Goals define what a company wants to achieve. Company Performance shows what the company has actually achieved.',
-      },
-      {
-        id: 'm3l5-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** A technology company sets a goal to increase its customer base by 20% in one year. At the end of the year, it reviews its actual customer growth. If the growth is 15%, the company has made progress but has not fully achieved its target. This comparison helps management understand what is working and what needs improvement.',
-      },
-      {
-        id: 'm3l5-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Why Is Company Performance Important?',
-      },
-      {
-        id: 'm3l5-s2-p1',
-        type: 'paragraph',
-        text: 'Measuring performance helps a company:',
-      },
-      {
-        id: 'm3l5-s2-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Evaluate Progress:** Understand whether business goals are being achieved.',
-          '**Identify Problems:** Find weaknesses in sales, operations, finance, or customer service.',
-          '**Improve Decisions:** Use actual business information instead of assumptions.',
-          '**Manage Resources:** Understand whether money, employees, and time are being used effectively.',
-          '**Increase Accountability:** Help teams understand their responsibilities and results.',
-          '**Support Growth:** Identify opportunities for improvement and expansion.',
-        ],
-      },
-      {
-        id: 'm3l5-s2-p2',
-        type: 'paragraph',
-        text: 'Performance measurement is not only about checking profits. It is about understanding the overall health of a business.',
-      },
-      {
-        id: 'm3l5-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Key Areas of Company Performance',
-      },
-      {
-        id: 'm3l5-s3-p',
-        type: 'paragraph',
-        text: 'A company should evaluate different areas of its business rather than depending on a single number.',
-      },
-      {
-        id: 'm3l5-s3-ah',
-        type: 'heading',
-        level: 3,
-        text: 'A. Financial Performance',
-      },
-      {
-        id: 'm3l5-s3-ap1',
-        type: 'paragraph',
-        text: 'Measures how well a company manages its money and generates financial results. Common measurements include:',
-      },
-      {
-        id: 'm3l5-s3-alist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Revenue:** Total income earned from selling products or services.',
-          '**Profit:** Money remaining after expenses are deducted from revenue.',
-          '**Profit Margin:** Percentage of revenue that remains as profit.',
-          '**Cash Flow:** Money moving into and out of a business.',
-          '**Return on Investment (ROI):** Measures the return generated from an investment compared with its cost.',
-        ],
-      },
-      {
-        id: 'm3l5-s3-aex',
-        type: 'paragraph',
-        text: '**Example:** A pharmaceutical company reviews its revenue, production costs, and profit margins to understand whether its products are financially successful.',
-      },
-      {
-        id: 'm3l5-s3-bh',
-        type: 'heading',
-        level: 3,
-        text: 'B. Customer Performance',
-      },
-      {
-        id: 'm3l5-s3-bp1',
-        type: 'paragraph',
-        text: 'Measures how effectively a company attracts, serves, and retains customers. Common measurements include:',
-      },
-      {
-        id: 'm3l5-s3-blist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Customer satisfaction',
-          'Customer retention (ability to keep existing customers)',
-          'Customer complaints',
-          'Customer acquisition (gaining new customers)',
-          'Net Promoter Score (NPS), which measures how likely customers are to recommend a company.',
-        ],
-      },
-      {
-        id: 'm3l5-s3-bex',
-        type: 'paragraph',
-        text: '**Example:** An e-commerce company may study customer reviews, delivery complaints, repeat purchases, and customer satisfaction.',
-      },
-      {
-        id: 'm3l5-s3-ch',
-        type: 'heading',
-        level: 3,
-        text: 'C. Operational Performance',
-      },
-      {
-        id: 'm3l5-s3-cp1',
-        type: 'paragraph',
-        text: 'Measures how efficiently a company performs its daily business activities. Common measurements include:',
-      },
-      {
-        id: 'm3l5-s3-clist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Production efficiency',
-          'Delivery time',
-          'Product quality',
-          'Operating costs',
-          'Error and defect rates',
-          'Order processing time',
-        ],
-      },
-      {
-        id: 'm3l5-s3-cex',
-        type: 'paragraph',
-        text: '**Example:** A manufacturing company monitors how many products it produces, how many contain defects, and how quickly orders are completed.',
-      },
-      {
-        id: 'm3l5-s3-dh',
-        type: 'heading',
-        level: 3,
-        text: 'D. Employee Performance',
-      },
-      {
-        id: 'm3l5-s3-dp1',
-        type: 'paragraph',
-        text: 'Measures how effectively employees and teams contribute to company objectives. Common measurements include:',
-      },
-      {
-        id: 'm3l5-s3-dlist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Employee productivity',
-          'Employee engagement',
-          'Training and skill development',
-          'Employee retention',
-          'Team performance',
-        ],
-      },
-      {
-        id: 'm3l5-s3-dex',
-        type: 'paragraph',
-        text: '**Example:** A consulting firm may evaluate project quality, client feedback, employee development, and the successful completion of client assignments.',
-      },
-      {
-        id: 'm3l5-s3-eh',
-        type: 'heading',
-        level: 3,
-        text: 'E. Innovation and Growth Performance',
-      },
-      {
-        id: 'm3l5-s3-ep1',
-        type: 'paragraph',
-        text: 'Measures whether a company is developing new capabilities and preparing for future opportunities. Common measurements include:',
-      },
-      {
-        id: 'm3l5-s3-elist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'New products or services launched',
-          'Research and development activities',
-          'Technology improvements',
-          'Entry into new markets',
-          'Revenue from new products',
-        ],
-      },
-      {
-        id: 'm3l5-s3-eex',
-        type: 'paragraph',
-        text: '**Example:** A technology company may evaluate how successfully it develops new software features and expands into new customer segments.',
-      },
-      {
-        id: 'm3l5-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. What Are KPIs (Key Performance Indicators)?',
-      },
-      {
-        id: 'm3l5-s4-p1',
-        type: 'paragraph',
-        text: 'A **Key Performance Indicator (KPI)** is a measurable value used to evaluate how effectively a company, team, or individual is achieving an important objective. KPIs help management focus on the measurements that matter most to business success.',
-      },
-      {
-        id: 'm3l5-s4-ex',
-        type: 'paragraph',
-        text: '**Example:** Suppose an online business wants to improve customer service. Its KPIs could include:',
-      },
-      {
-        id: 'm3l5-s4-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Average response time',
-          'Customer satisfaction score',
-          'Number of unresolved complaints',
-          'Percentage of complaints resolved within 24 hours',
-        ],
-      },
-      {
-        id: 'm3l5-s4-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Examples of KPIs Across Different Departments',
-      },
-      {
-        id: 'm3l5-s4-table',
-        type: 'table',
-        headers: ['Department', 'Possible KPI'],
-        rows: [
-          ['Sales', 'Monthly sales revenue'],
-          ['Marketing', 'Customer acquisition cost'],
-          ['Finance', 'Profit margin'],
-          ['Customer Service', 'Customer satisfaction score'],
-          ['Operations', 'Order delivery time'],
-          ['Human Resources', 'Employee retention rate'],
-          ['Production', 'Product defect rate'],
-        ],
-      },
-      {
-        id: 'm3l5-s4-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'Every KPI should connect to a meaningful business objective. Tracking too many unnecessary measurements can create confusion instead of improving performance.',
-      },
-      {
-        id: 'm3l5-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. The Balanced Scorecard Framework',
-      },
-      {
-        id: 'm3l5-s5-p1',
-        type: 'paragraph',
-        text: 'The **Balanced Scorecard** is a strategic performance measurement framework developed by Robert Kaplan and David Norton. It helps companies evaluate performance from four different perspectives instead of focusing only on financial results. According to their Harvard Business Review research, financial measurements alone may not provide a complete picture of a company’s long-term performance.',
-      },
-      {
-        id: 'm3l5-s5-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Financial Perspective — How well is the company performing financially?',
-      },
-      {
-        id: 'm3l5-s5-1list',
-        type: 'list',
-        style: 'bullet',
-        items: ['Revenue growth', 'Profitability', 'Cash flow', 'Return on investment'],
-      },
-      {
-        id: 'm3l5-s5-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Customer Perspective — How do customers see the company?',
-      },
-      {
-        id: 'm3l5-s5-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Customer satisfaction',
-          'Customer retention',
-          'Customer experience',
-          'Market position',
-        ],
-      },
-      {
-        id: 'm3l5-s5-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Internal Business Process Perspective — Which internal activities must the company perform well?',
-      },
-      {
-        id: 'm3l5-s5-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Operational efficiency',
-          'Product quality',
-          'Delivery performance',
-          'Process improvement',
-        ],
-      },
-      {
-        id: 'm3l5-s5-4h',
-        type: 'heading',
-        level: 3,
-        text: '4. Learning and Growth Perspective — How can the company continue to improve and create future value?',
-      },
-      {
-        id: 'm3l5-s5-4list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Employee skills',
-          'Training and development',
-          'Technology capabilities',
-          'Innovation and organisational learning',
-        ],
-      },
-      {
-        id: 'm3l5-s5-ex-p',
-        type: 'paragraph',
-        text: '**Example:** Imagine a software company wants to become a leading provider of business management software:',
-      },
-      {
-        id: 'm3l5-s5-table',
-        type: 'table',
-        headers: ['Perspective', 'Example Measurement'],
-        rows: [
-          ['Financial', 'Annual revenue growth'],
-          ['Customer', 'Customer retention rate'],
-          ['Internal Process', 'Software issue resolution time'],
-          ['Learning & Growth', 'Employee technical training'],
-        ],
-      },
-      {
-        id: 'm3l5-s5-p2',
-        type: 'paragraph',
-        text: 'The Balanced Scorecard connects financial results with customer experience, internal operations, and future capabilities.',
-      },
-      {
-        id: 'm3l5-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Leading and Lagging Performance Indicators',
-      },
-      {
-        id: 'm3l5-s6-p',
-        type: 'paragraph',
-        text: 'Companies use two important types of performance indicators to understand both current results and future possibilities.',
-      },
-      {
-        id: 'm3l5-s6-compare',
-        type: 'compare',
-        leftTitle: 'Lagging Indicators (What Happened)',
-        leftTone: 'blue',
-        leftItems: [
-          'Revenue earned last quarter',
-          'Profit generated during the year',
-          'Number of customers lost',
-          'Products sold last month',
-        ],
-        rightTitle: 'Leading Indicators (What May Happen Next)',
-        rightTone: 'green',
-        rightItems: [
-          'Number of qualified sales leads',
-          'Employee training hours',
-          'Product development progress',
-          'Customer enquiries & website conversion activity',
-        ],
-      },
-      {
-        id: 'm3l5-s6-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Key Difference',
-        text: 'Lagging indicators explain what has happened. Leading indicators help companies understand what may happen next. A good performance system uses both.',
-      },
-      {
-        id: 'm3l5-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. How Companies Measure and Improve Performance',
-      },
-      {
-        id: 'm3l5-s7-flow',
-        type: 'flow',
-        title: 'PERFORMANCE MANAGEMENT PROCESS',
-        steps: [
-          {
-            label: 'Step 1: Define Objectives',
-            detail: 'Identify what to measure (revenue, satisfaction, efficiency).',
-          },
-          {
-            label: 'Step 2: Select KPIs',
-            detail: 'Choose measurable indicators linked to objectives.',
-          },
-          {
-            label: 'Step 3: Collect Data',
-            detail: 'Gather sales, financial, customer, and operational data.',
-          },
-          {
-            label: 'Step 4: Compare with Targets',
-            detail: 'Identify gaps between expected and actual performance.',
-          },
-          {
-            label: 'Step 5: Analyse Reasons',
-            detail: 'Understand why targets were achieved or missed.',
-          },
-          {
-            label: 'Step 6: Corrective Action',
-            detail: 'Introduce training, cost reduction, or process/product fixes.',
-          },
-          {
-            label: 'Step 7: Regular Review',
-            detail: 'Monitor results and update actions continuously.',
-          },
-        ],
-      },
-      {
-        id: 'm3l5-s7-p',
-        type: 'paragraph',
-        text: 'This process is known as **Performance Management** (the continuous process of measuring, reviewing, and improving performance).',
-      },
-      {
-        id: 'm3l5-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Real-World Business Applications',
-      },
-      {
-        id: 'm3l5-s8-1h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 1: Microsoft – Technology',
-      },
-      {
-        id: 'm3l5-s8-1list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Financial results from its products and services.',
-          'Customer adoption and satisfaction.',
-          'Reliability and quality of its technology services.',
-          'Research, innovation, and employee capabilities.',
-        ],
-      },
-      {
-        id: 'm3l5-s8-1p',
-        type: 'paragraph',
-        text: 'Microsoft publishes financial and business information through its annual reports to help stakeholders understand its reported results and business position.',
-      },
-      {
-        id: 'm3l5-s8-2h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 2: Amazon – E-commerce and Cloud Services',
-      },
-      {
-        id: 'm3l5-s8-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Delivery speed and order fulfilment.',
-          'Customer experience and product availability.',
-          'Operating costs and financial results.',
-          'Performance and reliability of cloud services.',
-        ],
-      },
-      {
-        id: 'm3l5-s8-3h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 3: Pharmaceutical Manufacturing Company',
-      },
-      {
-        id: 'm3l5-s8-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Financial:** Revenue and profit margin.',
-          '**Customer:** Distributor and customer satisfaction.',
-          '**Operations:** Production efficiency and product quality.',
-          '**Employee:** Staff training and productivity.',
-          '**Compliance:** Quality standards and regulatory requirements.',
-        ],
-      },
-      {
-        id: 'm3l5-s8-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Note',
-        text: 'For a pharmaceutical business, high sales alone do not mean strong performance. Product quality, patient safety, and regulatory compliance are also essential. (These examples explain possible performance measurement approaches; they are not claims about the companies’ private internal KPI systems.)',
-      },
-      {
-        id: 'm3l5-s9-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Common Mistakes in Measuring Company Performance',
-      },
-      {
-        id: 'm3l5-s9-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Focusing Only on Profit:** Ignoring customer satisfaction, quality, and future growth.',
-          '**Choosing Too Many KPIs:** Tracking unnecessary measurements that make decisions difficult.',
-          '**Ignoring Data Quality:** Making decisions using incomplete or incorrect information.',
-          '**Not Reviewing Results:** Measuring performance but failing to take action.',
-          '**Using the Same KPIs for Every Department:** Different teams have different responsibilities and objectives.',
-          '**Ignoring Long-Term Performance:** Prioritising short-term results while damaging future capabilities.',
-        ],
-      },
-      {
-        id: 'm3l5-s11-h',
-        type: 'heading',
-        level: 2,
-        text: '11. Important Business Vocabulary',
-      },
-      {
-        id: 'm3l5-s11-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Performance', 'How effectively a person, team, or company achieves results.'],
-          ['KPI', 'A measurable indicator used to evaluate progress toward an objective.'],
-          ['Profit Margin', 'The percentage of revenue remaining as profit.'],
-          ['ROI', 'Return generated compared with the cost of an investment.'],
-          ['Retention', 'The ability to keep existing customers or employees.'],
-          ['Productivity', 'The amount of output produced using available resources.'],
-          ['Benchmarking', 'Comparing performance with industry standards or other organisations.'],
-          ['Efficiency', 'Achieving results while using resources effectively.'],
-          ['Performance Management', 'Measuring, reviewing, and improving business performance.'],
-          ['Corrective Action', 'A step taken to fix a problem or improve results.'],
-        ],
-      },
-      {
-        id: 'm3l5-insight',
-        type: 'note',
-        variant: 'blue',
-        label: 'Pro Entrepreneur Insight',
-        text: 'What gets measured gets managed — but what gets measured must also matter. Performance measurement tells you where your business stands. Performance management helps you decide where it should go next.',
-      },
-    ],
-    summary: [
-      'Company performance shows how effectively a business achieves its objectives.',
-      'Performance includes financial, customer, operational, employee, and innovation-related results.',
-      'KPIs help measure progress toward important objectives.',
-      'The Balanced Scorecard evaluates performance from four perspectives: Financial, Customer, Internal Processes, and Learning & Growth.',
-      'Leading indicators help understand possible future outcomes, while lagging indicators measure past results.',
-      'Performance management involves continuous measurement, analysis, and improvement.',
-      'A successful company focuses on both short-term results and long-term business health.',
-      'LESSON 05 COMPLETE — COMPANY PERFORMANCE',
-    ],
-    quiz: [
-      {
-        id: 'q-03-05-1',
-        question: 'What are the four perspectives of the Balanced Scorecard developed by Robert Kaplan and David Norton?',
-        options: [
-          'Financial, Customer, Internal Business Process, and Learning & Growth.',
-          'Sales, Rent, Electricity, and Advertising.',
-          'Logo, Website, Packaging, and Shipping.',
-          'Only Revenue and Profit.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'The Balanced Scorecard evaluates Financial, Customer, Internal Business Process, and Learning & Growth perspectives.',
-      },
-      {
-        id: 'q-03-05-2',
-        question: 'What is the difference between a Leading indicator and a Lagging indicator?',
-        options: [
-          'Lagging indicators measure past results that already happened, while leading indicators point to future outcomes.',
-          'Leading indicators measure last year’s tax only.',
-          'Lagging indicators predict next year’s leads.',
-          'There is no difference.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Lagging indicators report results that already occurred (e.g., last quarter’s revenue), whereas leading indicators reflect activities influencing future results (e.g., qualified leads).',
-      },
-      {
-        id: 'q-03-05-3',
-        question: 'What does Net Promoter Score (NPS) measure?',
-        options: [
-          'How likely customers are to recommend a company.',
-          'Monthly factory electricity usage.',
-          'Employee attendance.',
-          'Corporate tax rate.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'NPS is a customer performance metric measuring how likely customers are to recommend a company.',
-      },
-      {
-        id: 'q-03-05-4',
-        question: 'Which of the following is a common mistake when measuring company performance?',
-        options: [
-          'Tracking too many unnecessary KPIs or focusing only on short-term profit.',
-          'Aligning KPIs with department objectives.',
-          'Reviewing data regularly and taking corrective action.',
-          'Using both leading and lagging indicators.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Tracking too many KPIs creates confusion, and focusing only on profit ignores quality, customer trust, and long-term health.',
-      },
-      {
-        id: 'q-03-05-5',
-        question: 'What does "Benchmarking" mean in business vocabulary?',
-        options: [
-          'Comparing performance with industry standards or other organisations.',
-          'Buying new office benches.',
-          'Closing a bank account.',
-          'Hiring temporary staff.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Benchmarking means comparing a company’s performance metrics against industry standards or peer organisations.',
-      },
-      {
-        id: 'q-03-05-6',
-        question: 'What is Performance Management?',
-        options: [
-          'The continuous process of measuring, reviewing, and improving business performance.',
-          'Checking profit only once every five years.',
-          'Ignoring customer complaints.',
-          'Using the exact same KPI for every department.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Performance management is the ongoing cycle of setting objectives, tracking KPIs, analysing gaps, and taking corrective action.',
-      },
-    ],
-    references: [],
-  },
+    // 04. Where Can Entrepreneurs Discover Problems?
+    {
+      id: 'm3-l1-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Where Can Entrepreneurs Discover Problems?',
+    },
+    {
+      id: 'm3-l1-s4-p1',
+      type: 'paragraph',
+      text: 'You do not always need to invent a completely new idea. Many opportunities can be discovered by carefully observing existing situations across five sources:',
+    },
+    {
+      id: 'm3-l1-s4-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Personal Experiences:** Daily situations where you waste time, spend extra money or struggle to complete a task (e.g., checking multiple platforms to find courses and internships).',
+        '**Everyday Observation:** Repeated delays, confusion, unnecessary effort and inefficient processes—such as long queues at a local service centre signalling poor appointment management.',
+        '**Workplace and Industry Problems:** Operational challenges across healthcare (appointments/records), retail (inventory visibility), education (practical resources), agriculture (connecting farmers with buyers), and logistics (delivery coordination).',
+        '**Customer Complaints and Feedback:** Recurring frustrations—such as repeated delivery delays pointing to tracking, logistics or communication gaps. Look for patterns rather than a single complaint.',
+        '**Existing Workarounds:** Alternative methods people invent when current tools fail—like a small business owner using multiple notebooks and spreadsheets because existing software is too complex.',
+      ],
+    },
+    {
+      id: 'm3-l1-s4-n1',
+      type: 'note',
+      label: 'Important',
+      variant: 'amber',
+      text: '**A workaround is a useful signal, not automatic proof of demand.**',
+    },
 
-  // Lesson 6: Company Reporting
-  {
-    lessonId: 'les-03-06',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Company Reporting',
-    slug: 'company-reporting',
-    description:
-      'Understand how companies communicate financial and non-financial performance, annual reports, audits, and integrated reporting.',
-    readingTime: 12,
-    order: 6,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm3l6-obj',
-        type: 'objectives',
-        items: [
-          'Define company reporting and explain why transparency and accountability matter.',
-          'Identify the different stakeholders who use company reports.',
-          'Understand Annual Reports, the three Financial Statements, MD&A, Directors’ Report, and Auditor’s Report.',
-          'Distinguish Financial, Non-Financial, and Integrated Reporting.',
-          'Follow a 7-step approach to reading an annual report and understand Indian reporting institutions (MCA, SEBI, ICAI, NFRA).',
-        ],
-      },
-      {
-        id: 'm3l6-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Is Company Reporting?',
-      },
-      {
-        id: 'm3l6-s1-p1',
-        type: 'paragraph',
-        text: '**Company Reporting** is the process through which a company communicates important information about its financial position, business activities, performance, risks, and future plans to people who have an interest in the business. It helps people understand what is happening inside a company and how effectively it is being managed.',
-      },
-      {
-        id: 'm3l6-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'In Simple Terms',
-        text: 'Company Reporting tells the outside world how a business is performing, what it has achieved, what challenges it faces, and where it is heading.',
-      },
-      {
-        id: 'm3l6-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** Imagine a pharmaceutical company named MediCare Ltd. At the end of a financial year, it prepares a report explaining:',
-      },
-      {
-        id: 'm3l6-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'How much revenue it generated.',
-          'How much profit or loss it made.',
-          'How much money it spent on research and production.',
-          'What products it launched.',
-          'What challenges it faced.',
-          'What its future business plans are.',
-        ],
-      },
-      {
-        id: 'm3l6-s1-p2',
-        type: 'paragraph',
-        text: 'This information helps investors, employees, lenders, and other stakeholders understand the company’s position.',
-      },
-      {
-        id: 'm3l6-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Why Is Company Reporting Important?',
-      },
-      {
-        id: 'm3l6-s2-p1',
-        type: 'paragraph',
-        text: 'Company reporting is important because it creates **transparency** (openness in sharing relevant information) and **accountability** (responsibility for decisions and results). Its major benefits include:',
-      },
-      {
-        id: 'm3l6-s2-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Transparency:** Helps stakeholders understand the company’s actual position.',
-          '**Investor Confidence:** Gives investors information to evaluate business opportunities and risks.',
-          '**Better Decisions:** Helps management make informed business decisions.',
-          '**Legal Compliance:** Helps companies meet applicable reporting and disclosure requirements.',
-          '**Accountability:** Shows how management has used company resources.',
-          '**Business Evaluation:** Allows stakeholders to compare performance across different years.',
-          '**Trust Building:** Strengthens relationships with investors, employees, customers, and business partners.',
-        ],
-      },
-      {
-        id: 'm3l6-s2-p2',
-        type: 'paragraph',
-        text: 'Company reporting is not simply about presenting positive results. It should also communicate important risks, weaknesses, and challenges.',
-      },
-      {
-        id: 'm3l6-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Who Uses Company Reports?',
-      },
-      {
-        id: 'm3l6-s3-p1',
-        type: 'paragraph',
-        text: 'Different stakeholders use company reports for different purposes.',
-      },
-      {
-        id: 'm3l6-s3-table',
-        type: 'table',
-        headers: ['Stakeholder', 'Why They Need Reports'],
-        rows: [
-          ['Shareholders', 'To understand company performance and their investment.'],
-          ['Investors', 'To evaluate business opportunities and risks.'],
-          ['Employees', 'To understand company stability and future direction.'],
-          ['Banks and Lenders', 'To evaluate the company’s ability to repay loans.'],
-          ['Government and Regulators', 'To monitor legal and regulatory compliance.'],
-          ['Suppliers', 'To understand the company’s financial reliability.'],
-          ['Management', 'To review results and plan future activities.'],
-        ],
-      },
-      {
-        id: 'm3l6-s3-ex',
-        type: 'paragraph',
-        text: '**Example:** A bank may study a company’s financial statements before approving a business loan. An investor may review the same company’s annual report before deciding whether to invest. The same report can support different decisions for different stakeholders.',
-      },
-      {
-        id: 'm3l6-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Major Types of Company Reports',
-      },
-      {
-        id: 'm3l6-s4-p',
-        type: 'paragraph',
-        text: 'Companies prepare different reports depending on their purpose, audience, and legal requirements.',
-      },
-      {
-        id: 'm3l6-s4-ah',
-        type: 'heading',
-        level: 3,
-        text: 'A. Annual Report',
-      },
-      {
-        id: 'm3l6-s4-ap1',
-        type: 'paragraph',
-        text: 'An **Annual Report** is a comprehensive document that provides information about a company’s activities, financial results, performance, governance, and important developments during a financial year. It commonly includes:',
-      },
-      {
-        id: 'm3l6-s4-alist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Company overview and business activities.',
-          'Chairman’s or CEO’s message.',
-          'Financial statements.',
-          'Management Discussion and Analysis (MD&A).',
-          'Directors’ Report.',
-          'Corporate governance information.',
-          'Auditor’s Report.',
-          'Important risks and future outlook.',
-        ],
-      },
-      {
-        id: 'm3l6-s4-aex',
-        type: 'paragraph',
-        text: '**Example:** A listed company such as Infosys publishes an annual report that allows shareholders and other stakeholders to review its financial and business performance.',
-      },
-      {
-        id: 'm3l6-s4-bh',
-        type: 'heading',
-        level: 3,
-        text: 'B. Financial Statements',
-      },
-      {
-        id: 'm3l6-s4-bp1',
-        type: 'paragraph',
-        text: 'Financial statements are formal records that communicate the financial position and performance of a business. The three most important financial statements are:',
-      },
-      {
-        id: 'm3l6-s4-b1',
-        type: 'paragraph',
-        text: '**1. Balance Sheet (Statement of Financial Position):** Shows what a company owns (Assets), what it owes (Liabilities), and the owners’ residual interest (Equity) at a particular date.',
-      },
-      {
-        id: 'm3l6-s4-formula',
-        type: 'formula',
-        label: 'BASIC ACCOUNTING EQUATION',
-        lines: [{ label: 'Assets =', expression: 'Liabilities + Equity', tone: 'green' }],
-      },
-      {
-        id: 'm3l6-s4-b2',
-        type: 'paragraph',
-        text: '**2. Profit and Loss Statement (Income Statement):** Shows the company’s income, expenses, and profit or loss over a particular period.',
-      },
-      {
-        id: 'm3l6-s4-pl-table',
-        type: 'table',
-        headers: ['Particulars', 'Amount'],
-        rows: [
-          ['Revenue', '₹10,00,000'],
-          ['Total Expenses', '₹7,00,000'],
-          ['Net Profit', '₹3,00,000'],
-        ],
-      },
-      {
-        id: 'm3l6-s4-b3',
-        type: 'paragraph',
-        text: '**3. Cash Flow Statement:** Shows how cash enters and leaves a business during a particular period across three major activities:',
-      },
-      {
-        id: 'm3l6-s4-cf-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Operating Activities:** Cash generated or used by regular business operations.',
-          '**Investing Activities:** Cash used for or generated from investments in assets and other investments.',
-          '**Financing Activities:** Cash received from or paid to investors and lenders.',
-        ],
-      },
-      {
-        id: 'm3l6-s4-ch',
-        type: 'heading',
-        level: 3,
-        text: 'C. Management Discussion and Analysis (MD&A)',
-      },
-      {
-        id: 'm3l6-s4-cp1',
-        type: 'paragraph',
-        text: 'MD&A is a section in which company management explains its business performance, financial results, important developments, risks, and future outlook. It helps readers understand the reasons behind the numbers shown in financial statements and commonly discusses:',
-      },
-      {
-        id: 'm3l6-s4-clist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Industry trends.',
-          'Business opportunities and threats.',
-          'Revenue and profit changes.',
-          'Operational performance.',
-          'Important business risks.',
-          'Future business outlook.',
-        ],
-      },
-      {
-        id: 'm3l6-s4-cex',
-        type: 'paragraph',
-        text: '**Example:** If a company’s profit decreases by 15%, its MD&A may explain that higher raw material costs, increased competition, or lower demand contributed to the decline.',
-      },
-      {
-        id: 'm3l6-s4-dh',
-        type: 'heading',
-        level: 3,
-        text: "D. Directors' Report",
-      },
-      {
-        id: 'm3l6-s4-dp',
-        type: 'paragraph',
-        text: 'A Directors’ Report communicates important information about the company’s activities and performance from the board of directors’ perspective. Depending on applicable laws, it may cover business performance, financial results, important company developments, corporate governance matters, risk management, and other required statutory disclosures.',
-      },
-      {
-        id: 'm3l6-s4-eh',
-        type: 'heading',
-        level: 3,
-        text: "E. Auditor's Report",
-      },
-      {
-        id: 'm3l6-s4-ep1',
-        type: 'paragraph',
-        text: 'An Auditor’s Report is prepared by an independent auditor after examining a company’s financial statements. It provides an opinion on whether the financial statements are presented fairly in accordance with the applicable financial reporting framework. An auditor may provide:',
-      },
-      {
-        id: 'm3l6-s4-elist',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Unmodified Opinion:** The auditor concludes that the financial statements are fairly presented in all material respects.',
-          '**Qualified Opinion:** A specific issue exists, but it does not affect the financial statements as a whole in a way that requires an adverse opinion.',
-          '**Adverse Opinion:** The financial statements contain material and pervasive misstatements.',
-          '**Disclaimer of Opinion:** The auditor cannot obtain sufficient appropriate evidence to form an opinion.',
-        ],
-      },
-      {
-        id: 'm3l6-s4-enote',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important Clarification',
-        text: 'An audit does not guarantee that a company will never experience financial problems or fraud. It provides an independent examination and opinion within the scope of the audit.',
-      },
-      {
-        id: 'm3l6-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Financial Reporting vs Non-Financial Reporting',
-      },
-      {
-        id: 'm3l6-s5-p1',
-        type: 'paragraph',
-        text: 'Company reporting is not limited to financial information. Companies also communicate important non-financial information about their operations, employees, customers, environment, governance, and long-term strategy.',
-      },
-      {
-        id: 'm3l6-s5-compare',
-        type: 'compare',
-        leftTitle: 'Financial Reporting',
-        leftTone: 'blue',
-        leftItems: [
-          'Revenue and profit',
-          'Assets and liabilities',
-          'Cash flow',
-          'Borrowings',
-          'Financial risks',
-        ],
-        rightTitle: 'Non-Financial Reporting',
-        rightTone: 'green',
-        rightItems: [
-          'Employee development & customer satisfaction',
-          'Environmental impact',
-          'Product quality and safety',
-          'Corporate governance',
-          'Social responsibility',
-        ],
-      },
-      {
-        id: 'm3l6-s5-ex',
-        type: 'paragraph',
-        text: '**Example:** A pharmaceutical company may report its annual revenue and profit as financial information, and also report employee training, product quality systems, environmental initiatives, and research activities as non-financial information.',
-      },
-      {
-        id: 'm3l6-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. What Is Integrated Reporting?',
-      },
-      {
-        id: 'm3l6-s6-p1',
-        type: 'paragraph',
-        text: '**Integrated Reporting** is an approach that connects financial and non-financial information to explain how a company creates, preserves, or reduces value over time. Instead of looking at financial results separately, it explains how strategy, governance, performance, risks, and resources are connected.',
-      },
-      {
-        id: 'm3l6-s6-ex',
-        type: 'paragraph',
-        text: '**Example:** Imagine a pharmaceutical company invests ₹20 crore in research and development. A financial report may show this investment as an expense or asset-related expenditure, depending on accounting rules. An integrated reporting approach may also explain:',
-      },
-      {
-        id: 'm3l6-s6-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Why the company made the investment.',
-          'How it supports future product development.',
-          'How it may improve healthcare outcomes.',
-          'What risks are involved.',
-          'How it contributes to long-term business value.',
-        ],
-      },
-      {
-        id: 'm3l6-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. Real-World Business Examples',
-      },
-      {
-        id: 'm3l6-s7-1h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 1: Infosys – IT and Consulting',
-      },
-      {
-        id: 'm3l6-s7-1p',
-        type: 'paragraph',
-        text: 'Infosys publishes annual reports that communicate its financial performance, business strategy, governance, risks, and other important developments—covering revenue and profitability, segment performance, technology and market developments, employee-related information, and risk management.',
-      },
-      {
-        id: 'm3l6-s7-2h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 2: Tata Consultancy Services (TCS) – IT Services',
-      },
-      {
-        id: 'm3l6-s7-2p',
-        type: 'paragraph',
-        text: 'TCS publishes annual reports providing information about its financial results, business activities, governance, and strategic direction, helping stakeholders evaluate its position in the IT services industry.',
-      },
-      {
-        id: 'm3l6-s7-3h',
-        type: 'heading',
-        level: 3,
-        text: 'Example 3: Novo Nordisk – Pharmaceuticals and Healthcare',
-      },
-      {
-        id: 'm3l6-s7-3p',
-        type: 'paragraph',
-        text: 'Novo Nordisk communicates both financial performance and non-financial areas such as pharmaceutical and healthcare business activities, research and development, sustainability, and corporate governance.',
-      },
-      {
-        id: 'm3l6-s7-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Note',
-        text: 'These examples describe publicly available reporting practices, not claims about confidential company information.',
-      },
-      {
-        id: 'm3l6-s8-h',
-        type: 'heading',
-        level: 2,
-        text: "8. How to Read a Company's Annual Report",
-      },
-      {
-        id: 'm3l6-s8-p',
-        type: 'paragraph',
-        text: 'An annual report can contain hundreds of pages. A beginner does not need to read every page immediately. Use this practical reading order:',
-      },
-      {
-        id: 'm3l6-s8-flow',
-        type: 'flow',
-        title: '7-STEP ANNUAL REPORT READING ORDER',
-        steps: [
-          {
-            label: 'Step 1: Company Overview',
-            detail: 'What the company sells, customers, and revenue model.',
-          },
-          {
-            label: 'Step 2: CEO / Chairman Message',
-            detail: 'Achievements, challenges, and future direction.',
-          },
-          {
-            label: 'Step 3: Financial Highlights',
-            detail: 'Revenue, profit, expenses, and debt.',
-          },
-          {
-            label: 'Step 4: Financial Statements',
-            detail: 'Balance sheet, P&L, and cash flow statement.',
-          },
-          {
-            label: 'Step 5: MD&A',
-            detail: 'Why results changed and management outlook.',
-          },
-          {
-            label: 'Step 6: Risk Factors',
-            detail: 'Business, financial, operational, and regulatory risks.',
-          },
-          {
-            label: 'Step 7: Auditor’s Report',
-            detail: 'Independent auditor’s opinion on the statements.',
-          },
-        ],
-      },
-      {
-        id: 'm3l6-s8-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Pro Tip',
-        text: 'Never judge a company only by its revenue or profit. Compare multiple years, examine cash flow, understand debt, and read the explanations behind the numbers.',
-      },
-      {
-        id: 'm3l6-s9-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Company Reporting in India',
-      },
-      {
-        id: 'm3l6-s9-p1',
-        type: 'paragraph',
-        text: 'In India, company reporting is influenced by laws, accounting standards, and regulatory requirements. Important institutions include:',
-      },
-      {
-        id: 'm3l6-s9-table',
-        type: 'table',
-        headers: ['Institution', 'Role'],
-        rows: [
-          [
-            'Ministry of Corporate Affairs (MCA)',
-            'Administers the Companies Act and related corporate filing requirements.',
-          ],
-          [
-            'SEBI (Securities and Exchange Board of India)',
-            'Regulates the securities market and disclosure requirements for listed entities.',
-          ],
-          [
-            'ICAI (Institute of Chartered Accountants of India)',
-            'Plays an important role in accounting and auditing standards and the chartered accountancy profession.',
-          ],
-          [
-            'National Financial Reporting Authority (NFRA)',
-            'Oversees accounting and auditing standards and audit quality in its statutory area of responsibility.',
-          ],
-        ],
-      },
-      {
-        id: 'm3l6-s9-p2',
-        type: 'paragraph',
-        text: 'Companies covered by the relevant provisions of the Companies Act, 2013, have statutory financial reporting and filing responsibilities. Listed companies also have additional disclosure obligations under applicable SEBI regulations.',
-      },
-      {
-        id: 'm3l6-s10-h',
-        type: 'heading',
-        level: 2,
-        text: '10. Common Mistakes in Company Reporting',
-      },
-      {
-        id: 'm3l6-s10-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Hiding Important Information:** Reporting only positive achievements while ignoring material risks.',
-          '**Using Confusing Language:** Making reports difficult for stakeholders to understand.',
-          '**Inconsistent Reporting:** Changing measurements or methods without proper explanation.',
-          '**Ignoring Non-Financial Information:** Focusing only on profit and revenue.',
-          '**Presenting Inaccurate Data:** Sharing information that is incomplete or unreliable.',
-          '**Lack of Transparency:** Not explaining important changes in business performance.',
-        ],
-      },
-      {
-        id: 'm3l6-s10-p',
-        type: 'paragraph',
-        text: 'A good company report should be accurate, understandable, relevant, consistent, and transparent.',
-      },
-      {
-        id: 'm3l6-s12-h',
-        type: 'heading',
-        level: 2,
-        text: '12. Important Business Vocabulary',
-      },
-      {
-        id: 'm3l6-s12-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Reporting', 'Communicating relevant business information.'],
-          ['Transparency', 'Openness in sharing important information.'],
-          ['Accountability', 'Being responsible for decisions and actions.'],
-          ['Stakeholder', 'A person or group affected by a company’s activities.'],
-          ['Annual Report', 'A yearly document explaining a company’s activities and performance.'],
-          ['Financial Statement', 'A formal record of a company’s financial information.'],
-          ['Auditor', 'An independent professional who examines financial information.'],
-          ['Disclosure', 'Sharing important information with relevant stakeholders.'],
-          ['Material Information', 'Information important enough to influence a stakeholder’s decision.'],
-          ['Compliance', 'Following applicable laws, rules, and regulations.'],
-          [
-            'Integrated Reporting',
-            'Connecting financial and non-financial information to explain how a company creates value.',
-          ],
-        ],
-      },
-      {
-        id: 'm3l6-insight',
-        type: 'note',
-        variant: 'blue',
-        label: 'Pro Entrepreneur Insight',
-        text: 'A business is not judged only by what it achieves, but also by how honestly it communicates what it achieves. Company Performance tells you how the business is doing. Company Reporting communicates that information to the people who need to understand it.',
-      },
-    ],
-    summary: [
-      'Company reporting communicates a company’s financial and non-financial information.',
-      'Annual reports provide a broad overview of a company’s activities and performance.',
-      'Financial statements include the balance sheet, profit and loss statement, and cash flow statement.',
-      'MD&A explains management’s view of business performance, risks, and future outlook.',
-      'The Directors’ Report and Auditor’s Report provide additional information and independent assurance.',
-      'Integrated reporting connects financial and non-financial information to explain long-term value creation.',
-      'Different stakeholders use company reports for different decisions.',
-      'Transparency and accountability are essential for building stakeholder confidence.',
-      'LESSON 06 COMPLETE — COMPANY REPORTING',
-    ],
-    quiz: [
-      {
-        id: 'q-03-06-1',
-        question: 'What is the basic accounting equation shown in a Balance Sheet?',
-        options: [
-          'Assets = Liabilities + Equity',
-          'Revenue = Assets − Cash Flow',
-          'Profit = Liabilities × Equity',
-          'Cash Flow = Tax + Rent',
-        ],
-        correctIndex: 0,
-        explanation:
-          'A Balance Sheet follows the basic accounting equation: Assets = Liabilities + Equity.',
-      },
-      {
-        id: 'q-03-06-2',
-        question: 'Which section of an annual report explains management’s view of why financial results changed, risks, and future outlook?',
-        options: [
-          'Management Discussion and Analysis (MD&A).',
-          'Office Lease Agreement.',
-          'Employee Lunch Menu.',
-          'Shipping Label.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'MD&A helps readers understand the reasons behind financial numbers, industry trends, risks, and future outlook.',
-      },
-      {
-        id: 'q-03-06-3',
-        question: 'What does an "Unmodified Opinion" in an Auditor’s Report mean?',
-        options: [
-          'The auditor concludes the financial statements are fairly presented in all material respects.',
-          'The auditor refused to examine the records.',
-          'The financial statements contain pervasive misstatements.',
-          'The company has zero business risks.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'An Unmodified Opinion indicates that the financial statements are fairly presented in accordance with the applicable reporting framework.',
-      },
-      {
-        id: 'q-03-06-4',
-        question: 'What is Integrated Reporting?',
-        options: [
-          'Connecting financial and non-financial information to explain how a company creates, preserves, or reduces value over time.',
-          'Reporting only employee attendance.',
-          'Hiding negative risks from investors.',
-          'Publishing only marketing brochures.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Integrated reporting connects strategy, governance, financial performance, risks, and non-financial outcomes.',
-      },
-      {
-        id: 'q-03-06-5',
-        question: 'Which Indian authority regulates the securities market and disclosure requirements for listed companies?',
-        options: ['SEBI.', 'ICAI.', 'NFRA.', 'Local Municipal Office.'],
-        correctIndex: 0,
-        explanation:
-          'SEBI (Securities and Exchange Board of India) regulates the securities market and disclosure obligations for listed entities.',
-      },
-      {
-        id: 'q-03-06-6',
-        question: 'What are the three major activity categories in a Cash Flow Statement?',
-        options: [
-          'Operating, Investing, and Financing activities.',
-          'Sales, Marketing, and HR activities.',
-          'Design, Printing, and Packaging activities.',
-          'Hiring, Training, and Retiring activities.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'A Cash Flow Statement tracks cash inflows and outflows across Operating, Investing, and Financing activities.',
-      },
-    ],
-    references: [],
-  },
+    // 05. Learn to Recognise Strong Problem Signals
+    {
+      id: 'm3-l1-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. Learn to Recognise Strong Problem Signals',
+    },
+    {
+      id: 'm3-l1-s5-p1',
+      type: 'paragraph',
+      text: 'Not every inconvenience deserves the same level of attention. Entrepreneurs look for five signals when investigating a problem:',
+    },
+    {
+      id: 'm3-l1-s5-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Frequency:** How often does the problem occur? Daily problems often deserve closer attention than rare ones.',
+        '**Severity:** How seriously does it affect people? Financial loss, major delays or operational disruption differ from minor annoyances.',
+        '**Time and Effort:** How much time or repeated manual effort do people spend dealing with it?',
+        '**Existing Spending:** Are people already spending money to manage the problem?',
+        '**Workarounds:** Are people combining different tools, services or manual methods to cope with gaps in current solutions?',
+      ],
+    },
+    {
+      id: 'm3-l1-s5-p2',
+      type: 'paragraph',
+      text: 'These signals help founders investigate problems more carefully. They are not a scoring formula and should not be treated as proof that customers will pay for a new solution.',
+    },
 
-  // Final Item: Module 3 Smart Revision
-  {
-    lessonId: 'les-03-07',
-    moduleId: 'mod-03',
-    chapterId: 'ch-03-01',
-    title: 'Smart Revision',
-    slug: 'module-3-complete-smart-revision',
-    description: 'Understanding How a Company Works Strategically',
-    readingTime: 6,
-    order: 7,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'rev3-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. Company Purpose – Why Does a Company Exist?',
-      },
-      {
-        id: 'rev3-s1-p1',
-        type: 'paragraph',
-        text: 'Company Purpose explains the fundamental reason a company exists beyond simply earning money. It answers: **Why does this company matter?** A strong purpose gives direction to business decisions, employee activities, and long-term strategy.',
-      },
-      {
-        id: 'rev3-s1-ex',
-        type: 'paragraph',
-        text: '**Example:** A healthcare company may exist to make quality healthcare more accessible and affordable.',
-      },
-      {
-        id: 'rev3-s1-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Purpose defines the company’s reason for existence.',
-      },
+    // 06. Real-World Examples of Problem Discovery
+    {
+      id: 'm3-l1-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. Real-World Examples of Problem Discovery',
+    },
+    {
+      id: 'm3-l1-s6-ex1',
+      type: 'example',
+      company: 'Airbnb',
+      title: 'Making Better Use of Available Space',
+      text: "Airbnb's founders recognised that conference attendees were struggling to find affordable accommodation in San Francisco while they had unused space in their own apartment. Testing whether people would pay to stay in residential spaces became the foundation of a global accommodation platform. **Lesson:** Opportunities can begin by connecting an unused resource with an unmet need.",
+    },
+    {
+      id: 'm3-l1-s6-ex2',
+      type: 'example',
+      company: 'Zerodha',
+      title: 'Improving the Trading Experience',
+      text: 'The founding team of Zerodha recognised that traditional stockbroking involved high costs and a complicated trading experience, and focused on making investing more accessible through a technology-driven discount-broking model. **Lesson:** Opportunities emerge from improving cost, accessibility and experience.',
+    },
+    {
+      id: 'm3-l1-s6-ex3',
+      type: 'example',
+      company: 'Darwinbox',
+      title: 'Improving HR Management',
+      text: 'Many organisations managed employee records, attendance and recruitment through disconnected systems or manual processes. Darwinbox built a cloud-based HR platform to unify these workflows. **Lesson:** Internal organisational problems create just as many opportunities as consumer problems.',
+    },
 
-      {
-        id: 'rev3-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Company Values – What Does a Company Believe In?',
-      },
-      {
-        id: 'rev3-s2-p1',
-        type: 'paragraph',
-        text: 'Company Values are the principles and standards that guide how a company and its employees behave. Common values include:',
-      },
-      {
-        id: 'rev3-s2-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Integrity** – Doing what is right.',
-          '**Innovation** – Developing better ideas and solutions.',
-          '**Accountability** – Taking responsibility for actions.',
-          '**Customer Focus** – Prioritising customer needs.',
-          '**Respect** – Treating people fairly.',
-        ],
-      },
-      {
-        id: 'rev3-s2-ex',
-        type: 'paragraph',
-        text: '**Example:** Tata Group emphasises values such as integrity, responsibility, excellence, and pioneering.',
-      },
-      {
-        id: 'rev3-s2-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Purpose explains why a company exists; values explain how it should behave.',
-      },
+    // 07. Problem Discovery vs. Problem Assumption
+    {
+      id: 'm3-l1-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Problem Discovery vs. Problem Assumption',
+    },
+    {
+      id: 'm3-l1-s7-p1',
+      type: 'paragraph',
+      text: 'One of the biggest mistakes new entrepreneurs make is assuming they already know what customers need. There is a clear difference between a founder opinion and real discovery:',
+    },
+    {
+      id: 'm3-l1-s7-cmp',
+      type: 'compare',
+      leftTitle: 'Problem Assumption',
+      leftTone: 'rose',
+      leftItems: [
+        '"I think students need another learning app."',
+        'Based purely on personal opinion or preference without evidence.',
+      ],
+      rightTitle: 'Problem Discovery',
+      rightTone: 'green',
+      rightItems: [
+        'After observing and speaking with students, a founder discovers they struggle to follow a structured path because resources are scattered.',
+        'A specific, evidence-backed problem ready for deeper investigation.',
+      ],
+    },
+    {
+      id: 'm3-l1-s7-n1',
+      type: 'note',
+      label: 'Core Principle',
+      variant: 'blue',
+      text: '**Observe first. Ask questions. Look for evidence. Then form conclusions.** Do not treat your own preferences as proof of customer demand.',
+    },
 
-      {
-        id: 'rev3-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Vision & Mission – Where Is the Company Going?',
-      },
-      {
-        id: 'rev3-s3-p1',
-        type: 'paragraph',
-        text: '**Vision** describes the future a company wants to create. **Mission** explains what the company does, whom it serves, and how it works toward its purpose.',
-      },
-      {
-        id: 'rev3-s3-table',
-        type: 'table',
-        headers: ['Vision', 'Mission'],
-        rows: [
-          ['Future-oriented', 'Present-oriented'],
-          ['Where we want to go', 'What we do'],
-          ['Long-term direction', 'Current business purpose and activities'],
-        ],
-      },
-      {
-        id: 'rev3-s3-ex',
-        type: 'paragraph',
-        text: '**Example (A technology startup):** Vision: Become a trusted technology partner for businesses worldwide. Mission: Build reliable software that helps businesses operate more efficiently.',
-      },
-      {
-        id: 'rev3-s3-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Vision provides direction; mission explains the company’s work.',
-      },
+    // 08. A Simple Framework for Documenting Problems
+    {
+      id: 'm3-l1-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. A Simple Framework for Documenting Problems',
+    },
+    {
+      id: 'm3-l1-s8-p1',
+      type: 'paragraph',
+      text: 'Whenever you discover a possible problem, write it down clearly using this five-part framework:',
+    },
+    {
+      id: 'm3-l1-s8-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Who experiences the problem?** Identify the people or organisations affected.',
+        '**What is the problem?** Describe the specific difficulty they face.',
+        '**When does it happen?** Understand the situation or circumstances in which it occurs.',
+        '**What is the current impact?** Identify the time, effort, cost or consequences.',
+        '**How do people currently manage it?** Document the existing solution or workaround.',
+      ],
+    },
+    {
+      id: 'm3-l1-s8-ex',
+      type: 'example',
+      company: 'Small Retail Stores',
+      title: 'Documenting a Problem Statement',
+      text: 'Who: Owners of small retail stores · What: Difficulty tracking stock across products · When: Daily sales, restocking and inventory checks · Impact: Wasted time, inaccurate records, unexpected stockouts · Current Method: Manual notebooks or basic spreadsheets. **Problem Statement:** *"Small retail store owners struggle to maintain accurate inventory records because their current methods require frequent manual updates, creating extra work and increasing the risk of stock errors."*',
+    },
+    {
+      id: 'm3-l1-s8-p2',
+      type: 'paragraph',
+      text: 'Notice that this statement describes the problem without immediately proposing a product—understand the situation before deciding what to build.',
+    },
 
-      {
-        id: 'rev3-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Company Goals – What Does the Company Want to Achieve?',
-      },
-      {
-        id: 'rev3-s4-p1',
-        type: 'paragraph',
-        text: 'Company Goals convert a company’s strategic direction into specific outcomes. Common goal categories:',
-      },
-      {
-        id: 'rev3-s4-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Financial** – Increase revenue and profitability.',
-          '**Customer** – Improve customer satisfaction.',
-          '**Growth** – Enter new markets.',
-          '**Operational** – Reduce production costs.',
-          '**Innovation** – Develop new products.',
-          '**Employee** – Improve workforce skills.',
-        ],
-      },
-      {
-        id: 'rev3-s4-smart',
-        type: 'chips',
-        label: 'SMART GOALS',
-        items: ['Specific', 'Measurable', 'Achievable', 'Relevant', 'Time-bound'],
-      },
-      {
-        id: 'rev3-s4-okr',
-        type: 'formula',
-        label: 'OKRs (OBJECTIVES AND KEY RESULTS)',
-        lines: [
-          { label: 'Objective:', expression: 'What do we want to achieve?', tone: 'blue' },
-          { label: 'Key Results:', expression: 'How will we measure success?', tone: 'green' },
-          { label: 'Initiatives:', expression: 'What actions will help us achieve it?', tone: 'white' },
-        ],
-      },
-      {
-        id: 'rev3-s4-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Goals convert vision and mission into measurable business targets.',
-      },
+    // 09. Your Entrepreneurial Observation Habit
+    {
+      id: 'm3-l1-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Your Entrepreneurial Observation Habit',
+    },
+    {
+      id: 'm3-l1-s9-p1',
+      type: 'paragraph',
+      text: 'Problem discovery should become a regular habit rather than a one-time brainstorming activity. Start observing your surroundings with these questions:',
+    },
+    {
+      id: 'm3-l1-s9-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'What regularly frustrates people?',
+        'Which activities involve unnecessary steps?',
+        'Where do people waste time or money?',
+        'What services are difficult to access?',
+        'Which tasks are still handled manually?',
+        'What do people repeatedly complain about?',
+        'What solutions are people creating for themselves?',
+      ],
+    },
+    {
+      id: 'm3-l1-s9-p2',
+      type: 'paragraph',
+      text: 'Maintain a simple **Problem Journal**: record the situation, who experiences it and how they currently manage it. Over time, these observations reveal patterns worth investigating.',
+    },
 
-      {
-        id: 'rev3-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Company Performance – How Well Is the Company Doing?',
-      },
-      {
-        id: 'rev3-s5-p1',
-        type: 'paragraph',
-        text: 'Company Performance measures how effectively a company achieves its goals and uses its resources. Important performance areas:',
-      },
-      {
-        id: 'rev3-s5-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Financial Performance** – Revenue, profit, cash flow.',
-          '**Customer Performance** – Satisfaction and retention.',
-          '**Operational Performance** – Efficiency, quality, delivery.',
-          '**Employee Performance** – Productivity and development.',
-          '**Innovation Performance** – New products and improvements.',
-        ],
-      },
-      {
-        id: 'rev3-s5-kpi',
-        type: 'note',
-        variant: 'amber',
-        label: 'KPI & INDICATORS',
-        text: 'KPI (Key Performance Indicator): A measurable value used to evaluate progress toward an important objective. Leading Indicators help understand possible future results; Lagging Indicators measure results that have already happened.',
-      },
-      {
-        id: 'rev3-s5-bsc',
-        type: 'chips',
-        label: 'BALANCED SCORECARD — FOUR PERSPECTIVES',
-        items: [
-          '1. Financial',
-          '2. Customer',
-          '3. Internal Business Processes',
-          '4. Learning and Growth',
-        ],
-      },
-      {
-        id: 'rev3-s5-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Goals define expected results; performance measures actual results.',
-      },
+    // 10. Key Takeaways
+    {
+      id: 'm3-l1-takeaway',
+      type: 'takeaway',
+      title: '10. Key Takeaways',
+      points: [
+        'Many business opportunities begin with understanding real problems.',
+        'A visible symptom may be different from the root cause.',
+        'Unmet needs exist when available solutions do not adequately satisfy people.',
+        'Personal experiences, observation, industry challenges and customer feedback can reveal problems.',
+        'Existing workarounds can indicate gaps in current solutions.',
+        'Frequency, severity, time, spending and repeated complaints are useful problem signals.',
+        'A founder must investigate a problem rather than depend only on personal assumptions.',
+        'A clearly documented problem provides a stronger starting point for further opportunity discovery.',
+      ],
+    },
 
-      {
-        id: 'rev3-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Company Reporting – How Does the Company Communicate Its Results?',
-      },
-      {
-        id: 'rev3-s6-p1',
-        type: 'paragraph',
-        text: 'Company Reporting communicates financial and non-financial information to stakeholders. Important reports and documents:',
-      },
-      {
-        id: 'rev3-s6-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Annual Report** – Overall business activities and yearly performance.',
-          '**Balance Sheet** – Assets, liabilities, and equity.',
-          '**Profit & Loss Statement** – Income, expenses, and profit or loss.',
-          '**Cash Flow Statement** – Cash entering and leaving the business.',
-          '**MD&A** – Management’s explanation of business results, risks, and outlook.',
-          '**Auditor’s Report** – Independent auditor’s opinion on financial statements.',
-        ],
-      },
-      {
-        id: 'rev3-s6-compare',
-        type: 'compare',
-        leftTitle: 'Financial Reporting',
-        leftTone: 'blue',
-        leftItems: ['Revenue, profit, assets, liabilities, and cash flow'],
-        rightTitle: 'Non-Financial Reporting',
-        rightTone: 'green',
-        rightItems: ['Employee development, sustainability, product quality, and governance'],
-      },
-      {
-        id: 'rev3-s6-rem',
-        type: 'note',
-        variant: 'blue',
-        label: 'REMEMBER',
-        text: 'Reporting communicates the company’s performance to stakeholders.',
-      },
+    // FOUNDER'S FINAL THOUGHT
+    {
+      id: 'm3-l1-final-h',
+      type: 'heading',
+      level: 2,
+      text: "Founder's Final Thought",
+    },
+    {
+      id: 'm3-l1-final-p1',
+      type: 'paragraph',
+      text: 'Founder, remember one important thing: you do not need to create something extraordinary on your first day. Start by noticing things that others have accepted as normal—a long queue, a confusing process, an expensive service or a task that takes unnecessary effort.',
+    },
+    {
+      id: 'm3-l1-final-p2',
+      type: 'paragraph',
+      text: 'Your job at this stage is not to build the solution. Your job is to understand the problem deeply enough to recognise whether it deserves a solution.',
+    },
+    {
+      id: 'm3-l1-final-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: "**Great entrepreneurs do not just look for ideas. They learn to see problems that others overlook.** I'm Satyajit Das, and I'll see you in the next lesson of EPEEX.",
+    },
+  ],
+};
 
-      {
-        id: 'rev3-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. The Complete Company Strategy Cycle',
-      },
-      {
-        id: 'rev3-s7-p1',
-        type: 'paragraph',
-        text: 'All six lessons are connected. Together, they explain how a company establishes direction, executes its strategy, evaluates results, and communicates progress.',
-      },
-      {
-        id: 'rev3-s7-flow',
-        type: 'flow',
-        title: 'THE COMPLETE FORMULA',
-        steps: [
-          { label: '1. Purpose', detail: 'Why do we exist?' },
-          { label: '2. Values', detail: 'What principles guide us?' },
-          { label: '3. Vision & Mission', detail: 'Where are we going, and what do we do?' },
-          { label: '4. Goals', detail: 'What do we want to achieve?' },
-          { label: '5. Performance', detail: 'How well are we achieving it?' },
-          { label: '6. Reporting', detail: 'How do we communicate our results?' },
-        ],
-      },
+export const MODULE_03_LESSON_02: Partial<Lesson> = {
+  title: 'From Problems to Business Opportunities',
+  description:
+    'Evaluate opportunities across demand, willingness to pay, market potential, feasibility, and timing, and build a daily Founder observation system.',
+  readingTime: 13,
+  contentBlocks: [
+    {
+      id: 'm3-l2-obj',
+      type: 'objectives',
+      items: [
+        'Differentiate between a problem, a business idea and a business opportunity.',
+        'Evaluate an opportunity using customer demand, market potential and business feasibility.',
+        'Identify the people who may benefit from a potential opportunity.',
+        'Understand how market trends and technological changes create new opportunities.',
+        'Recognise the importance of timing and existing alternatives.',
+        'Apply a structured framework to compare and prioritise business opportunities.',
+        'Develop a daily habit of observing, researching and recording potential opportunities.',
+      ],
+    },
 
-      {
-        id: 'rev3-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Real Business Application',
-      },
-      {
-        id: 'rev3-s8-p1',
-        type: 'paragraph',
-        text: 'Imagine you are the founder of a pharmaceutical company.',
-      },
-      {
-        id: 'rev3-s8-table',
-        type: 'table',
-        headers: ['Business Element', 'Your Decision'],
-        rows: [
-          ['Purpose', 'Make quality medicines accessible.'],
-          ['Values', 'Integrity, patient safety, and innovation.'],
-          ['Vision', 'Become a trusted pharmaceutical company.'],
-          ['Mission', 'Develop and supply reliable medicines.'],
-          ['Goals', 'Expand distribution and improve product quality.'],
-          ['Performance', 'Monitor sales, quality, customer satisfaction, and efficiency.'],
-          ['Reporting', 'Publish financial results and relevant business disclosures.'],
-        ],
-      },
-      {
-        id: 'rev3-s8-p2',
-        type: 'paragraph',
-        text: 'This is how strategic thinking connects with real business management.',
-      },
-    ],
-    summary: [
-      'PRO ENTREPRENEUR INSIGHT: A successful company does not grow through random decisions. It needs a clear purpose, strong values, a meaningful direction, measurable goals, effective execution, and transparent reporting.',
-      'THE COMPLETE FORMULA: Purpose → Values → Vision & Mission → Goals → Performance → Reporting',
-      'FINAL THOUGHT: A founder must know not only how to build a business, but also how to direct it, measure it, and communicate its progress.',
-    ],
-    quiz: [],
-    references: [],
-  },
-];
+    // Introduction
+    {
+      id: 'm3-l2-intro-h',
+      type: 'heading',
+      level: 2,
+      text: 'Introduction',
+    },
+    {
+      id: 'm3-l2-intro-p1',
+      type: 'paragraph',
+      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In our previous lesson, we learned how to recognise problems and unmet customer needs. But identifying a problem is only the beginning.",
+    },
+    {
+      id: 'm3-l2-intro-p2',
+      type: 'paragraph',
+      text: 'Imagine you notice that many people in your area struggle to find reliable home repair services. Does that automatically mean you should start a home services company? Not necessarily. You still need to understand how many people face this problem, whether existing services are inadequate, whether customers want a better solution and whether a business can realistically solve it.',
+    },
+    {
+      id: 'm3-l2-intro-p3',
+      type: 'paragraph',
+      text: 'In this lesson, we will learn how to recognise promising opportunities, evaluate their potential and develop a habit of discovering opportunities through everyday observation and global business trends.',
+    },
+
+    // 01. Problem, Idea and Opportunity
+    {
+      id: 'm3-l2-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. Problem, Idea and Opportunity: Understand the Difference',
+    },
+    {
+      id: 'm3-l2-s1-p1',
+      type: 'paragraph',
+      text: 'These three terms are connected, but they do not mean the same thing:',
+    },
+    {
+      id: 'm3-l2-s1-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Problem',
+          description:
+            'A difficulty or unmet need experienced by people—e.g., small shop owners struggling to track inventory accurately.',
+        },
+        {
+          title: 'Business Idea',
+          description:
+            'A possible way to solve that problem—e.g., creating a simple inventory management application.',
+        },
+        {
+          title: 'Business Opportunity',
+          description:
+            'A possibility where a real need can be addressed sustainably for customers willing to use or pay for it—e.g., affordable inventory software built specifically for small retailers.',
+        },
+      ],
+    },
+    {
+      id: 'm3-l2-s1-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: 'A business idea becomes a stronger opportunity only when there is evidence that customers need it and the business can realistically serve them. **A good idea sounds interesting. A good opportunity has evidence behind it.**',
+    },
+
+    // 02. The Five Dimensions of a Promising Opportunity
+    {
+      id: 'm3-l2-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. The Five Dimensions of a Promising Opportunity',
+    },
+    {
+      id: 'm3-l2-s2-p1',
+      type: 'paragraph',
+      text: 'Before investing time and money in an idea, evaluate it through five important dimensions:',
+    },
+    {
+      id: 'm3-l2-s2-a-h',
+      type: 'heading',
+      level: 3,
+      text: 'A. Customer Demand',
+    },
+    {
+      id: 'm3-l2-s2-a-p',
+      type: 'paragraph',
+      text: 'Are people genuinely experiencing the problem? Check how many people experience it, how frequently it happens, how seriously it affects them, and whether they are actively searching for a better solution.',
+    },
+    {
+      id: 'm3-l2-s2-b-h',
+      type: 'heading',
+      level: 3,
+      text: 'B. Willingness to Pay',
+    },
+    {
+      id: 'm3-l2-s2-b-p',
+      type: 'paragraph',
+      text: 'Are customers prepared to spend money to solve the problem? Saying they want something is different from paying for it—though note that some models are paid for by organisations, advertisers or third parties rather than the end user.',
+    },
+    {
+      id: 'm3-l2-s2-c-h',
+      type: 'heading',
+      level: 3,
+      text: 'C. Market Potential',
+    },
+    {
+      id: 'm3-l2-s2-c-p',
+      type: 'paragraph',
+      text: 'Is there a sufficient group of potential customers? Understand who needs the solution, how many exist, whether the market is growing, and how you can reach them. Even a specialised niche can become successful.',
+    },
+    {
+      id: 'm3-l2-s2-d-h',
+      type: 'heading',
+      level: 3,
+      text: 'D. Business Feasibility',
+    },
+    {
+      id: 'm3-l2-s2-d-p',
+      type: 'paragraph',
+      text: 'Can you realistically develop and deliver the solution? Check your skills, available technology, required resources and investment, operational consistency, and legal or operational barriers.',
+    },
+    {
+      id: 'm3-l2-s2-e-h',
+      type: 'heading',
+      level: 3,
+      text: 'E. Timing',
+    },
+    {
+      id: 'm3-l2-s2-e-p',
+      type: 'paragraph',
+      text: 'Why is this opportunity relevant now? New technology, shifting behaviour or better infrastructure—like the rise of digital payments enabling merchant tools and fintech—can make a solution viable today.',
+    },
+    {
+      id: 'm3-l2-s2-n1',
+      type: 'note',
+      label: 'Key Insight',
+      variant: 'blue',
+      text: '**A promising opportunity needs more than customer interest. It must also be reachable, feasible and relevant at the right time.**',
+    },
+
+    // 03. Understand the Market Before Choosing an Opportunity
+    {
+      id: 'm3-l2-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. Understand the Market Before Choosing an Opportunity',
+    },
+    {
+      id: 'm3-l2-s3-p1',
+      type: 'paragraph',
+      text: 'A founder should not assume that everyone is a potential customer. Begin with **market segmentation**—dividing a broad market into smaller, clear groups:',
+    },
+    {
+      id: 'm3-l2-s3-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Demographic Segmentation:** Based on age, income, education or occupation (e.g., working professionals aged 25–40).',
+        '**Geographic Segmentation:** Based on location (e.g., small retailers in semi-urban towns).',
+        '**Behavioural Segmentation:** Based on purchasing habits and usage (e.g., customers regularly ordering groceries online).',
+        '**Needs-Based Segmentation:** Based on a specific requirement (e.g., small businesses needing affordable digital accounting).',
+      ],
+    },
+    {
+      id: 'm3-l2-s3-ex',
+      type: 'example',
+      company: 'Beachhead Market',
+      title: 'Start Narrow Before Expanding',
+      text: 'A **beachhead market** is a narrowly defined initial customer group a new business serves first. Instead of targeting every retailer in India, a founder might start with independent grocery stores in one city—making it easier to understand customers, test the solution and refine operations before expanding.',
+    },
+    {
+      id: 'm3-l2-s3-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: '**Start with a specific group. Understand it deeply. Expand when you have evidence that your solution works.**',
+    },
+
+    // 04. How Market Trends Create New Opportunities
+    {
+      id: 'm3-l2-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. How Market Trends Create New Opportunities',
+    },
+    {
+      id: 'm3-l2-s4-p1',
+      type: 'paragraph',
+      text: 'A market trend is a significant change in customer behaviour, technology, the economy or society. Observe five major areas:',
+    },
+    {
+      id: 'm3-l2-s4-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Technology Trends',
+          description:
+            'AI and automation, cloud computing, cybersecurity, robotics, and digital payments—e.g., affordable AI tools for small business admin.',
+        },
+        {
+          title: 'B. Consumer Behaviour Trends',
+          description:
+            'Demand for convenience, digital adoption, personalisation, and affordability—e.g., online ordering and customer messaging tools for local shops.',
+        },
+        {
+          title: 'C. Demographic Trends',
+          description:
+            'Population, age-group and urbanisation shifts—e.g., an ageing population driving demand for accessible healthcare and elderly-care support.',
+        },
+        {
+          title: 'D. Economic Trends',
+          description:
+            'Changes in income, inflation and costs—e.g., rising operating expenses pushing small businesses toward productivity and waste-reduction tools.',
+        },
+        {
+          title: 'E. Environmental Trends',
+          description:
+            'Climate and sustainability pressures—e.g., better solutions for packaging waste, energy efficiency and resource management.',
+        },
+      ],
+    },
+    {
+      id: 'm3-l2-s4-n1',
+      type: 'note',
+      label: 'Important',
+      variant: 'amber',
+      text: '**A trend is not automatically a business opportunity.** You must identify a specific customer problem created or influenced by that trend.',
+    },
+
+    // 05. Real-World Example: Turning a Market Gap into an Opportunity
+    {
+      id: 'm3-l2-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. Real-World Example: Turning a Market Gap into an Opportunity',
+    },
+    {
+      id: 'm3-l2-s5-ex',
+      type: 'example',
+      company: 'Canva',
+      title: 'Making Design More Accessible',
+      text: 'Melanie Perkins and her co-founders recognised that traditional design software was too difficult for people without professional design skills. Students, entrepreneurs and small businesses needed attractive designs without hiring professionals for every task. Canva built an accessible, browser-based design platform with templates and simple editing tools.',
+    },
+    {
+      id: 'm3-l2-s5-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Existing products may be too complicated for certain customers.',
+        'A large market can contain underserved customer groups.',
+        'Simplicity and accessibility can become competitive advantages.',
+        'A business can create value by making an existing activity easier.',
+      ],
+    },
+
+    // 06. The Opportunity Evaluation Framework
+    {
+      id: 'm3-l2-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. The Opportunity Evaluation Framework',
+    },
+    {
+      id: 'm3-l2-s6-p1',
+      type: 'paragraph',
+      text: 'Evaluate any potential opportunity using six structured questions:',
+    },
+    {
+      id: 'm3-l2-s6-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Problem:** What specific problem needs to be solved?',
+        '**Customer:** Who experiences this problem?',
+        '**Demand:** How frequently and seriously do customers experience it?',
+        '**Alternatives:** How are people solving it today, and what is missing?',
+        '**Feasibility:** Can you realistically deliver a better solution?',
+        '**Commercial Potential:** Is there a sustainable way to earn revenue while creating customer value?',
+      ],
+    },
+    {
+      id: 'm3-l2-s6-tbl',
+      type: 'table',
+      headers: ['Evaluation Area', 'Observation (Local Home Repair Services)'],
+      rows: [
+        ['Problem', 'Customers struggle to find dependable repair professionals.'],
+        ['Customer', 'Households in a particular town or city.'],
+        ['Demand', 'Repairs are needed repeatedly, though frequency differs by service.'],
+        ['Alternatives', 'Personal contacts, local shops and online listings.'],
+        ['Feasibility', 'A local directory and verification process may be possible.'],
+        ['Commercial Potential', 'Service commissions or paid business listings could be explored.'],
+      ],
+    },
+    {
+      id: 'm3-l2-s6-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: '**A framework helps organise your thinking. Evidence helps you make decisions.** Always talk to customers and professionals and test assumptions before launching.',
+    },
+
+    // 07. The Opportunity Mindset: Learn to Connect Different Signals
+    {
+      id: 'm3-l2-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. The Opportunity Mindset: Learn to Connect Different Signals',
+    },
+    {
+      id: 'm3-l2-s7-p1',
+      type: 'paragraph',
+      text: 'Strong opportunities often emerge when two or more developments intersect—for instance, when new technology becomes affordable, customer behaviour shifts, an industry still uses outdated processes, or new rules create fresh needs.',
+    },
+    {
+      id: 'm3-l2-s7-ex',
+      type: 'example',
+      company: 'India Digital Payments',
+      title: 'Second-Order Opportunities from Infrastructure Shifts',
+      text: 'As digital payment infrastructure grew in India, new opportunities emerged around digital billing, payment reconciliation, merchant analytics and financial management—solving the secondary problems businesses faced as payment behaviour changed.',
+    },
+    {
+      id: 'm3-l2-s7-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'Do not observe trends in isolation. **Ask what new problems those trends create and which customers will experience them.**',
+    },
+
+    // 08. Your Daily Founder Learning System
+    {
+      id: 'm3-l2-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Your Daily Founder Learning System',
+    },
+    {
+      id: 'm3-l2-s8-p1',
+      type: 'paragraph',
+      text: 'Successful entrepreneurs continuously learn about markets, technology, customers, competitors and economic changes. Build a simple **20-Minute Daily Routine**:',
+    },
+    {
+      id: 'm3-l2-s8-flow',
+      type: 'flow',
+      title: 'Your 20-Minute Daily Routine',
+      steps: [
+        {
+          label: '1. Read — 10 Minutes',
+          detail:
+            'Read one business, tech or economic article and ask what is changing, which industry is affected, and what new customer needs emerge.',
+        },
+        {
+          label: '2. Observe — 5 Minutes',
+          detail: 'Notice how people around you work, purchase, manage tasks and solve problems.',
+        },
+        {
+          label: '3. Record — 5 Minutes',
+          detail: 'Write down one possible problem or opportunity in your Founder Journal.',
+        },
+      ],
+    },
+    {
+      id: 'm3-l2-s8-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Global Business & Strategy',
+          description: 'Forbes · Harvard Business Review · World Economic Forum',
+        },
+        {
+          title: 'Startups & Innovation',
+          description: 'YourStory · Inc42 · TechCrunch',
+        },
+        {
+          title: 'Economy & Industry',
+          description: 'RBI · NITI Aayog · McKinsey Insights',
+        },
+      ],
+    },
+    {
+      id: 'm3-l2-s8-n1',
+      type: 'note',
+      label: 'Reading Rule',
+      variant: 'amber',
+      text: '**Do not measure your learning by how many articles you finish. Measure it by how many useful insights you understand.**',
+    },
+
+    // FOUNDER TASKS
+    {
+      id: 'm3-l2-tasks-h',
+      type: 'heading',
+      level: 2,
+      text: 'Founder Tasks — Put Your Learning into Action',
+    },
+    {
+      id: 'm3-l2-tasks-p1',
+      type: 'paragraph',
+      text: 'These four activities are designed to make you practise opportunity discovery in real life:',
+    },
+    {
+      id: 'm3-l2-tasks-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Task 01 — The Home Observation Challenge',
+          description:
+            'Walk around your home (kitchen, groceries, utilities, cleaning, deliveries, bills) and document at least 3 small problems—what it is, who faces it, frequency, current method, and inconvenience—without building a solution yet.',
+        },
+        {
+          title: 'Task 02 — Observe Your Surroundings',
+          description:
+            'Tomorrow, observe a grocery shop, pharmacy, restaurant, railway station, college, or small business and record 2 problems affecting customers or employees.',
+        },
+        {
+          title: 'Task 03 — Global Trend Discovery',
+          description:
+            'Read one article from Forbes, HBR or WEF and note the main development, affected industry, emerging customer need, and one potential opportunity.',
+        },
+        {
+          title: 'Task 04 — Opportunity Evaluation',
+          description:
+            'Pick one problem from your tasks and evaluate it against the 6 questions: real problem, customer, importance, alternatives, feasibility, and sustainable business model.',
+        },
+      ],
+    },
+
+    // YOUR FOUNDER JOURNAL
+    {
+      id: 'm3-l2-journal-h',
+      type: 'heading',
+      level: 2,
+      text: 'Your Founder Journal',
+    },
+    {
+      id: 'm3-l2-journal-p1',
+      type: 'paragraph',
+      text: 'Maintain one document or notebook throughout your EPEEX journey using this simple format:',
+    },
+    {
+      id: 'm3-l2-journal-tbl',
+      type: 'table',
+      headers: ['Date', 'Observation', 'Problem / Trend', 'Possible Opportunity'],
+      rows: [
+        ['Day 01', 'Home', 'Grocery tracking difficulty', 'Household inventory tool'],
+        ['Day 02', 'Local market', 'Customer waiting time', 'Better queue management'],
+        ['Day 03', 'Business article', 'Industry transformation', 'To be investigated'],
+      ],
+    },
+
+    // KEY TAKEAWAYS
+    {
+      id: 'm3-l2-takeaway',
+      type: 'takeaway',
+      title: 'Key Takeaways',
+      points: [
+        'A problem, business idea and business opportunity are three different things.',
+        'A promising opportunity needs customer demand, market potential and practical feasibility.',
+        'Market segmentation helps founders focus on a specific customer group.',
+        'Market trends can create new needs and open new markets.',
+        'Existing solutions may leave certain customer groups underserved.',
+        'Opportunity evaluation should be based on evidence, not excitement alone.',
+        'Regular reading and observation help founders recognise patterns.',
+        'A Founder Journal turns everyday experiences into structured learning.',
+      ],
+    },
+
+    // FOUNDER'S FINAL THOUGHT
+    {
+      id: 'm3-l2-final-h',
+      type: 'heading',
+      level: 2,
+      text: "Founder's Final Thought",
+    },
+    {
+      id: 'm3-l2-final-p1',
+      type: 'paragraph',
+      text: 'Founder, from today, I want you to look at the world a little differently. When you visit a shop, observe how the business operates. When you read a business article, understand what changed in the market and why the company found an opportunity. When you are at home, ask why small inconveniences happen.',
+    },
+    {
+      id: 'm3-l2-final-p2',
+      type: 'paragraph',
+      text: 'You do not need to discover a million-dollar business idea today—you need to develop the ability to recognise opportunities before others do.',
+    },
+    {
+      id: 'm3-l2-final-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: "**Read with curiosity. Observe with attention. Think with evidence.** I'm Satyajit Das, and I'll see you in the Smart Revision of Module 03.",
+    },
+  ],
+};
+
+export const MODULE_03_SMART_REVISION: Partial<Lesson> = {
+  title: 'Smart Revision – Opportunity Discovery',
+  description:
+    'Revise all key concepts from Module 03: problem layers, unmet needs, problem signals, opportunity evaluation, market trends, and daily Founder habits.',
+  readingTime: 6,
+  contentBlocks: [
+    // Welcome
+    {
+      id: 'm3-sr-intro-h',
+      type: 'heading',
+      level: 2,
+      text: 'Welcome to Smart Revision',
+    },
+    {
+      id: 'm3-sr-intro-p1',
+      type: 'paragraph',
+      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In this module, you learned that entrepreneurship does not always begin with a new invention—it often begins by noticing problems, understanding people's needs and recognising opportunities to create value. Let's connect everything you have learned.",
+    },
+
+    // 01
+    {
+      id: 'm3-sr-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. Think Like an Opportunity-Driven Entrepreneur',
+    },
+    {
+      id: 'm3-sr-s1-p1',
+      type: 'paragraph',
+      text: 'An entrepreneur observes the world differently. Instead of accepting every inconvenience as normal, they ask:',
+    },
+    {
+      id: 'm3-sr-s1-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Why does this problem exist?',
+        'Who experiences it?',
+        'What causes it?',
+        'How is it currently being managed?',
+        'Could the situation be improved?',
+      ],
+    },
+    {
+      id: 'm3-sr-s1-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Opportunity discovery begins with curiosity, observation and problem-solving.',
+    },
+
+    // 02
+    {
+      id: 'm3-sr-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. Understand the Three Layers of a Problem',
+    },
+    {
+      id: 'm3-sr-s2-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Problem Symptom:** What is visibly going wrong?',
+        '**Root Cause:** Why is it happening?',
+        '**Consequence:** What negative result does it create?',
+      ],
+    },
+    {
+      id: 'm3-sr-s2-ex',
+      type: 'example',
+      company: 'Pharmacy Example',
+      title: 'Symptom vs Root Cause vs Consequence',
+      text: 'Symptom: Products are unavailable. Root Cause: Poor inventory tracking. Consequence: Lost sales and dissatisfied customers.',
+    },
+    {
+      id: 'm3-sr-s2-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Understanding the root cause helps identify more effective solutions.',
+    },
+
+    // 03
+    {
+      id: 'm3-sr-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. Recognise Unmet Customer Needs',
+    },
+    {
+      id: 'm3-sr-s3-p1',
+      type: 'paragraph',
+      text: 'An unmet need exists when available solutions do not adequately satisfy people’s requirements across three types:',
+    },
+    {
+      id: 'm3-sr-s3-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Functional Needs:** Something needs to work better.',
+        '**Convenience Needs:** People want to save time and effort.',
+        '**Accessibility Needs:** People need easier access to a product or service.',
+      ],
+    },
+    {
+      id: 'm3-sr-s3-p2',
+      type: 'paragraph',
+      text: 'Five important problem signals to observe:',
+    },
+    {
+      id: 'm3-sr-s3-l2',
+      type: 'list',
+      style: 'numbered',
+      items: ['Frequency', 'Severity', 'Time and effort', 'Existing spending', 'Workarounds'],
+    },
+    {
+      id: 'm3-sr-s3-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Customer frustrations and existing workarounds can reveal gaps in the market.',
+    },
+
+    // 04
+    {
+      id: 'm3-sr-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Discover Problems Through Observation',
+    },
+    {
+      id: 'm3-sr-s4-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Personal experiences.',
+        'Homes and everyday activities.',
+        'Local markets and businesses.',
+        'Workplace and industry operations.',
+        'Customer complaints and feedback.',
+        'Existing workarounds.',
+      ],
+    },
+    {
+      id: 'm3-sr-s4-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'You do not need to invent a problem. Learn to notice problems that already exist.',
+    },
+
+    // 05
+    {
+      id: 'm3-sr-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. Understand Problem, Idea and Opportunity',
+    },
+    {
+      id: 'm3-sr-s5-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Problem:** A difficulty experienced by people (e.g., small retailers struggling with inventory management).',
+        '**Business Idea:** A possible way to solve that difficulty (e.g., building an inventory application).',
+        '**Business Opportunity:** A commercially and practically promising possibility supported by evidence of customer need (e.g., affordable inventory software built for underserved retailers).',
+      ],
+    },
+    {
+      id: 'm3-sr-s5-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'A good idea becomes a stronger business opportunity when customer demand and business feasibility are supported by evidence.',
+    },
+
+    // 06
+    {
+      id: 'm3-sr-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. Evaluate a Potential Business Opportunity',
+    },
+    {
+      id: 'm3-sr-s6-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Customer Demand:** Do people genuinely need a solution?',
+        '**Willingness to Pay:** Are customers prepared to spend money?',
+        '**Market Potential:** Is there a reachable group of potential customers?',
+        '**Business Feasibility:** Can the solution realistically be delivered?',
+        '**Timing:** Why is the opportunity relevant now?',
+      ],
+    },
+    {
+      id: 'm3-sr-s6-p1',
+      type: 'paragraph',
+      text: 'Market segmentation helps identify specific customer groups, and a **beachhead market** provides a focused starting point.',
+    },
+    {
+      id: 'm3-sr-s6-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Do not target everyone immediately. Understand a specific customer group first.',
+    },
+
+    // 07
+    {
+      id: 'm3-sr-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Recognise Opportunities Through Market Trends',
+    },
+    {
+      id: 'm3-sr-s7-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Technology trends.',
+        'Consumer behaviour trends.',
+        'Demographic trends.',
+        'Economic trends.',
+        'Environmental trends.',
+      ],
+    },
+    {
+      id: 'm3-sr-s7-p1',
+      type: 'paragraph',
+      text: 'For example, the growth of digital payments created opportunities for merchant tools, payment management and financial technology services.',
+    },
+    {
+      id: 'm3-sr-s7-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Do not simply follow trends. Identify the new problems and needs created by those trends.',
+    },
+
+    // 08
+    {
+      id: 'm3-sr-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Apply the Six-Question Opportunity Framework',
+    },
+    {
+      id: 'm3-sr-s8-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        'What problem needs to be solved?',
+        'Who experiences this problem?',
+        'How important is the problem?',
+        'What alternatives already exist?',
+        'Can a better solution realistically be delivered?',
+        'Could a sustainable business model exist?',
+      ],
+    },
+    {
+      id: 'm3-sr-s8-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Evidence is more valuable than assumptions.',
+    },
+
+    // 09
+    {
+      id: 'm3-sr-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Build Your Daily Founder Learning Habit',
+    },
+    {
+      id: 'm3-sr-s9-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Read:** Explore business, technology and economic developments.',
+        '**Observe:** Look for problems in your surroundings.',
+        '**Record:** Maintain a Founder Journal of problems, trends and potential opportunities.',
+      ],
+    },
+    {
+      id: 'm3-sr-s9-p1',
+      type: 'paragraph',
+      text: 'Useful sources include Forbes, Harvard Business Review, World Economic Forum, YourStory, Inc42, RBI and McKinsey Insights.',
+    },
+    {
+      id: 'm3-sr-s9-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Consistent observation and reading improve your ability to recognise business opportunities.',
+    },
+
+    // 10
+    {
+      id: 'm3-sr-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Your Complete Opportunity Discovery Framework',
+    },
+    {
+      id: 'm3-sr-s10-flow',
+      type: 'flow',
+      title: 'OBSERVE → IDENTIFY → UNDERSTAND → EVALUATE → PRIORITISE',
+      steps: [
+        { label: '1. Observe', detail: 'Notice problems in everyday life and different industries.' },
+        { label: '2. Identify', detail: 'Recognise the people experiencing those problems.' },
+        {
+          label: '3. Understand',
+          detail: 'Investigate root causes, unmet needs and existing workarounds.',
+        },
+        {
+          label: '4. Evaluate',
+          detail: 'Examine demand, market potential, feasibility and timing.',
+        },
+        {
+          label: '5. Prioritise',
+          detail: 'Select the opportunities that deserve deeper research.',
+        },
+      ],
+    },
+
+    // Founder Reflection
+    {
+      id: 'm3-sr-ref-h',
+      type: 'heading',
+      level: 2,
+      text: 'Founder Reflection',
+    },
+    {
+      id: 'm3-sr-ref-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Can you now distinguish a real problem from an assumed problem?',
+        'Can you identify the root cause behind an everyday inconvenience?',
+        'Can you explain why a business idea is not automatically a business opportunity?',
+        'Can you evaluate an opportunity using customer demand and feasibility?',
+        'Can you connect a market trend with a new customer need?',
+      ],
+    },
+    {
+      id: 'm3-sr-ref-p1',
+      type: 'paragraph',
+      text: 'You do not need perfect answers. You need the habit of asking better questions and looking for evidence.',
+    },
+
+    // Your Final Takeaway
+    {
+      id: 'm3-sr-final-h',
+      type: 'heading',
+      level: 2,
+      text: 'Your Final Takeaway',
+    },
+    {
+      id: 'm3-sr-final-p1',
+      type: 'paragraph',
+      text: 'Founder, in Module 03, you learned an important entrepreneurial skill: seeing opportunities in situations that other people may overlook. You learned to observe problems, understand unmet needs, investigate their causes and evaluate whether they can become sustainable business opportunities.',
+    },
+    {
+      id: 'm3-sr-final-n1',
+      type: 'note',
+      label: 'Module 03 Complete',
+      variant: 'blue',
+      text: '**Problems create possibilities. Research reveals potential. Execution creates value.** Keep observing, keep learning and keep questioning. — Satyajit Das, EPEEX',
+    },
+  ],
+};

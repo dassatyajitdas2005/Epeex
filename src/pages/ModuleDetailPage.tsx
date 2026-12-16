@@ -103,8 +103,8 @@ export const ModuleDetailPage: React.FC = () => {
           </div>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
             {moduleLessons.length > 0
-              ? `This module contains ${moduleLessons.length} ${moduleLessons.length === 1 ? 'lesson' : 'lessons'}. Complete each lesson in order.`
-              : `This is Module ${currentModule.order} of the 12-week Entrepreneurship Course. Lessons for "${currentModule.title}" will be added here next.`}
+              ? `${currentModule.phase ? `${currentModule.phase} · ` : ''}This module contains ${moduleLessons.length} sections (Lesson 01, Lesson 02, Smart Revision).`
+              : `This is Module ${currentModule.order} of the 12-week Entrepreneurship Course.`}
           </p>
 
           {isProLocked && (
@@ -172,9 +172,11 @@ export const ModuleDetailPage: React.FC = () => {
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">
-                        {lesson.readingTime} min read · {lesson.description}
-                      </p>
+                      {lesson.readingTime > 0 && (
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {lesson.readingTime} min read
+                        </p>
+                      )}
                     </div>
                   </div>
 

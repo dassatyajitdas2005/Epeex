@@ -21,27 +21,36 @@ import { getModuleWeekGroup } from '@/lib/utils';
 import { getDailyFounderQuote } from '@/data/founderQuotes';
 import type { WeekRange } from '@/types';
 
-const WEEK_BLOCKS: Array<{ week: WeekRange; rangeLabel: string; summary: string }> = [
-  {
-    week: 'Weeks 1 - 4',
-    rangeLabel: 'Modules 01 – 08',
-    summary: 'Business overview, structures, strategy, product, quality, finance, HR & ESG',
-  },
-  {
-    week: 'Weeks 5 - 8',
-    rangeLabel: 'Modules 09 – 16',
-    summary: 'Market research, segments, marketing, sales channels, service & supply chain',
-  },
-  {
-    week: 'Weeks 9 - 12',
-    rangeLabel: 'Modules 17 – 24',
-    summary: 'Risk, information systems, models, tech & social ventures, cases & wrap-up',
-  },
-];
+const WEEK_BLOCKS: Array<{
+  week: WeekRange;
+  phaseLabel: string;
+  rangeLabel: string;
+  summary: string;
+}> = [
+    {
+      week: 'Weeks 1 - 4',
+      phaseLabel: 'Entrepreneurial Foundation & Business Building',
+      rangeLabel: 'Modules 01 – 08',
+      summary: 'Mindset, fundamentals, discovery, innovation, market, customers, models & lean design',
+    },
+    {
+      week: 'Weeks 5 - 8',
+      phaseLabel: 'Business Building & Business Management',
+      rangeLabel: 'Modules 09 – 16',
+      summary: 'Product, competitive & strategic management, marketing, sales, finance & operations',
+    },
+    {
+      week: 'Weeks 9 - 12',
+      phaseLabel: 'Business Management & Leadership & Growth',
+      rangeLabel: 'Modules 17 – 24',
+      summary: 'Business law, leadership, communication, digital, analytics, risk, expansion & ESG',
+    },
+  ];
 
 const WEEK_PROGRESS_CARDS: Array<{
   id: string;
   label: string;
+  phaseTag: string;
   moduleRange: string;
   minOrder: number;
   maxOrder: number;
@@ -49,37 +58,40 @@ const WEEK_PROGRESS_CARDS: Array<{
   gradient: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  {
-    id: 'w1-4',
-    label: 'Weeks 1 - 4',
-    moduleRange: 'Modules 01–08',
-    minOrder: 1,
-    maxOrder: 8,
-    weekFilter: 'Weeks 1 - 4',
-    gradient: 'from-[#FF5A5F] to-[#E0484D]',
-    icon: BookOpen,
-  },
-  {
-    id: 'w5-8',
-    label: 'Weeks 5 - 8',
-    moduleRange: 'Modules 09–16',
-    minOrder: 9,
-    maxOrder: 16,
-    weekFilter: 'Weeks 5 - 8',
-    gradient: 'from-[#3B4C66] to-[#526582]',
-    icon: Layers,
-  },
-  {
-    id: 'w9-12',
-    label: 'Weeks 9 - 12',
-    moduleRange: 'Modules 17–24',
-    minOrder: 17,
-    maxOrder: 24,
-    weekFilter: 'Weeks 9 - 12',
-    gradient: 'from-[#10B981] to-[#059669]',
-    icon: TrendingUp,
-  },
-];
+    {
+      id: 'w1-4',
+      label: 'Weeks 1 - 4',
+      phaseTag: 'Foundation & Building',
+      moduleRange: 'Modules 01–08',
+      minOrder: 1,
+      maxOrder: 8,
+      weekFilter: 'Weeks 1 - 4',
+      gradient: 'from-[#FF5A5F] to-[#E0484D]',
+      icon: BookOpen,
+    },
+    {
+      id: 'w5-8',
+      label: 'Weeks 5 - 8',
+      phaseTag: 'Building & Management',
+      moduleRange: 'Modules 09–16',
+      minOrder: 9,
+      maxOrder: 16,
+      weekFilter: 'Weeks 5 - 8',
+      gradient: 'from-[#3B4C66] to-[#526582]',
+      icon: Layers,
+    },
+    {
+      id: 'w9-12',
+      label: 'Weeks 9 - 12',
+      phaseTag: 'Leadership & Growth',
+      moduleRange: 'Modules 17–24',
+      minOrder: 17,
+      maxOrder: 24,
+      weekFilter: 'Weeks 9 - 12',
+      gradient: 'from-[#10B981] to-[#059669]',
+      icon: TrendingUp,
+    },
+  ];
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -291,7 +303,10 @@ export const HomePage: React.FC = () => {
                     <p className="mt-3 font-display text-sm font-bold leading-snug">
                       {card.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-white/85">
+                    <p className="mt-0.5 text-[11px] font-semibold text-white/95 truncate">
+                      {card.phaseTag}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-white/80">
                       {card.moduleRange} · {card.completedModules}/{card.moduleCount} done
                     </p>
                   </button>
@@ -447,7 +462,7 @@ export const HomePage: React.FC = () => {
                 12-Week Syllabus
               </h2>
               <div className="space-y-2.5">
-                {WEEK_BLOCKS.map(({ week, rangeLabel, summary }) => {
+                {WEEK_BLOCKS.map(({ week, phaseLabel, rangeLabel, summary }) => {
                   const count = publishedModules.filter(
                     (m) => getModuleWeekGroup(m) === week
                   ).length;
@@ -472,7 +487,10 @@ export const HomePage: React.FC = () => {
                               {rangeLabel} ({count})
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-slate-500 line-clamp-2">{summary}</p>
+                          <p className="mt-0.5 text-xs font-semibold text-[#1E293B]">
+                            {phaseLabel}
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-500 line-clamp-2">{summary}</p>
                         </div>
                       </div>
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F]">

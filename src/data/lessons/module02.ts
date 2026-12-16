@@ -1,2865 +1,1502 @@
-import type { Chapter, Lesson } from '@/types';
-import { createChapter } from '../curriculumHelpers';
+import type { Lesson } from '@/types';
 
-export const MODULE_02_CHAPTERS: Chapter[] = [
-  createChapter({
-    chapterId: 'ch-02-01',
-    moduleId: 'mod-02',
-    title: 'Company & Structures',
-    description:
-      'Six core lessons covering what a company is, its legal characteristics, governing laws, company types, new company formation, and conglomerates.',
-    order: 1,
-  }),
-];
+export const MODULE_02_LESSON_01: Partial<Lesson> = {
+  title: 'Understanding What a Business Is',
+  description:
+    'Understand what a business is, its five core functions, B2B/B2C/C2C models, revenue and profit, ownership structures, and stakeholders.',
+  readingTime: 12,
+  contentBlocks: [
+    {
+      id: 'm2-l1-obj',
+      type: 'objectives',
+      items: [
+        'Define a business and understand its main purposes.',
+        'Identify the five essential functions of a business.',
+        'Differentiate between manufacturing, trading, service and digital businesses.',
+        'Understand B2B, B2C and C2C business relationships.',
+        'Explain revenue, expenses and profit using basic calculations.',
+        'Identify common business ownership structures in India.',
+        'Understand the roles of different business stakeholders.',
+      ],
+    },
 
-export const MODULE_02_LESSONS: Lesson[] = [
-  // Lesson 1: What is a Company?
-  {
-    lessonId: 'les-02-01',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'What is a Company?',
-    slug: 'what-is-a-company',
-    description:
-      'Core Focus: Meaning, legal identity, ownership and characteristics of a company.',
-    readingTime: 9,
-    order: 1,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l1-obj',
-        type: 'objectives',
-        items: [
-          'What a company is.',
-          'How a company differs from a business.',
-          'What makes a company a separate legal entity.',
-          'The important characteristics of a company.',
-          'How ownership and management work.',
-        ],
-      },
-      {
-        id: 'm2l1-def-h',
-        type: 'heading',
-        level: 2,
-        text: '2. What Is a Company?',
-      },
-      {
-        id: 'm2l1-def-p1',
-        type: 'paragraph',
-        text: 'A **company** is a legal organisation formed and registered under applicable company law to carry out a lawful purpose.',
-      },
-      {
-        id: 'm2l1-def-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'In Simple Words',
-        text: 'A company is an independent legal organisation that can own property, enter into contracts, conduct business and take legal action in its own name.',
-      },
-      {
-        id: 'm2l1-def-legal',
-        type: 'note',
-        variant: 'blue',
-        label: 'Indian Legal Definition — Section 2(20) of the Companies Act, 2013',
-        text: 'A company means a company incorporated under this Act or under any previous company law.',
-      },
-      {
-        id: 'm2l1-def-ex',
-        type: 'paragraph',
-        text: '**Example:** Reliance Industries Limited, Tata Consultancy Services Limited and Infosys Limited are examples of registered companies in India.',
-      },
-      {
-        id: 'm2l1-bvc-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Business vs Company',
-      },
-      {
-        id: 'm2l1-bvc-p',
-        type: 'paragraph',
-        text: 'These two terms are connected, but they do not mean the same thing.',
-      },
-      {
-        id: 'm2l1-bvc-table',
-        type: 'table',
-        headers: ['Business', 'Company'],
-        rows: [
-          ['An economic activity', 'A legal organisation'],
-          ['Can operate without being a company', 'Must be legally incorporated'],
-          ['Can be owned by an individual or organisation', 'Has members or shareholders'],
-          ['Example: A local grocery business', 'Example: Infosys Limited'],
-        ],
-      },
-      {
-        id: 'm2l1-bvc-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Every company can conduct business, but every business is not a company. A person can run a business as a sole proprietor without creating a separate company.',
-      },
-      {
-        id: 'm2l1-sle-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Company as a Separate Legal Entity',
-      },
-      {
-        id: 'm2l1-sle-p1',
-        type: 'paragraph',
-        text: 'One of the most important features of a company is its **Separate Legal Identity**. It means the company has its own legal identity, separate from the people who own it.',
-      },
-      {
-        id: 'm2l1-sle-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Own assets and property in its own name.',
-          'Open bank accounts.',
-          'Enter into legal contracts.',
-          'Borrow money.',
-          'Sue others or be sued.',
-          'Continue operating independently of changes in ownership.',
-        ],
-      },
-      {
-        id: 'm2l1-sle-ex',
-        type: 'paragraph',
-        text: '**Example:** Suppose you own shares in ABC Private Limited. The company’s office, bank balance and equipment belong to the company—not directly to you personally.',
-      },
-      {
-        id: 'm2l1-sle-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Key Concept',
-        text: 'Shareholders own shares in the company; they do not personally own each company asset.',
-      },
-      {
-        id: 'm2l1-char-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Main Characteristics of a Company',
-      },
-      {
-        id: 'm2l1-char-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Separate Legal Entity',
-      },
-      {
-        id: 'm2l1-char-1p',
-        type: 'paragraph',
-        text: 'A company has a legal identity independent of its members.',
-      },
-      {
-        id: 'm2l1-char-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Limited Liability',
-      },
-      {
-        id: 'm2l1-char-2p',
-        type: 'paragraph',
-        text: 'In a company limited by shares, a shareholder’s liability is generally limited to the unpaid amount on their shares.',
-      },
-      {
-        id: 'm2l1-char-2ex',
-        type: 'paragraph',
-        text: '**Example:** If your shares are fully paid, you generally do not have to use your personal assets to pay the company’s ordinary debts.',
-      },
-      {
-        id: 'm2l1-char-2note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Note',
-        text: 'This protection depends on the company’s legal structure and applicable law.',
-      },
-      {
-        id: 'm2l1-char-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Perpetual Succession',
-      },
-      {
-        id: 'm2l1-char-3p',
-        type: 'paragraph',
-        text: 'A company continues to exist even when its shareholders or directors change, unless it is legally dissolved.',
-      },
-      {
-        id: 'm2l1-char-3note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Remember',
-        text: 'Members may change, but the company’s legal existence continues.',
-      },
-      {
-        id: 'm2l1-char-4h',
-        type: 'heading',
-        level: 3,
-        text: '4. Artificial Legal Person',
-      },
-      {
-        id: 'm2l1-char-4p',
-        type: 'paragraph',
-        text: 'A company is created and recognised by law. It is not a human being, but it can exercise legal rights and duties through authorised individuals.',
-      },
-      {
-        id: 'm2l1-char-5h',
-        type: 'heading',
-        level: 3,
-        text: '5. Ownership and Management Are Separate',
-      },
-      {
-        id: 'm2l1-char-5p',
-        type: 'paragraph',
-        text: 'Shareholders own shares, while directors oversee and manage the company according to their legal responsibilities.',
-      },
-      {
-        id: 'm2l1-char-6h',
-        type: 'heading',
-        level: 3,
-        text: '6. Transferability of Shares',
-      },
-      {
-        id: 'm2l1-char-6p',
-        type: 'paragraph',
-        text: 'Shares represent ownership in a company. Their transfer is subject to the applicable law and the company’s rules. Public and private companies may have different restrictions.',
-      },
-      {
-        id: 'm2l1-people-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Who Are the People Behind a Company?',
-      },
-      {
-        id: 'm2l1-people-table',
-        type: 'table',
-        headers: ['Term', 'Meaning'],
-        rows: [
-          ['Shareholder', 'A person or entity holding shares in a company'],
-          ['Member', 'A person recognised as a member under company law'],
-          ['Promoter', 'A person involved in promoting or setting up a company'],
-          ['Director', 'A person appointed to the company’s Board'],
-          [
-            'Board of Directors',
-            'The collective body responsible for directing the company’s affairs',
-          ],
-        ],
-      },
-      {
-        id: 'm2l1-people-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'A shareholder and a director are not necessarily the same person. One person may hold both roles.',
-      },
-      {
-        id: 'm2l1-exist-h',
-        type: 'heading',
-        level: 2,
-        text: '7. How Does a Company Come into Existence?',
-      },
-      {
-        id: 'm2l1-exist-p',
-        type: 'paragraph',
-        text: 'A company does not become a legally registered company simply because someone chooses a name. It must complete the required incorporation process under applicable law.',
-      },
-      {
-        id: 'm2l1-exist-flow',
-        type: 'flow',
-        title: 'BASIC FORMATION FLOW',
-        steps: [
-          { label: 'Business Idea' },
-          { label: 'Choose Company Structure' },
-          { label: 'Prepare Required Documents' },
-          { label: 'Register with the Registrar of Companies' },
-          { label: 'Certificate of Incorporation' },
-          { label: 'Company Legally Established' },
-        ],
-      },
-      {
-        id: 'm2l1-exist-terms',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Incorporation:** The legal process of forming a company.',
-          '**Registrar of Companies (ROC):** The authority responsible for company registration and related statutory records in India.',
-          '**Certificate of Incorporation:** The official certificate confirming that a company has been registered.',
-        ],
-      },
-      {
-        id: 'm2l1-rw-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Real-World Understanding',
-      },
-      {
-        id: 'm2l1-rw-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Example: Infosys Limited',
-      },
-      {
-        id: 'm2l1-rw-p1',
-        type: 'paragraph',
-        text: 'Imagine you purchase shares of Infosys.',
-      },
-      {
-        id: 'm2l1-rw-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'You become a shareholder.',
-          'You own a portion of the company’s shares.',
-          'Infosys remains a separate legal entity.',
-          'Its assets belong to the company.',
-          'Its Board of Directors oversees its affairs.',
-          'Your ownership does not automatically make you responsible for managing daily operations.',
-        ],
-      },
-      {
-        id: 'm2l1-rw-p2',
-        type: 'paragraph',
-        text: 'This is how company ownership and management work in practice.',
-      },
-      {
-        id: 'm2l1-why-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Why Do Entrepreneurs Choose the Company Structure?',
-      },
-      {
-        id: 'm2l1-why-p',
-        type: 'paragraph',
-        text: 'Entrepreneurs may choose to form a company because it can offer:',
-      },
-      {
-        id: 'm2l1-why-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'A separate legal identity.',
-          'Limited liability, depending on the company type.',
-          'Opportunities to raise capital through shares or other permitted methods.',
-          'Continuity beyond changes in ownership.',
-          'A formal ownership and management structure.',
-          'Greater suitability for certain expansion and investment plans.',
-        ],
-      },
-      {
-        id: 'm2l1-why-note',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'A company is not just a business name. It is a legally recognised structure that defines ownership, responsibilities and how an organisation operates.',
-      },
-      {
-        id: 'm2l1-vocab-h',
-        type: 'heading',
-        level: 2,
-        text: '11. Important Business Vocabulary',
-      },
-      {
-        id: 'm2l1-vocab-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Legal Entity', 'An organisation recognised by law'],
-          ['Incorporation', 'Legally forming a company'],
-          ['Shareholder', 'Owner of company shares'],
-          ['Liability', 'Legal responsibility for debts or obligations'],
-          ['Perpetual Succession', 'Continuous legal existence'],
-          ['Director', 'Person appointed to the Board'],
-          ['Promoter', 'Person involved in forming a company'],
-          ['Assets', 'Valuable resources owned by an organisation'],
-          ['Dissolution', 'Legal ending of a company’s existence'],
-          ['Capital', 'Money or resources used in business'],
-        ],
-      },
-      {
-        id: 'm2l1-comp-h',
-        type: 'heading',
-        level: 2,
-        text: '13. Lesson Completion',
-      },
-      {
-        id: 'm2l1-comp-check',
-        type: 'checklist',
-        title: 'Lesson 01 Completion Checklist',
-        items: [
-          'I understand what a company is.',
-          'I can distinguish a business from a company.',
-          'I understand separate legal identity and limited liability.',
-          'I know the main characteristics of a company.',
-          'I understand the roles of shareholders and directors.',
-        ],
-      },
-    ],
-    summary: [
-      'A company is a legal organisation formed through incorporation.',
-      'A company and a business are not the same thing.',
-      'A company has a separate legal identity from its members.',
-      'Limited liability depends on the company’s legal structure.',
-      'Perpetual succession allows a company to continue despite changes in membership.',
-      'Shareholders own shares, while directors oversee company affairs.',
-      'Incorporation gives a company its legal existence.',
-      'LESSON 01 COMPLETE — WHAT IS A COMPANY?',
-    ],
-    quiz: [
-      {
-        id: 'q-02-01-1',
-        question: 'What is a company under the Companies Act, 2013?',
-        options: [
-          'Any shop or business',
-          'An organisation incorporated under company law',
-          'Any group of employees',
-          'Any partnership',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Under Section 2(20) of the Companies Act, 2013, a company means a company incorporated under this Act or under any previous company law.',
-      },
-      {
-        id: 'q-02-01-2',
-        question: 'What does separate legal entity mean?',
-        options: [
-          'The company and its members have separate legal identities',
-          'Every shareholder manages daily operations',
-          'The company has no legal responsibilities',
-          'The company belongs to the government',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Separate legal entity means the company has its own legal identity, independent of the members who own it.',
-      },
-      {
-        id: 'q-02-01-3',
-        question: 'What is perpetual succession?',
-        options: [
-          'A company must operate forever',
-          'A company continues despite changes in its members',
-          'A company cannot change its directors',
-          'A company cannot close',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Perpetual succession means a company continues to exist even when its shareholders or directors change, unless it is legally dissolved.',
-      },
-      {
-        id: 'q-02-01-4',
-        question: 'Who holds shares in a company?',
-        options: ['Customers', 'Suppliers', 'Shareholders', 'Competitors'],
-        correctIndex: 2,
-        explanation: 'Shareholders are persons or entities holding shares in a company.',
-      },
-      {
-        id: 'q-02-01-5',
-        question: 'What does incorporation mean?',
-        options: [
-          'Selling company products',
-          'Legally forming a company',
-          'Hiring employees',
-          'Preparing advertisements',
-        ],
-        correctIndex: 1,
-        explanation: 'Incorporation is the legal process of forming and registering a company.',
-      },
-    ],
-    references: [],
-  },
+    // INTRODUCTION
+    {
+      id: 'm2-l1-intro-h',
+      type: 'heading',
+      level: 2,
+      text: 'Introduction',
+    },
+    {
+      id: 'm2-l1-intro-p1',
+      type: 'paragraph',
+      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. Before you build a business, you need to understand what a business actually is.",
+    },
+    {
+      id: 'm2-l1-intro-p2',
+      type: 'paragraph',
+      text: 'You might see a restaurant serving customers, a company developing software, a pharmaceutical manufacturer producing medicines or an online platform connecting buyers and sellers. They operate in different industries, but they share one important thing: they organise people, resources and activities to operate as a business.',
+    },
+    {
+      id: 'm2-l1-intro-p3',
+      type: 'paragraph',
+      text: "In this lesson, we'll understand how businesses work, how they are organised, how they earn money and what keeps them operating. Let's begin.",
+    },
 
-  // Lesson 2: Characteristics of a Company
-  {
-    lessonId: 'les-02-02',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'Characteristics of a Company',
-    slug: 'company-characteristics',
-    description:
-      'Core Focus: The legal and organisational features that make a company different from other business structures.',
-    readingTime: 7,
-    order: 2,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l2-obj',
-        type: 'objectives',
-        items: [
-          'Understand the major characteristics of a company, including its legal identity, liability, ownership, management and existence.',
-        ],
-      },
-      {
-        id: 'm2l2-main-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Main Characteristics of a Company',
-      },
-      {
-        id: 'm2l2-c1-h',
-        type: 'heading',
-        level: 3,
-        text: '1. Voluntary Association',
-      },
-      {
-        id: 'm2l2-c1-p',
-        type: 'paragraph',
-        text: 'A company is generally formed when individuals voluntarily come together for a lawful purpose and complete the required registration process.',
-      },
-      {
-        id: 'm2l2-c1-ex',
-        type: 'paragraph',
-        text: '**Example:** Two entrepreneurs decide to establish a private limited company.',
-      },
-      {
-        id: 'm2l2-c2-h',
-        type: 'heading',
-        level: 3,
-        text: '2. Limited Liability',
-      },
-      {
-        id: 'm2l2-c2-p',
-        type: 'paragraph',
-        text: 'In a company limited by shares, shareholders are generally liable only up to the unpaid amount on their shares.',
-      },
-      {
-        id: 'm2l2-c2-ex',
-        type: 'paragraph',
-        text: '**Example:** If your shares are fully paid, you are generally not personally responsible for the company’s ordinary debts.',
-      },
-      {
-        id: 'm2l2-c2-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Note',
-        text: 'Not every company has limited liability.',
-      },
-      {
-        id: 'm2l2-c3-h',
-        type: 'heading',
-        level: 3,
-        text: '3. Limitation of Action',
-      },
-      {
-        id: 'm2l2-c3-p',
-        type: 'paragraph',
-        text: 'A company must act within the powers and legal framework provided by applicable law and its constitutional documents. It acts through authorised individuals, such as directors and officers.',
-      },
-      {
-        id: 'm2l2-c3-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Remember',
-        text: 'A company cannot legally do everything it wants.',
-      },
-      {
-        id: 'm2l2-c4-h',
-        type: 'heading',
-        level: 3,
-        text: '4. Perpetual Succession',
-      },
-      {
-        id: 'm2l2-c4-p',
-        type: 'paragraph',
-        text: 'A company has continuous legal existence. Changes in shareholders, directors or members do not automatically end the company.',
-      },
-      {
-        id: 'm2l2-c4-ex',
-        type: 'paragraph',
-        text: '**Example:** A company can continue operating even when its founder leaves or passes away.',
-      },
-      {
-        id: 'm2l2-c5-h',
-        type: 'heading',
-        level: 3,
-        text: '5. Separate Management',
-      },
-      {
-        id: 'm2l2-c5-p',
-        type: 'paragraph',
-        text: 'Ownership and management are generally separate.',
-      },
-      {
-        id: 'm2l2-c5-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Shareholders hold ownership through shares.',
-          'Directors oversee the company’s affairs.',
-          'Employees handle daily operations.',
-        ],
-      },
-      {
-        id: 'm2l2-c5-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Remember',
-        text: 'Owning a company does not automatically mean managing it.',
-      },
-      {
-        id: 'm2l2-c6-h',
-        type: 'heading',
-        level: 3,
-        text: '6. Termination of Existence',
-      },
-      {
-        id: 'm2l2-c6-p',
-        type: 'paragraph',
-        text: 'A company does not end simply because its owners decide to leave. Its legal existence ends through a recognised legal process, such as dissolution following winding up or other applicable procedures.',
-      },
-      {
-        id: 'm2l2-c6-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Key Term',
-        text: 'Dissolution (the legal ending of a company’s existence).',
-      },
-      {
-        id: 'm2l2-c7-h',
-        type: 'heading',
-        level: 3,
-        text: '7. Artificial Person Created by Law',
-      },
-      {
-        id: 'm2l2-c7-p',
-        type: 'paragraph',
-        text: 'A company is an artificial legal person. It is created and recognised by law, not born like a human being. It can exercise legal rights and duties through authorised representatives.',
-      },
-      {
-        id: 'm2l2-c8-h',
-        type: 'heading',
-        level: 3,
-        text: '8. Company Is Not a Citizen',
-      },
-      {
-        id: 'm2l2-c8-p',
-        type: 'paragraph',
-        text: 'A company can have legal rights, but it is not a citizen of India like an individual.',
-      },
-      {
-        id: 'm2l2-c8-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Legal person and citizen are not the same.',
-      },
-      {
-        id: 'm2l2-c9-h',
-        type: 'heading',
-        level: 3,
-        text: '9. Separate Legal Entity',
-      },
-      {
-        id: 'm2l2-c9-p',
-        type: 'paragraph',
-        text: 'A company has an identity separate from its shareholders and directors. It can:',
-      },
-      {
-        id: 'm2l2-c9-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Own property in its own name.',
-          'Enter into contracts.',
-          'Open bank accounts.',
-          'Borrow money.',
-          'Take legal action or face legal action.',
-        ],
-      },
-      {
-        id: 'm2l2-c10-h',
-        type: 'heading',
-        level: 3,
-        text: '10. Transferability of Shares',
-      },
-      {
-        id: 'm2l2-c10-p',
-        type: 'paragraph',
-        text: 'Shares represent ownership in a company and may be transferred according to applicable law and company rules.',
-      },
-      {
-        id: 'm2l2-c10-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Public company shares are generally freely transferable.',
-          'Private company shares are subject to restrictions in its articles.',
-        ],
-      },
-      {
-        id: 'm2l2-c11-h',
-        type: 'heading',
-        level: 3,
-        text: '11. Separate Property',
-      },
-      {
-        id: 'm2l2-c11-p',
-        type: 'paragraph',
-        text: 'Company property belongs to the company, not directly to its shareholders.',
-      },
-      {
-        id: 'm2l2-c11-ex',
-        type: 'paragraph',
-        text: '**Example:** If a company owns an office building, an individual shareholder does not personally own a specific part of that building.',
-      },
-      {
-        id: 'm2l2-c12-h',
-        type: 'heading',
-        level: 3,
-        text: '12. Capacity to Sue and Be Sued',
-      },
-      {
-        id: 'm2l2-c12-p',
-        type: 'paragraph',
-        text: 'A company can bring legal proceedings against another person or organisation and can also face legal proceedings in its own name.',
-      },
-      {
-        id: 'm2l2-c12-ex',
-        type: 'paragraph',
-        text: '**Example:** If a supplier breaches a contract, the company may take legal action against the supplier.',
-      },
-      {
-        id: 'm2l2-c13-h',
-        type: 'heading',
-        level: 3,
-        text: '13. Contractual Rights',
-      },
-      {
-        id: 'm2l2-c13-p',
-        type: 'paragraph',
-        text: 'A company can enter into legally binding agreements through authorised representatives.',
-      },
-      {
-        id: 'm2l2-c13-ex',
-        type: 'paragraph',
-        text: '**Examples:** Employment agreements, supplier contracts, rental agreements and business partnerships.',
-      },
-      {
-        id: 'm2l2-rev-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Quick Revision Table',
-      },
-      {
-        id: 'm2l2-rev-table',
-        type: 'table',
-        headers: ['Characteristic', 'Remember'],
-        rows: [
-          ['Voluntary Association', 'Formed willingly'],
-          ['Limited Liability', 'Limited financial responsibility'],
-          ['Limitation of Action', 'Must act within legal powers'],
-          ['Perpetual Succession', 'Continuous existence'],
-          ['Separate Management', 'Ownership and management differ'],
-          ['Termination', 'Ends through legal procedure'],
-          ['Artificial Person', 'Created by law'],
-          ['Not a Citizen', 'Not a human citizen'],
-          ['Separate Legal Entity', 'Independent legal identity'],
-          ['Transferability', 'Shares can be transferred subject to rules'],
-          ['Separate Property', 'Company owns its assets'],
-          ['Sue and Be Sued', 'Can take or face legal action'],
-          ['Contractual Rights', 'Can enter legal agreements'],
-        ],
-      },
-      {
-        id: 'm2l2-legal-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Important Legal Understanding',
-      },
-      {
-        id: 'm2l2-legal-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Section 9 — Indian Companies Act, 2013',
-        text: 'Under Section 9 of the Indian Companies Act, 2013, registration gives a company corporate status, perpetual succession and the power to acquire and hold property, enter contracts, and sue or be sued.',
-      },
-      {
-        id: 'm2l2-legal-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Limited liability is not applicable to every type of company.',
-          'Transfer of shares depends on the company’s structure and applicable rules.',
-          'A common seal is no longer compulsory under the Companies Act, 2013.',
-        ],
-      },
-    ],
-    summary: [
-      'A company is legally independent from the people behind it. Its ownership, property, responsibilities and management are governed by a formal legal structure.',
-      'Understanding these characteristics helps an entrepreneur choose, build and manage a company responsibly.',
-      'LESSON 02 COMPLETE — CHARACTERISTICS OF A COMPANY',
-    ],
-    quiz: [
-      {
-        id: 'q-02-02-1',
-        question: 'What does Limitation of Action mean for a company?',
-        options: [
-          'A company can do anything without legal limits.',
-          'A company must act within the powers and legal framework of applicable law and its constitutional documents.',
-          'Only employees can sign contracts.',
-          'A company cannot hire directors.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A company acts through authorised individuals and must remain within the legal powers defined by law and its constitutional documents.',
-      },
-      {
-        id: 'q-02-02-2',
-        question: 'Is a company a citizen of India?',
-        options: [
-          'Yes, every company is a human citizen.',
-          'No, a company is an artificial legal person, not a citizen.',
-          'Only public companies are citizens.',
-          'Only if it owns land.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A company is an artificial legal person created by law, not a natural human citizen.',
-      },
-      {
-        id: 'q-02-02-3',
-        question: 'How does a company’s legal existence end?',
-        options: [
-          'Whenever one shareholder sells their shares.',
-          'Through a recognised legal process such as dissolution following winding up.',
-          'Automatically after 5 years.',
-          'When a director goes on holiday.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Termination of Existence occurs only through a formal legal process such as dissolution following winding up.',
-      },
-      {
-        id: 'q-02-02-4',
-        question: 'Who owns the office building purchased in a company’s name?',
-        options: [
-          'The company itself (Separate Property).',
-          'Individual shareholders personally own specific rooms.',
-          'The building has no legal owner.',
-          'Only the suppliers.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Under Separate Property, company assets belong to the company itself rather than directly to individual shareholders.',
-      },
-      {
-        id: 'q-02-02-5',
-        question: 'Under the Companies Act, 2013, is a common seal compulsory for every company?',
-        options: [
-          'Yes, always mandatory.',
-          'No, a common seal is no longer compulsory.',
-          'Only for startups.',
-          'Only for foreign companies.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Under the Companies Act, 2013, having a common seal is optional rather than compulsory.',
-      },
-    ],
-    references: [],
-  },
+    // 01. Understanding the Meaning of a Business
+    {
+      id: 'm2-l1-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. Understanding the Meaning of a Business',
+    },
+    {
+      id: 'm2-l1-s1-p1',
+      type: 'paragraph',
+      text: 'A **business** is an organised economic activity in which individuals or organisations provide products or services to customers in exchange for payment, with the objective of generating income and operating sustainably. In simple words, a business brings together people, resources, knowledge and processes to serve a market and earn money.',
+    },
+    {
+      id: 'm2-l1-s1-ex',
+      type: 'example',
+      company: 'Small Pharmacy',
+      title: 'How All Elements Work Together',
+      text: 'Imagine you open a small pharmacy. To operate it, you need products (medicines and healthcare items), suppliers (pharmaceutical distributors), customers (people purchasing medicines), employees (pharmacists and support staff), resources (shop space, inventory, equipment and technology), and finance (money to buy stock, pay rent and manage expenses). All these elements working together make it a business rather than just an idea.',
+    },
+    {
+      id: 'm2-l1-s1-n1',
+      type: 'note',
+      label: 'Founder Understanding',
+      variant: 'blue',
+      text: '**A business is not just a product, shop or service. It is an organised system that brings different activities together.**',
+    },
 
-  // Lesson 3: Governing Laws of a Company
-  {
-    lessonId: 'les-02-03',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'Governing Laws of a Company',
-    slug: 'governing-laws',
-    description:
-      'Core Focus: The laws, regulations and authorities that govern companies in India.',
-    readingTime: 8,
-    order: 3,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l3-obj',
-        type: 'objectives',
-        items: [
-          'Understand what governing laws are and why companies must follow them.',
-          'Learn the role and scope of the Companies Act, 2013.',
-          'Identify other key Indian laws affecting companies (Tax, GST, Contract, Competition, IBC, Labour, IP).',
-          'Recognise major Indian regulatory authorities (MCA, ROC, SEBI, NCLT, RBI, CCI).',
-        ],
-      },
-      {
-        id: 'm2l3-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Are Governing Laws?',
-      },
-      {
-        id: 'm2l3-s1-p1',
-        type: 'paragraph',
-        text: 'Governing laws are the legal rules that companies must follow while establishing, operating and managing their business. These laws define:',
-      },
-      {
-        id: 'm2l3-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'How a company is formed and registered.',
-          'How directors and shareholders perform their responsibilities.',
-          'How financial records are maintained.',
-          'How employees, customers and investors are protected.',
-          'How companies handle legal disputes and closure.',
-        ],
-      },
-      {
-        id: 'm2l3-s1-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Simple Understanding',
-        text: 'Governing laws establish the legal boundaries within which a company operates.',
-      },
-      {
-        id: 'm2l3-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. The Companies Act, 2013',
-      },
-      {
-        id: 'm2l3-s2-p1',
-        type: 'paragraph',
-        text: 'The **Companies Act, 2013** is the primary law governing companies in India. It provides rules relating to:',
-      },
-      {
-        id: 'm2l3-s2-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Company formation and registration.',
-          'Share capital and ownership.',
-          'Appointment and responsibilities of directors.',
-          'Shareholder and board meetings.',
-          'Accounting, auditing and financial reporting.',
-          'Corporate governance and legal compliance.',
-          'Mergers and company closure.',
-        ],
-      },
-      {
-        id: 'm2l3-s2-ex',
-        type: 'paragraph',
-        text: '**Example:** When entrepreneurs register a Private Limited Company in India, they must follow the applicable provisions of the Companies Act, 2013.',
-      },
-      {
-        id: 'm2l3-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Other Important Laws Affecting Companies',
-      },
-      {
-        id: 'm2l3-s3-p',
-        type: 'paragraph',
-        text: 'A company may need to follow several other laws depending on its industry, activities and size.',
-      },
-      {
-        id: 'm2l3-s3-table',
-        type: 'table',
-        headers: ['Law', 'Main Purpose'],
-        rows: [
-          ['Income Tax Act, 1961', 'Governs income tax obligations.'],
-          ['GST Laws', 'Govern goods and services tax.'],
-          ['Indian Contract Act, 1872', 'Governs legally binding agreements.'],
-          ['Competition Act, 2002', 'Prevents anti-competitive business practices.'],
-          [
-            'Insolvency and Bankruptcy Code, 2016',
-            'Provides a framework for insolvency and bankruptcy.',
-          ],
-          ['Labour Laws', 'Govern employment and worker-related obligations.'],
-          ['Intellectual Property Laws', 'Protect trademarks, patents and copyrights.'],
-        ],
-      },
-      {
-        id: 'm2l3-s3-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Not every law applies to every company in the same way. Applicability depends on the company’s activities and legal requirements.',
-      },
-      {
-        id: 'm2l3-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Important Regulatory Authorities in India',
-      },
-      {
-        id: 'm2l3-s4-p',
-        type: 'paragraph',
-        text: 'Different authorities regulate different aspects of company operations.',
-      },
-      {
-        id: 'm2l3-s4-table',
-        type: 'table',
-        headers: ['Authority', 'Responsibility'],
-        rows: [
-          ['MCA', 'Administers major corporate laws and regulations.'],
-          ['ROC', 'Handles company registration and statutory filings.'],
-          ['SEBI', 'Regulates India’s securities market and relevant listed entities.'],
-          ['NCLT', 'Deals with specified company law and insolvency matters.'],
-          ['RBI', 'Regulates banking and specified financial activities.'],
-          ['CCI', 'Enforces competition law.'],
-        ],
-      },
-      {
-        id: 'm2l3-s4-ex',
-        type: 'paragraph',
-        text: '**Example:** A listed company must comply with applicable SEBI regulations in addition to the Companies Act.',
-      },
-      {
-        id: 'm2l3-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Why Are Governing Laws Important?',
-      },
-      {
-        id: 'm2l3-s5-p',
-        type: 'paragraph',
-        text: 'Governing laws help to:',
-      },
-      {
-        id: 'm2l3-s5-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Protect Investors:** Reduce misuse of company funds and protect shareholder interests.',
-          '**Ensure Transparency:** Require appropriate financial reporting and disclosures.',
-          '**Prevent Fraud:** Establish legal consequences for fraudulent activities.',
-          '**Protect Employees and Customers:** Establish relevant rights and responsibilities.',
-          '**Promote Fair Competition:** Discourage unfair market practices.',
-          '**Create Accountability:** Make directors and companies responsible for their legal duties.',
-        ],
-      },
-      {
-        id: 'm2l3-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Real-World Business Example',
-      },
-      {
-        id: 'm2l3-s6-p1',
-        type: 'paragraph',
-        text: 'Imagine you establish **ABC Technologies Private Limited** in India. During its operations:',
-      },
-      {
-        id: 'm2l3-s6-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'You register the company under the Companies Act, 2013.',
-          'You follow applicable income tax and GST requirements.',
-          'You sign supplier agreements under contract law.',
-          'You follow applicable employment laws when hiring staff.',
-          'If you protect your brand name, trademark law becomes relevant.',
-        ],
-      },
-      {
-        id: 'm2l3-s6-p2',
-        type: 'paragraph',
-        text: 'This demonstrates that running a company involves more than registration. It also requires continuous legal compliance.',
-      },
-      {
-        id: 'm2l3-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Important Business Vocabulary',
-      },
-      {
-        id: 'm2l3-s8-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Legislation', 'Laws made by a legislative authority'],
-          ['Regulation', 'Detailed rules governing activities'],
-          ['Compliance', 'Following applicable laws and rules'],
-          ['Corporate Governance', 'System of directing and controlling a company'],
-          ['Statutory Filing', 'Submitting legally required documents'],
-          ['Regulatory Authority', 'Organisation responsible for enforcing rules'],
-          ['Audit', 'Examination of financial records'],
-          ['Insolvency', 'Financial condition where debts cannot be paid when due'],
-        ],
-      },
-      {
-        id: 'm2l3-insight',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'A successful entrepreneur does not just build a business; they build it within the law. Understanding legal responsibilities helps a company operate responsibly, protect stakeholders and grow sustainably.',
-      },
-    ],
-    summary: [
-      'The Companies Act, 2013 is the primary company law in India.',
-      'Companies may need to follow several other laws.',
-      'MCA administers major corporate legislation.',
-      'ROC handles company registration and statutory filings.',
-      'SEBI regulates the securities market.',
-      'Legal compliance is an ongoing responsibility, not a one-time activity.',
-      'LESSON 03 COMPLETE — GOVERNING LAWS OF A COMPANY',
-    ],
-    quiz: [
-      {
-        id: 'q-02-03-1',
-        question: 'Which is the primary law governing companies in India?',
-        options: [
-          'The Companies Act, 2013.',
-          'The Indian Contract Act only.',
-          'The Competition Act only.',
-          'The GST Act only.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'The Companies Act, 2013 is the primary legislation governing company formation, governance, reporting, and closure in India.',
-      },
-      {
-        id: 'q-02-03-2',
-        question: 'Which authority handles company registration and statutory filings in India?',
-        options: ['ROC.', 'RBI.', 'CCI.', 'SEBI.'],
-        correctIndex: 0,
-        explanation:
-          'The Registrar of Companies (ROC) handles company registration and statutory filings.',
-      },
-      {
-        id: 'q-02-03-3',
-        question: 'Which authority enforces competition law and prevents anti-competitive practices?',
-        options: ['CCI.', 'MCA.', 'ROC.', 'NCLT.'],
-        correctIndex: 0,
-        explanation:
-          'The Competition Commission of India (CCI) enforces the Competition Act, 2002.',
-      },
-      {
-        id: 'q-02-03-4',
-        question: 'Which law governs legally binding agreements such as supplier contracts?',
-        options: [
-          'Indian Contract Act, 1872.',
-          'Income Tax Act, 1961.',
-          'Insolvency and Bankruptcy Code, 2016.',
-          'GST Laws.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'The Indian Contract Act, 1872 governs legally binding agreements and contracts.',
-      },
-      {
-        id: 'q-02-03-5',
-        question: 'Is legal compliance a one-time activity completed at registration?',
-        options: [
-          'Yes, no rules apply after registration.',
-          'No, legal compliance is an ongoing responsibility throughout operations.',
-          'Only for listed companies.',
-          'Only during the first week.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Running a company requires continuous legal compliance across corporate filings, taxes, contracts, employment, and industry rules.',
-      },
-    ],
-    references: [],
-  },
+    // 02. Why Do Businesses Exist?
+    {
+      id: 'm2-l1-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. Why Do Businesses Exist?',
+    },
+    {
+      id: 'm2-l1-s2-p1',
+      type: 'paragraph',
+      text: 'Businesses exist to participate in the economy by serving customers, generating income and supporting economic activity. Some of their main purposes are:',
+    },
+    {
+      id: 'm2-l1-s2-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Meeting Market Needs:** Businesses provide products and services that people and organisations need or want (e.g., a healthcare company supplying medicines to hospitals and pharmacies).',
+        '**Generating Income:** Businesses earn revenue by selling products or services (e.g., a software company selling platform subscriptions).',
+        '**Creating Employment:** Businesses create opportunities for people to work, develop skills and earn an income.',
+        '**Supporting Economic Development:** Businesses contribute to production, trade, investment, innovation and economic activity.',
+        '**Building Long-Term Sustainability:** A business must manage its resources, finances and operations to continue functioning over time.',
+        '**Creating Social and Environmental Impact:** Some businesses also work towards social development, responsible production and environmental protection.',
+      ],
+    },
+    {
+      id: 'm2-l1-s2-p2',
+      type: 'paragraph',
+      text: 'Not every organisation has profit as its primary objective. For-profit businesses aim to earn profit, while non-profit organisations generally focus on a social or public purpose.',
+    },
 
-  // Lesson 4: Types of Company
-  {
-    lessonId: 'les-02-04',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'Types of Company',
-    slug: 'types-of-company',
-    description:
-      'Core Focus: Understanding the different types of companies under Indian company law.',
-    readingTime: 8,
-    order: 4,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l4-obj',
-        type: 'objectives',
-        items: [
-          'Understand how companies are classified by ownership, membership, liability, purpose, and corporate relationships.',
-          'Compare One Person Company (OPC), Private Limited Company, and Public Limited Company.',
-          'Distinguish between Limited by Shares, Limited by Guarantee, and Unlimited companies.',
-          'Recognise Section 8, Government, Foreign, and Small companies under Indian law.',
-        ],
-      },
-      {
-        id: 'm2l4-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Are the Types of Companies?',
-      },
-      {
-        id: 'm2l4-s1-p',
-        type: 'paragraph',
-        text: 'Companies can be classified into different categories based on their ownership, liability, membership, purpose and legal status. Understanding these types helps entrepreneurs choose an appropriate legal structure for their organisation.',
-      },
-      {
-        id: 'm2l4-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Types Based on Ownership and Membership',
-      },
-      {
-        id: 'm2l4-s2-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. One Person Company (OPC)',
-      },
-      {
-        id: 'm2l4-s2-1p',
-        type: 'paragraph',
-        text: 'An OPC is a private company with only one member (owner).',
-      },
-      {
-        id: 'm2l4-s2-1list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Requires one member.',
-          'Has a separate legal identity.',
-          'Provides limited liability, subject to applicable law.',
-          'Requires a nominee (person who may become the member if the original member dies or becomes incapable).',
-        ],
-      },
-      {
-        id: 'm2l4-s2-1ex',
-        type: 'paragraph',
-        text: '**Example:** An individual entrepreneur establishing a registered company independently.',
-      },
-      {
-        id: 'm2l4-s2-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Private Limited Company',
-      },
-      {
-        id: 'm2l4-s2-2p',
-        type: 'paragraph',
-        text: 'A Private Limited Company is owned by its members, with restrictions on the transfer of its shares.',
-      },
-      {
-        id: 'm2l4-s2-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Minimum 2 members.',
-          'Maximum 200 members, subject to legal exceptions.',
-          'Minimum 2 directors.',
-          'Cannot invite the public to subscribe to its securities.',
-          'Shares have restrictions on transfer.',
-        ],
-      },
-      {
-        id: 'm2l4-s2-2ex',
-        type: 'paragraph',
-        text: '**Example:** A growing startup raising investment from selected investors.',
-      },
-      {
-        id: 'm2l4-s2-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Public Limited Company',
-      },
-      {
-        id: 'm2l4-s2-3p',
-        type: 'paragraph',
-        text: 'A Public Limited Company is a company that is not a private company under the Companies Act.',
-      },
-      {
-        id: 'm2l4-s2-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Minimum 7 members.',
-          'Minimum 3 directors.',
-          'No general maximum limit on members.',
-          'Can invite the public to subscribe to securities, subject to legal requirements.',
-          'Shares are generally transferable.',
-        ],
-      },
-      {
-        id: 'm2l4-s2-3ex',
-        type: 'paragraph',
-        text: '**Example:** Reliance Industries Limited and Infosys Limited.',
-      },
-      {
-        id: 'm2l4-s2-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'Every listed company is a public company, but not every public company is listed on a stock exchange.',
-      },
-      {
-        id: 'm2l4-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Types Based on Liability',
-      },
-      {
-        id: 'm2l4-s3-p',
-        type: 'paragraph',
-        text: 'Liability means the legal responsibility of members towards company obligations.',
-      },
-      {
-        id: 'm2l4-s3-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Company Limited by Shares',
-      },
-      {
-        id: 'm2l4-s3-1p',
-        type: 'paragraph',
-        text: 'Members’ liability is limited to the unpaid amount on the shares held by them.',
-      },
-      {
-        id: 'm2l4-s3-1ex',
-        type: 'paragraph',
-        text: '**Example:** If a shareholder has fully paid for their shares, they are generally not personally responsible for ordinary company debts.',
-      },
-      {
-        id: 'm2l4-s3-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Company Limited by Guarantee',
-      },
-      {
-        id: 'm2l4-s3-2p',
-        type: 'paragraph',
-        text: 'Members agree to contribute a specified amount if the company is wound up (legally closed). This structure is often used for organisations with non-profit or membership-based objectives.',
-      },
-      {
-        id: 'm2l4-s3-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Unlimited Company',
-      },
-      {
-        id: 'm2l4-s3-3p',
-        type: 'paragraph',
-        text: 'Members do not have a statutory limit on their liability for the company’s debts.',
-      },
-      {
-        id: 'm2l4-s3-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Remember',
-        text: 'The three categories differ mainly in how members are financially responsible for company obligations.',
-      },
-      {
-        id: 'm2l4-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Types Based on Purpose and Special Status',
-      },
-      {
-        id: 'm2l4-s4-1h',
-        type: 'heading',
-        level: 3,
-        text: '1. Section 8 Company',
-      },
-      {
-        id: 'm2l4-s4-1p',
-        type: 'paragraph',
-        text: 'A Section 8 Company is established to promote objectives such as:',
-      },
-      {
-        id: 'm2l4-s4-1chips',
-        type: 'chips',
-        items: [
-          'Education',
-          'Charity',
-          'Science',
-          'Art',
-          'Sports',
-          'Environmental protection',
-          'Social welfare',
-        ],
-      },
-      {
-        id: 'm2l4-s4-1p2',
-        type: 'paragraph',
-        text: 'Its income and profits must be used towards its objectives. It cannot distribute dividends to its members. **Example:** An organisation established to support education or social development.',
-      },
-      {
-        id: 'm2l4-s4-2h',
-        type: 'heading',
-        level: 3,
-        text: '2. Government Company',
-      },
-      {
-        id: 'm2l4-s4-2p',
-        type: 'paragraph',
-        text: 'A Government Company is one in which at least 51% of the paid-up share capital is held by:',
-      },
-      {
-        id: 'm2l4-s4-2list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'The Central Government;',
-          'One or more State Governments; or',
-          'Jointly by the Central and State Governments.',
-        ],
-      },
-      {
-        id: 'm2l4-s4-2ex',
-        type: 'paragraph',
-        text: '**Example:** Bharat Heavy Electricals Limited (BHEL).',
-      },
-      {
-        id: 'm2l4-s4-3h',
-        type: 'heading',
-        level: 3,
-        text: '3. Foreign Company',
-      },
-      {
-        id: 'm2l4-s4-3p',
-        type: 'paragraph',
-        text: 'A Foreign Company is incorporated outside India but has a place of business in India and conducts business activities here, directly or through an agent. **Example:** A company incorporated in another country that operates a business presence in India.',
-      },
-      {
-        id: 'm2l4-s4-4h',
-        type: 'heading',
-        level: 3,
-        text: '4. Small Company',
-      },
-      {
-        id: 'm2l4-s4-4p',
-        type: 'paragraph',
-        text: 'A Small Company is a category defined under the Companies Act, 2013, based on prescribed paid-up capital and turnover limits. Certain companies, such as public companies, holding companies, subsidiary companies and Section 8 companies, are excluded.',
-      },
-      {
-        id: 'm2l4-s4-4note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Small Company is a legal classification, not simply a description of a business with few employees.',
-      },
-      {
-        id: 'm2l4-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. Other Important Company Relationships',
-      },
-      {
-        id: 'm2l4-s5-p',
-        type: 'paragraph',
-        text: 'Companies can also be classified by their relationship with other companies.',
-      },
-      {
-        id: 'm2l4-s5-table',
-        type: 'table',
-        headers: ['Type', 'Meaning'],
-        rows: [
-          ['Holding Company', 'A company that controls another company.'],
-          ['Subsidiary Company', 'A company controlled by another company.'],
-          [
-            'Associate Company',
-            'A company in which another company has significant influence, but which is not its subsidiary.',
-          ],
-        ],
-      },
-      {
-        id: 'm2l4-s5-ex',
-        type: 'paragraph',
-        text: '**Example:** Company A controls Company B. Company A may be the holding company, while Company B is its subsidiary.',
-      },
-      {
-        id: 'm2l4-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Quick Comparison',
-      },
-      {
-        id: 'm2l4-s6-table',
-        type: 'table',
-        headers: ['Company Type', 'Main Feature'],
-        rows: [
-          ['OPC', 'One member'],
-          ['Private Limited', 'Restricted share transfer'],
-          ['Public Limited', 'Can offer securities to the public, subject to law'],
-          ['Limited by Shares', 'Liability limited to unpaid share amount'],
-          ['Limited by Guarantee', 'Liability based on promised guarantee'],
-          ['Unlimited', 'No statutory limit on member liability'],
-          ['Section 8', 'Non-profit objectives'],
-          ['Government', 'At least 51% government shareholding'],
-          ['Foreign', 'Incorporated outside India with business presence in India'],
-          ['Small Company', 'Meets prescribed legal thresholds'],
-        ],
-      },
-      {
-        id: 'm2l4-s7-h',
-        type: 'heading',
-        level: 2,
-        text: "7. Entrepreneur's Understanding",
-      },
-      {
-        id: 'm2l4-s7-p1',
-        type: 'paragraph',
-        text: 'Imagine three entrepreneurs:',
-      },
-      {
-        id: 'm2l4-s7-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Entrepreneur A** wants to start a company alone → OPC.',
-          '**Entrepreneur B** wants to build a startup with a co-founder → Private Limited Company.',
-          '**Entrepreneur C** wants to establish a large organisation that can raise capital from the public → Public Limited Company.',
-        ],
-      },
-      {
-        id: 'm2l4-s7-p2',
-        type: 'paragraph',
-        text: 'The appropriate structure depends on ownership, funding plans, liability, business objectives and legal requirements.',
-      },
-      {
-        id: 'm2l4-s9-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Important Business Vocabulary',
-      },
-      {
-        id: 'm2l4-s9-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Member', 'A person recognised as a member of a company'],
-          ['Share Capital', 'Money raised by issuing shares'],
-          [
-            'Nominee',
-            'Person nominated to take over membership in specified circumstances',
-          ],
-          ['Guarantee', 'Promise to contribute a specified amount'],
-          ['Dividend', 'Distribution of company profits to shareholders'],
-          [
-            'Listed Company',
-            'Company whose securities are listed on a recognised stock exchange',
-          ],
-          ['Holding Company', 'Company that controls another company'],
-          ['Subsidiary', 'Company controlled by another company'],
-          ['Winding Up', 'Legal process of closing a company'],
-        ],
-      },
-      {
-        id: 'm2l4-insight',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'The right company structure supports the right business goals. Before starting a company, an entrepreneur should understand who will own it, how it will raise funds, what liability members will have and what legal responsibilities will apply.',
-      },
-    ],
-    summary: [
-      'Companies have different legal structures and classifications.',
-      'OPC allows a single member.',
-      'Private companies have restrictions on share transfers and public invitations.',
-      'Public companies can raise capital from the public subject to applicable regulations.',
-      'Liability can be limited by shares, limited by guarantee or unlimited.',
-      'Section 8 Companies work towards specified non-profit objectives.',
-      'Government and foreign companies have specific legal definitions.',
-      'LESSON 04 COMPLETE — TYPES OF COMPANY',
-    ],
-    quiz: [
-      {
-        id: 'q-02-04-1',
-        question: 'Which company type requires a nominee in case the sole member dies or becomes incapable?',
-        options: [
-          'Public Limited Company.',
-          'One Person Company (OPC).',
-          'Government Company.',
-          'Foreign Company.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'An OPC has only one member and must appoint a nominee who may become the member in specified circumstances.',
-      },
-      {
-        id: 'q-02-04-2',
-        question: 'What is the minimum number of directors required in a Public Limited Company?',
-        options: ['1', '2', '3', '7'],
-        correctIndex: 2,
-        explanation:
-          'A Public Limited Company requires a minimum of 7 members and a minimum of 3 directors.',
-      },
-      {
-        id: 'q-02-04-3',
-        question: 'Can a Section 8 Company distribute dividends to its members?',
-        options: [
-          'Yes, every quarter.',
-          'No, its income and profits must be used towards its non-profit objectives.',
-          'Only when listed on a stock exchange.',
-          'Only to foreign members.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Section 8 Companies must apply their income and profits towards promoting their specified objectives and cannot distribute dividends to members.',
-      },
-      {
-        id: 'q-02-04-4',
-        question: 'Is every Public Limited Company necessarily listed on a stock exchange?',
-        options: [
-          'Yes, all public companies are listed.',
-          'No, every listed company is a public company, but not every public company is listed.',
-          'Only Government companies are listed.',
-          'Public companies cannot list on stock exchanges.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A public company may remain unlisted unless it chooses to list its securities on a recognised stock exchange.',
-      },
-      {
-        id: 'q-02-04-5',
-        question: 'Which companies are excluded from the Small Company classification?',
-        options: [
-          'Public companies, holding companies, subsidiary companies, and Section 8 companies.',
-          'Only software companies.',
-          'Only retail businesses.',
-          'Companies with fewer than 50 employees.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Small Company is a legal classification under the Companies Act, 2013 that excludes public, holding, subsidiary, and Section 8 companies.',
-      },
-      {
-        id: 'q-02-04-6',
-        question: 'What minimum percentage of paid-up share capital must the government hold in a Government Company?',
-        options: ['20%', '26%', '51%', '100%'],
-        correctIndex: 2,
-        explanation:
-          'A Government Company has at least 51% of its paid-up share capital held by the Central Government, State Government(s), or jointly.',
-      },
-    ],
-    references: [],
-  },
+    // 03. The Five Essential Functions of Every Business
+    {
+      id: 'm2-l1-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. The Five Essential Functions of Every Business',
+    },
+    {
+      id: 'm2-l1-s3-p1',
+      type: 'paragraph',
+      text: "A business may look simple from the outside, but several activities work together behind the scenes. Josh Kaufman's *The Personal MBA* explains five essential functions that help us understand how a business operates.",
+    },
+    {
+      id: 'm2-l1-s3-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Value Creation',
+          description:
+            'Developing something that customers need or want—for example, software that helps businesses manage their employees.',
+        },
+        {
+          title: '2. Marketing',
+          description:
+            'Making potential customers aware of the business and its offerings through ads, social media and demonstrations.',
+        },
+        {
+          title: '3. Sales',
+          description:
+            'Converting interested potential customers into paying customers—such as demonstrating software and closing a subscription.',
+        },
+        {
+          title: '4. Value Delivery',
+          description:
+            'Providing the product or service that the customer purchased, including software access, onboarding and technical support.',
+        },
+        {
+          title: '5. Finance',
+          description:
+            'Managing money coming into and going out of the business: tracking subscription income, salaries, marketing and tech costs.',
+        },
+      ],
+    },
+    {
+      id: 'm2-l1-s3-flow',
+      type: 'flow',
+      title: 'How These Functions Work Together',
+      steps: [
+        { label: 'Value Creation' },
+        { label: 'Marketing' },
+        { label: 'Sales' },
+        { label: 'Value Delivery' },
+        { label: 'Finance' },
+      ],
+    },
+    {
+      id: 'm2-l1-s3-p2',
+      type: 'paragraph',
+      text: 'These activities are connected. A business can have a good product but still struggle if customers do not know about it, sales are weak, delivery is poor or finances are mismanaged.',
+    },
+    {
+      id: 'm2-l1-s3-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'You do not need to perform every activity yourself. **However, you must understand how each function contributes to the overall business.**',
+    },
 
-  // Lesson 5: New Company Formation
-  {
-    lessonId: 'les-02-05',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'New Company Formation',
-    slug: 'new-company-formation',
-    description:
-      'Core Focus: From business idea to legally registered company.',
-    readingTime: 9,
-    order: 5,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l5-obj',
-        type: 'objectives',
-        items: [
-          'Understand the two stages of company formation: business preparation and legal incorporation.',
-          'Evaluate a new venture using key pre-formation questions and the HBR framework.',
-          'Follow the step-by-step MCA SPICe+ company registration process in India.',
-          'Identify post-incorporation requirements and compliance steps.',
-        ],
-      },
-      {
-        id: 'm2l5-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Is Company Formation?',
-      },
-      {
-        id: 'm2l5-s1-p',
-        type: 'paragraph',
-        text: 'Company formation is the process of establishing a business as a legally recognised company. It involves two important stages:',
-      },
-      {
-        id: 'm2l5-s1-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Business Preparation:** Evaluating the idea, market, customers, resources and risks.',
-          '**Legal Incorporation:** Registering the company under applicable company law.',
-        ],
-      },
-      {
-        id: 'm2l5-s1-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Remember',
-        text: 'Having a business idea does not automatically make you the owner of a registered company.',
-      },
-      {
-        id: 'm2l5-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. Before Forming a Company',
-      },
-      {
-        id: 'm2l5-s2-p',
-        type: 'paragraph',
-        text: 'A smart entrepreneur should answer five important questions:',
-      },
-      {
-        id: 'm2l5-s2-table',
-        type: 'table',
-        headers: ['Area', 'Key Question'],
-        rows: [
-          ['Business Idea', 'What problem will the company solve?'],
-          ['Market', 'Who are the potential customers?'],
-          ['Opportunity', 'Is there sufficient demand?'],
-          ['Resources', 'Do we have the people, skills and capital?'],
-          ['Risk', 'What could go wrong, and how will we respond?'],
-        ],
-      },
-      {
-        id: 'm2l5-s2-hbr-h',
-        type: 'heading',
-        level: 3,
-        text: 'Harvard Business Review Insight',
-      },
-      {
-        id: 'm2l5-s2-hbr-p',
-        type: 'paragraph',
-        text: 'In *How to Write a Great Business Plan*, Harvard Business Review author William A. Sahlman highlights four important factors for evaluating a new venture:',
-      },
-      {
-        id: 'm2l5-s2-hbr-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**People:** Who is building the business, and what do they know?',
-          '**Opportunity:** Is the market attractive and capable of growth?',
-          '**Context:** What external conditions could affect the business?',
-          '**Risk and Reward:** What are the possible risks and expected returns?',
-        ],
-      },
-      {
-        id: 'm2l5-s2-note',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'A strong business idea needs the right people, a real market opportunity and a realistic understanding of risk.',
-      },
-      {
-        id: 'm2l5-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. Choose the Company Structure',
-      },
-      {
-        id: 'm2l5-s3-p1',
-        type: 'paragraph',
-        text: 'Before registration, decide which legal structure is suitable. Common options in India include:',
-      },
-      {
-        id: 'm2l5-s3-chips',
-        type: 'chips',
-        items: [
-          'One Person Company (OPC)',
-          'Private Limited Company',
-          'Public Limited Company',
-          'Section 8 Company',
-        ],
-      },
-      {
-        id: 'm2l5-s3-p2',
-        type: 'paragraph',
-        text: 'The choice depends on the number of owners, funding plans, liability, objectives and legal requirements.',
-      },
-      {
-        id: 'm2l5-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Steps to Form a Company in India',
-      },
-      {
-        id: 'm2l5-s4-p',
-        type: 'paragraph',
-        text: 'The Ministry of Corporate Affairs (MCA) provides an integrated online registration process through **SPICe+**.',
-      },
-      {
-        id: 'm2l5-s4-1h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 1 — Choose a Company Name',
-      },
-      {
-        id: 'm2l5-s4-1p',
-        type: 'paragraph',
-        text: 'Select a unique and appropriate name. Check that it does not conflict with existing company names or registered trademarks.',
-      },
-      {
-        id: 'm2l5-s4-2h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 2 — Obtain Digital Signature Certificates (DSC)',
-      },
-      {
-        id: 'm2l5-s4-2p',
-        type: 'paragraph',
-        text: 'A DSC is used to digitally sign electronic documents submitted during incorporation.',
-      },
-      {
-        id: 'm2l5-s4-3h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 3 — Prepare Required Documents',
-      },
-      {
-        id: 'm2l5-s4-3list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Identity and address proofs of subscribers and directors.',
-          'Registered office address proof.',
-          'Memorandum of Association (MOA).',
-          'Articles of Association (AOA).',
-          'Other declarations and documents as applicable.',
-        ],
-      },
-      {
-        id: 'm2l5-s4-3note',
-        type: 'note',
-        variant: 'blue',
-        label: 'MOA & AOA',
-        text: 'MOA defines the company’s objectives and scope. AOA contains rules for the company’s internal management.',
-      },
-      {
-        id: 'm2l5-s4-4h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 4 — File SPICe+ Forms',
-      },
-      {
-        id: 'm2l5-s4-4p',
-        type: 'paragraph',
-        text: 'SPICe+ is the MCA’s integrated company incorporation service. It has two main parts:',
-      },
-      {
-        id: 'm2l5-s4-4list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Part A:** Application for reservation of a new company name.',
-          '**Part B:** Incorporation details, director information, DIN applications where applicable, and other linked services.',
-        ],
-      },
-      {
-        id: 'm2l5-s4-5h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 5 — Government Verification',
-      },
-      {
-        id: 'm2l5-s4-5p',
-        type: 'paragraph',
-        text: 'The Registrar of Companies (ROC) reviews the submitted application and documents. If corrections are required, the applicant may need to resubmit the information.',
-      },
-      {
-        id: 'm2l5-s4-6h',
-        type: 'heading',
-        level: 3,
-        text: 'Step 6 — Receive the Certificate of Incorporation',
-      },
-      {
-        id: 'm2l5-s4-6p',
-        type: 'paragraph',
-        text: 'After successful approval, the company receives its Certificate of Incorporation. Important details include:',
-      },
-      {
-        id: 'm2l5-s4-6list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Corporate Identification Number (CIN).',
-          'Date of incorporation.',
-          'PAN and TAN details.',
-        ],
-      },
-      {
-        id: 'm2l5-s4-6note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Legal Milestone',
-        text: 'At this stage, the company legally comes into existence.',
-      },
-      {
-        id: 'm2l5-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. What Happens After Incorporation?',
-      },
-      {
-        id: 'm2l5-s5-p',
-        type: 'paragraph',
-        text: 'Registration is not the end of company formation. The company may need to complete additional requirements, such as:',
-      },
-      {
-        id: 'm2l5-s5-check',
-        type: 'checklist',
-        title: 'Post-Incorporation Requirements',
-        items: [
-          'Open and activate its company bank account.',
-          'Receive the initial share subscription money.',
-          'Verify and establish its registered office.',
-          'Complete applicable commencement-of-business requirements.',
-          'Maintain statutory records and accounting books.',
-          'Obtain applicable GST, labour or industry-specific registrations.',
-        ],
-      },
-      {
-        id: 'm2l5-s5-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'Requirements depend on the company’s structure and activities.',
-      },
-      {
-        id: 'm2l5-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Complete Company Formation Flow',
-      },
-      {
-        id: 'm2l5-s6-flow',
-        type: 'flow',
-        title: 'END-TO-END FORMATION FLOW',
-        steps: [
-          { label: 'Business Idea' },
-          { label: 'Market & Opportunity Evaluation' },
-          { label: 'Select Company Structure' },
-          { label: 'Choose Company Name' },
-          { label: 'Prepare Documents & DSC' },
-          { label: 'File SPICe+ Application' },
-          { label: 'ROC Verification' },
-          { label: 'Certificate of Incorporation' },
-          { label: 'Post-Incorporation Compliance' },
-          { label: 'Business Operations' },
-        ],
-      },
-      {
-        id: 'm2l5-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. Practical Example',
-      },
-      {
-        id: 'm2l5-s7-p1',
-        type: 'paragraph',
-        text: 'Imagine three founders want to launch **EPEEX Technologies Private Limited**, an educational technology company. Their formation journey could look like this:',
-      },
-      {
-        id: 'm2l5-s7-table',
-        type: 'table',
-        headers: ['Stage', 'Action'],
-        rows: [
-          ['Idea', 'Build an entrepreneurship learning platform.'],
-          ['Market', 'Identify students and aspiring entrepreneurs.'],
-          ['Team', 'Define the founders’ skills and responsibilities.'],
-          ['Structure', 'Select Private Limited Company.'],
-          ['Name', 'Check the availability of the proposed name.'],
-          ['Registration', 'Complete the MCA incorporation process.'],
-          ['Approval', 'Receive the Certificate of Incorporation.'],
-          ['Operations', 'Set up banking, compliance and business activities.'],
-        ],
-      },
-      {
-        id: 'm2l5-s7-p2',
-        type: 'paragraph',
-        text: 'This example demonstrates how an idea can become a legally established company.',
-      },
-      {
-        id: 'm2l5-s9-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Important Business Vocabulary',
-      },
-      {
-        id: 'm2l5-s9-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Incorporation', 'Legal creation of a company'],
-          ['DSC', 'Digital signature used for electronic documents'],
-          ['MOA', 'Document defining company objectives'],
-          ['AOA', 'Document containing internal company rules'],
-          ['ROC', 'Registrar responsible for company registration'],
-          ['CIN', 'Unique identification number of a company'],
-          ['Promoter', 'Person involved in forming a company'],
-          ['Subscription', 'Commitment to take company shares'],
-          ['Compliance', 'Following applicable legal requirements'],
-        ],
-      },
-      {
-        id: 'm2l5-insight',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'Do not start with registration. Start with a real opportunity. First understand the customer, market, team and financial risks. Then choose the right legal structure and complete the incorporation process.',
-      },
-    ],
-    summary: [
-      'Company formation begins with evaluating a business opportunity.',
-      'A strong venture needs the right people, market opportunity, context and risk assessment.',
-      'Entrepreneurs must choose an appropriate legal structure.',
-      'SPICe+ is the integrated MCA incorporation process.',
-      'ROC verifies the incorporation application.',
-      'The Certificate of Incorporation establishes the company’s legal existence.',
-      'Post-incorporation compliance is also important.',
-      'LESSON 05 COMPLETE — NEW COMPANY FORMATION',
-    ],
-    quiz: [
-      {
-        id: 'q-02-05-1',
-        question: 'What are the two important stages of company formation?',
-        options: [
-          'Advertising and hiring only.',
-          'Business preparation and legal incorporation.',
-          'Opening a store and printing flyers.',
-          'Closing accounts and paying dividends.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Company formation involves business preparation (idea, market, resources, risks) followed by legal incorporation under applicable law.',
-      },
-      {
-        id: 'q-02-05-2',
-        question: 'Which four factors did William A. Sahlman highlight for evaluating a new venture?',
-        options: [
-          'Logo, office colour, furniture, and snacks.',
-          'People, Opportunity, Context, and Risk and Reward.',
-          'Only social media followers.',
-          'Only tax exemptions.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'In How to Write a Great Business Plan, William A. Sahlman highlights People, Opportunity, Context, and Risk and Reward.',
-      },
-      {
-        id: 'q-02-05-3',
-        question: 'What is SPICe+ Part A used for?',
-        options: [
-          'Applying for reservation of a new company name.',
-          'Filing annual income tax returns.',
-          'Hiring employees.',
-          'Opening a retail shop.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'SPICe+ Part A is used to apply for reservation of a new company name, while Part B covers incorporation details and linked services.',
-      },
-      {
-        id: 'q-02-05-4',
-        question: 'What does MOA define for a company?',
-        options: [
-          'Employee salary slips.',
-          'The company’s objectives and scope.',
-          'Daily lunch schedules.',
-          'Customer refund coupons.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'The Memorandum of Association (MOA) defines the company’s objectives and scope, whereas AOA contains internal management rules.',
-      },
-      {
-        id: 'q-02-05-5',
-        question: 'Which authority reviews the SPICe+ incorporation application and issues the Certificate of Incorporation?',
-        options: [
-          'Registrar of Companies (ROC).',
-          'Local Municipal Office.',
-          'Traffic Police.',
-          'District Library.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'The Registrar of Companies (ROC) verifies the application and issues the Certificate of Incorporation with the company’s CIN.',
-      },
-      {
-        id: 'q-02-05-6',
-        question: 'Does company formation end once the Certificate of Incorporation is received?',
-        options: [
-          'Yes, nothing else is ever required.',
-          'No, post-incorporation steps such as opening a bank account, receiving share subscription money, and statutory compliance are required.',
-          'Only if the company is 10 years old.',
-          'Only for foreign companies.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'After incorporation, companies must complete banking setup, share subscription receipt, statutory records, and applicable tax/industry registrations.',
-      },
-    ],
-    references: [],
-  },
+    // 04. Different Types of Businesses
+    {
+      id: 'm2-l1-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Different Types of Businesses',
+    },
+    {
+      id: 'm2-l1-s4-p1',
+      type: 'paragraph',
+      text: 'Businesses can be classified according to the activities they perform.',
+    },
+    {
+      id: 'm2-l1-s4-a-h',
+      type: 'heading',
+      level: 3,
+      text: 'A. Manufacturing Business',
+    },
+    {
+      id: 'm2-l1-s4-a-p',
+      type: 'paragraph',
+      text: 'A manufacturing business converts raw materials or components into finished products using labour, machinery and production processes (e.g., Tata Motors, Asian Paints, Amul).',
+    },
+    {
+      id: 'm2-l1-s4-a-flow',
+      type: 'flow',
+      title: 'Manufacturing Flow',
+      steps: [
+        { label: 'Raw Materials' },
+        { label: 'Production' },
+        { label: 'Finished Products' },
+        { label: 'Distribution' },
+        { label: 'Customers' },
+      ],
+    },
+    {
+      id: 'm2-l1-s4-b-h',
+      type: 'heading',
+      level: 3,
+      text: 'B. Trading Business',
+    },
+    {
+      id: 'm2-l1-s4-b-p',
+      type: 'paragraph',
+      text: 'A trading business purchases finished products from manufacturers or suppliers and resells them to customers (e.g., grocery stores, wholesale distributors, electronics retailers, pharmaceutical stockists). It generally earns through the difference between purchase cost and selling price after other expenses.',
+    },
+    {
+      id: 'm2-l1-s4-b-flow',
+      type: 'flow',
+      title: 'Trading Flow',
+      steps: [
+        { label: 'Purchase Products' },
+        { label: 'Maintain Inventory' },
+        { label: 'Sell Products' },
+        { label: 'Earn a Margin' },
+      ],
+    },
+    {
+      id: 'm2-l1-s4-c-h',
+      type: 'heading',
+      level: 3,
+      text: 'C. Service Business',
+    },
+    {
+      id: 'm2-l1-s4-c-p',
+      type: 'paragraph',
+      text: 'A service business provides professional expertise, skills or activities to customers rather than primarily selling physical products—such as hospitals (healthcare), Bain & Company (management consulting), banks (financial services), and educational institutions (learning services).',
+    },
+    {
+      id: 'm2-l1-s4-d-h',
+      type: 'heading',
+      level: 3,
+      text: 'D. Digital or Platform Business',
+    },
+    {
+      id: 'm2-l1-s4-d-p',
+      type: 'paragraph',
+      text: 'A digital business uses technology to provide products or services, or to connect different groups of users—such as Zomato, Uber, Darwinbox, and Amazon.',
+    },
+    {
+      id: 'm2-l1-s4-n1',
+      type: 'note',
+      label: 'Important Distinction',
+      variant: 'amber',
+      text: 'These categories describe what a business does. A single company may operate in more than one category—for example, a manufacturer may also sell directly through its own online store.',
+    },
 
-  // Lesson 6: Companies & Conglomerates
-  {
-    lessonId: 'les-02-06',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'Companies & Conglomerates',
-    slug: 'companies-and-conglomerates',
-    description:
-      'Core Focus: Understanding how large companies and business groups operate across multiple industries.',
-    readingTime: 8,
-    order: 6,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'm2l6-obj',
-        type: 'objectives',
-        items: [
-          'Understand what a company, a business group, and a conglomerate are.',
-          'Explore major Indian conglomerates and the industries they operate in.',
-          'Learn how holding companies and subsidiary companies organise a conglomerate.',
-          'Recognise the strategic reasons, advantages, and challenges of diversification.',
-        ],
-      },
-      {
-        id: 'm2l6-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '1. What Is a Company?',
-      },
-      {
-        id: 'm2l6-s1-p',
-        type: 'paragraph',
-        text: 'A company is a legally registered organisation created to conduct business activities. It can produce goods, provide services, employ people, earn revenue and operate in one or more markets.',
-      },
-      {
-        id: 'm2l6-s1-ex',
-        type: 'paragraph',
-        text: '**Examples:** Tata Consultancy Services (TCS), Infosys and Reliance Industries Limited.',
-      },
-      {
-        id: 'm2l6-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '2. What Is a Business Group?',
-      },
-      {
-        id: 'm2l6-s2-p',
-        type: 'paragraph',
-        text: 'A business group is a collection of legally separate companies connected through ownership, control, investment or a common parent organisation. These companies may operate in different industries while sharing a broader business group identity.',
-      },
-      {
-        id: 'm2l6-s2-ex',
-        type: 'paragraph',
-        text: '**Example:** Tata Group includes businesses in technology, automobiles, steel, hospitality, retail and financial services.',
-      },
-      {
-        id: 'm2l6-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '3. What Is a Conglomerate?',
-      },
-      {
-        id: 'm2l6-s3-p1',
-        type: 'paragraph',
-        text: 'A conglomerate is a large business organisation or group that operates in multiple, often unrelated, industries. Instead of depending on one industry, it participates in different markets through multiple businesses.',
-      },
-      {
-        id: 'm2l6-s3-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Simple Example',
-      },
-      {
-        id: 'm2l6-s3-p2',
-        type: 'paragraph',
-        text: 'Imagine one business group operates:',
-      },
-      {
-        id: 'm2l6-s3-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'A technology company.',
-          'A hotel company.',
-          'A steel manufacturing company.',
-          'An automobile company.',
-          'A financial services company.',
-        ],
-      },
-      {
-        id: 'm2l6-s3-p3',
-        type: 'paragraph',
-        text: 'Together, these businesses form a diversified business group that can be described as a conglomerate.',
-      },
-      {
-        id: 'm2l6-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '4. Understanding Indian Conglomerates',
-      },
-      {
-        id: 'm2l6-s4-p',
-        type: 'paragraph',
-        text: 'India has several well-known business groups operating across industries.',
-      },
-      {
-        id: 'm2l6-s4-table',
-        type: 'table',
-        headers: ['Business Group', 'Major Business Areas'],
-        rows: [
-          ['Tata Group', 'Technology, automobiles, steel, retail, hospitality'],
-          ['Reliance Group', 'Energy, retail, telecommunications, digital services'],
-          ['Aditya Birla Group', 'Metals, cement, fashion, chemicals, financial services'],
-          ['Mahindra Group', 'Automobiles, farm equipment, technology, financial services'],
-          ['Adani Group', 'Ports, energy, infrastructure, airports'],
-          ['Godrej Group', 'Consumer products, real estate, engineering'],
-          ['Bajaj Group', 'Automobiles, financial services, electrical products'],
-          ['Shapoorji Pallonji Group', 'Engineering, construction, real estate'],
-        ],
-      },
-      {
-        id: 'm2l6-s4-note',
-        type: 'note',
-        variant: 'amber',
-        label: 'Important',
-        text: 'A business group is not necessarily one single company. It may contain several separately incorporated companies.',
-      },
-      {
-        id: 'm2l6-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '5. How Does a Conglomerate Work?',
-      },
-      {
-        id: 'm2l6-s5-p1',
-        type: 'paragraph',
-        text: 'A large business group may use a parent company, holding company and subsidiary companies to organise its businesses.',
-      },
-      {
-        id: 'm2l6-s5-formula',
-        type: 'formula',
-        label: 'BASIC STRUCTURE',
-        lines: [
-          { label: 'Parent / Holding Company', expression: 'Owns or controls subsidiary companies', tone: 'blue' },
-          { label: 'Business Company A —', expression: 'Technology', tone: 'green' },
-          { label: 'Business Company B —', expression: 'Automobile', tone: 'green' },
-          { label: 'Business Company C —', expression: 'Finance', tone: 'green' },
-          { label: 'Business Company D —', expression: 'Hospitality', tone: 'green' },
-        ],
-      },
-      {
-        id: 'm2l6-s5-p2',
-        type: 'paragraph',
-        text: 'A holding company may own or control other companies through shareholding or other legal arrangements. Each subsidiary generally has its own legal identity, management and business responsibilities.',
-      },
-      {
-        id: 'm2l6-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '6. Why Do Companies Become Conglomerates?',
-      },
-      {
-        id: 'm2l6-s6-p',
-        type: 'paragraph',
-        text: 'Businesses expand into different industries for several strategic reasons:',
-      },
-      {
-        id: 'm2l6-s6-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Diversification:** Entering different industries reduces dependence on a single business area.',
-          '**New Growth Opportunities:** Companies explore new markets to increase their long-term growth potential.',
-          '**Risk Distribution:** Weak performance in one industry may be balanced by stronger performance in another, although this is not guaranteed.',
-          '**Resource Sharing:** Businesses may benefit from shared technology, expertise, infrastructure and financial resources.',
-          '**Market Expansion:** Entering new industries allows a group to reach different customers and markets.',
-        ],
-      },
-      {
-        id: 'm2l6-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '7. Advantages and Challenges',
-      },
-      {
-        id: 'm2l6-s7-table',
-        type: 'table',
-        headers: ['Advantages', 'Challenges'],
-        rows: [
-          ['Multiple revenue sources', 'Complex management'],
-          ['Access to different markets', 'Higher operational costs'],
-          ['Diversified business portfolio', 'Difficult coordination'],
-          ['Opportunities for expansion', 'Risks can spread across businesses'],
-          [
-            'Shared resources and expertise',
-            'Managing different industries requires expertise',
-          ],
-        ],
-      },
-      {
-        id: 'm2l6-s7-note',
-        type: 'note',
-        variant: 'blue',
-        label: 'Key Idea',
-        text: 'Diversification can create opportunities, but managing many different businesses requires strong leadership and financial discipline.',
-      },
-      {
-        id: 'm2l6-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '8. Real-World Understanding: Tata Group',
-      },
-      {
-        id: 'm2l6-s8-p1',
-        type: 'paragraph',
-        text: 'Tata Group is a major example of an Indian diversified business group. Its companies operate in different sectors:',
-      },
-      {
-        id: 'm2l6-s8-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Technology:** TCS',
-          '**Automobiles:** Tata Motors',
-          '**Steel:** Tata Steel',
-          '**Hospitality:** Indian Hotels Company',
-          '**Retail:** Trent',
-          '**Jewellery:** Titan',
-          '**Consumer Products:** Tata Consumer Products',
-        ],
-      },
-      {
-        id: 'm2l6-s8-p2',
-        type: 'paragraph',
-        text: 'Tata Sons is the principal investment holding company and promoter of Tata companies. Individual Tata companies operate independently under their respective boards. This demonstrates how multiple companies can operate under one larger business group identity.',
-      },
-      {
-        id: 'm2l6-s9-h',
-        type: 'heading',
-        level: 2,
-        text: '9. Company vs Business Group vs Conglomerate',
-      },
-      {
-        id: 'm2l6-s9-table',
-        type: 'table',
-        headers: ['Concept', 'Meaning'],
-        rows: [
-          ['Company', 'A legally registered business entity'],
-          [
-            'Business Group',
-            'Multiple connected companies under common ownership or control',
-          ],
-          [
-            'Conglomerate',
-            'A diversified business group operating across multiple industries',
-          ],
-        ],
-      },
-      {
-        id: 'm2l6-s11-h',
-        type: 'heading',
-        level: 2,
-        text: '11. Important Business Vocabulary',
-      },
-      {
-        id: 'm2l6-s11-table',
-        type: 'table',
-        headers: ['Term', 'Simple Meaning'],
-        rows: [
-          ['Conglomerate', 'Business group operating in different industries'],
-          ['Diversification', 'Expanding into different business areas'],
-          ['Holding Company', 'Company that controls another company'],
-          ['Subsidiary', 'Company controlled by another company'],
-          ['Portfolio', 'Collection of businesses or investments'],
-          ['Revenue', 'Income generated from business activities'],
-          ['Acquisition', 'Buying another company or business'],
-          ['Expansion', 'Growing into new markets or activities'],
-        ],
-      },
-      {
-        id: 'm2l6-insight',
-        type: 'note',
-        variant: 'blue',
-        label: "Entrepreneur's Insight",
-        text: 'A successful business does not always remain a single company. With the right strategy, leadership and resources, one business can expand into multiple industries and develop into a diversified business group.',
-      },
-    ],
-    summary: [
-      'A company is a separate legal business organisation.',
-      'A business group connects multiple companies through ownership or control.',
-      'A conglomerate operates across multiple industries.',
-      'Holding companies may control subsidiary companies.',
-      'Diversification creates opportunities but also increases management complexity.',
-      'Tata, Reliance and Aditya Birla are examples of major Indian diversified business groups.',
-      'LESSON 06 COMPLETE — COMPANIES & CONGLOMERATES',
-    ],
-    quiz: [
-      {
-        id: 'q-02-06-1',
-        question: 'What is a conglomerate?',
-        options: [
-          'A single shop selling only one item.',
-          'A large business organisation or group operating across multiple, often unrelated industries.',
-          'A government tax authority.',
-          'A temporary partnership with no companies.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A conglomerate operates across multiple, often unrelated industries through a group of businesses.',
-      },
-      {
-        id: 'q-02-06-2',
-        question: 'Is a business group always a single legal company?',
-        options: [
-          'Yes, all its businesses must be inside one single entity.',
-          'No, it may contain several separately incorporated companies connected through ownership or control.',
-          'Only in the banking sector.',
-          'Only if it has fewer than 5 employees.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'A business group is a collection of legally separate companies connected through ownership, control, investment, or a common parent organisation.',
-      },
-      {
-        id: 'q-02-06-3',
-        question: 'What is the role of Tata Sons in the Tata Group?',
-        options: [
-          'It is a retail clothing store only.',
-          'It is the principal investment holding company and promoter of Tata companies.',
-          'It manufactures steel directly.',
-          'It is a government ministry.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Tata Sons acts as the principal investment holding company and promoter, while individual Tata companies operate under their respective boards.',
-      },
-      {
-        id: 'q-02-06-4',
-        question: 'Why do businesses diversify across multiple industries?',
-        options: [
-          'To reduce dependence on a single business area and explore new growth opportunities.',
-          'To eliminate all management responsibilities.',
-          'To avoid maintaining financial records.',
-          'To stop serving customers.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Diversification reduces reliance on one sector, spreads risk, enables resource sharing, and opens new growth markets.',
-      },
-      {
-        id: 'q-02-06-5',
-        question: 'Which of the following is a challenge of managing a conglomerate?',
-        options: [
-          'Complex management and difficult coordination across different industries.',
-          'Inability to earn revenue from more than one product.',
-          'Complete lack of access to different markets.',
-          'Zero operational costs.',
-        ],
-        correctIndex: 0,
-        explanation:
-          'Operating across multiple industries increases management complexity, coordination difficulty, and operational costs.',
-      },
-      {
-        id: 'q-02-06-6',
-        question: 'What does Acquisition mean in business vocabulary?',
-        options: [
-          'Closing a subsidiary permanently.',
-          'Buying another company or business.',
-          'Paying annual taxes.',
-          'Appointing a new nominee.',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Acquisition refers to buying another company or business to expand or diversify.',
-      },
-    ],
-    references: [],
-  },
+    // 05. Understanding Business Relationships: B2B, B2C and C2C
+    {
+      id: 'm2-l1-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. Understanding Business Relationships: B2B, B2C and C2C',
+    },
+    {
+      id: 'm2-l1-s5-p1',
+      type: 'paragraph',
+      text: 'Another way to understand businesses is by identifying who sells to whom:',
+    },
+    {
+      id: 'm2-l1-s5-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**B2C – Business to Consumer:** A business sells products or services directly to individual customers (e.g., purchasing a smartphone from Samsung: Business → Individual Customer).',
+        '**B2B – Business to Business:** A business sells products or services to another business or organisation (e.g., Darwinbox providing HR software to companies: Business → Business Customer).',
+        '**C2C – Consumer to Consumer:** One individual sells to another individual, often through an intermediary platform (e.g., selling a second-hand laptop on OLX: Individual → Individual).',
+      ],
+    },
+    {
+      id: 'm2-l1-s5-tbl',
+      type: 'table',
+      headers: ['Model', 'Seller', 'Buyer', 'Example'],
+      rows: [
+        ['B2C', 'Business', 'Individual', 'Samsung'],
+        ['B2B', 'Business', 'Business', 'Darwinbox'],
+        ['C2C', 'Individual', 'Individual', 'OLX'],
+      ],
+    },
+    {
+      id: 'm2-l1-s5-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'Understanding your customer type is important because selling to an individual consumer can require a different sales process from selling to a large organisation.',
+    },
 
-  // Final Item: Module 2 Smart Revision
-  {
-    lessonId: 'les-02-07',
-    moduleId: 'mod-02',
-    chapterId: 'ch-02-01',
-    title: 'Module 02: Smart Revision — Understanding Companies',
-    slug: 'module-2-complete-smart-revision',
-    description:
-      'Learning Level: Pro Entrepreneur — Connect all six lessons and understand how companies are created, governed and expanded.',
-    readingTime: 7,
-    order: 7,
-    status: 'published',
-    accessTier: 'free',
-    createdAt: '2026-01-15T00:00:00.000Z',
-    updatedAt: '2026-01-15T00:00:00.000Z',
-    contentBlocks: [
-      {
-        id: 'rev2-s1-h',
-        type: 'heading',
-        level: 2,
-        text: '01. What Is a Company?',
-      },
-      {
-        id: 'rev2-s1-p',
-        type: 'paragraph',
-        text: 'A company is a legally registered organisation created to conduct business activities. It has a separate legal identity from its owners. A company can:',
-      },
-      {
-        id: 'rev2-s1-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'Produce and sell goods or provide services.',
-          'Own assets (valuable resources).',
-          'Enter into legal contracts.',
-          'Employ people and generate revenue.',
-          'Expand its operations into different markets.',
-        ],
-      },
-      {
-        id: 'rev2-s1-ex',
-        type: 'paragraph',
-        text: '**Real-World Example:** Reliance Industries Limited is a company involved in several business sectors.',
-      },
-      {
-        id: 'rev2-s1-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'A company is not simply a group of people doing business. It is a legal entity with its own rights and responsibilities.',
-      },
+    // 06. How Does a Business Earn Money?
+    {
+      id: 'm2-l1-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. How Does a Business Earn Money?',
+    },
+    {
+      id: 'm2-l1-s6-p1',
+      type: 'paragraph',
+      text: 'Every Founder needs to understand three fundamental financial terms: Revenue, Costs and Profit.',
+    },
+    {
+      id: 'm2-l1-s6-1-h',
+      type: 'heading',
+      level: 3,
+      text: '1. Revenue',
+    },
+    {
+      id: 'm2-l1-s6-1-p',
+      type: 'paragraph',
+      text: 'Revenue is the income a business earns from its normal business activities, such as selling products or providing services, before deducting expenses. For example, selling 100 units at ₹200 each gives ₹20,000 in revenue.',
+    },
+    {
+      id: 'm2-l1-s6-formula',
+      type: 'formula',
+      label: 'Core Financial Formulas',
+      lines: [
+        { label: 'Revenue', expression: 'Selling Price × Quantity Sold', tone: 'blue' },
+        { label: 'Profit', expression: 'Revenue − Total Expenses', tone: 'green' },
+      ],
+    },
+    {
+      id: 'm2-l1-s6-2-h',
+      type: 'heading',
+      level: 3,
+      text: '2. Costs and Expenses',
+    },
+    {
+      id: 'm2-l1-s6-2-p',
+      type: 'paragraph',
+      text: 'Costs are the resources and money a business uses to operate—such as employee salaries, rent, electricity, internet, raw materials, inventory, marketing, delivery, and technology. They fall into two basic categories:',
+    },
+    {
+      id: 'm2-l1-s6-cmp',
+      type: 'compare',
+      leftTitle: 'Fixed Costs',
+      leftTone: 'blue',
+      leftItems: [
+        'Generally remain the same within a relevant operating range, regardless of short-term sales volume.',
+        'Examples: Monthly office rent and fixed salaries.',
+      ],
+      rightTitle: 'Variable Costs',
+      rightTone: 'green',
+      rightItems: [
+        'Change with the quantity of products or services sold or produced.',
+        'Examples: Packaging materials, production materials and per-unit delivery charges.',
+      ],
+    },
+    {
+      id: 'm2-l1-s6-3-h',
+      type: 'heading',
+      level: 3,
+      text: '3. Profit',
+    },
+    {
+      id: 'm2-l1-s6-3-p',
+      type: 'paragraph',
+      text: 'Profit is the amount remaining after relevant business expenses are deducted from revenue. If total expenses are greater than revenue, the business experiences a loss.',
+    },
+    {
+      id: 'm2-l1-s6-tbl',
+      type: 'table',
+      headers: ['Particulars', 'Amount'],
+      rows: [
+        ['Total Revenue', '₹20,000'],
+        ['Product Purchase Cost', '₹10,000'],
+        ['Rent and Electricity', '₹2,000'],
+        ['Marketing', '₹1,000'],
+        ['Other Expenses', '₹1,000'],
+        ['**Total Expenses**', '**₹14,000**'],
+        ['**Profit**', '**₹6,000**'],
+      ],
+    },
+    {
+      id: 'm2-l1-s6-types-h',
+      type: 'heading',
+      level: 3,
+      text: 'Understanding Different Types of Profit',
+    },
+    {
+      id: 'm2-l1-s6-types-l',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Gross Profit:** Revenue minus the direct cost of goods sold or services provided.',
+        '**Operating Profit:** Profit remaining after operating expenses are deducted from gross profit.',
+        '**Net Profit:** The final profit after applicable expenses, interest and taxes are accounted for.',
+      ],
+    },
+    {
+      id: 'm2-l1-s6-n1',
+      type: 'note',
+      label: 'Important Founder Insight',
+      variant: 'amber',
+      text: '**Revenue is not profit.** A business may generate ₹10 lakh in revenue but still earn very little profit if expenses are too high. Also, **profit and cash are not the same thing**: a business may record a sale but receive payment later, showing profit while facing a cash shortage.',
+    },
 
-      {
-        id: 'rev2-s2-h',
-        type: 'heading',
-        level: 2,
-        text: '02. Characteristics of a Company',
-      },
-      {
-        id: 'rev2-s2-p',
-        type: 'paragraph',
-        text: 'A company has several important characteristics that distinguish it from other business forms.',
-      },
-      {
-        id: 'rev2-s2-table',
-        type: 'table',
-        headers: ['Characteristic', 'Smart Understanding'],
-        rows: [
-          ['Separate Legal Entity', 'The company is legally different from its owners.'],
-          [
-            'Limited Liability',
-            'Shareholders’ liability is generally limited to their investment or agreed contribution.',
-          ],
-          [
-            'Perpetual Succession',
-            'The company can continue despite changes in its members.',
-          ],
-          [
-            'Separate Property',
-            'Company assets belong to the company, not directly to shareholders.',
-          ],
-          [
-            'Transferability of Shares',
-            'Shares may be transferred, subject to applicable legal restrictions.',
-          ],
-          ['Separate Management', 'Directors manage the company’s affairs.'],
-          ['Legal Capacity', 'A company can enter contracts, sue and be sued.'],
-        ],
-      },
-      {
-        id: 'rev2-s2-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'The company has its own legal identity, ownership structure and management system.',
-      },
+    // 07. Understanding Business Ownership Structures in India
+    {
+      id: 'm2-l1-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Understanding Business Ownership Structures in India',
+    },
+    {
+      id: 'm2-l1-s7-p1',
+      type: 'paragraph',
+      text: 'A business needs an ownership and legal structure, which influences who owns it, who is responsible for its obligations and how it is managed.',
+    },
+    {
+      id: 'm2-l1-s7-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Sole Proprietorship:** Owned and controlled by one individual who receives the profits and generally has unlimited personal liability (e.g., an independently operated grocery shop).',
+        '**Partnership Firm:** Operated by two or more people sharing profits and responsibilities via a partnership deed; generally lacks the separate legal identity and liability protection of an LLP or company.',
+        '**Limited Liability Partnership (LLP):** Combines partnership flexibility with limited liability and a separate legal identity under the LLP Act, 2008—often suited for professional/service firms.',
+        '**One Person Company (OPC):** Allows a single member to establish a company with separate legal identity and limited liability under the Companies Act, 2013 (requires a nominee).',
+        '**Private Limited Company:** Owned by shareholders with restricted share transfers, managed by directors, with separate legal identity and limited liability—common for startups seeking external investment.',
+        '**Public Limited Company:** Governed by the Companies Act, 2013 with extensive regulatory/disclosure requirements; can offer shares to the public (e.g., Reliance Industries Limited).',
+      ],
+    },
+    {
+      id: 'm2-l1-s7-tbl',
+      type: 'table',
+      headers: ['Structure', 'Ownership', 'Separate Legal Entity'],
+      rows: [
+        ['Sole Proprietorship', 'One individual', 'No'],
+        ['Partnership Firm', 'Two or more partners', 'Generally no'],
+        ['LLP', 'Two or more partners', 'Yes'],
+        ['OPC', 'One member', 'Yes'],
+        ['Private Limited', 'Shareholders', 'Yes'],
+        ['Public Limited', 'Shareholders', 'Yes'],
+      ],
+    },
+    {
+      id: 'm2-l1-s7-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'There is no single best structure for every business—the right choice depends on ownership, liability, funding requirements, compliance and future plans. *This is a conceptual introduction, not legal or tax advice; verify registration and compliance rules before starting.*',
+    },
 
-      {
-        id: 'rev2-s3-h',
-        type: 'heading',
-        level: 2,
-        text: '03. Governing Laws',
-      },
-      {
-        id: 'rev2-s3-p',
-        type: 'paragraph',
-        text: 'Companies cannot operate entirely according to their own rules. They must follow the laws and regulations applicable to their activities. In India, the **Companies Act, 2013** is the primary legislation governing companies. Important areas covered include:',
-      },
-      {
-        id: 'rev2-s3-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Incorporation:** Legal registration of a company.',
-          '**Share Capital:** Rules relating to company ownership and shares.',
-          '**Directors:** Their appointment, responsibilities and duties.',
-          '**Corporate Governance:** Systems used to direct and control a company.',
-          '**Financial Reporting:** Maintaining and presenting financial information.',
-          '**Auditing:** Independent examination of financial records.',
-          '**Compliance:** Following applicable legal requirements.',
-        ],
-      },
-      {
-        id: 'rev2-s3-why',
-        type: 'note',
-        variant: 'amber',
-        label: 'WHY IT MATTERS',
-        text: 'Laws protect shareholders, investors, employees, creditors and other stakeholders.',
-      },
-      {
-        id: 'rev2-s3-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'A successful company must focus on both business performance and legal responsibility.',
-      },
+    // 08. Understanding Business Stakeholders
+    {
+      id: 'm2-l1-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Understanding Business Stakeholders',
+    },
+    {
+      id: 'm2-l1-s8-p1',
+      type: 'paragraph',
+      text: 'A **stakeholder** is an individual or group that affects or is affected by a business and its activities. Every business operates within a network of stakeholders:',
+    },
+    {
+      id: 'm2-l1-s8-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Owners:** Establish or own the business and guide its direction.',
+        '**Customers:** Purchase and use the products or services.',
+        '**Employees:** Contribute their time, knowledge and skills to operations.',
+        '**Suppliers:** Provide raw materials, products or services to the business.',
+        '**Investors:** Provide capital for ownership interest or an agreed financial return.',
+        '**Government and Regulators:** Establish laws, regulations, taxation and compliance.',
+        '**Community:** People and communities affected by employment, environmental and economic activities.',
+      ],
+    },
+    {
+      id: 'm2-l1-s8-cmp',
+      type: 'compare',
+      leftTitle: 'Shareholder',
+      leftTone: 'blue',
+      leftItems: ['A person or organisation that owns shares in a company.'],
+      rightTitle: 'Stakeholder',
+      rightTone: 'green',
+      rightItems: [
+        'A broader term covering shareholders and everyone affected by the business (e.g., an employee is a stakeholder without necessarily owning shares).',
+      ],
+    },
 
-      {
-        id: 'rev2-s4-h',
-        type: 'heading',
-        level: 2,
-        text: '04. Types of Company',
-      },
-      {
-        id: 'rev2-s4-p',
-        type: 'paragraph',
-        text: 'Companies can be classified according to their ownership, structure and purpose.',
-      },
-      {
-        id: 'rev2-s4-table',
-        type: 'table',
-        headers: ['Type', 'Understanding'],
-        rows: [
-          [
-            'Private Limited Company',
-            'Privately held company with restrictions on share transfers and public share invitations.',
-          ],
-          [
-            'Public Limited Company',
-            'Can raise capital from the public by offering securities, subject to legal requirements.',
-          ],
-          ['One Person Company (OPC)', 'A company formed with one member.'],
-          [
-            'Section 8 Company',
-            'Established for specified charitable or public-benefit objectives, with profits applied towards its objectives.',
-          ],
-        ],
-      },
-      {
-        id: 'rev2-s4-sub',
-        type: 'heading',
-        level: 3,
-        text: 'Choosing the Right Structure',
-      },
-      {
-        id: 'rev2-s4-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          'A single entrepreneur may consider an **OPC**.',
-          'A growing privately owned business may consider a **Private Limited Company**.',
-          'A business planning to raise public capital may consider a **Public Limited Company**.',
-          'An organisation pursuing eligible charitable objectives may consider a **Section 8 Company**.',
-        ],
-      },
-      {
-        id: 'rev2-s4-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'The right structure depends on ownership, funding, liability, objectives and future plans.',
-      },
+    // 09. Understanding How a Real Business Operates
+    {
+      id: 'm2-l1-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Understanding How a Real Business Operates',
+    },
+    {
+      id: 'm2-l1-s9-p1',
+      type: 'paragraph',
+      text: "Let's connect these concepts through three real-world examples:",
+    },
+    {
+      id: 'm2-l1-s9-ex1',
+      type: 'example',
+      company: 'Amul · Dairy & Food Processing',
+      title: 'Case Study 01 – Manufacturing & Distribution Scale',
+      text: 'Amul operates through a large dairy ecosystem—procuring milk from producers, manufacturing dairy products, managing packaging and quality, distributing across retail networks, and managing sales and finances. **Lesson:** A manufacturing business requires tight coordination across production, suppliers, distribution and customers.',
+    },
+    {
+      id: 'm2-l1-s9-ex2',
+      type: 'example',
+      company: 'Zerodha · Financial Services & Tech',
+      title: 'Case Study 02 – Digital Service Reliability',
+      text: 'Zerodha provides online stockbroking and investment services using digital trading infrastructure, customer onboarding, tech development, customer support, and regulatory operations. **Lesson:** A service-based digital business depends on technology, operational reliability and customer relationships.',
+    },
+    {
+      id: 'm2-l1-s9-ex3',
+      type: 'example',
+      company: 'Darwinbox · B2B Software / SaaS',
+      title: 'Case Study 03 – Enterprise B2B Subscriptions',
+      text: 'Darwinbox builds cloud-based HR management software, sells subscriptions to organisations, implements client solutions, and provides ongoing support and platform updates. **Lesson:** A B2B technology business sells solutions to organisations and builds long-term client relationships.',
+    },
 
-      {
-        id: 'rev2-s5-h',
-        type: 'heading',
-        level: 2,
-        text: '05. New Company Formation',
-      },
-      {
-        id: 'rev2-s5-p1',
-        type: 'paragraph',
-        text: 'Company formation is the process of legally establishing a company.',
-      },
-      {
-        id: 'rev2-s5-flow',
-        type: 'flow',
-        title: 'THE FORMATION JOURNEY',
-        steps: [
-          { label: 'Business Idea', detail: 'Identify a problem and develop a solution.' },
-          {
-            label: 'Market Research',
-            detail: 'Understand customers, competitors, demand and market opportunities.',
-          },
-          {
-            label: 'Select Company Structure',
-            detail: 'Choose an appropriate legal form based on business needs.',
-          },
-          { label: 'Name Selection', detail: 'Choose a suitable name and check its availability.' },
-          {
-            label: 'Document Preparation',
-            detail: 'Prepare required documents, including MOA and AOA.',
-          },
-          {
-            label: 'SPICe+ Filing',
-            detail: 'Submit the incorporation application through the MCA.',
-          },
-          {
-            label: 'ROC Verification',
-            detail: 'The Registrar of Companies examines the application and documents.',
-          },
-          {
-            label: 'Certificate of Incorporation',
-            detail: 'Company receives COI and legally comes into existence.',
-          },
-        ],
-      },
-      {
-        id: 'rev2-s5-after-h',
-        type: 'heading',
-        level: 3,
-        text: 'After Incorporation',
-      },
-      {
-        id: 'rev2-s5-after-p',
-        type: 'paragraph',
-        text: 'The company must also complete applicable requirements, such as banking arrangements, accounting, statutory records, tax registrations and commencement-related compliance.',
-      },
-      {
-        id: 'rev2-s5-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'Registration establishes the company legally, but building and operating the business is a continuous process.',
-      },
+    // 10. Business vs Startup
+    {
+      id: 'm2-l1-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Business vs Startup',
+    },
+    {
+      id: 'm2-l1-s10-p1',
+      type: 'paragraph',
+      text: 'You will often hear Business and Startup used together, though they are not identical. A **business** is an organised activity providing products or services to generate income (e.g., a local pharmacy), while a **startup** is a young venture created to develop and test a business model under uncertainty—often aiming for scale.',
+    },
+    {
+      id: 'm2-l1-s10-tbl',
+      type: 'table',
+      headers: ['Business', 'Startup'],
+      rows: [
+        ['Can operate using an established model', 'Often tests a new or uncertain model'],
+        ['May focus on a local or specific market', 'Often aims for scalable growth'],
+        ['Can grow steadily', 'May pursue rapid expansion'],
+        ['Does not necessarily require innovation', 'Often involves experimentation and innovation'],
+      ],
+    },
+    {
+      id: 'm2-l1-s10-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: '**Every startup is a business venture, but not every business is a startup.** A traditional business can also grow into a large organisation without following the typical startup model.',
+    },
 
-      {
-        id: 'rev2-s6-h',
-        type: 'heading',
-        level: 2,
-        text: '06. Companies & Conglomerates',
-      },
-      {
-        id: 'rev2-s6-p',
-        type: 'paragraph',
-        text: 'As businesses grow, they may expand into multiple industries and develop into larger business groups.',
-      },
-      {
-        id: 'rev2-s6-sub1',
-        type: 'heading',
-        level: 3,
-        text: 'Understand the Difference',
-      },
-      {
-        id: 'rev2-s6-t1',
-        type: 'table',
-        headers: ['Concept', 'Meaning'],
-        rows: [
-          ['Company', 'One legally registered business entity.'],
-          ['Business Group', 'Multiple connected companies under common ownership or control.'],
-          ['Conglomerate', 'A diversified business group operating across different industries.'],
-          ['Holding Company', 'A company that holds or controls shares in other companies.'],
-          ['Subsidiary', 'A company controlled by another company.'],
-        ],
-      },
-      {
-        id: 'rev2-s6-sub2',
-        type: 'heading',
-        level: 3,
-        text: 'Indian Business Examples',
-      },
-      {
-        id: 'rev2-s6-t2',
-        type: 'table',
-        headers: ['Business Group', 'Major Industries'],
-        rows: [
-          ['Tata Group', 'Technology, automobiles, steel, retail, hospitality'],
-          ['Reliance', 'Energy, retail, telecommunications, digital services'],
-          ['Aditya Birla Group', 'Metals, cement, fashion, financial services'],
-          ['Mahindra Group', 'Automobiles, farm equipment, technology'],
-          ['Adani Group', 'Ports, energy, infrastructure, airports'],
-        ],
-      },
-      {
-        id: 'rev2-s6-sub3',
-        type: 'heading',
-        level: 3,
-        text: 'Why Do Companies Diversify?',
-      },
-      {
-        id: 'rev2-s6-list',
-        type: 'list',
-        style: 'bullet',
-        items: [
-          '**Growth:** Enter new markets and business opportunities.',
-          '**Risk Distribution:** Reduce dependence on a single industry.',
-          '**Resource Sharing:** Use expertise, technology and infrastructure across businesses.',
-          '**Market Expansion:** Reach different customer groups.',
-        ],
-      },
-      {
-        id: 'rev2-s6-core',
-        type: 'note',
-        variant: 'blue',
-        label: 'CORE UNDERSTANDING',
-        text: 'Building a company and building a diversified business group are two different stages of business growth.',
-      },
+    // 11. The Founder's Business Understanding Framework
+    {
+      id: 'm2-l1-s11-h',
+      type: 'heading',
+      level: 2,
+      text: "11. The Founder's Business Understanding Framework",
+    },
+    {
+      id: 'm2-l1-s11-p1',
+      type: 'paragraph',
+      text: 'Before starting any business, you should be able to answer six basic questions:',
+    },
+    {
+      id: 'm2-l1-s11-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**What does the business do?** Understand the products or services it provides.',
+        '**Who does it serve?** Identify whether its customers are individuals, businesses or both.',
+        '**How does it operate?** Understand its people, resources, suppliers and activities.',
+        '**How does it earn money?** Identify its sources of revenue.',
+        '**What does it cost to operate?** Understand its major expenses and financial requirements.',
+        '**Who is involved?** Identify the owners, employees, customers, suppliers and other stakeholders.',
+      ],
+    },
+    {
+      id: 'm2-l1-s11-p2',
+      type: 'paragraph',
+      text: 'If you can answer these six questions, you have a solid foundational understanding of how that business works.',
+    },
 
-      {
-        id: 'rev2-s7-h',
-        type: 'heading',
-        level: 2,
-        text: '07. The Complete Business Picture',
-      },
-      {
-        id: 'rev2-s7-p',
-        type: 'paragraph',
-        text: 'Understand how all six lessons connect:',
-      },
-      {
-        id: 'rev2-s7-flow',
-        type: 'flow',
-        title: 'HOW ALL SIX LESSONS CONNECT',
-        steps: [
-          { label: 'Business Idea' },
-          { label: 'Company Formation' },
-          { label: 'Legal Identity & Characteristics' },
-          { label: 'Governing Laws & Compliance' },
-          { label: 'Suitable Company Structure' },
-          { label: 'Business Operations & Growth' },
-          { label: 'Expansion into Multiple Industries' },
-          { label: 'Business Group / Conglomerate' },
-        ],
-      },
+    // KEY TAKEAWAYS
+    {
+      id: 'm2-l1-takeaway',
+      type: 'takeaway',
+      title: 'Key Takeaways',
+      points: [
+        'A business is an organised economic activity that provides products or services to customers.',
+        'Businesses operate through five connected functions: Value Creation, Marketing, Sales, Value Delivery and Finance.',
+        'Manufacturing, trading, service and digital businesses represent different types of business activities.',
+        'B2B, B2C and C2C explain who sells to whom.',
+        'Revenue, costs and profit are fundamental concepts for understanding business performance.',
+        'Business ownership structures determine how an organisation is legally established and owned.',
+        'Stakeholders influence or are affected by business activities.',
+        'A startup is different from a traditional business, although both operate as business ventures.',
+      ],
+    },
 
-      {
-        id: 'rev2-s8-h',
-        type: 'heading',
-        level: 2,
-        text: '08. Pro Entrepreneur — Final Insights',
-      },
-      {
-        id: 'rev2-s8-p',
-        type: 'paragraph',
-        text: 'A professional entrepreneur should understand these five principles:',
-      },
-      {
-        id: 'rev2-s8-list',
-        type: 'list',
-        style: 'numbered',
-        items: [
-          '**Build Legally:** Establish the correct business structure and follow applicable laws.',
-          '**Protect Ownership:** Understand shares, liability and the rights of shareholders.',
-          '**Maintain Governance:** Create transparent management and accountability.',
-          '**Grow Strategically:** Expand based on market opportunities, resources and financial strength.',
-          '**Think Long-Term:** Build a sustainable organisation rather than focusing only on short-term profit.',
-        ],
-      },
-    ],
-    summary: [
-      'ONE THING TO REMEMBER: A business starts with an idea. A company gives it a legal identity. Strong management helps it grow, and strategic expansion can turn it into a business group.',
-      'MODULE 02 COMPLETE — UNDERSTANDING COMPANIES',
-    ],
-    quiz: [],
-    references: [],
-  },
-];
+    // FOUNDER'S FINAL THOUGHT
+    {
+      id: 'm2-l1-final-h',
+      type: 'heading',
+      level: 2,
+      text: "Founder's Final Thought",
+    },
+    {
+      id: 'm2-l1-final-p1',
+      type: 'paragraph',
+      text: 'A business is much more than an idea, a product or a shop. It is a system of people, activities, resources and financial decisions working together towards a common purpose.',
+    },
+    {
+      id: 'm2-l1-final-p2',
+      type: 'paragraph',
+      text: 'As a Founder, you should not only understand what your business sells—you should understand how the entire organisation operates. Once you understand the fundamentals, you can begin learning how to build a business that creates meaningful value.',
+    },
+    {
+      id: 'm2-l1-final-n1',
+      type: 'note',
+      label: 'Next Up',
+      variant: 'blue',
+      text: "**In Lesson 02, we'll explore Business Value Creation — how businesses create value, solve customer problems and make their offerings meaningful to the market.** See you in the next lesson, Founder!",
+    },
+  ],
+};
+
+export const MODULE_02_LESSON_02: Partial<Lesson> = {
+  title: 'Business Value Creation',
+  description:
+    'Understand how businesses identify customer needs, design strong value propositions, differentiate, and validate real customer demand.',
+  readingTime: 12,
+  contentBlocks: [
+    {
+      id: 'm2-l2-obj',
+      type: 'objectives',
+      items: [
+        'Understand the meaning and importance of business value creation.',
+        'Explain how businesses identify and solve customer problems.',
+        'Identify the key elements of a strong customer value proposition.',
+        'Understand how businesses deliver value through products and services.',
+        'Explain the relationship between customer value, business costs and profitability.',
+      ],
+    },
+
+    // INTRODUCTION
+    {
+      id: 'm2-l2-intro-h',
+      type: 'heading',
+      level: 2,
+      text: 'Introduction',
+    },
+    {
+      id: 'm2-l2-intro-p1',
+      type: 'paragraph',
+      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In our previous lesson, we understood what a business is and how it operates.",
+    },
+    {
+      id: 'm2-l2-intro-p2',
+      type: 'paragraph',
+      text: 'Now, let’s explore one of the most important questions every Founder must answer: **Why should a customer choose your product or service?**',
+    },
+    {
+      id: 'm2-l2-intro-p3',
+      type: 'paragraph',
+      text: "Imagine two companies selling the same type of product. Both have similar prices, but customers consistently prefer one company over the other. Why? Perhaps one saves customers time, another offers better convenience, or one understands customer needs more effectively. This is where **Business Value Creation** becomes important. In this lesson, we'll understand how businesses identify customer needs, solve meaningful problems and create offerings that customers genuinely appreciate.",
+    },
+
+    // 01. What Is Business Value Creation?
+    {
+      id: 'm2-l2-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. What Is Business Value Creation?',
+    },
+    {
+      id: 'm2-l2-s1-p1',
+      type: 'paragraph',
+      text: '**Business Value Creation** is the process of developing products, services or experiences that provide meaningful benefits to customers by addressing their needs, solving their problems or improving their situation. In simple words, value creation means making something genuinely useful or beneficial for someone.',
+    },
+    {
+      id: 'm2-l2-s1-ex',
+      type: 'example',
+      company: 'Learning Platform',
+      title: 'Turning Scattered Resources into Value',
+      text: 'Imagine a student spends several hours searching for reliable study materials across different websites. An educational platform brings organised learning resources, structured lessons and progress tracking into one place. The platform creates value by making learning more organised, accessible and convenient—giving the student a clear benefit.',
+    },
+    {
+      id: 'm2-l2-s1-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'blue',
+      text: '**A product is what a business offers. Value is the benefit a customer receives from using it.** A product can have many features, but if those features do not matter to customers, they may not create meaningful value.',
+    },
+
+    // 02. Understanding What Customers Actually Need
+    {
+      id: 'm2-l2-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. Understanding What Customers Actually Need',
+    },
+    {
+      id: 'm2-l2-s2-p1',
+      type: 'paragraph',
+      text: "One of the biggest mistakes Founders make is assuming they already know what customers want—developing an idea and adding features without understanding the customer's actual situation. Successful value creation starts by looking at three dimensions of customer needs:",
+    },
+    {
+      id: 'm2-l2-s2-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Functional Needs',
+          description:
+            'Practical requirements related to completing a task or solving a problem—e.g., organised study materials, employee record software, healthcare access, or reliable payment systems.',
+        },
+        {
+          title: '2. Emotional Needs',
+          description:
+            'How customers want to feel when using a product—e.g., feeling confident with finances, secure during online payments, relaxed using a simple app, or satisfied completing a course.',
+        },
+        {
+          title: '3. Social Needs',
+          description:
+            'How customers want to be perceived by others—e.g., appearing knowledgeable, using a respected brand, building entrepreneurial credibility, or demonstrating professional skills.',
+        },
+      ],
+    },
+    {
+      id: 'm2-l2-s2-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'Customers do not always purchase something only for its practical function. **Their emotional and social expectations can also influence purchasing decisions.**',
+    },
+
+    // 03. The Jobs to Be Done Framework
+    {
+      id: 'm2-l2-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. The Jobs to Be Done Framework',
+    },
+    {
+      id: 'm2-l2-s3-p1',
+      type: 'paragraph',
+      text: 'One powerful concept in business innovation is **Jobs to Be Done (JTBD)**, associated with Clayton Christensen (*Competing Against Luck*). Customers choose products and services because they want to accomplish a particular job or make progress in a situation. Instead of asking *"What product should we develop?"*, ask: **"What is the customer trying to accomplish?"**',
+    },
+    {
+      id: 'm2-l2-s3-ex',
+      type: 'example',
+      company: 'Smartphone Buyer',
+      title: 'Buying Progress, Not Just Specs',
+      text: 'A customer does not necessarily buy a smartphone just for its processor or camera. They want to communicate with family and friends, capture important moments, manage professional activities, access information quickly, and stay connected while travelling. The smartphone becomes a tool to accomplish those jobs.',
+    },
+    {
+      id: 'm2-l2-s3-tbl',
+      type: 'table',
+      headers: ['Type', 'Meaning', 'Example'],
+      rows: [
+        ['Functional', 'A practical task', 'Managing business expenses'],
+        ['Emotional', 'How someone wants to feel', 'Feeling financially confident'],
+        ['Social', 'How someone wants to be perceived', 'Appearing professional'],
+      ],
+    },
+    {
+      id: 'm2-l2-s3-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: "**Understand the customer's desired progress before deciding what product or service to build.**",
+    },
+
+    // 04. Understanding Customer Pains and Gains
+    {
+      id: 'm2-l2-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Understanding Customer Pains and Gains',
+    },
+    {
+      id: 'm2-l2-s4-p1',
+      type: 'paragraph',
+      text: 'To create meaningful value, a Founder must understand what customers struggle with and what they want to achieve. The Value Proposition Design framework (Alexander Osterwalder and collaborators) introduces three core elements:',
+    },
+    {
+      id: 'm2-l2-s4-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Customer Jobs:** What the customer is trying to accomplish (e.g., a small business owner managing employee attendance).',
+        '**Customer Pains:** Problems, frustrations, risks or difficulties experienced while completing a task (manual recording, disorganised records, salary errors, wasted manager time).',
+        '**Customer Gains:** Benefits, improvements or positive outcomes customers expect or desire (faster tracking, accurate records, less admin work).',
+      ],
+    },
+    {
+      id: 'm2-l2-s4-tbl',
+      type: 'table',
+      headers: ['Customer Element', 'Situation (50-Employee Company)'],
+      rows: [
+        ['Job', 'Track employee attendance'],
+        ['Pain', 'Manual records take too much time'],
+        ['Pain', 'Attendance errors create confusion'],
+        ['Gain', 'Faster attendance management'],
+        ['Gain', 'More accurate records'],
+      ],
+    },
+    {
+      id: 'm2-l2-s4-n1',
+      type: 'note',
+      label: 'Important',
+      variant: 'amber',
+      text: 'Not every customer pain or desired gain has equal importance. **Focus on the problems that matter most to your target customers.**',
+    },
+
+    // 05. How Products and Services Create Value
+    {
+      id: 'm2-l2-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. How Products and Services Create Value',
+    },
+    {
+      id: 'm2-l2-s5-p1',
+      type: 'paragraph',
+      text: 'After understanding customers, a business must design an offering that addresses their important needs through three connected elements:',
+    },
+    {
+      id: 'm2-l2-s5-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Products and Services',
+          description:
+            'The actual offerings a business provides—such as a mobile app, healthcare consultation, online learning platform, management software, or financial service.',
+        },
+        {
+          title: '2. Pain Relievers',
+          description:
+            'How the offering reduces customer problems—e.g., replacing manual attendance registers with digital tracking to cut paperwork and effort.',
+        },
+        {
+          title: '3. Gain Creators',
+          description:
+            'How the offering produces desired benefits—e.g., generating attendance reports and organised records so managers decide faster.',
+        },
+      ],
+    },
+    {
+      id: 'm2-l2-s5-flow',
+      type: 'flow',
+      title: 'Understanding the Connection',
+      steps: [
+        { label: 'Customer Problem' },
+        { label: 'Product or Service' },
+        { label: 'Pain Relief' },
+        { label: 'Customer Benefit' },
+      ],
+    },
+    {
+      id: 'm2-l2-s5-p2',
+      type: 'paragraph',
+      text: 'The goal is not to add as many features as possible. The goal is to provide the features and services that solve meaningful customer problems.',
+    },
+
+    // 06. What Is a Value Proposition?
+    {
+      id: 'm2-l2-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. What Is a Value Proposition?',
+    },
+    {
+      id: 'm2-l2-s6-p1',
+      type: 'paragraph',
+      text: 'A **Value Proposition** is a clear statement explaining what value a business offers, which customers it serves and why customers should choose its offering. It answers one central question: **Why should a customer choose your product or service?**',
+    },
+    {
+      id: 'm2-l2-s6-ex1',
+      type: 'example',
+      company: 'Netflix',
+      title: 'On-Demand Digital Entertainment',
+      text: 'Netflix offers on-demand entertainment through a digital subscription platform—delivering convenient access, personalised recommendations, cross-device availability, and the flexibility to watch anytime.',
+    },
+    {
+      id: 'm2-l2-s6-ex2',
+      type: 'example',
+      company: 'Zerodha',
+      title: 'Technology-Driven Stockbroking',
+      text: 'Zerodha provides technology-based stockbroking services associated with technology-driven trading, transparent pricing, digital access to investments, and tools built for investors and traders.',
+    },
+    {
+      id: 'm2-l2-s6-ex3',
+      type: 'example',
+      company: 'Darwinbox',
+      title: 'Cloud HR Technology for Organisations',
+      text: 'Darwinbox delivers cloud-based HR technology with centralised employee information, digital HR processes, employee management tools, and reduced dependence on disconnected manual workflows.',
+    },
+    {
+      id: 'm2-l2-s6-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: 'A strong value proposition is not simply a list of features. **It explains the meaningful difference those features make to customers.**',
+    },
+
+    // 07. The Value Proposition Canvas
+    {
+      id: 'm2-l2-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. The Value Proposition Canvas',
+    },
+    {
+      id: 'm2-l2-s7-p1',
+      type: 'paragraph',
+      text: 'The **Value Proposition Canvas** (developed by Alexander Osterwalder and his team) helps businesses connect customer needs with the products and services they provide across two main parts:',
+    },
+    {
+      id: 'm2-l2-s7-cmp',
+      type: 'compare',
+      leftTitle: 'Part A: Customer Profile',
+      leftTone: 'blue',
+      leftItems: [
+        '1. Customer Jobs – What customers want to accomplish.',
+        '2. Customer Pains – Problems and difficulties they experience.',
+        '3. Customer Gains – Benefits and outcomes they desire.',
+      ],
+      rightTitle: 'Part B: Value Map',
+      rightTone: 'green',
+      rightItems: [
+        '1. Products and Services – What the business provides.',
+        '2. Pain Relievers – How the offering reduces customer problems.',
+        '3. Gain Creators – How the offering produces customer benefits.',
+      ],
+    },
+    {
+      id: 'm2-l2-s7-ex',
+      type: 'example',
+      company: 'Accounting Software Fit',
+      title: 'Connecting Customer Profile & Value Map',
+      text: 'Job: Track income and expenses · Pain: Manual accounting takes too much time · Gain: Accurate, organised financial records → Product: Accounting software · Pain Reliever: Automated transaction recording · Gain Creator: Clear financial reports.',
+    },
+    {
+      id: 'm2-l2-s7-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'amber',
+      text: 'A Value Proposition Canvas is a tool for developing and testing assumptions. **Completing the canvas does not automatically prove that customers want your offering.**',
+    },
+
+    // 08. Value Creation Through Differentiation
+    {
+      id: 'm2-l2-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Value Creation Through Differentiation',
+    },
+    {
+      id: 'm2-l2-s8-p1',
+      type: 'paragraph',
+      text: 'Creating value does not always mean inventing something completely new. Businesses often create value by improving an existing experience through better quality, greater convenience, faster service, improved accessibility, better support, simpler processes, reliability, or personalisation.',
+    },
+    {
+      id: 'm2-l2-s8-p2',
+      type: 'paragraph',
+      text: 'In *Blue Ocean Strategy*, W. Chan Kim and Renée Mauborgne introduce **Value Innovation**—creating greater buyer value while considering cost structure using the **Four Actions Framework**:',
+    },
+    {
+      id: 'm2-l2-s8-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Eliminate:** Remove factors that customers do not meaningfully value.',
+        '**Reduce:** Reduce features, services or activities that provide limited customer benefit.',
+        '**Raise:** Improve factors that customers value significantly.',
+        '**Create:** Introduce new elements that offer customers additional benefits.',
+      ],
+    },
+    {
+      id: 'm2-l2-s8-tbl',
+      type: 'table',
+      headers: ['Action', 'Possible Decision (Online Learning Platform)'],
+      rows: [
+        ['Eliminate', 'Unnecessary complicated navigation'],
+        ['Reduce', 'Excessive promotional interruptions'],
+        ['Raise', 'Content quality and practical relevance'],
+        ['Create', 'Personal learning progress tracking'],
+      ],
+    },
+    {
+      id: 'm2-l2-s8-n1',
+      type: 'note',
+      label: 'Key Learning',
+      variant: 'blue',
+      text: 'Differentiation is valuable when customers can recognise and appreciate the difference.',
+    },
+
+    // 09. How to Validate Whether You Are Creating Real Value
+    {
+      id: 'm2-l2-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. How to Validate Whether You Are Creating Real Value',
+    },
+    {
+      id: 'm2-l2-s9-p1',
+      type: 'paragraph',
+      text: 'A Founder may believe a product is useful, but the market must demonstrate whether customers actually find it valuable. *The Mom Test* by Rob Fitzpatrick explains how to run honest customer conversations and avoid misleading feedback:',
+    },
+    {
+      id: 'm2-l2-s9-flow',
+      type: 'flow',
+      title: '5-Step Value Validation Process',
+      steps: [
+        {
+          label: 'Step 1: Understand Real Experiences',
+          detail: 'Ask "How do you currently solve this problem?" instead of "Do you like my idea?"',
+        },
+        {
+          label: 'Step 2: Look for Evidence',
+          detail: 'Check past experiences, current workarounds, time/money spent, and frequency.',
+        },
+        {
+          label: 'Step 3: Test Your Solution',
+          detail: 'Show a simple version, demo or prototype and observe real usage.',
+        },
+        {
+          label: 'Step 4: Evaluate Commitment',
+          detail: 'Look for trials, repeat usage, purchases, pilots, or referrals.',
+        },
+        {
+          label: 'Step 5: Improve Based on Feedback',
+          detail: 'Refine what works and fix what does not in a continuous learning loop.',
+        },
+      ],
+    },
+    {
+      id: 'm2-l2-s9-n1',
+      type: 'note',
+      label: 'Founder Insight',
+      variant: 'blue',
+      text: '**Customer compliments are not the same as customer demand.** Real behaviour provides stronger evidence than opinions alone.',
+    },
+
+    // 10. Three Levels of Fit
+    {
+      id: 'm2-l2-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Three Levels of Fit',
+    },
+    {
+      id: 'm2-l2-s10-p1',
+      type: 'paragraph',
+      text: 'A business idea needs more than an attractive value proposition—it must solve a real problem and work sustainably as a business:',
+    },
+    {
+      id: 'm2-l2-s10-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Problem-Solution Fit',
+          description:
+            'Does your proposed solution address a genuine customer problem? Example: an app that reduces manual employee attendance work.',
+        },
+        {
+          title: '2. Product-Market Fit',
+          description:
+            'Do customers genuinely want the product, use it and continue receiving value? Example: companies actively adopting and retaining the attendance app.',
+        },
+        {
+          title: '3. Business Model Fit',
+          description:
+            'Can the business deliver the offering profitably and sustainably? Example: subscription revenue covering product, support and operating costs.',
+        },
+      ],
+    },
+    {
+      id: 'm2-l2-s10-p2',
+      type: 'paragraph',
+      text: 'These stages are related but different. A solution may address a real problem without customers paying for it, or customers may like a product that cannot operate sustainably.',
+    },
+
+    // 11. Practical Application: Create a Value Proposition
+    {
+      id: 'm2-l2-s11-h',
+      type: 'heading',
+      level: 2,
+      text: '11. Practical Application: Create a Value Proposition',
+    },
+    {
+      id: 'm2-l2-s11-p1',
+      type: 'paragraph',
+      text: "Let's apply what you learned to build a digital platform for small business owners struggling with daily operations:",
+    },
+    {
+      id: 'm2-l2-s11-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Step 1 – Identify the Customer:** Small business owners managing employees and daily activities.',
+        '**Step 2 – Identify Customer Jobs:** Organise daily operations, manage employee information, and track activities.',
+        '**Step 3 – Identify Customer Pains:** Manual paperwork, scattered information, and difficulty tracking operations.',
+        '**Step 4 – Identify Customer Gains:** Organised information, less admin effort, and easier access to records.',
+        '**Step 5 – Design Your Offering:** A simple business management platform with employee records, attendance tracking, and operational reports.',
+        '**Step 6 – Write the Value Proposition:** *"We help small business owners organise their daily operations through a simple digital platform that reduces manual work and improves access to important business information."*',
+      ],
+    },
+    {
+      id: 'm2-l2-s11-p2',
+      type: 'paragraph',
+      text: 'This is an initial value proposition, not proof of market demand. You still need to speak with business owners, test the solution and evaluate whether they find it valuable enough to use or purchase.',
+    },
+
+    // KEY TAKEAWAYS
+    {
+      id: 'm2-l2-takeaway',
+      type: 'takeaway',
+      title: 'Key Takeaways',
+      points: [
+        'Business value creation means providing meaningful benefits to customers.',
+        'Customer needs can be functional, emotional and social.',
+        'Jobs to Be Done helps identify what customers are trying to accomplish.',
+        'Customer pains reveal problems, frustrations and obstacles.',
+        'Customer gains explain the benefits customers desire.',
+        'A value proposition communicates why customers should choose an offering.',
+        'The Value Proposition Canvas connects customer needs with products and services.',
+        'Value Innovation encourages businesses to improve customer value while reconsidering costs.',
+        'Customer validation helps distinguish genuine demand from assumptions.',
+        'Problem-Solution Fit, Product-Market Fit and Business Model Fit represent different stages of business development.',
+      ],
+    },
+
+    // FOUNDER'S FINAL THOUGHT
+    {
+      id: 'm2-l2-final-h',
+      type: 'heading',
+      level: 2,
+      text: "Founder's Final Thought",
+    },
+    {
+      id: 'm2-l2-final-p1',
+      type: 'paragraph',
+      text: 'A Founder may have a great idea, an attractive product and advanced technology. But none of these guarantees that customers will find the offering valuable. Real business success begins when you understand what people genuinely need and build something that makes their lives or work better.',
+    },
+    {
+      id: 'm2-l2-final-p2',
+      type: 'paragraph',
+      text: 'Never start by asking only what you want to sell. Start by understanding what customers want to achieve. **Create value that customers recognise, experience and are willing to choose.**',
+    },
+    {
+      id: 'm2-l2-final-n1',
+      type: 'note',
+      label: 'Module 02 Complete',
+      variant: 'blue',
+      text: "Congratulations, Founder! You have completed **Module 02 – Business Fundamentals**. Your next step is **Module 03 – Opportunity Discovery**, where we'll learn how to identify real-world problems and recognise potential business opportunities.",
+    },
+  ],
+};
+
+export const MODULE_02_SMART_REVISION: Partial<Lesson> = {
+  title: 'Smart Revision – Business Fundamentals',
+  description:
+    'Revise all key concepts from Module 02: business functions, types, finance, ownership, value creation, and validation.',
+  readingTime: 6,
+  contentBlocks: [
+    // 01. Understanding a Business
+    {
+      id: 'm2-sr-s1-h',
+      type: 'heading',
+      level: 2,
+      text: '01. Understanding a Business',
+    },
+    {
+      id: 'm2-sr-s1-p1',
+      type: 'paragraph',
+      text: 'A business is an organised economic activity that provides products or services to customers in exchange for payment. It brings together people, resources, knowledge and processes to operate and generate income.',
+    },
+    {
+      id: 'm2-sr-s1-p2',
+      type: 'paragraph',
+      text: '**Remember the five essential business functions:**',
+    },
+    {
+      id: 'm2-sr-s1-l1',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Value Creation** – Developing useful products or services.',
+        '**Marketing** – Making customers aware of the offering.',
+        '**Sales** – Converting potential customers into buyers.',
+        '**Value Delivery** – Providing the promised product or service.',
+        '**Finance** – Managing business money and expenses.',
+      ],
+    },
+
+    // 02. Understanding Business Types
+    {
+      id: 'm2-sr-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. Understanding Business Types',
+    },
+    {
+      id: 'm2-sr-s2-p1',
+      type: 'paragraph',
+      text: 'Businesses operate in different ways:',
+    },
+    {
+      id: 'm2-sr-s2-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Manufacturing:** Produces finished products.',
+        '**Trading:** Purchases and resells products.',
+        '**Service:** Provides professional skills or services.',
+        '**Digital / Platform:** Uses technology to provide services or connect users.',
+      ],
+    },
+    {
+      id: 'm2-sr-s2-p2',
+      type: 'paragraph',
+      text: '**Customer Relationship Models:**',
+    },
+    {
+      id: 'm2-sr-s2-l2',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**B2B:** Business sells to another business.',
+        '**B2C:** Business sells to individual customers.',
+        '**C2C:** Individual sells to another individual.',
+      ],
+    },
+
+    // 03. Understanding Business Finance
+    {
+      id: 'm2-sr-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. Understanding Business Finance',
+    },
+    {
+      id: 'm2-sr-s3-p1',
+      type: 'paragraph',
+      text: 'Three important financial concepts:',
+    },
+    {
+      id: 'm2-sr-s3-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Revenue:** Money earned through business activities.',
+        '**Expenses:** Money spent to operate the business.',
+        '**Profit:** Amount remaining after deducting expenses.',
+      ],
+    },
+    {
+      id: 'm2-sr-s3-formula',
+      type: 'formula',
+      label: 'Formula',
+      lines: [
+        { label: 'Profit', expression: 'Revenue − Total Expenses', tone: 'green' },
+      ],
+    },
+    {
+      id: 'm2-sr-s3-n1',
+      type: 'note',
+      label: 'Remember',
+      variant: 'amber',
+      text: '**Revenue is not profit, and profit is not always the same as available cash.**',
+    },
+
+    // 04. Business Ownership and Stakeholders
+    {
+      id: 'm2-sr-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Business Ownership and Stakeholders',
+    },
+    {
+      id: 'm2-sr-s4-p1',
+      type: 'paragraph',
+      text: 'Common Indian business structures include:',
+    },
+    {
+      id: 'm2-sr-s4-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Sole Proprietorship',
+        'Partnership Firm',
+        'Limited Liability Partnership (LLP)',
+        'One Person Company (OPC)',
+        'Private Limited Company',
+        'Public Limited Company',
+      ],
+    },
+    {
+      id: 'm2-sr-s4-p2',
+      type: 'paragraph',
+      text: 'Important stakeholders include owners, customers, employees, suppliers, investors, government and the community. A **shareholder** owns shares in a company, while a **stakeholder** is anyone who affects or is affected by the business.',
+    },
+
+    // 05. Understanding Business Value Creation
+    {
+      id: 'm2-sr-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. Understanding Business Value Creation',
+    },
+    {
+      id: 'm2-sr-s5-p1',
+      type: 'paragraph',
+      text: 'Business Value Creation means providing meaningful benefits to customers by solving problems or improving their situation. Customers may have three types of needs:',
+    },
+    {
+      id: 'm2-sr-s5-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Functional:** What they need to accomplish.',
+        '**Emotional:** How they want to feel.',
+        '**Social:** How they want to be perceived.',
+      ],
+    },
+    {
+      id: 'm2-sr-s5-p2',
+      type: 'paragraph',
+      text: 'A business must understand these needs before designing its offering.',
+    },
+
+    // 06. Understanding Customer Needs
+    {
+      id: 'm2-sr-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. Understanding Customer Needs',
+    },
+    {
+      id: 'm2-sr-s6-p1',
+      type: 'paragraph',
+      text: 'The Jobs to Be Done framework focuses on what customers are trying to accomplish. Three important elements:',
+    },
+    {
+      id: 'm2-sr-s6-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Customer Jobs:** What customers want to do.',
+        '**Customer Pains:** Problems and difficulties they experience.',
+        '**Customer Gains:** Benefits and improvements they desire.',
+      ],
+    },
+    {
+      id: 'm2-sr-s6-p2',
+      type: 'paragraph',
+      text: 'A business creates stronger offerings when it understands these three elements.',
+    },
+
+    // 07. Connecting Customer Needs with Solutions
+    {
+      id: 'm2-sr-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Connecting Customer Needs with Solutions',
+    },
+    {
+      id: 'm2-sr-s7-p1',
+      type: 'paragraph',
+      text: 'The Value Proposition Canvas helps connect customer needs with business offerings:',
+    },
+    {
+      id: 'm2-sr-s7-cmp',
+      type: 'compare',
+      leftTitle: 'Customer Profile',
+      leftTone: 'blue',
+      leftItems: ['Jobs', 'Pains', 'Gains'],
+      rightTitle: 'Value Map',
+      rightTone: 'green',
+      rightItems: ['Products and Services', 'Pain Relievers', 'Gain Creators'],
+    },
+    {
+      id: 'm2-sr-s7-p2',
+      type: 'paragraph',
+      text: 'The objective is to create a strong connection between what customers need and what the business provides.',
+    },
+
+    // 08. Building a Strong Value Proposition
+    {
+      id: 'm2-sr-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Building a Strong Value Proposition',
+    },
+    {
+      id: 'm2-sr-s8-p1',
+      type: 'paragraph',
+      text: 'A Value Proposition explains:',
+    },
+    {
+      id: 'm2-sr-s8-l1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Who the business serves.',
+        'What problem it addresses.',
+        'What benefits it provides.',
+        'Why customers should choose its offering.',
+      ],
+    },
+    {
+      id: 'm2-sr-s8-p2',
+      type: 'paragraph',
+      text: 'A strong value proposition focuses on customer benefits rather than simply listing product features.',
+    },
+
+    // 09. Creating and Validating Real Value
+    {
+      id: 'm2-sr-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Creating and Validating Real Value',
+    },
+    {
+      id: 'm2-sr-s9-p1',
+      type: 'paragraph',
+      text: 'Businesses can differentiate themselves through quality, convenience, reliability, accessibility, better service and innovation. The **Four Actions Framework** from Blue Ocean Strategy:',
+    },
+    {
+      id: 'm2-sr-s9-l1',
+      type: 'list',
+      style: 'numbered',
+      items: ['Eliminate', 'Reduce', 'Raise', 'Create'],
+    },
+    {
+      id: 'm2-sr-s9-p2',
+      type: 'paragraph',
+      text: 'But an idea is not automatically valuable just because the Founder believes in it. Customer validation helps test whether people genuinely need and want the solution across three important stages:',
+    },
+    {
+      id: 'm2-sr-s9-l2',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Problem-Solution Fit:** Does the solution address a real problem?',
+        '**Product-Market Fit:** Do customers genuinely want and continue using the product?',
+        '**Business Model Fit:** Can the business deliver value sustainably?',
+      ],
+    },
+
+    // 10. Complete Learning Framework
+    {
+      id: 'm2-sr-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Complete Learning Framework',
+    },
+    {
+      id: 'm2-sr-s10-flow',
+      type: 'flow',
+      title: 'Understand → Identify → Design → Deliver → Validate',
+      steps: [
+        { label: '1. Understand', detail: 'Understand how a business operates.' },
+        { label: '2. Identify', detail: 'Identify what customers need.' },
+        { label: '3. Design', detail: 'Design an offering that addresses those needs.' },
+        { label: '4. Deliver', detail: 'Deliver the promised benefits.' },
+        { label: '5. Validate', detail: 'Validate customer demand and improve the offering.' },
+      ],
+    },
+
+    // FOUNDER'S FINAL REFLECTION
+    {
+      id: 'm2-sr-final-h',
+      type: 'heading',
+      level: 2,
+      text: "Founder's Final Reflection",
+    },
+    {
+      id: 'm2-sr-final-p1',
+      type: 'paragraph',
+      text: 'A business does not become successful simply because it has a product, an attractive brand or a good idea. It needs an organised business system, a clear understanding of its customers and an offering that creates meaningful value.',
+    },
+    {
+      id: 'm2-sr-final-n1',
+      type: 'note',
+      label: 'Two Core Principles',
+      variant: 'blue',
+      text: '**First:** Understand how your business works. **Second:** Understand why customers should choose it. When these two foundations work together, you have a stronger starting point for building a sustainable business.',
+    },
+    {
+      id: 'm2-sr-final-p2',
+      type: 'paragraph',
+      text: 'Congratulations, Founder! You have completed Module 02 – Business Fundamentals.',
+    },
+  ],
+};
