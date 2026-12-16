@@ -55,7 +55,7 @@ const MODULE_PHASES = [
   },
 ];
 
-function BrushUnderline({ color = '#00C4A7' }: { color?: string }) {
+function BrushUnderline({ color = '#FF5A5F' }: { color?: string }) {
   return (
     <svg
       viewBox="0 0 120 10"
@@ -182,7 +182,7 @@ export const CourseOverviewPage: React.FC = () => {
             companies operate. But understanding a definition and knowing how to use that knowledge
             in a real business are two very different things.
           </p>
-          <div className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#00C4A7] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]">
+          <div className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#FF5A5F] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]">
             <Quote66Doodle className="absolute -top-3.5 left-4" />
             <p className="font-semibold">That&apos;s one of the reasons EPEEX exists.</p>
           </div>
@@ -194,7 +194,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               What Are You Actually Going to Learn?
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>
             EPEEX is designed to take you from the fundamentals of entrepreneurship to the practical
@@ -220,7 +220,7 @@ export const CourseOverviewPage: React.FC = () => {
                 <ul className="space-y-1 text-sm text-slate-700">
                   {phase.modules.map((mod) => (
                     <li key={mod} className="flex items-start gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#00C4A7] shrink-0" />
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF5A5F] shrink-0" />
                       <span>{mod}</span>
                     </li>
                   ))}
@@ -241,7 +241,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               This Is Not Just About Definitions
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>
             In EPEEX, you will encounter concepts and frameworks taught and discussed in leading
@@ -286,7 +286,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               How Will You Learn?
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>
             I don&apos;t want you to spend hours reading complicated paragraphs without understanding
@@ -345,7 +345,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               One Thing I Want You to Understand
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>Let me be very honest with you.</p>
           <p className="font-bold text-[#0F1E3E]">
@@ -382,7 +382,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               Why Is EPEEX Priced at Just ₹89?
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>I want to address this personally.</p>
           <p>
@@ -423,7 +423,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               My Expectation From You
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>I don&apos;t expect you to understand everything immediately.</p>
           <p>I don&apos;t expect you to become an expert in every business function.</p>
@@ -468,7 +468,7 @@ export const CourseOverviewPage: React.FC = () => {
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
               A Final Message From Me
             </h2>
-            <BrushUnderline color="#00C4A7" />
+            <BrushUnderline color="#FF5A5F" />
           </div>
           <p>Founder, I want you to see EPEEX as more than a collection of lessons.</p>
           <p>

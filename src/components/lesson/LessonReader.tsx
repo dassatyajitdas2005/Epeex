@@ -55,7 +55,7 @@ function Quote66Doodle({ className }: { className?: string }) {
 }
 
 function BrushUnderlineDoodle({
-  color = '#00C4A7',
+  color = '#FF5A5F',
   className,
 }: {
   color?: string;
@@ -166,23 +166,38 @@ function StarRibbonBadge({ className }: { className?: string }) {
   );
 }
 
-function TealCircleDoodle({ className }: { className?: string }) {
+function RedMarkerHighlightDoodle({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 120 44"
+      viewBox="0 0 120 34"
       fill="none"
       preserveAspectRatio="none"
       aria-hidden="true"
       className={cn(
-        'pointer-events-none select-none absolute -inset-x-2 -inset-y-1 w-[calc(100%+16px)] h-[calc(100%+8px)]',
+        'pointer-events-none select-none absolute -inset-x-1.5 inset-y-0.5 w-[calc(100%+12px)] h-[calc(100%-4px)] z-0',
         className
       )}
     >
       <path
-        d="M104 9C83 2.5 29 3 13 15.5c-13 10.2-2 23 30 24.5 34 1.6 68-6.5 69-19.5.7-9-13-14.5-33-15.5"
-        stroke="#00C4A7"
-        strokeWidth="3.2"
+        d="M6 10.5C38 9 82 8.2 114 9.5"
+        stroke="#FF7B80"
+        strokeWidth="9.5"
         strokeLinecap="round"
+        opacity="0.85"
+      />
+      <path
+        d="M4 17.5C40 16.2 86 15.8 117 17"
+        stroke="#FF6B70"
+        strokeWidth="10"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <path
+        d="M9 24.5C42 23.2 78 22.8 111 24"
+        stroke="#FF7B80"
+        strokeWidth="9"
+        strokeLinecap="round"
+        opacity="0.8"
       />
     </svg>
   );
@@ -207,7 +222,7 @@ function CircledHeadingText({
       {prefix}{' '}
       <span className="relative inline-block px-1">
         <span className="relative z-10">{last}</span>
-        <TealCircleDoodle />
+        <RedMarkerHighlightDoodle />
       </span>
     </>
   );
@@ -455,7 +470,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         return (
           <div
             key={block.id}
-            className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#00C4A7] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]"
+            className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#FF5A5F] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]"
           >
             <Quote66Doodle className="absolute -top-3.5 left-4" />
             {block.label && (
@@ -463,7 +478,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 {block.label}
               </span>
             )}
-            <div className="[&_strong]:bg-[#CCFBF1]/80 [&_strong]:px-1 [&_strong]:rounded [&_strong]:text-[#0F1E3E]">
+            <div className="[&_strong]:bg-[#FFE4E6]/80 [&_strong]:px-1 [&_strong]:rounded [&_strong]:text-[#0F1E3E]">
               <InlineRichText text={block.text} />
             </div>
           </div>
@@ -1001,7 +1016,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                   <h2 className="font-display text-lg font-extrabold text-white">
                     {single.title ?? 'Lesson Summary & Key Takeaways'}
                   </h2>
-                  <BrushUnderlineDoodle color="#00C4A7" className="w-20" />
+                  <BrushUnderlineDoodle color="#FF5A5F" className="w-20" />
                 </div>
               </div>
               <ul className="mt-3 divide-y divide-white/15">
@@ -1041,7 +1056,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                         enableCircle={groupIdx % 2 === 1}
                       />
                     </h2>
-                    {groupIdx % 2 === 0 && <BrushUnderlineDoodle color="#00C4A7" />}
+                    {groupIdx % 2 === 0 && <BrushUnderlineDoodle color="#FF5A5F" />}
                   </>
                 ) : (
                   <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
@@ -1101,7 +1116,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               <h2 className="font-display text-lg font-extrabold text-white">
                 Lesson Summary & Key Takeaways
               </h2>
-              <BrushUnderlineDoodle color="#00C4A7" className="w-20" />
+              <BrushUnderlineDoodle color="#FF5A5F" className="w-20" />
             </div>
           </div>
           <ul className="mt-3 divide-y divide-white/15">
