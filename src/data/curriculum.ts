@@ -65,6 +65,17 @@ import {
   MODULE_13_LESSON_02,
   MODULE_13_SMART_REVISION,
 } from './lessons/module13';
+import {
+  MODULE_14_LESSON_01,
+  MODULE_14_LESSON_02,
+  MODULE_14_SMART_REVISION,
+} from './lessons/module14';
+import {
+  MODULE_15_LESSON_01,
+  MODULE_15_LESSON_02,
+  MODULE_15_SMART_REVISION,
+} from './lessons/module15';
+import { MODULE_16_LESSON_01 } from './lessons/module16';
 import { MODULES_24 } from './modules24';
 
 const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
@@ -107,6 +118,13 @@ const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
   'les-13-01': MODULE_13_LESSON_01,
   'les-13-02': MODULE_13_LESSON_02,
   'les-13-03': MODULE_13_SMART_REVISION,
+  'les-14-01': MODULE_14_LESSON_01,
+  'les-14-02': MODULE_14_LESSON_02,
+  'les-14-03': MODULE_14_SMART_REVISION,
+  'les-15-01': MODULE_15_LESSON_01,
+  'les-15-02': MODULE_15_LESSON_02,
+  'les-15-03': MODULE_15_SMART_REVISION,
+  'les-16-01': MODULE_16_LESSON_01,
 };
 
 const NOW = '2026-01-15T00:00:00.000Z';

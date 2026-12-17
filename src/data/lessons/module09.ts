@@ -683,7 +683,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
   title: 'Product Testing, Iteration & Product-Market Fit',
   description:
     'Master QA testing, usability testing, customer feedback levels, product iteration cycles, key metrics (Activation, Retention, Churn, Conversion, CSAT, NPS), Product-Market Fit, and when to persevere, improve, or pivot.',
-  readingTime: 20,
+  readingTime: 24,
   contentBlocks: [
     {
       id: 'm9-l2-obj',
@@ -711,18 +711,28 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-intro-p1',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** In Lesson 01, we learned how to transform a customer problem into a product concept—covering requirements, design, feature prioritisation and the development process.",
+      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.**",
     },
     {
       id: 'm9-l2-intro-p2',
       type: 'paragraph',
-      text: 'Now imagine that you have developed the first working version of your product. Your team believes it is ready, the design looks good and you are excited to introduce it to customers. But you have not yet established whether customers can actually use it, whether it solves their problem effectively or whether they would choose it over existing alternatives.',
+      text: 'In our previous lesson, we learned how to transform a customer problem into a product concept. We explored product requirements, product design, feature prioritisation and the product development process.',
+    },
+    {
+      id: 'm9-l2-intro-p3',
+      type: 'paragraph',
+      text: 'Now imagine that you have developed the first working version of your product. You have spent time, money and effort building it. Your team believes it is ready. The design looks good, the features are working and you are excited to introduce it to customers.',
+    },
+    {
+      id: 'm9-l2-intro-p4',
+      type: 'paragraph',
+      text: 'But there is a problem. You have not yet established whether customers can actually use it, whether it solves their problem effectively or whether they would choose it over existing alternatives. This is where many founders make a mistake. They assume that because they like their product, customers will like it too. But a founder’s excitement is not proof of customer demand.',
     },
     {
       id: 'm9-l2-intro-note',
       type: 'note',
       label: 'Core Principle',
-      text: "**A product is not validated because you have built it.** It is validated through evidence that it works for the people it is intended to serve. Instead of defending your product, examine it. Instead of avoiding criticism, learn from it.",
+      text: '**A product is not validated because you have built it. It is validated through evidence that it works for the people it is intended to serve.** During this lesson, I want you to develop a different way of thinking. Instead of defending your product, learn to examine it. Instead of avoiding criticism, learn from it. Instead of assuming success, look for evidence.',
     },
 
     // 01. Why Does a Product Need Testing?
@@ -735,15 +745,32 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s1-p1',
       type: 'paragraph',
-      text: 'Suppose you build a pharmacy inventory platform with medicine inventory, expiry alerts, purchase records, stock reports and supplier management. You test it yourself and everything works. Then you give it to five pharmacy owners: one cannot understand the dashboard, another finds stock-entry too complicated, a third wants expiry alerts on WhatsApp, and another does not want to enter every medicine manually.',
+      text: 'Let’s start with a simple situation. Imagine you have developed a digital platform for independent pharmacy owners. Your product includes:',
+    },
+    {
+      id: 'm9-l2-s1-list1',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Medicine inventory management.',
+        'Expiry-date alerts.',
+        'Purchase records.',
+        'Stock reports.',
+        'Supplier management.',
+      ],
     },
     {
       id: 'm9-l2-s1-p2',
       type: 'paragraph',
-      text: '**Product Testing** is the process of evaluating a product under defined conditions to identify defects, measure performance, understand usability and determine whether it meets its intended requirements. It answers five questions:',
+      text: 'You have tested the application yourself. Everything appears to work. Now you give it to five pharmacy owners. One owner cannot understand the dashboard. Another finds the stock-entry process too complicated. A third says that expiry alerts are useful but wants to receive them through WhatsApp. Another owner does not want to enter every medicine manually. Suddenly, you discover problems that were not obvious during development. This is exactly why testing matters.',
     },
     {
-      id: 'm9-l2-s1-list',
+      id: 'm9-l2-s1-p3',
+      type: 'paragraph',
+      text: '**Product Testing** is the process of evaluating a product under defined conditions to identify defects, measure performance, understand usability and determine whether it meets its intended requirements. Testing helps answer several important questions:',
+    },
+    {
+      id: 'm9-l2-s1-list2',
       type: 'list',
       style: 'numbered',
       items: [
@@ -755,9 +782,9 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       ],
     },
     {
-      id: 'm9-l2-s1-p3',
+      id: 'm9-l2-s1-p4',
       type: 'paragraph',
-      text: 'A product can be technically functional yet commercially unsuccessful—either because it solves an unimportant problem or because it is too difficult to use.',
+      text: 'There is an important distinction here. A product can be technically functional but commercially unsuccessful. For example, an application may work perfectly but solve a problem that customers do not consider important. Likewise, a product may solve an important problem but be so difficult to use that customers abandon it. That is why testing must examine both the product itself and the value it delivers to customers.',
     },
     {
       id: 'm9-l2-s1-note',
@@ -775,6 +802,11 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       text: '02. Three Different Types of Product Evaluation',
     },
     {
+      id: 'm9-l2-s2-p1',
+      type: 'paragraph',
+      text: 'People often use the word testing for everything. However, professional product teams examine different aspects of a product through different activities. Let’s understand three important ones.',
+    },
+    {
       id: 'm9-l2-s2-h3-a',
       type: 'heading',
       level: 3,
@@ -783,7 +815,12 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s2-pa',
       type: 'paragraph',
-      text: 'Quality Assurance focuses on whether the product meets its defined quality requirements and whether defects can be prevented or identified—including functional, performance, security, compatibility, regression and reliability testing. For example, a QA tester checks whether the pharmacy app saves the right quantity, handles invalid numbers, blocks unauthorised access and keeps working after new updates.',
+      text: 'Quality Assurance focuses on whether the product meets its defined quality requirements and whether defects can be prevented or identified. For a software product, this may include: functional testing, performance testing, security testing, compatibility testing, regression testing, and reliability testing.',
+    },
+    {
+      id: 'm9-l2-s2-pa2',
+      type: 'paragraph',
+      text: 'Example: Suppose a pharmacy application allows users to record medicine stock. A QA tester may check: Does the system save the correct quantity? What happens when the user enters an invalid number? Does the system prevent unauthorised access? Does the application continue working when many records are stored? Does an existing feature still work after a new update? QA is not simply asking whether the application looks good. It is checking whether the product performs according to its requirements.',
     },
     {
       id: 'm9-l2-s2-h3-b',
@@ -794,7 +831,22 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s2-pb',
       type: 'paragraph',
-      text: 'Usability testing evaluates how effectively real or representative users can interact with a product to complete specific tasks. NIST describes usability in terms of **Effectiveness** (can the user complete the task?), **Efficiency** (how much time and effort does it take?), and **Satisfaction** (how does the user feel about the experience?). Give a pharmacy owner a task like "Find medicines expiring within 30 days" and observe without immediately guiding them.',
+      text: 'Usability testing evaluates how effectively real or representative users can interact with a product to complete specific tasks. The National Institute of Standards and Technology (NIST) describes usability evaluation in terms of effectiveness, efficiency and user satisfaction:',
+    },
+    {
+      id: 'm9-l2-s2-list-b',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Effectiveness:** Can the user successfully complete the intended task?',
+        '**Efficiency:** How much time and effort does it take?',
+        '**Satisfaction:** How does the user feel about the experience?',
+      ],
+    },
+    {
+      id: 'm9-l2-s2-pb2',
+      type: 'paragraph',
+      text: 'Example: Give a pharmacy owner a task: "Find the medicines that will expire within the next 30 days." Then observe: Can the owner find the expiry section? Do they understand the displayed information? Can they complete the task? Do they make mistakes? Do they need help? Do not immediately guide the user. Observe what happens naturally. You may discover that the problem is not the expiry feature itself—the problem may be that users cannot find it.',
     },
     {
       id: 'm9-l2-s2-h3-c',
@@ -805,7 +857,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s2-pc',
       type: 'paragraph',
-      text: 'Product validation examines whether the proposed product is appropriate for the intended customer and genuinely solves an important problem—whether customers prefer it over alternatives, are willing to adopt it and will pay for it. Software can pass QA and usability testing yet fail validation if owners feel their existing billing system is already sufficient.',
+      text: 'Product validation examines whether the proposed product or solution is appropriate for the intended customer and genuinely addresses the problem. It goes beyond checking whether the product functions. Questions include: Is this an important problem for the target customer? Does the solution improve the customer’s situation? Does the customer prefer it over existing alternatives? Is the customer willing to adopt it? Is there evidence that customers will pay for it? For example, pharmacy software may pass technical testing and usability testing, but owners may still refuse to adopt it because their existing billing system is sufficient. That is a product validation problem, not necessarily a software defect.',
     },
     {
       id: 'm9-l2-s2-table',
@@ -828,7 +880,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s3-p1',
       type: 'paragraph',
-      text: 'You do not need a fully developed product to begin usability testing—a prototype (paper sketch, clickable design, basic website, working version or physical sample) is enough. Follow the five-step process:',
+      text: 'Now let’s move from theory to practical execution. Suppose you have developed a prototype of your product. A prototype is an early representation of a product that helps explore or evaluate its design before the complete product is built. It may be a paper sketch, a clickable design, a basic website, a working software version or a physical sample. You do not always need a fully developed product to begin usability testing.',
     },
     {
       id: 'm9-l2-s3-flow',
@@ -837,28 +889,28 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       steps: [
         {
           label: 'Step 01 — Select the Right Participants',
-          detail: 'Choose people who represent your intended customers (e.g., actual pharmacy owners, not only college friends).',
+          detail: 'Choose people who represent your intended customers. Testing pharmacy software only with college students will not give reliable evidence about pharmacy owners. Participants should reflect the actual users and context.',
         },
         {
           label: 'Step 02 — Define the Testing Tasks',
-          detail: 'Give realistic tasks describing what to accomplish (e.g., add a medicine, check stock, find near-expiry items)—not where to click.',
+          detail: 'Give realistic tasks (add a new medicine, check stock quantity, identify near-expiry items, generate a purchase list). Describe what to accomplish, not where to click.',
         },
         {
           label: 'Step 03 — Observe Without Interfering',
-          detail: 'Watch where users hesitate, misunderstand or make mistakes. Do not defend your design or explain how it works.',
+          detail: 'Let participants use the product independently. Watch where they hesitate, misunderstand, make mistakes or take longer than expected. Do not immediately defend your design.',
         },
         {
           label: 'Step 04 — Collect Feedback',
-          detail: 'Ask open questions (what was easy, difficult, confusing or expected). Avoid leading questions like "Don’t you think this is easy?"',
+          detail: 'Ask open questions: What was easy? What was difficult? Was anything confusing? What did you expect? Avoid leading questions like "Don’t you think this dashboard is easy to use?"',
         },
         {
           label: 'Step 05 — Analyse and Document',
-          detail: 'Combine observations across participants to spot repeated issues, their severity and needed improvements.',
+          detail: 'Bring together observations from all participants. Identify repeated problems, their seriousness and changes that improve the experience (NIST guidance is a useful reference).',
         },
       ],
     },
 
-    // 04. Understanding Customer Feedback — Don't Just Collect Opinions
+    // 04. Understanding Customer Feedback
     {
       id: 'm9-l2-s4-h',
       type: 'heading',
@@ -868,32 +920,32 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s4-p1',
       type: 'paragraph',
-      text: 'Not every customer suggestion ("Add AI", "Make it colourful", "Add WhatsApp") should immediately become a feature. Examine what lies behind the feedback using four levels:',
+      text: 'Founder, there is something I want you to understand very carefully. Not every customer suggestion should become a product feature. Imagine you show your pharmacy application to ten owners: one says "Add AI", another says "Make the dashboard colourful", a third says "I need WhatsApp notifications", and a fourth says "I don’t need another application—I already have billing software." Should you immediately add AI, redesign the dashboard and build WhatsApp integration? No. You must first understand what is behind the feedback.',
     },
     {
       id: 'm9-l2-s4-list1',
       type: 'list',
       style: 'bullet',
       items: [
-        '**Level 01 — Opinions:** "I think this application is good." Tells you what someone says, not whether they need it.',
-        '**Level 02 — Observed Behaviour:** The owner struggles to find the expiry report and repeatedly asks for help. Evidence of a usability issue.',
-        '**Level 03 — Existing Behaviour & Commitment:** The owner already pays for another inventory tool or joins a genuine pilot. Stronger evidence the problem matters.',
-        '**Level 04 — Actual Usage & Retention:** The owner keeps using the app, checks stock regularly and relies on expiry alerts. Evidence of ongoing value.',
+        '**Level 01 — Opinions:** Example: "I think this application is good." An opinion tells you what someone says, but does not necessarily prove they need the product.',
+        '**Level 02 — Observed Behaviour:** Example: The owner struggles to find the expiry report and repeatedly asks for assistance. This provides evidence of a usability problem.',
+        '**Level 03 — Existing Behaviour and Commitment:** Example: The owner currently spends money on a separate inventory service or agrees to participate in a genuine pilot. Stronger evidence that the problem matters.',
+        '**Level 04 — Actual Usage and Retention:** Example: The owner continues using the application, regularly checks stock and relies on its expiry alerts. Evidence that the product may be delivering ongoing value.',
       ],
     },
     {
       id: 'm9-l2-s4-p2',
       type: 'paragraph',
-      text: 'Instead of asking "Would you use this product?", ask: How do you currently solve this problem? When did you last experience it? What did it cost in time or money? What do you dislike about your current solution?',
+      text: 'These are not universal scientific grades of evidence, but a useful way to think critically about feedback. Instead of asking "Would you use this product?", try asking: How do you currently solve this problem? When did you last experience it? What did you do? How much time or money did it cost? What do you dislike about your current solution? What would make you change your existing process?',
     },
     {
       id: 'm9-l2-s4-note',
       type: 'note',
-      label: 'Important Principle',
+      label: 'The Important Principle',
       text: '**Pay attention to what customers actually do,** not only what they say they might do.',
     },
 
-    // 05. Product Iteration — Why the First Version Is Rarely the Final Version
+    // 05. Product Iteration
     {
       id: 'm9-l2-s5-h',
       type: 'heading',
@@ -903,27 +955,27 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s5-p1',
       type: 'paragraph',
-      text: '**Product Iteration** is the repeated process of making changes to a product based on testing, customer feedback, performance data and new learning: **Build → Test → Learn → Improve → Test Again**.',
+      text: 'Let’s say you release the first version of your application and customers start using it. You discover the registration process is too long, the dashboard is confusing, important information is missing, notifications arrive at inconvenient times and users abandon a process. Should you ignore the feedback because development is already complete? Absolutely not. You improve the product. This is called **Product Iteration**: the repeated process of making changes to a product based on testing, customer feedback, performance data and new learning.',
     },
     {
       id: 'm9-l2-s5-p2',
       type: 'paragraph',
-      text: 'For example, Version 1 of a pharmacy app records stock; owners find manual entry slow, so Version 2 adds faster search; Version 3 adds low-stock alerts; Version 4 refines notification preferences. Three common types of product changes:',
+      text: 'Think about the process: **Build → Test → Learn → Improve → Test Again**. For example, in a pharmacy application: Version 1 lets owners record stock; feedback shows manual entry is slow; Version 2 improves data entry and adds search; new feedback asks for faster low-stock alerts; Version 3 adds low-stock alerts and organised views; Version 4 improves notification preferences. The important point is not how many versions you release, but whether each iteration solves a meaningful problem.',
     },
     {
       id: 'm9-l2-s5-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Corrective Improvement:** Fixing an existing problem (e.g., correcting a wrong stock-quantity calculation).',
-        '**Usability Improvement:** Making the product easier to understand and use (e.g., simplifying medicine entry).',
-        '**Value Enhancement:** Adding or improving a capability that creates meaningful value (e.g., an expiry-management report).',
+        '**1. Corrective Improvement:** Fixing an existing problem (e.g., correcting an error that displays an incorrect stock quantity).',
+        '**2. Usability Improvement:** Making the product easier to understand and use (e.g., simplifying the medicine-entry process).',
+        '**3. Value Enhancement:** Adding or improving a capability that creates meaningful customer value (e.g., introducing a useful expiry-management report).',
       ],
     },
     {
       id: 'm9-l2-s5-p3',
       type: 'paragraph',
-      text: 'Not every improvement requires a new feature—sometimes removing an unnecessary step creates more value than adding another capability.',
+      text: 'Not every improvement requires a new feature. Sometimes removing an unnecessary step creates more value than adding another capability.',
     },
 
     // 06. Prioritising Product Improvements
@@ -936,7 +988,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s6-p1',
       type: 'paragraph',
-      text: 'Because resources are limited, evaluate each improvement across three dimensions: **Impact** (value for customers), **Urgency** (importance of fixing now), and **Effort** (time, money and technical work).',
+      text: 'Once feedback starts coming in, you may have dozens of possible improvements, but your resources are limited. Evaluate each potential improvement through three dimensions: **Impact** (how much value will the change create?), **Urgency** (how important is it to address now?), and **Effort** (how much time, money and technical work will it require?).',
     },
     {
       id: 'm9-l2-s6-table',
@@ -944,18 +996,18 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       headers: ['Improvement', 'Impact', 'Urgency', 'Effort'],
       rows: [
         ['Fix incorrect stock calculation', 'High', 'High', 'Medium'],
-        ['Simplify stock entry', 'High', 'High', 'Medium'],
         ['Improve dashboard colours', 'Low', 'Low', 'Low'],
+        ['Simplify stock entry', 'High', 'High', 'Medium'],
         ['Add advanced AI reports', 'Unproven', 'Low', 'High'],
       ],
     },
     {
       id: 'm9-l2-s6-p2',
       type: 'paragraph',
-      text: 'Prioritise changes that solve repeated customer problems, remove usage barriers, improve reliability or safety, support the main purpose and have reasonable cost. Serious legal, security or safety issues require immediate attention even if they affect relatively few users.',
+      text: 'Fixing incorrect stock calculations should receive immediate attention—a visually attractive dashboard should not take priority over a feature that produces incorrect business information. **The Founder Rule:** Prioritise improvements that solve repeated customer problems, remove usage barriers, improve reliability or safety, support the main purpose and have reasonable implementation cost. Also consider legal, security and safety requirements immediately even if they affect relatively few users.',
     },
 
-    // 07. Product Performance Metrics — Measure What Matters
+    // 07. Product Performance Metrics
     {
       id: 'm9-l2-s7-h',
       type: 'heading',
@@ -965,7 +1017,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s7-p1',
       type: 'paragraph',
-      text: 'Measuring only downloads or registrations is misleading: an app with 10,000 downloads that everyone abandons delivers less sustained value than an app with 2,000 downloads used regularly. Track meaningful **Product Metrics**:',
+      text: 'A **product metric** is a measurable indicator used to understand a product’s performance, customer behaviour or business outcomes. A common mistake is measuring only downloads or registrations: Application A with 10,000 downloads where most users leave delivers less consistent value than Application B with 2,000 downloads used regularly.',
     },
     {
       id: 'm9-l2-s7-f1',
@@ -973,7 +1025,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       label: 'A. Activation Rate — Users Completing First Meaningful Action',
       lines: [
         {
-          label: 'Example: 40 of 100 registered pharmacy users add their first medicine',
+          label: 'Example: 40 of 100 registered pharmacy users add their first medicine and complete setup',
           expression: 'Activation Rate = (40 ÷ 100) × 100 = 40%',
           tone: 'blue',
         },
@@ -985,7 +1037,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       label: 'B. Retention Rate — Users Returning After Initial Period',
       lines: [
         {
-          label: 'Example: 60 of 100 users remain active after 30 days',
+          label: 'Example: 60 of 100 users remain active after 30 days under defined criteria',
           expression: 'Retention Rate = (60 ÷ 100) × 100 = 60%',
           tone: 'green',
         },
@@ -994,7 +1046,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s7-f3',
       type: 'formula',
-      label: 'C. Customer Churn Rate — Customers Leaving in a Period',
+      label: 'C. Customer Churn Rate — Customers Stopping Use or Payment',
       lines: [
         {
           label: 'Example: 20 of 200 paying customers cancel during the month',
@@ -1006,7 +1058,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s7-f4',
       type: 'formula',
-      label: 'D. Conversion Rate — Users Completing Desired Action',
+      label: 'D. Conversion Rate — Users Completing a Desired Action',
       lines: [
         {
           label: 'Example: 50 of 1,000 product page visitors purchase or subscribe',
@@ -1021,8 +1073,8 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       label: 'E. CSAT & F. Net Promoter Score (NPS)',
       lines: [
         {
-          label: 'CSAT uses a 5-point satisfaction scale; NPS ranges from −100 to +100',
-          expression: 'NPS = % Promoters (9–10) − % Detractors (0–6)',
+          label: 'CSAT rates experience on a 5-point scale; NPS (9–10 Promoters, 7–8 Passives, 0–6 Detractors) ranges −100 to +100',
+          expression: 'NPS = % Promoters − % Detractors',
           tone: 'green',
         },
       ],
@@ -1057,49 +1109,49 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s8-p1',
       type: 'paragraph',
-      text: '**Product-Market Fit (PMF)**—popularised by Marc Andreessen—describes a situation in which a product satisfies a meaningful market need and customers demonstrate strong, sustained demand for it. If 100 pharmacies sign up and 70 leave within a month, you do not have PMF. If pharmacies complete onboarding, use it repeatedly, depend on its stock alerts, pay for it and refer peers, you are approaching PMF.',
+      text: '**Product-Market Fit (PMF)**—popularised by Marc Andreessen—describes a situation in which a product satisfies a meaningful market need and customers demonstrate strong, sustained demand for it. Don’t treat PMF as a single certificate or number; understand it through multiple forms of evidence. If 100 pharmacies sign up and 70 stop after one month, that is not PMF. If more pharmacies complete onboarding, use it repeatedly, depend on its stock information, pay for its value and refer peers, those are stronger indicators of approaching PMF.',
     },
     {
       id: 'm9-l2-s8-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Strong Customer Need:** Solves a problem customers consider important.',
-        '**Repeated Usage:** Customers continue using the product for ongoing value.',
-        '**Customer Retention:** A meaningful proportion remain active over time.',
-        '**Willingness to Pay:** Customers pay for the value received (where a paid model is intended).',
-        '**Organic Recommendation:** Satisfied customers refer other potential customers.',
+        '**1. Strong Customer Need:** Your product solves a problem customers consider important.',
+        '**2. Repeated Usage:** Customers continue using the product because it provides ongoing value.',
+        '**3. Customer Retention:** A meaningful proportion of customers remain active over time.',
+        '**4. Willingness to Pay:** Customers demonstrate willingness to exchange money for the value received (where a paid model is intended).',
+        '**5. Organic Recommendation:** Satisfied customers recommend the product or bring other potential customers to it.',
       ],
     },
     {
       id: 'm9-l2-s8-note',
       type: 'note',
       variant: 'amber',
-      label: 'Very Important Founder Lesson',
-      text: '**Getting funding, high downloads, a beautiful website or polite compliments are NOT proof of product-market fit.** Look for sustained customer behaviour and evidence of real value (as Y Combinator emphasises: understand customer problems, launch, learn and iterate).',
+      label: 'A Very Important Founder Lesson',
+      text: 'Do not confuse these things: **getting funding, having a large number of downloads, having a beautiful website, or receiving compliments is NOT proof of product-market fit.** Look for sustained customer behaviour and evidence of real value. Y Combinator’s guidance repeatedly emphasises understanding customer problems, launching, learning and iterating.',
     },
 
-    // 09. Product-Market Fit Is Not the Same as Problem-Solution Fit
+    // 09. Problem-Solution Fit vs PMF vs Business Model Fit
     {
       id: 'm9-l2-s9-h',
       type: 'heading',
       level: 2,
-      text: '09. Problem-Solution Fit vs Product-Market Fit vs Business Model Fit',
+      text: '09. Product-Market Fit Is Not the Same as Problem-Solution Fit',
     },
     {
       id: 'm9-l2-s9-table',
       type: 'table',
       headers: ['Stage / Fit', 'Core Question', 'Pharmacy Software Example'],
       rows: [
-        ['Problem-Solution Fit', 'Can this solution address the problem?', 'Software helps monitor medicine expiry dates.'],
-        ['Product-Market Fit', 'Do customers genuinely want and value this product?', 'Pharmacies adopt it, use it repeatedly and pay for it.'],
-        ['Business Model Fit', 'Can the business deliver that value sustainably?', 'Subscription revenue covers development, cloud and support costs.'],
+        ['Problem-Solution Fit', 'Can this solution address the problem?', 'Proposed software helps pharmacies monitor expiry dates.'],
+        ['Product-Market Fit', 'Do customers genuinely want and value this product?', 'Pharmacies adopt it, use it repeatedly, remain customers and pay for it.'],
+        ['Business Model Fit', 'Can the business deliver that value sustainably?', 'Subscription revenue covers development, infrastructure, support and operations.'],
       ],
     },
     {
       id: 'm9-l2-s9-p1',
       type: 'paragraph',
-      text: 'You may have a useful product without a sustainable business model; likewise, a profitable-looking model cannot compensate for a product nobody wants.',
+      text: 'You may have a useful product without a sustainable business model. Likewise, a potentially profitable business model cannot compensate for a product nobody wants.',
     },
 
     // 10. Pivot, Persevere or Improve?
@@ -1110,23 +1162,27 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       text: '10. Pivot, Persevere or Improve?',
     },
     {
+      id: 'm9-l2-s10-p1',
+      type: 'paragraph',
+      text: 'If your product is not performing as expected—customers are not returning, features are ignored or paid users are too few—there are three broad responses:',
+    },
+    {
       id: 'm9-l2-s10-list',
       type: 'list',
       style: 'bullet',
       items: [
-        '**A. Persevere:** Continue with the current direction because evidence shows the core problem and product approach are working (e.g., users rely on expiry alerts and request refinements).',
-        '**B. Improve:** Make targeted changes to the existing product without changing its direction (e.g., simplifying a confusing dashboard and onboarding).',
-        '**C. Pivot:** Make a significant change in strategy based on evidence—changing target customer, problem, offering, channel or revenue model (e.g., shifting from single pharmacies to healthcare distributors after discovering a more urgent multi-retailer stock problem).',
+        '**A. Persevere:** Continuing with the current direction because available evidence shows the core problem and product approach are worth pursuing (e.g., customers rely on expiry alerts and ask for improvements).',
+        '**B. Improve:** Making targeted changes to the existing product without changing its underlying direction (e.g., simplifying a confusing dashboard and onboarding).',
+        '**C. Pivot:** A significant change in strategy based on learning and evidence—changing target customer, problem, product offering, distribution channel or revenue model (e.g., shifting from single pharmacies to healthcare distributors after validating a more urgent multi-retailer stock problem).',
       ],
     },
     {
-      id: 'm9-l2-s10-note',
-      type: 'note',
-      label: 'Decision Discipline',
-      text: '**Do not pivot emotionally after one negative review.** Investigate whether the issue is temporary or structural. A smart founder changes direction when evidence justifies it.',
+      id: 'm9-l2-s10-p2',
+      type: 'paragraph',
+      text: 'Do not pivot just because something is difficult or after one negative review. Investigate whether the problem is important, the customer segment is right, the product is usable, pricing is a barrier, and whether the issue is temporary or structural. **A smart founder does not change direction randomly. A smart founder changes direction when evidence justifies it.**',
     },
 
-    // 11. Real Companies — Learning Through Product Evolution
+    // 11. Real Companies
     {
       id: 'm9-l2-s11-h',
       type: 'heading',
@@ -1138,31 +1194,31 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       type: 'example',
       company: 'Dropbox',
       title: 'Case Study 01 — Demonstrating Value Before Building Everything',
-      text: 'Dropbox used a short demonstration video to show how file synchronisation would work before building the complete system, validating early customer understanding and demand.',
+      text: 'Dropbox’s early team used a demonstration video to explain how file synchronisation would work before building the complete product experience, communicating intended value and validating early customer interest to guide priorities.',
     },
     {
       id: 'm9-l2-s11-ex2',
       type: 'example',
       company: 'Airbnb',
       title: 'Case Study 02 — Learning From Real Customer Behaviour',
-      text: 'Airbnb founders worked closely with early hosts and guests and discovered that better-quality listing photographs significantly improved confidence and bookings.',
+      text: 'Airbnb’s founders worked closely with early hosts and guests and identified practical experience improvements—including better-quality listing photographs—showing that small experience improvements influence customer confidence.',
     },
     {
       id: 'm9-l2-s11-ex3',
       type: 'example',
       company: 'Slack',
-      title: 'Case Study 03 — Product Learning Through Earlier Work',
-      text: 'Slack began as an internal communication tool built while the team was developing an online game (Glitch). When the game struggled, the internal tool became a validated new company.',
+      title: 'Case Study 03 — Product Learning Through Its Earlier Work',
+      text: 'Slack emerged from an internal communication tool built while the team was developing an online game called Glitch. When the game did not succeed as hoped, the internal tool became the validated foundation of Slack.',
     },
     {
       id: 'm9-l2-s11-ex4',
       type: 'example',
       company: 'Netflix',
       title: 'Case Study 04 — Adapting the Product and Business Over Time',
-      text: 'Netflix evolved from DVD-by-mail to streaming and original content production as technology, customer expectations and distribution changed.',
+      text: 'Netflix evolved from DVD-by-mail into a streaming platform and later a major content producer as technology, customer expectations and distribution changed—showing long-term relevance requires continuous adaptation.',
     },
 
-    // 12. The Product Testing and Validation Framework
+    // 12. Validation Framework
     {
       id: 'm9-l2-s12-h',
       type: 'heading',
@@ -1172,22 +1228,22 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s12-flow',
       type: 'flow',
-      title: "The Founder's Product Validation Framework",
+      title: 'Prepare → Select → Test → Observe → Analyse → Prioritise → Iterate → Measure → Validate → Decide',
       steps: [
-        { label: '1. Prepare', detail: 'Define the product, target customer and assumptions to test.' },
-        { label: '2. Select', detail: 'Choose representative users matching your target segment.' },
-        { label: '3. Test', detail: 'Ask users to complete realistic tasks with your prototype or product.' },
+        { label: '1. Prepare', detail: 'Define the product, target customer and assumptions that need testing.' },
+        { label: '2. Select', detail: 'Choose representative users who genuinely match the intended segment.' },
+        { label: '3. Test', detail: 'Ask users to complete realistic tasks using your prototype or product.' },
         { label: '4. Observe', detail: 'Record behaviour, confusion, errors, time taken and reactions.' },
-        { label: '5. Analyse', detail: 'Identify repeated issues, customer value and evidence patterns.' },
-        { label: '6. Prioritise', detail: 'Select top improvements by impact, urgency and effort.' },
+        { label: '5. Analyse', detail: 'Identify repeated issues, customer value and patterns in the evidence.' },
+        { label: '6. Prioritise', detail: 'Select the most important improvements based on impact, urgency and effort.' },
         { label: '7. Iterate', detail: 'Make changes and test the improved product again.' },
-        { label: '8. Measure', detail: 'Track activation, retention, conversion and satisfaction.' },
-        { label: '9. Validate', detail: 'Evaluate whether customers repeatedly get value and show real demand.' },
+        { label: '8. Measure', detail: 'Track meaningful metrics such as activation, retention, conversion and satisfaction.' },
+        { label: '9. Validate', detail: 'Evaluate whether customers repeatedly receive value and show genuine demand.' },
         { label: '10. Decide', detail: 'Persevere, improve or pivot based on the evidence.' },
       ],
     },
 
-    // 13. Founder Application — Your Product Validation Challenge
+    // 13. Founder Application
     {
       id: 'm9-l2-s13-h',
       type: 'heading',
@@ -1197,7 +1253,7 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
     {
       id: 'm9-l2-s13-p1',
       type: 'paragraph',
-      text: 'Bring back the Product Definition Brief from Lesson 01 and test whether your proposed product genuinely helps real people:',
+      text: 'Bring back the Product Definition Brief from Lesson 01 and investigate whether your proposed product can genuinely help someone:',
     },
     {
       id: 'm9-l2-s13-list',
@@ -1205,19 +1261,19 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       style: 'numbered',
       items: [
         '**Step 01 — Select Your Product:** Write down product name, target customer, main problem, primary solution and most important feature.',
-        '**Step 02 — Identify Five Potential Users:** Speak with 5 people who genuinely match your target customer (not just friends). Five users reveal early issues, though not statistical proof.',
-        '**Step 03 — Show Your Product Concept:** Show a sketch, wireframe, clickable prototype, demo or physical sample and assign 1–2 realistic tasks without guiding them.',
-        '**Step 04 — Collect Honest Feedback:** Ask what they understood, what was difficult, whether it solved the task, how they solve it today, what to improve and whether they would use it.',
+        '**Step 02 — Identify Five Potential Users:** Find 5 people who reasonably match your target customer (not just friends). Five participants reveal early issues, though not statistical proof.',
+        '**Step 03 — Show Your Product Concept:** Show a paper sketch, wireframe, clickable prototype, working demo or physical sample and assign 1–2 realistic tasks without immediately explaining the interface.',
+        '**Step 04 — Collect Honest Feedback:** Ask what they understood, what was difficult, whether it completed the task, how they currently solve it, what to improve and whether they would use it (never pressure positive answers).',
         '**Step 05 — Identify the Main Problems:** Record Observation, Evidence and Possible Improvement in a table.',
-        '**Step 06 — Prioritise Three Improvements:** Explain the problem, how many users faced it, severity, proposed fix and why it comes first.',
-        '**Step 07 — Prepare Your Product Validation Report:** Document all 11 items ending with your evidence-based decision: **Persevere, Improve or Pivot**.',
+        '**Step 06 — Prioritise Three Improvements:** Explain the problem, how many participants faced it, severity, proposed change and why it should be prioritised.',
+        '**Step 07 — Prepare Your Product Validation Report:** Include Product Name, Target Customer, Problem, Testing Method, Participants, Tasks, Observed Problems, Feedback, 3 Priority Improvements, Learnings and your Decision (Persevere, Improve or Pivot).',
       ],
     },
     {
       id: 'm9-l2-s13-note',
       type: 'note',
       label: 'A Personal Challenge From Me',
-      text: '**Do not try to prove that your product is perfect—try to discover where it is weak.** Respect participants, ask permission before recording and never collect confidential data. Your job is to learn whether your product deserves to exist in the market.',
+      text: '**Do not try to prove that your product is perfect. Try to discover where it is weak.** Respect participants, ask permission before recording, protect personal info and never collect confidential data. **Your job as a founder is not to make everyone say your idea is brilliant—it is to learn whether your product deserves to exist in the market.**',
     },
 
     // Founder's Final Thought
@@ -1231,8 +1287,8 @@ export const MODULE_09_LESSON_02: Partial<Lesson> = {
       id: 'm9-l2-final-note',
       type: 'note',
       variant: 'amber',
-      label: "Founder's Final Thought",
-      text: "**Never become so attached to your product that you stop listening to your customers.** Your first version may be wrong, your second may still need improvement, and your direction may even change. **Keep learning. Keep testing. Keep improving.** — **Satyajit Das**, Founder, EPEEX",
+      label: "Founder's Final Thought · Satyajit Das",
+      text: '**Never become so attached to your product that you stop listening to your customers.** Your first version may be wrong, your second may still need improvement, and your direction may even change. Complete your assignment honestly—the evidence you collect will be more valuable than positive feedback. **Keep learning. Keep testing. Keep improving.** — **Satyajit Das**, Founder, EPEEX',
     },
   ],
   summary: [
@@ -1254,7 +1310,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
   title: 'Smart Revision: Product Development',
   description:
     'Connect everything from Module 09: product vs feature vs experience, requirements, UX/UI design, MoSCoW/RICE prioritisation, testing, iteration, product metrics, and Product-Market Fit.',
-  readingTime: 9,
+  readingTime: 10,
   contentBlocks: [
     // Welcome
     {
@@ -1272,7 +1328,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm9-sr-intro-p1',
       type: 'paragraph',
-      text: 'Take a moment to recognise your progress. You started this journey by understanding how entrepreneurs think, how businesses create value, how opportunities are discovered and how business models work. Now, you have also learned how to transform an idea into a product, test it and improve it through customer feedback. Let’s bring everything together.',
+      text: 'Take a moment to recognise your progress. You started this journey by understanding how entrepreneurs think, how businesses create value, how opportunities are discovered and how business models work. Now, you have also learned how to transform an idea into a product, test it and improve it through customer feedback. That’s an important step in your entrepreneurial journey. Let’s bring everything together.',
     },
 
     // 01. Understand Product Development
@@ -1314,7 +1370,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm9-sr-s2-p1',
       type: 'paragraph',
-      text: 'A strong product begins with understanding the people who will use it: target customers, their problems and needs, existing alternatives, their expectations and the value your product should deliver. Avoid building something simply because you find it interesting—build around a problem that matters to customers.',
+      text: 'A strong product begins with understanding the people who will use it. You learned to identify target customers, their problems and needs, existing alternatives, their expectations and the value your product should deliver. Avoid building something simply because you find it interesting—build around a problem that matters to customers.',
     },
 
     // 03. Translate Problems Into Product Requirements
@@ -1356,6 +1412,11 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
         '**Accessibility** — Making products usable by different people.',
         '**Physical Product Design** — Materials, shape, safety and engineering considerations.',
       ],
+    },
+    {
+      id: 'm9-sr-s4-p1',
+      type: 'paragraph',
+      text: 'A successful product should be useful, understandable and appropriate for its intended users.',
     },
 
     // 05. Learn the Product Development Process
@@ -1424,6 +1485,11 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
         '**Product Validation:** Does it genuinely solve a meaningful customer problem?',
       ],
     },
+    {
+      id: 'm9-sr-s7-p1',
+      type: 'paragraph',
+      text: 'You also learned how to select representative participants, define testing tasks, observe behaviour and collect honest feedback.',
+    },
 
     // 08. Learn From Feedback and Iterate
     {
@@ -1435,7 +1501,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm9-sr-s8-p1',
       type: 'paragraph',
-      text: 'Customer feedback should guide improvement, but not every suggestion deserves immediate implementation. Examine customer opinions, observed behaviour, existing actions and actual usage/retention. Product iteration follows: **Build → Test → Learn → Improve → Test Again**. Be willing to improve the product instead of becoming emotionally attached to the first version.',
+      text: 'Customer feedback should guide improvement, but not every suggestion deserves immediate implementation. Examine customer opinions, observed behaviour, existing customer actions and actual product usage and retention. Product iteration follows: **Build → Test → Learn → Improve → Test Again**. A founder must be willing to improve the product instead of becoming emotionally attached to the first version.',
     },
 
     // 09. Measure Product Performance
@@ -1513,6 +1579,11 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
         '**Netflix:** Adapting products and business models over time.',
       ],
     },
+    {
+      id: 'm9-sr-s11-p1',
+      type: 'paragraph',
+      text: 'The goal is not to copy successful companies. It is to understand their decisions and apply the underlying lessons thoughtfully.',
+    },
 
     // Complete Product Development Framework
     {
@@ -1524,7 +1595,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm9-sr-fw-flow',
       type: 'flow',
-      title: 'End-to-End Product Journey',
+      title: 'Problem → Define → Specify → Design → Prioritise → Develop → Test → Observe → Improve → Validate',
       steps: [
         { label: 'Problem → Define', detail: 'Understand the customer problem and define target users.' },
         { label: 'Specify → Design', detail: 'Translate needs into requirements and usable UX/UI.' },
@@ -1557,7 +1628,7 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm9-sr-ref-p1',
       type: 'paragraph',
-      text: 'If you completed both assignments, you should now have a **Product Definition Brief** and a **Product Validation Report**. Keep them together—they will become useful reference documents as your entrepreneurial journey progresses.',
+      text: 'Don’t worry about memorising every definition. Focus on understanding how these concepts connect. If you completed both assignments, you should now have a **Product Definition Brief** and a **Product Validation Report**. Keep them together—they will become useful reference documents as your entrepreneurial journey progresses.',
     },
 
     // A Personal Message From Me
@@ -1571,14 +1642,14 @@ export const MODULE_09_SMART_REVISION: Partial<Lesson> = {
       id: 'm9-sr-msg-note',
       type: 'note',
       label: 'Hats Off · Consistency',
-      text: 'Founder, I want you to appreciate how far you have come. Nine modules ago, we started with a simple question: What does it actually mean to think like an entrepreneur? Today, you have explored how to identify a problem, understand customers, evaluate opportunities, design a business model and develop a product. **Hats off to your consistency, Founder. Keep going.**',
+      text: 'Founder, I want you to appreciate how far you have come. Nine modules ago, we started with a simple question: What does it actually mean to think like an entrepreneur? Today, you have explored how to identify a problem, understand customers, evaluate opportunities, design a business model and develop a product. Completing lessons is only one part of learning—your ability to observe, question, experiment and apply what you learn will make the difference. **Hats off to your consistency, Founder. Keep going.**',
     },
     {
       id: 'm9-sr-next-note',
       type: 'note',
       variant: 'amber',
       label: 'Next Stop: Module 10 — Competitive Strategy',
-      text: '**How will your business compete in a market where other companies are already offering solutions?** In the next module, we will explore competitors, competitive advantages, differentiation, market positioning and strategic decisions. I’ll see you in Module 10, Founder.',
+      text: '**How will your business compete in a market where other companies are already offering solutions?** In the next module, we will explore competitors, competitive advantages, differentiation, market positioning and strategic decisions. Because building a good product is important—but understanding how to compete and create a distinctive position in the market is equally important. I’ll see you in Module 10, Founder.',
     },
   ],
   references: [],

@@ -4,7 +4,7 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
   title: 'The Art & Science of Selling: Turning Opportunities into Customers',
   description:
     'Master consultative selling, the EPEEX L.L.L.P.C. 5-Stage Sales Conversation, BANT & SPIN Selling discovery, Sales Pipelines, and core Sales Metrics (Conversion Rate, Deal Size, CAC, Sales Velocity).',
-  readingTime: 21,
+  readingTime: 24,
   contentBlocks: [
     // Introduction
     {
@@ -16,7 +16,7 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-intro-p1',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Imagine two business owners. The first approaches a customer and immediately says: *\"Our product is the best—excellent quality, affordable pricing, amazing features. Buy it today.\"* The second asks: *\"What are you currently struggling with? How are you managing it? What happens when this problem occurs? What would a better solution look like?\"* You trust the second owner because they are trying to **understand a person**, not just push a product.",
+      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Before we begin, I want you to change the way you think about sales. Imagine two business owners: the first immediately says, *\"Our product is the best. We have excellent quality, affordable pricing and amazing features. You should buy it today.\"* The second asks, *\"What are you currently struggling with? How are you managing it? What happens when this problem occurs? And what would a better solution look like for you?\"* You trust the second owner because the first is trying to sell a product while the second is trying to **understand a person**. That difference is the beginning of professional selling.",
     },
 
     // 01. What Is Sales, Really?
@@ -29,7 +29,7 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s1-p1',
       type: 'paragraph',
-      text: 'Sales is the structured process of understanding a potential customer’s needs, demonstrating relevant value, reducing uncertainty and helping the customer make a buying decision. Attention, interest and *"This looks interesting"* are not revenue—a sale happens when a customer makes a genuine buying commitment.',
+      text: 'Sales is the structured process of understanding a potential customer’s needs, demonstrating relevant value, reducing uncertainty and helping the customer make a buying decision. A business can have an excellent product, a beautiful website, strong marketing campaigns, and thousands of followers—but if nobody purchases, it still has a serious problem. Attention, interest, and even *"This looks interesting"* are not revenue. A sale happens when a customer makes a genuine buying commitment.',
     },
     {
       id: 'm13-l1-s1-note',
@@ -40,7 +40,7 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s1-p2',
       type: 'paragraph',
-      text: 'Handing a customer a requested medicine at a pharmacy is a straightforward transaction. Selling inventory management software to that pharmacy owner—answering whether it reduces stock issues, fits the budget and is easy for staff—is **consultative selling**.',
+      text: 'A customer walking into a pharmacy asking for a medicine is a straightforward transaction. Selling inventory management software to that pharmacy owner—helping them evaluate whether it reduces stock-related problems, fits their budget, and works for staff—is **consultative selling**.',
     },
 
     // 02. Sales vs Marketing
@@ -63,6 +63,11 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       ],
     },
     {
+      id: 'm13-l1-s2-p1',
+      type: 'paragraph',
+      text: "For example, a website development business publishes its site, runs ads, and shares projects (Marketing). When a prospect submits an enquiry, the sales process begins—understanding requirements, discussing the solution, presenting a proposal, and agreeing.",
+    },
+    {
       id: 'm13-l1-s2-note',
       type: 'note',
       variant: 'amber',
@@ -80,23 +85,23 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s3-p1',
       type: 'paragraph',
-      text: 'Customers do not buy products for features alone—they buy **outcomes** (communication, financial visibility, fewer errors, saved time). Every buying decision rests on four factors:',
+      text: 'Customers do not buy products only for features—they buy **outcomes**: communication/productivity (smartphone), financial visibility (accounting software), expertise (consultant), or fewer stock errors and delays (pharmacy inventory software). Four important buying factors:',
     },
     {
       id: 'm13-l1-s3-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Need:** Does the customer have a problem or reason to purchase?',
-        '**Trust:** Does the customer believe your business can deliver what it promises?',
-        '**Value:** Does the expected benefit justify the price, time and effort?',
-        '**Risk:** What could go wrong if the customer makes this decision?',
+        '**1. Need:** Does the customer have a problem or a reason to purchase?',
+        '**2. Trust:** Does the customer believe your business can deliver what it promises?',
+        '**3. Value:** Does the expected benefit justify the price, time and effort?',
+        '**4. Risk:** What could go wrong if the customer makes this decision?',
       ],
     },
     {
       id: 'm13-l1-s3-p2',
       type: 'paragraph',
-      text: '**The Hidden Competitor — Doing Nothing:** Often your biggest competitor is the customer’s existing method (e.g., a pharmacy owner’s familiar, inexpensive notebook). A good sales conversation discusses the cost of staying with the current situation as well as the value of changing it.',
+      text: '**The Hidden Competitor — Doing Nothing:** Your competitor is not always another company—sometimes it is the customer’s existing method (e.g., a pharmacy owner’s notebook). It isn’t perfect, but it is familiar, inexpensive, and part of the daily routine. A good sales conversation discusses both the cost of staying with the current situation and the value of changing it.',
     },
 
     // 04. The EPEEX 5-Stage Sales Conversation (L.L.L.P.C.)
@@ -107,29 +112,34 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       text: '04. The EPEEX 5-Stage Sales Conversation (L.L.L.P.C.)',
     },
     {
+      id: 'm13-l1-s4-p1',
+      type: 'paragraph',
+      text: 'An original EPEEX teaching framework to structure customer conversations (not an inflexible sequence):',
+    },
+    {
       id: 'm13-l1-s4-flow',
       type: 'flow',
       title: 'LISTEN → LOCATE → LINK → PROVE → COMMIT',
       steps: [
         {
-          label: '1. LISTEN',
-          detail: 'Understand goals, current process and what is/isn’t working before pitching.',
+          label: 'Stage 1 — LISTEN',
+          detail: 'Understand what the customer wants to achieve, current process, and what works/doesn’t work before presenting.',
         },
         {
-          label: '2. LOCATE',
-          detail: 'Dig past symptoms ("inventory is hard") to find the root issue (expiries, blocked cash, slow counts).',
+          label: 'Stage 2 — LOCATE',
+          detail: 'Dig past symptoms ("inventory is difficult") to locate the real root issue (expiries, blocked cash, inaccurate records, slow counts).',
         },
         {
-          label: '3. LINK',
-          detail: 'Connect the specific capability directly to the located problem—not a random feature dump.',
+          label: 'Stage 3 — LINK',
+          detail: 'Connect a relevant capability directly to the located problem—never list random features.',
         },
         {
-          label: '4. PROVE',
-          detail: 'Back claims with a live demo, prototype, transparent pricing, trial or honest case study (never fabricate proof).',
+          label: 'Stage 4 — PROVE',
+          detail: 'Provide evidence: live demo, working prototype, pilot, case study, honest testimonials or transparent pricing (never invent reviews or stats).',
         },
         {
-          label: '5. COMMIT',
-          detail: 'Agree on a clear next step—demo, proposal, trial, project scope or signed agreement—without pressure.',
+          label: 'Stage 5 — COMMIT',
+          detail: 'Agree on a clear next step—demo, proposal, trial, project scope, or signed contract—without pressuring.',
         },
       ],
     },
@@ -146,12 +156,12 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       type: 'list',
       style: 'numbered',
       items: [
-        '**Stage 1 — Prospecting:** Find relevant prospects via directories, referrals, LinkedIn, events or website enquiries (e.g., MERO targeting local businesses with outdated or missing websites).',
-        '**Stage 2 — Lead Qualification (BANT + Fit):** Check **Need**, **Budget**, **Authority**, **Timing** and **Fit** so you focus effort on real opportunities.',
-        "**Stage 3 — Discovery (Neil Rackham's SPIN Selling):** Explore **Situation** (current setup), **Problem** (difficulties), **Implication** (operational/financial consequences) and **Need-Payoff** (value of solving it) naturally.",
-        '**Stage 4 — Solution Presentation:** Present only the capabilities relevant to this customer, plus pricing, implementation, support and limitations.',
-        '**Stage 5 — Proposal and Follow-Up:** Send a clear written proposal (scope, deliverables, pricing, payment terms, timeline, support, validity) and follow up with helpful clarity—not pressure.',
-        '**Stage 6 — Conversion and Handover:** Confirm commercial terms, complete documentation and hand over requirements cleanly to delivery/operations.',
+        '**Stage 1 — Prospecting:** Identify people or organisations who genuinely need your offering (directories, referrals, LinkedIn, events, website enquiries—e.g., MERO targeting businesses with no or outdated websites).',
+        '**Stage 2 — Lead Qualification (BANT + Fit):** Check **Need**, **Budget**, **Authority**, **Timing**, and **Fit** so you focus on real opportunities without rejecting leads prematurely.',
+        "**Stage 3 — Discovery (Neil Rackham's SPIN Selling):** Ask natural questions covering **Situation** (current inventory tracking), **Problem** (stock mismatches/expiries), **Implication** (impact on purchasing and operations), and **Need-Payoff** (value of systematic monitoring).",
+        '**Stage 4 — Solution Presentation:** Present the problem, proposed solution, how it works, expected benefits, pricing, implementation/support, and limitations—focusing on features that matter to this customer.',
+        '**Stage 5 — Proposal and Follow-Up:** Written B2B proposal stating scope, deliverables, pricing, payment terms, timeline, responsibilities, support/maintenance, and validity—followed up with clarity, not pressure.',
+        '**Stage 6 — Conversion and Handover:** Confirm commercial terms, complete documentation, and hand over requirements cleanly to delivery/operations so the customer receives what was promised.',
       ],
     },
 
@@ -177,10 +187,10 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s6-p1',
       type: 'paragraph',
-      text: 'A pipeline shows where prospects drop out: if 100 enquire and only 10 qualify, lead quality is the issue; if 50 qualify and only 8 buy, investigate pricing, trust, product fit, presentation or follow-up.',
+      text: 'Here, 8 of 100 leads converted (**8% conversion rate**). Don’t judge the entire sales system by one number: if 100 enquire and only 10 qualify, lead quality is weak; if 50 qualify and only 8 buy, investigate pricing, trust, product fit, presentation, or follow-up.',
     },
 
-    // 07. Important Sales Metrics Every Founder Should Understand
+    // 07. Important Sales Metrics
     {
       id: 'm13-l1-s7-h',
       type: 'heading',
@@ -190,10 +200,10 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s7-f1',
       type: 'formula',
-      label: 'Core Sales Metrics & Formulas',
+      label: 'Five Core Sales Metrics',
       lines: [
         {
-          label: '1. Lead-to-Customer Conversion Rate (8 / 100 = 8%)',
+          label: '1. Lead-to-Customer Conversion Rate (8 ÷ 100 = 8%)',
           expression: 'Conversion Rate = (Customers Converted ÷ Total Leads) × 100',
           tone: 'blue',
         },
@@ -203,13 +213,13 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
           tone: 'green',
         },
         {
-          label: '4. Customer Acquisition Cost (CAC) — plus 3. Sales Cycle Length (avg time to close)',
-          expression: 'CAC = Total Sales & Marketing Acquisition Costs ÷ New Customers Acquired',
+          label: '4. Customer Acquisition Cost (CAC) — alongside 3. Sales Cycle Length (avg time to convert)',
+          expression: 'CAC = Total Sales & Marketing Acquisition Costs ÷ Number of New Customers Acquired',
           tone: 'white',
         },
         {
-          label: '5. Sales Velocity (how fast pipeline generates revenue)',
-          expression: 'Sales Velocity = (Opportunities × Avg Deal Value × Win Rate) ÷ Avg Sales Cycle Length',
+          label: '5. Sales Velocity (how quickly pipeline generates revenue)',
+          expression: 'Sales Velocity = (Opportunities × Average Deal Value × Win Rate) ÷ Average Sales Cycle Length',
           tone: 'blue',
         },
       ],
@@ -220,16 +230,16 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       id: 'm13-l1-s8-h',
       type: 'heading',
       level: 2,
-      text: '08. Real-World Business Lessons',
+      text: '08. Real-World Business Lessons: How Different Companies Approach Sales',
     },
     {
       id: 'm13-l1-s8-list',
       type: 'list',
       style: 'bullet',
       items: [
-        '**Salesforce — Selling a Business Outcome:** Popularised cloud subscription CRM—customers buy convenience, accessibility and capability, not just software infrastructure.',
-        '**HubSpot — Educating Before Selling:** Inbound education attracts buyers and helps them understand their problem before a direct sales call.',
-        '**Tesla — Demonstrating the Product Experience:** Direct-to-consumer control turns information, purchase and ownership into one cohesive experience.',
+        '**Salesforce — Selling a Business Outcome:** Popularised cloud subscription CRM—customers buy convenience, accessibility, and business capability, not merely software infrastructure.',
+        '**HubSpot — Educating Before Selling:** Inbound educational content and useful resources attract buyers and help them understand their problem before a direct sales conversation.',
+        '**Tesla — Demonstrating the Product Experience:** Direct-to-consumer control integrates product information, purchase, and ownership into one cohesive experience.',
       ],
     },
 
@@ -245,12 +255,12 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       type: 'list',
       style: 'bullet',
       items: [
-        '**Mistake 1 — Talking more than listening:** Long pitches cannot replace understanding customer needs.',
+        '**Mistake 1 — Talking more than listening:** A long presentation cannot replace understanding customer needs.',
         '**Mistake 2 — Selling features instead of outcomes:** Explain how specs improve the customer’s situation.',
-        '**Mistake 3 — Contacting everyone:** Unsuitable leads waste time vs focused prospects.',
-        '**Mistake 4 — Making promises you cannot fulfil:** Never promise unrealistic timelines or missing capabilities.',
-        '**Mistake 5 — Giving discounts too early:** Cutting price before understanding concerns weakens perceived value.',
-        '**Mistake 6 — Ignoring existing customers:** Great delivery and support drive repeat purchases and referrals.',
+        '**Mistake 3 — Contacting everyone:** Unsuitable leads waste more time than a smaller list of relevant prospects.',
+        '**Mistake 4 — Making promises you cannot fulfil:** Never promise unrealistic delivery times, guaranteed results, or missing capabilities.',
+        '**Mistake 5 — Giving discounts too early:** Cutting price before understanding concerns weakens your value proposition unnecessarily.',
+        '**Mistake 6 — Ignoring existing customers:** Good delivery, support, and relationships drive repeat purchases and referrals.',
       ],
     },
 
@@ -264,18 +274,18 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
     {
       id: 'm13-l1-s10-p1',
       type: 'paragraph',
-      text: 'Imagine you started a local business website development agency aiming for your first 3 paying customers. Create a one-page document titled **MY FIRST SALES SYSTEM**:',
+      text: 'Imagine you run a small website development service (business websites, landing pages, enquiry forms, showcases, maintenance) aiming for your first 3 paying customers. Create a one-page document titled **MY FIRST SALES SYSTEM**:',
     },
     {
       id: 'm13-l1-s10-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Part A — Identify Prospects:** Find 10 real businesses needing a better website (name, industry, current presence, problem, relevance).',
-        '**Part B — Qualify Opportunities:** Evaluate 5 businesses on Need, Budget possibility, Decision-maker, Timeline and Fit (mark unknowns clearly).',
-        '**Part C — Prepare a Sales Conversation:** Write 5 discovery questions using the EPEEX L.L.L.P.C. framework.',
-        '**Part D — Create a Solution:** Write a short proposal for 1 business (problem, solution, deliverables, price, timeline, support).',
-        '**Part E — Practise:** Speak with 1 real business owner (with permission, no pressure) and record what you learned, misunderstood and would improve.',
+        '**Part A — Identify Prospects:** Find 10 real businesses needing a better website (name, industry, online presence, one business problem, relevance).',
+        '**Part B — Qualify Opportunities:** Evaluate 5 businesses on Need, Budget possibility, Decision-maker, Buying timeline, and Service fit (mark unknowns clearly).',
+        '**Part C — Prepare a Sales Conversation:** Write 5 questions to ask before presenting your service using the EPEEX L.L.L.P.C. framework.',
+        '**Part D — Create a Solution:** Prepare a short proposal for 1 business (problem, recommended solution, deliverables, price, delivery timeline, support terms).',
+        '**Part E — Practise:** Speak with 1 real business owner (with permission, no pressure) and record what you learned, misunderstood, customer concerns, and what to improve.',
       ],
     },
 
@@ -291,8 +301,16 @@ export const MODULE_13_LESSON_01: Partial<Lesson> = {
       type: 'note',
       variant: 'amber',
       label: 'Founder Takeaway',
-      text: 'Eventually you must sit across from a real customer and answer: **"Why should I choose your business?"** Give a clear explanation of the problem you solve, the value you create and why they can trust you. **Your next step is not to become a persuasive speaker—it is to understand customers well enough to offer the right solution.**',
+      text: 'Eventually you must sit across from a real customer and answer: **"Why should I choose your business?"** Give a clear explanation of the problem you solve, the value you create, and why they can trust you. **Your next step is not to become a persuasive speaker—it is to become someone who understands customers well enough to offer the right solution.**',
     },
+  ],
+  summary: [
+    'Sales is helping the right customer recognise why a solution is worth buying—attention and followers are not revenue until a commitment is made.',
+    'Marketing opens the door by generating awareness and leads; Sales converts qualified opportunities through consultative conversations.',
+    'Customers buy outcomes, driven by Need, Trust, Value, and Risk—and your hidden competitor is often the customer’s habit of doing nothing.',
+    'The EPEEX L.L.L.P.C. Framework (Listen → Locate → Link → Prove → Commit) structures customer-first sales conversations.',
+    'A repeatable sales pipeline—using BANT qualification and SPIN Selling discovery—helps diagnose exactly where and why prospects drop out.',
+    'Track Lead-to-Customer Conversion Rate, Average Deal Size, Sales Cycle Length, CAC, and Sales Velocity to improve sales performance.',
   ],
   references: [],
 };
@@ -301,7 +319,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
   title: 'Negotiation, Persuasion & Closing the Deal',
   description:
     'Apply Harvard principled negotiation, BATNA & ZOPA, Cialdini’s 7 principles of influence, Chris Voss’s tactical empathy, discount economics, Give-to-Get, closing techniques, and the EPEEX D.E.A.L. Framework.',
-  readingTime: 24,
+  readingTime: 26,
   contentBlocks: [
     {
       id: 'm13-l2-obj',
@@ -327,7 +345,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-intro-p1',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Suppose your software package is ₹30,000 and a prospect says: *\"Your competitor offers something similar for ₹18,000. If you do it for ₹15,000, we can finalise today.\"* Reducing your price immediately destroys margin; arguing aggressively destroys trust. The objective is not to defeat the other person.",
+      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Suppose your software product is priced at ₹30,000, and a business owner says: *\"Your competitor is offering something similar for ₹18,000. If you can do it for ₹15,000, we can finalise today.\"* Reducing your price immediately loses margin; negotiating too aggressively destroys trust. The objective is not to defeat the other person.",
     },
     {
       id: 'm13-l2-intro-note',
@@ -346,7 +364,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s1-p1',
       type: 'paragraph',
-      text: 'Negotiation is a structured discussion between two or more parties with different interests, priorities or expectations trying to reach an acceptable agreement—covering customer pricing, supplier payment terms, investor terms, employee salaries and distribution partnerships.',
+      text: 'Negotiation is a structured discussion between two or more parties who have different interests, priorities or expectations and are trying to reach an acceptable agreement—happening across customer pricing, supplier payment terms, investor terms, employee salaries, and partner distribution rights.',
     },
     {
       id: 'm13-l2-s1-list',
@@ -354,8 +372,8 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       style: 'bullet',
       items: [
         '**Negotiation:** Both parties discuss conditions and attempt to reach an agreement.',
-        '**Persuasion:** Communicating genuine reasons, evidence and value (e.g., sharing a real case study).',
-        '**Manipulation:** Using deception, hidden pressure or fake testimonials—never acceptable.',
+        '**Persuasion:** Communicating reasons, evidence and value to help another person consider your proposal (e.g., showing a genuine case study).',
+        '**Manipulation:** Using deception, hidden pressure or misleading info (e.g., creating a fake testimonial).',
       ],
     },
     {
@@ -376,18 +394,23 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s2-p1',
       type: 'paragraph',
-      text: 'From Roger Fisher, William Ury and Bruce Patton (*Getting to Yes*), principled negotiation turns an argument over positions ("I won’t pay over ₹20,000" vs "I need ₹28,000") into solving underlying interests—for example, offering a smaller scoped website package at ₹20,000 while keeping the full ₹30,000 package intact.',
+      text: 'From Roger Fisher, William Ury and Bruce Patton (*Getting to Yes*), principled negotiation moves beyond clashing positions ("I won’t pay over ₹20,000" vs "I cannot go below ₹28,000") to underlying interests (customer wants limited budget, professional website, no surprise charges, reliable timeline; you want cost coverage, fair pay, manageable scope, profitable relationship)—for example, offering a smaller website package for ₹20,000 while keeping the ₹30,000 package unchanged.',
     },
     {
       id: 'm13-l2-s2-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**1. Separate the People from the Problem:** Keep disagreements respectful and commercial, not personal.',
-        '**2. Focus on Interests, Not Positions:** Ask why a price, deadline or condition matters before responding.',
-        '**3. Create Options for Mutual Gain:** Explore smaller packages, phased delivery, payment schedules or added support instead of raw price cuts.',
-        '**4. Use Objective Criteria:** Ground proposals in market prices, development hours, material costs and industry benchmarks.',
+        '**1. Separate the People from the Problem:** Do not turn a commercial disagreement into a personal conflict; remain respectful and focus on the issue.',
+        '**2. Focus on Interests, Not Positions:** Ask why a particular price, deadline or condition matters before responding.',
+        '**3. Create Options for Mutual Gain:** Explore different packages, reduced scope, phased delivery, payment schedules or added support instead of raw price cuts.',
+        '**4. Use Objective Criteria:** Base proposals on market prices, development hours, material costs, industry benchmarks, complexity and contractual requirements.',
       ],
+    },
+    {
+      id: 'm13-l2-s2-p2',
+      type: 'paragraph',
+      text: "**A founder's lesson:** The smartest negotiation is often the one that changes the structure of the deal instead of simply changing the price.",
     },
 
     // 03. BATNA & ZOPA
@@ -402,9 +425,9 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       type: 'list',
       style: 'bullet',
       items: [
-        '**BATNA (Best Alternative to a Negotiated Agreement):** Your best realistic fallback if no deal is reached (e.g., other qualified prospects or smaller packages).',
-        '**Reservation Point:** The least favourable deal you will accept before choosing your BATNA (e.g., ₹23,000 minimum—never share this upfront).',
-        '**Aspiration Point:** Your ambitious, realistic target (e.g., ₹30,000).',
+        '**BATNA (Best Alternative to a Negotiated Agreement):** Your best realistic alternative if no agreement is reached (e.g., MERO focusing on other qualified prospects or selling a smaller package rather than accepting unlimited revisions and unrealistic deadlines).',
+        '**Reservation Point:** The least favourable deal you will accept before choosing your BATNA (e.g., ₹23,000—never share your absolute minimum upfront).',
+        '**Aspiration Point:** The ambitious but realistic outcome you would like to achieve (e.g., ₹30,000).',
       ],
     },
     {
@@ -416,32 +439,37 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s3-p1',
       type: 'paragraph',
-      text: 'If the customer’s maximum is ₹18,000 and your minimum is ₹23,000, there is no ZOPA unless you adjust scope or terms. If no acceptable agreement exists, walking away is right: **A signed contract is not automatically a good deal.**',
+      text: 'If the customer cannot pay more than ₹18,000 and your minimum is ₹23,000, there is no price overlap unless you adjust scope, payment terms or deliverables. If no acceptable solution exists, walking away may be right: **Remember: A signed contract is not automatically a good deal.**',
     },
 
-    // 04. Cialdini's Seven Principles of Influence
+    // 04. Cialdini's Seven Principles
     {
       id: 'm13-l2-s4-h',
       type: 'heading',
       level: 2,
-      text: '04. The Psychology of Persuasion: Cialdini’s 7 Principles',
+      text: "04. The Psychology of Persuasion: Cialdini's 7 Principles",
     },
     {
       id: 'm13-l2-s4-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**1. Reciprocity:** Offer genuine upfront value (e.g., a free workflow assessment) without pressuring.',
-        '**2. Scarcity:** Communicate genuine capacity limits honestly—never invent fake deadlines.',
-        '**3. Authority:** Demonstrate credible certifications, technical expertise and verifiable experience.',
-        '**4. Social Proof:** Share verified reviews, genuine testimonials and case studies—never fabricate them.',
-        '**5. Commitment & Consistency:** Small genuine steps (demo → paid pilot) build natural momentum.',
-        '**6. Liking:** Respectful, approachable and reliable communication builds rapport.',
-        '**7. Unity:** Shared purpose and deep understanding of the customer’s industry.',
+        '**1. Reciprocity:** Return genuine value received (e.g., offering a useful free workflow assessment before presenting a paid solution—without pressuring).',
+        '**2. Scarcity:** Genuine capacity limits increase perceived value (never invent fake deadlines or fake limited offers).',
+        '**3. Authority:** Credible certifications, technical expertise and verifiable experience build confidence.',
+        '**4. Social Proof:** Verified customer reviews, genuine testimonials, case studies and public ratings (never fabricate social proof).',
+        '**5. Commitment and Consistency:** Small genuine steps (attending a demo → considering a paid pilot) create natural momentum.',
+        '**6. Liking:** Respectful, approachable, reliable communication builds rapport.',
+        '**7. Unity:** Shared identity or deep understanding of challenges in the same industry strengthens connection.',
       ],
     },
+    {
+      id: 'm13-l2-s4-p1',
+      type: 'paragraph',
+      text: "Use these principles to communicate genuine value, not to bypass a customer's judgement.",
+    },
 
-    // 05. Tactical Empathy (Chris Voss)
+    // 05. Tactical Empathy
     {
       id: 'm13-l2-s5-h',
       type: 'heading',
@@ -449,14 +477,19 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       text: '05. Tactical Empathy (Chris Voss, Never Split the Difference)',
     },
     {
+      id: 'm13-l2-s5-p1',
+      type: 'paragraph',
+      text: "Tactical empathy means understanding and acknowledging another person's perspective, emotions and concerns without necessarily agreeing with their position:",
+    },
+    {
       id: 'm13-l2-s5-list',
       type: 'list',
       style: 'bullet',
       items: [
-        '**Mirroring:** Repeat key words ("Too expensive?") to invite deeper explanation.',
-        '**Labelling:** Name the underlying concern ("It sounds like delivery reliability is a major concern for you.").',
-        '**Calibrated Questions:** Ask open-ended questions ("How can we meet your requirements within this budget?" / "What concerns need resolving before moving forward?").',
-        '**Summarising:** Recap their budget, timeline and support needs to confirm shared understanding before proposing.',
+        '**Technique 1 — Mirroring:** Repeat a few important words ("Too expensive?") to invite natural clarification.',
+        '**Technique 2 — Labelling:** Identify the emotion or concern ("It sounds like delivery reliability is a major concern for you.").',
+        '**Technique 3 — Calibrated Questions:** Ask open-ended questions ("How would you like the project structured?", "What would make this investment worthwhile?", "How can we meet your requirements within this budget?", "What concerns need resolving before moving forward?").',
+        '**Technique 4 — Summarising:** Recap budget, timeline and post-launch support needs to confirm shared understanding before proposing.',
       ],
     },
 
@@ -472,11 +505,11 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       type: 'list',
       style: 'numbered',
       items: [
-        '**"Your price is too high."** Ask what they are comparing against so deliverables, support and scope are compared fairly.',
-        '**"Your competitor is cheaper."** Never insult competitors—compare scope, delivery, support and features objectively.',
-        '**"Give me a discount."** Offer a smaller package or adjusted scope rather than agreeing to an unprofitable project.',
-        '**"I need time to think."** Ask which part of the proposal needs more clarity.',
-        '**"I need to discuss with my partner."** Offer a concise one-page summary of solution, pricing, timeline and deliverables.',
+        '**"Your Price Is Too High."** Ask what they are comparing our package with so deliverables, support and overall scope are compared fairly before changing price.',
+        '**"Your Competitor Is Cheaper."** Never insult competitors—offer to compare scope, delivery, support and features fairly.',
+        '**"Give Me a Discount."** Explore a different package or adjusted project scope to match budget while keeping quality and timelines realistic.',
+        '**"I Need Time to Think."** Ask which particular part of the proposal needs more clarity.',
+        '**"I Need to Discuss This with My Partner."** Offer a concise proposal covering solution, pricing, timeline and deliverables so both decision-makers can review.',
       ],
     },
 
@@ -494,14 +527,14 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       rows: [
         ['Selling price', '₹30,000', '₹24,000'],
         ['Direct cost', '₹18,000', '₹18,000'],
-        ['Contribution', '₹12,000', '₹6,000 (50% drop!)'],
+        ['Contribution', '₹12,000', '₹6,000 (50% cut!)'],
       ],
     },
     {
       id: 'm13-l2-s7-note',
       type: 'note',
       label: 'EPEEX Give-to-Get Principle',
-      text: '**If you give something, understand what your business receives in return:** discount for a larger order, reduced price for smaller scope, advance payment, longer-term contract or a genuine agreed case study. Document every exchange clearly.',
+      text: '**If you give something, understand what your business receives in return:** discount for a larger order, reduced price for smaller scope, advance payment where appropriate, longer-term contract, or an agreed genuine case study/referral. Keep every exchange clear, voluntary and documented.',
     },
 
     // 08. Closing the Deal
@@ -509,18 +542,18 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       id: 'm13-l2-s8-h',
       type: 'heading',
       level: 2,
-      text: '08. Closing the Deal: 5 Practical Closing Approaches',
+      text: '08. Closing the Deal: Turning Agreement into Action',
     },
     {
       id: 'm13-l2-s8-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Direct Close:** *"Would you like us to proceed with the project?"*',
-        '**Summary Close:** Recap deliverables + support + price and ask to move forward.',
-        '**Alternative Close:** Offer two genuine options (Standard vs Advanced package) without artificial pressure.',
-        '**Trial Close:** *"Does this solution address the main concerns we discussed?"*',
-        '**Next-Step Close:** *"What would be the most useful next step to help you make a decision?"*',
+        '**1. Direct Close:** *"Would you like us to proceed with the project?"*',
+        '**2. Summary Close:** Recap the agreed deliverables, design, and support for the agreed price and ask to move forward.',
+        '**3. Alternative Close:** Offer two genuinely suitable options (Standard vs Advanced package) without artificial pressure.',
+        '**4. Trial Close:** *"Does this solution address the main concerns we discussed?"*',
+        '**5. Next-Step Close:** *"What would be the most useful next step to help you make a decision?"*',
       ],
     },
 
@@ -536,19 +569,19 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       type: 'flow',
       title: 'D → E → A → L (Discover → Evaluate → Align → Lock)',
       steps: [
-        { label: 'D — DISCOVER', detail: 'Understand the other party’s interests, concerns and priorities before making offers.' },
-        { label: 'E — EVALUATE', detail: 'Know your target, reservation point, BATNA, costs, margins and delivery capacity.' },
-        { label: 'A — ALIGN', detail: 'Find mutual value across price, scope, payment terms, timeline and support.' },
-        { label: 'L — LOCK THE AGREEMENT', detail: 'Document final scope, price, schedule, revision limits, support and cancellation terms.' },
+        { label: 'D — DISCOVER', detail: "Understand the other party's interests, concerns, priorities and expectations before making offers." },
+        { label: 'E — EVALUATE', detail: 'Know your target outcome, reservation point, BATNA, costs, margins, capacity and commercial risks.' },
+        { label: 'A — ALIGN', detail: 'Find mutual value across price, scope, payment terms, timelines, deliverables and support.' },
+        { label: 'L — LOCK THE AGREEMENT', detail: 'Document scope, price, payment schedule, delivery date, responsibilities, revision limits, support and cancellation terms.' },
       ],
     },
 
-    // 10. Beyond Closing: Retention & Adobe Example
+    // 10. Beyond Closing
     {
       id: 'm13-l2-s10-h',
       type: 'heading',
       level: 2,
-      text: '10. Beyond Closing: Retention, CLV & Churn',
+      text: '10. Beyond Closing: Customer Retention and Long-Term Relationships',
     },
     {
       id: 'm13-l2-s10-f1',
@@ -556,7 +589,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       label: 'Customer Retention Rate Formula',
       lines: [
         {
-          label: 'Tracks existing customers retained (excluding new acquisitions)',
+          label: 'Tracks existing customers retained (excluding newly acquired customers)',
           expression: 'Retention Rate = ((Ending Customers − New Customers) ÷ Starting Customers) × 100',
           tone: 'blue',
         },
@@ -565,7 +598,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s10-p1',
       type: 'paragraph',
-      text: 'Combine Retention Rate with **CLV** (total relationship value) and **Churn Rate** (% stopping in a period). As **Adobe** showed when moving to Creative Cloud subscriptions, recurring models depend on delivering ongoing updates and value—subscriptions alone never create loyalty.',
+      text: 'Track **Retention Rate**, **Customer Lifetime Value (CLV)**, and **Churn Rate** to see whether you build lasting relationships or one-time buyers. **Adobe’s** shift to Creative Cloud subscriptions shows recurring models depend on ongoing updates and continued customer value—a subscription payment does not automatically create loyalty.',
     },
 
     // 11. What If the Customer Is Not a Good Fit?
@@ -578,7 +611,7 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s11-p1',
       type: 'paragraph',
-      text: 'Do not accept unrealistic timelines, tiny budgets for huge scope or unclear payment terms just for revenue. Evaluate **Commercial Fit**, **Operational Fit**, **Strategic Fit**, and **Relationship Fit**—sometimes politely declining protects your business.',
+      text: 'Do not accept huge scope at tiny prices, unlimited changes, unrealistic deadlines or unclear payment terms just for revenue. Evaluate **Commercial Fit**, **Operational Fit**, **Strategic Fit**, and **Relationship Fit**—sometimes politely declining protects your business from the wrong commitments.',
     },
 
     // 12. The EPEEX Founder Challenge
@@ -591,18 +624,18 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
     {
       id: 'm13-l2-s12-p1',
       type: 'paragraph',
-      text: 'Your agency quotes ₹30,000 for a website; the prospect offers ₹20,000, cites a cheaper competitor, and asks for unlimited revisions plus 1 year of free maintenance:',
+      text: 'Your digital agency quotes ₹30,000 for a business website. The prospect responds: *"I have a budget of ₹20,000. Another agency offered a cheaper package. I also want unlimited revisions and free maintenance for one year."*',
     },
     {
       id: 'm13-l2-s12-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Part A — Understand the Customer:** Identify real needs, reason for ₹20,000 budget, what "unlimited revisions" means, main concern and decision-maker (separate facts from assumptions).',
-        '**Part B — Protect Your Business:** Define target price, minimum terms, delivery costs, BATNA and 3 unacceptable conditions.',
-        '**Part C — Create Three Offers:** Offer A (Standard ₹30,000), Offer B (Reduced-Scope Budget), Offer C (Flexible payment/delivery scope) with clear inclusions/exclusions.',
-        '**Part D — Prepare Responses:** Write principled, empathetic responses to all 5 customer statements using D.E.A.L.',
-        '**Part E — Finalise the Deal:** Write a 1-page commercial agreement summary (scope, price, schedule, revisions, support, next steps).',
+        '**Part A — Understand the Customer:** Identify real needs, reason for ₹20,000 budget, what "unlimited revisions" means, biggest concern and final decision-maker (separate confirmed facts from assumptions).',
+        '**Part B — Protect Your Business:** Prepare target price, minimum terms, estimated delivery costs, BATNA and 3 unacceptable conditions.',
+        '**Part C — Create Three Possible Offers:** Offer A (Standard ₹30,000), Offer B (Reduced-Scope Budget), Offer C (Flexible payment/delivery scope) with clear inclusions & exclusions.',
+        '**Part D — Prepare Your Responses:** Write principled, empathetic responses to all 5 customer statements ("Your price is too high", "Competitor is cheaper", "Unlimited revisions", "Free maintenance", "Confirm next week") using D.E.A.L.',
+        '**Part E — Finalise the Deal:** Prepare a 1-page commercial agreement summary (requirements, package, price, deliverables, payment schedule, timeline, revision policy, maintenance/support, next steps).',
       ],
     },
 
@@ -618,8 +651,16 @@ export const MODULE_13_LESSON_02: Partial<Lesson> = {
       type: 'note',
       variant: 'amber',
       label: 'Final Thought',
-      text: 'Understand before responding, prepare before negotiating, use evidence over ego, protect your work’s value, keep promises realistic and put agreements in writing. **Never become so desperate to close a deal that you forget why you started the business in the first place.**',
+      text: "Understand before responding, prepare before negotiating, use evidence instead of ego, protect the value of your work, keep promises realistic and put important agreements in writing. **Never become so desperate to close a deal that you forget why you started the business in the first place.**",
     },
+  ],
+  summary: [
+    'Negotiation aims for a mutually workable, profitable agreement—persuasion uses genuine evidence, while manipulation relies on deception.',
+    'Harvard principled negotiation focuses on interests over positions, separates people from the problem, creates mutual-gain options, and uses objective criteria.',
+    'Knowing your BATNA, Reservation Point, Aspiration Point, and ZOPA gives you clarity on when to adjust scope and when to walk away.',
+    'Use Cialdini’s 7 principles of influence and Chris Voss’s tactical empathy (Mirroring, Labelling, Calibrated Questions, Summarising) ethically.',
+    'Never cut price blindly: a 20% discount can cut contribution by 50%—apply the Give-to-Get Principle and adjust scope or terms instead.',
+    'Use the EPEEX D.E.A.L. Framework (Discover → Evaluate → Align → Lock) and protect your business by declining poor-fit commitments.',
   ],
   references: [],
 };
@@ -628,7 +669,7 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
   title: 'Smart Revision: Sales, Negotiation & Customer Acquisition',
   description:
     'Synthesise Module 13: Consultative Selling, EPEEX L.L.L.P.C., SPIN Selling, Sales Pipeline Metrics, Harvard Principled Negotiation, BATNA & ZOPA, Cialdini, Tactical Empathy, Discount Economics, and EPEEX D.E.A.L.',
-  readingTime: 9,
+  readingTime: 10,
   contentBlocks: [
     // Welcome
     {
@@ -640,7 +681,7 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm13-sr-intro-p1',
       type: 'paragraph',
-      text: 'Hi Founder! Welcome to your Module 13 Smart Revision. Over the last two lessons, we explored an important reality: having a great product is not enough—a business must find customers, understand their requirements, communicate value, negotiate fairly and convert opportunities into profitable relationships.',
+      text: 'Hi Founder! Welcome to your Module 13 Smart Revision. Over the last two lessons, we explored an important reality of business: having a great product is not enough. A business must know how to find customers, understand their requirements, communicate value, negotiate fairly and convert opportunities into profitable relationships. Let’s bring everything together.',
     },
 
     // 01. Understanding Sales
@@ -663,7 +704,7 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm13-sr-s1-p1',
       type: 'paragraph',
-      text: 'A customer does not simply purchase features—they purchase the value and outcomes they expect those features to deliver.',
+      text: 'A customer does not simply purchase features. They purchase the value and outcomes they expect those features to deliver.',
     },
 
     // 02. The EPEEX 5-Stage Sales Conversation
@@ -696,19 +737,19 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm13-sr-s3-compare',
       type: 'compare',
-      leftTitle: '6-Stage Sales Process',
+      leftTitle: '6-Stage Repeatable Sales Process',
       leftItems: [
         '1. Prospecting — Identify potential customers.',
-        '2. Qualification — Need, budget, authority, timing & fit.',
-        '3. Discovery — Understand actual requirements.',
+        '2. Qualification — Evaluate need, budget, authority, timing and fit.',
+        "3. Discovery — Understand the customer's actual requirements.",
         '4. Presentation — Demonstrate the relevant solution.',
-        '5. Proposal — Communicate scope, pricing & terms.',
-        '6. Conversion — Secure agreement & handover.',
+        '5. Proposal — Communicate scope, pricing and terms.',
+        '6. Conversion — Secure the agreement and complete handover.',
       ],
-      rightTitle: 'SPIN Selling Questions',
+      rightTitle: 'SPIN Selling',
       rightItems: [
         'Situation — Current circumstances.',
-        'Problem — Difficulties & dissatisfaction.',
+        'Problem — Difficulties and dissatisfaction.',
         'Implication — Consequences of the problem.',
         'Need-Payoff — Value of solving it.',
       ],
@@ -736,7 +777,7 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
     {
       id: 'm13-sr-s4-p1',
       type: 'paragraph',
-      text: 'Don’t only ask *"How many customers did we get?"*—ask **"At which stage are we losing potential customers, and why?"**',
+      text: 'A founder should not only ask, "How many customers did we get?" Ask, **"At which stage are we losing potential customers, and why?"**',
     },
 
     // 05. Negotiation Fundamentals
@@ -756,26 +797,26 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
         '3. Create options for mutual gain.',
         '4. Use objective criteria.',
       ],
-      rightTitle: '4 Key Negotiation Terms',
+      rightTitle: '4 Important Negotiation Terms',
       rightItems: [
         'BATNA — Best alternative if negotiation fails.',
-        'Reservation Point — Least favourable deal you will accept.',
-        'Aspiration Point — Desired negotiation outcome.',
-        'ZOPA — Range where both parties can agree.',
+        'Reservation Point — Least favourable deal you are willing to accept.',
+        'Aspiration Point — Your desired negotiation outcome.',
+        'ZOPA — The range where both parties may reach an agreement.',
       ],
     },
 
-    // 06. Psychology of Persuasion & Tactical Empathy
+    // 06. The Psychology of Persuasion
     {
       id: 'm13-sr-s6-h',
       type: 'heading',
       level: 2,
-      text: '06. Psychology of Persuasion & Tactical Empathy',
+      text: '06. The Psychology of Persuasion & Tactical Empathy',
     },
     {
       id: 'm13-sr-s6-compare',
       type: 'compare',
-      leftTitle: "Cialdini's 7 Principles",
+      leftTitle: "Robert Cialdini's 7 Principles",
       leftItems: [
         '1. Reciprocity',
         '2. Scarcity',
@@ -787,10 +828,10 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
       ],
       rightTitle: "Chris Voss's Tactical Empathy",
       rightItems: [
-        'Mirroring — Repeat key words for clarification.',
-        'Labelling — Acknowledge a concern or emotion.',
-        'Calibrated Questions — Open-ended questions.',
-        'Summarising — Confirm shared understanding.',
+        'Mirroring — Repeat important words to encourage clarification.',
+        'Labelling — Acknowledge a possible concern or emotion.',
+        'Calibrated Questions — Ask open-ended questions.',
+        'Summarising — Confirm understanding of the other party.',
       ],
     },
 
@@ -815,7 +856,7 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
       id: 'm13-sr-s7-note',
       type: 'note',
       label: 'EPEEX Give-to-Get Principle',
-      text: '**If you give something, understand what your business receives in return.** Adjust project scope, order size, payment terms or support arrangements instead of cutting price automatically.',
+      text: '**If you give something, understand what your business receives in return.** Consider adjusting project scope, order size, payment terms or support arrangements instead of reducing price automatically.',
     },
 
     // 08 & 09. Closing & EPEEX D.E.A.L.
@@ -823,12 +864,12 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
       id: 'm13-sr-s8-h',
       type: 'heading',
       level: 2,
-      text: '08 & 09. Closing the Deal & EPEEX D.E.A.L. Framework',
+      text: '08 & 09. Closing the Deal & The EPEEX D.E.A.L. Framework',
     },
     {
       id: 'm13-sr-s8-p1',
       type: 'paragraph',
-      text: 'Five closing approaches: **Direct Close**, **Summary Close**, **Alternative Close**, **Trial Close**, and **Next-Step Close**. Structure negotiations with **DISCOVER → EVALUATE → ALIGN → LOCK** so scope, pricing, payment terms, timelines, responsibilities and support are documented clearly.',
+      text: 'Closing approaches: **Direct Close**, **Summary Close**, **Alternative Close**, **Trial Close**, and **Next-Step Close**. Structure negotiations using **DISCOVER → EVALUATE → ALIGN → LOCK** so scope, pricing, payment terms, timelines, responsibilities and support are documented clearly.',
     },
 
     // 10. Beyond the First Sale
@@ -844,12 +885,12 @@ export const MODULE_13_SMART_REVISION: Partial<Lesson> = {
       style: 'bullet',
       items: [
         '**Retention Rate:** How many existing customers remain.',
-        '**Customer Lifetime Value (CLV):** Estimated value generated over the relationship.',
-        '**Churn Rate:** Percentage of customers who stop using a service.',
+        '**Customer Lifetime Value:** The estimated value generated over a customer relationship.',
+        '**Churn Rate:** The percentage of customers who stop using a service.',
       ],
     },
 
-    // Founder's Checkpoint
+    // Your Founder's Checkpoint
     {
       id: 'm13-sr-chk-h',
       type: 'heading',
