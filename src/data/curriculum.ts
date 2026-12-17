@@ -40,6 +40,31 @@ import {
   MODULE_08_LESSON_02,
   MODULE_08_SMART_REVISION,
 } from './lessons/module08';
+import {
+  MODULE_09_LESSON_01,
+  MODULE_09_LESSON_02,
+  MODULE_09_SMART_REVISION,
+} from './lessons/module09';
+import {
+  MODULE_10_LESSON_01,
+  MODULE_10_LESSON_02,
+  MODULE_10_SMART_REVISION,
+} from './lessons/module10';
+import {
+  MODULE_11_LESSON_01,
+  MODULE_11_LESSON_02,
+  MODULE_11_SMART_REVISION,
+} from './lessons/module11';
+import {
+  MODULE_12_LESSON_01,
+  MODULE_12_LESSON_02,
+  MODULE_12_SMART_REVISION,
+} from './lessons/module12';
+import {
+  MODULE_13_LESSON_01,
+  MODULE_13_LESSON_02,
+  MODULE_13_SMART_REVISION,
+} from './lessons/module13';
 import { MODULES_24 } from './modules24';
 
 const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
@@ -67,6 +92,21 @@ const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
   'les-08-01': MODULE_08_LESSON_01,
   'les-08-02': MODULE_08_LESSON_02,
   'les-08-03': MODULE_08_SMART_REVISION,
+  'les-09-01': MODULE_09_LESSON_01,
+  'les-09-02': MODULE_09_LESSON_02,
+  'les-09-03': MODULE_09_SMART_REVISION,
+  'les-10-01': MODULE_10_LESSON_01,
+  'les-10-02': MODULE_10_LESSON_02,
+  'les-10-03': MODULE_10_SMART_REVISION,
+  'les-11-01': MODULE_11_LESSON_01,
+  'les-11-02': MODULE_11_LESSON_02,
+  'les-11-03': MODULE_11_SMART_REVISION,
+  'les-12-01': MODULE_12_LESSON_01,
+  'les-12-02': MODULE_12_LESSON_02,
+  'les-12-03': MODULE_12_SMART_REVISION,
+  'les-13-01': MODULE_13_LESSON_01,
+  'les-13-02': MODULE_13_LESSON_02,
+  'les-13-03': MODULE_13_SMART_REVISION,
 };
 
 const NOW = '2026-01-15T00:00:00.000Z';
