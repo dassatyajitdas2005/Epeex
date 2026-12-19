@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Check, ChevronRight, Lock } from 'lucide-react';
+import { BookOpen, ChevronRight, FileText, Lock } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton';
-import { Badge } from '@/components/ui/Primitives';
+import { Badge, HandDrawnTickDoodle } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { cn, getModuleWeekGroup } from '@/lib/utils';
@@ -19,9 +19,9 @@ const WEEK_FILTERS: Array<'All' | WeekRange> = [
 ];
 
 const WEEK_PHASE_LABELS: Record<WeekRange, string> = {
-  'Weeks 1 - 4': 'Entrepreneurial Foundation & Business Building',
-  'Weeks 5 - 8': 'Business Building & Business Management',
-  'Weeks 9 - 12': 'Business Management & Leadership & Growth',
+  'Weeks 1 - 4': 'Month 1 · Foundation & Business Creation',
+  'Weeks 5 - 8': 'Month 2 · Product, Strategy, Growth & Operations',
+  'Weeks 9 - 12': 'Month 3 · Management, Technology & Scaling',
 };
 
 export const LearnPage: React.FC = () => {
@@ -38,6 +38,7 @@ export const LearnPage: React.FC = () => {
     lessons,
     settings,
     moduleProgress,
+    overallProgress,
     loading,
     error,
     refreshCurriculum,
@@ -76,23 +77,40 @@ export const LearnPage: React.FC = () => {
     <AppShell title="Learn">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Charcoal Course Header Card */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md">
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md space-y-4">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                12 Weeks Entrepreneurship Course
+                3-Month (12-Week) Completion Strategy · 2 Modules / Week
               </p>
               <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Learn Entrepreneurship
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                Course Overview & 24 structured modules across 12 weeks
+                3 Learning Stages · 24 Structured Modules + Business Blueprint Project
               </p>
             </div>
 
             <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
-              {publishedModules.length} Modules
+              {overallProgress.completedModules}/{publishedModules.length} Modules
             </span>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-300">
+                Overall Course Progress
+              </span>
+              <span className="font-bold text-white">
+                {overallProgress.percentage}%
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full rounded-full bg-[#FF5A5F] transition-all duration-300"
+                style={{ width: `${overallProgress.percentage}%` }}
+              />
+            </div>
           </div>
         </div>
         {/* Course Overview Card */}
@@ -171,12 +189,13 @@ export const LearnPage: React.FC = () => {
                 {/* Module 1 .. Module 24 Cards */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {items.map((mod) => {
-                    const lessonCount = lessons.filter(
+                    const moduleLesson = lessons.find(
                       (l) => l.moduleId === mod.moduleId && l.status === 'published'
-                    ).length;
+                    );
+                    const hasContent = Boolean(moduleLesson && moduleLesson.contentBlocks.length > 0);
                     const summary = moduleProgress[mod.moduleId];
                     const pct = summary?.percentage ?? 0;
-                    const isCompleted = summary?.status === 'Completed' && lessonCount > 0;
+                    const isCompleted = summary?.status === 'Completed' && hasContent;
                     const isLocked =
                       effectiveRole !== 'pro' &&
                       effectiveRole !== 'admin' &&
@@ -187,10 +206,16 @@ export const LearnPage: React.FC = () => {
                       <button
                         key={mod.moduleId}
                         type="button"
-                        onClick={() => navigate(`/learn/module/${mod.moduleId}`)}
+                        onClick={() =>
+                          navigate(
+                            hasContent && moduleLesson
+                              ? `/learn/lesson/${moduleLesson.lessonId}`
+                              : `/learn/module/${mod.moduleId}`
+                          )
+                        }
                         className="relative overflow-hidden w-full text-left rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-[#FF5A5F]/50 transition-all cursor-pointer flex items-center justify-between gap-3 group"
                       >
-                        {pct > 0 && lessonCount > 0 && (
+                        {pct > 0 && hasContent && (
                           <div
                             className="absolute inset-y-0 left-0 bg-emerald-50/75 transition-all duration-300 pointer-events-none"
                             style={{ width: `${pct}%` }}
@@ -207,7 +232,7 @@ export const LearnPage: React.FC = () => {
                             )}
                           >
                             {isCompleted ? (
-                              <Check className="h-5 w-5" />
+                              <HandDrawnTickDoodle className="w-6 h-6" />
                             ) : (
                               String(mod.order).padStart(2, '0')
                             )}
@@ -222,11 +247,13 @@ export const LearnPage: React.FC = () => {
                             </h3>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                               <span>
-                                {lessonCount > 0
-                                  ? `${lessonCount} ${lessonCount === 1 ? 'section' : 'sections'}`
-                                  : 'Sections coming soon'}
+                                {hasContent && moduleLesson
+                                  ? moduleLesson.readingTime > 0
+                                    ? `${moduleLesson.readingTime} min read`
+                                    : 'Ready to read'
+                                  : 'Content coming soon'}
                               </span>
-                              {pct > 0 && lessonCount > 0 && (
+                              {pct > 0 && hasContent && (
                                 <span
                                   className={cn(
                                     'rounded-full px-2 py-0.5 text-[11px] font-bold',
@@ -264,6 +291,43 @@ export const LearnPage: React.FC = () => {
                 </div>
               </section>
             ))}
+
+            {/* Business Blueprint Project — placed after the last module (Module 24) */}
+            {(selectedWeek === 'All' || selectedWeek === 'Weeks 9 - 12') && (
+              <section className="pt-2 space-y-3">
+                <div className="flex justify-center">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5A5F]/30 bg-[#FFF1F1] px-3.5 py-1 text-xs font-bold text-[#FF5A5F]">
+                    Final Capstone · After Module 24
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate('/learn/blueprint')}
+                  className="w-full text-left rounded-2xl border-2 border-[#FF5A5F]/30 bg-gradient-to-br from-[#FFF8F8] to-white p-4 sm:p-5 shadow-[0_4px_14px_-2px_rgba(255,90,95,0.12)] hover:border-[#FF5A5F] transition-all flex items-center justify-between gap-3 cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF5A5F] text-white">
+                      <FileText className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
+                        Capstone Project · After Module 24
+                      </p>
+                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
+                        Business Blueprint Project
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-0.5">
+                        Synthesise all 24 modules into your complete, execution-ready Business Blueprint.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F] group-hover:bg-[#FF5A5F] group-hover:text-white transition-colors">
+                    <ChevronRight className="h-4 w-4" />
+                  </div>
+                </button>
+              </section>
+            )}
           </div>
         )}
       </div>

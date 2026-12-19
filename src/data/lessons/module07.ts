@@ -1,1009 +1,693 @@
 import type { Lesson } from '@/types';
 
-export const MODULE_07_LESSON_01: Partial<Lesson> = {
-  title: 'Understanding Business Models & How They Work',
+export const MODULE_07_CONTENT: Partial<Lesson> = {
+  title: 'Business Models',
   description:
-    'Learn how a business model connects customers, offerings, resources, activities, partnerships, and operating structure across product, service, platform, marketplace, franchise, and hybrid models.',
-  readingTime: 15,
+    'Designing how a business creates, delivers and captures value: forms of value, the Business Model Canvas, 10 revenue/business models, Zero to One, unit economics (CAC, LTV, Contribution), scalability, and the B.U.S.I.N.E.S.S. framework.',
+  readingTime: 30,
   contentBlocks: [
     {
-      id: 'm7-l1-obj',
+      id: 'm7-obj',
       type: 'objectives',
       items: [
-        'Define a business model and explain its purpose in an organisation.',
-        'Understand how different parts of a business connect to form one operating system.',
-        'Distinguish between a business model, business strategy and business plan.',
-        'Identify common business model structures, including product, service, platform and marketplace models.',
-        'Understand the role of customers, resources, activities, partners and operations in a business model.',
-        "Analyse how a company's business model influences its operations and growth.",
-        'Develop a basic understanding of how to design a business model around a real business idea.',
+        'Explain how a business model creates, delivers and captures value as one commercial system.',
+        'Explore different forms of value from The Personal MBA beyond selling standalone products.',
+        'Map all nine connected building blocks of the Business Model Canvas.',
+        'Compare major business models (transaction, subscription, freemium, marketplace, razor-and-blades, ads, licensing, franchise, D2C, platform/ecosystem).',
+        'Calculate and interpret unit economics (CAC, LTV, Contribution Margin) and test risky model assumptions.',
+        'Evaluate scalability and design a complete Business Model Blueprint using the EPEEX B.U.S.I.N.E.S.S. Framework.',
       ],
     },
 
-    // Introduction
+    // Welcome Back, Founder!
     {
-      id: 'm7-l1-intro-h',
+      id: 'm7-s0-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Welcome Back, Founder!',
     },
     {
-      id: 'm7-l1-intro-p1',
+      id: 'm7-s0-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In our previous modules, we explored how businesses identify problems, understand real customers through discovery, and create value. Now we answer the next crucial question: **How do you organise all the parts of a business so that the entire business actually works?**",
-    },
-
-    // 01. What Is a Business Model?
-    {
-      id: 'm7-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is a Business Model?',
+      text: "I hope you have completed the Founder Challenge from our previous module. In Module 6, we worked on understanding customers — their problems, behaviour, expectations and reasons for choosing one solution over another. Now, let's take the next step. Imagine two founders identify exactly the same customer problem and build almost identical products. One builds a profitable, growing company. The other struggles to generate enough revenue to survive. Why? Because having a good product and having a good business are two different things. The difference often lies in the **business model**.",
     },
     {
-      id: 'm7-l1-s1-p1',
+      id: 'm7-s0-p2',
       type: 'paragraph',
-      text: 'A **business model** describes how a business is designed to operate as a complete system—organising activities, resources, people and partnerships to serve customers and operate sustainably. Alexander Osterwalder and Yves Pigneur define it as *the rationale of how an organisation creates, delivers and captures value.*',
-    },
-    {
-      id: 'm7-l1-s1-ex',
-      type: 'example',
-      company: 'Healthy Snacks Business',
-      title: 'How All Decisions Form One System',
-      text: 'Starting a healthy snacks business requires answering connected questions: Who buys? Where do ingredients come from? Who manufactures? How do customers find you? How do products ship? Who handles packaging and delivery? Which partners do you depend on? How are operating costs covered? Together, those decisions form the business model.',
+      text: "I'm Satyajit Das, and in this module, I want you to think beyond simply launching a product. I want you to understand how money, customers, value, delivery, partnerships and costs connect to create a sustainable business. We'll bring together practical ideas from books such as *The Personal MBA* by Josh Kaufman, *Zero to One* by Peter Thiel and Blake Masters, and *The Hard Thing About Hard Things* by Ben Horowitz, along with established business-design tools. Let's begin.",
     },
 
-    // 02. Why Every Business Needs a Business Model
+    // 1. What Exactly Is a Business Model?
     {
-      id: 'm7-l1-s2-h',
+      id: 'm7-s1-h',
       type: 'heading',
       level: 2,
-      text: '02. Why Does Every Business Need a Business Model?',
+      text: '1. What Exactly Is a Business Model?',
     },
     {
-      id: 'm7-l1-s2-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Business Direction:** Defines what the business does, whom it serves and how it operates.',
-        '**Resource Organisation:** Identifies people, technology, equipment, knowledge and resources needed.',
-        '**Operational Structure:** Explains how core activities are performed and connected.',
-        '**Business Relationships:** Clarifies roles of suppliers, distributors and external partners.',
-        '**Business Sustainability:** Tests whether the complete system can operate over time.',
-      ],
-    },
-
-    // 03. Five Connected Elements of a Business Model
-    {
-      id: 'm7-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand the Five Connected Elements of a Business Model',
-    },
-    {
-      id: 'm7-l1-s3-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Customer',
-          description:
-            'The people or organisations served—e.g., small businesses for software, or pharmacies & hospitals for a pharma distributor.',
-        },
-        {
-          title: '2. Offering',
-          description:
-            'The product, service or solution provided—e.g., inventory management software helping retailers organise stock.',
-        },
-        {
-          title: '3. Resources & Capabilities',
-          description:
-            'Employees, tech, equipment, capital, brand/IP, and capabilities (like a logistics firm’s delivery execution).',
-        },
-        {
-          title: '4. Activities & Partnerships',
-          description:
-            'Core work (development, manufacturing, QC, marketing, support, distribution) and external partners (suppliers, logistics, tech).',
-        },
-        {
-          title: '5. Operating & Economic Structure',
-          description:
-            'How operations are coordinated and how costs, resources and financial outcomes fit together (monetisation covered in Lesson 02).',
-        },
-      ],
-    },
-
-    // 04. Business Model Structures
-    {
-      id: 'm7-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understand the Different Business Model Structures',
-    },
-    {
-      id: 'm7-l1-s4-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Product-Based',
-          description:
-            'Develops, manufactures or distributes physical products (e.g., Apple, Samsung, Amul)—coordinating R&D, quality, inventory and distribution.',
-        },
-        {
-          title: 'B. Service-Based',
-          description:
-            'Provides expertise, professional work or activities (e.g., McKinsey, Deloitte, Urban Company)—driven by people, skills and service quality.',
-        },
-        {
-          title: 'C. Platform-Based',
-          description:
-            'Creates an environment enabling participants to interact (e.g., YouTube, Uber, Shopify) without necessarily producing everything itself.',
-        },
-        {
-          title: 'D. Marketplace',
-          description:
-            'Brings buyers and sellers together to transact (e.g., Amazon Marketplace, Airbnb, Etsy) without necessarily owning the listed inventory.',
-        },
-        {
-          title: 'E. Franchise',
-          description:
-            "Lets operators run local outlets using an established brand and operating system under agreement (e.g., McDonald's, Subway, Domino's).",
-        },
-        {
-          title: 'F. Hybrid Model',
-          description:
-            'Combines two or more structures—like Amazon combining direct retail, third-party marketplace, AWS cloud, subscriptions and ads.',
-        },
-      ],
-    },
-
-    // 05. Business Model vs Strategy vs Plan
-    {
-      id: 'm7-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Business Model vs Business Strategy vs Business Plan',
-    },
-    {
-      id: 'm7-l1-s5-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Business Model = How the Business Works',
-          description:
-            'How the company is organised to serve customers and operate—e.g., cloud inventory software for pharmacies.',
-        },
-        {
-          title: 'Business Strategy = How the Business Competes',
-          description:
-            'Choices to build an advantage over rivals—e.g., focusing on independent pharmacies with simpler setup and lower cost.',
-        },
-        {
-          title: 'Business Plan = How It Executes',
-          description:
-            'A structured document covering opportunity, market, operations, first-year budget, hiring targets and launch timeline.',
-        },
-      ],
-    },
-
-    // 06. Real Companies Case Studies
-    {
-      id: 'm7-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand the Business Model Through Real Companies',
-    },
-    {
-      id: 'm7-l1-s6-ex1',
-      type: 'example',
-      company: 'Apple · Tech & Electronics',
-      title: 'Case Study 01 – Integrated Ecosystem',
-      text: 'Apple designs hardware & software, manages global suppliers, sells online and in stores, and operates services like the App Store and Apple Music—creating an ecosystem where iPhone, Mac, Watch and iCloud work together.',
-    },
-    {
-      id: 'm7-l1-s6-ex2',
-      type: 'example',
-      company: 'Uber · Mobility Platform',
-      title: 'Case Study 02 – Coordinating Participants Without Owning the Fleet',
-      text: 'Instead of owning every vehicle like a traditional taxi firm, Uber coordinates passengers, drivers, navigation/matching tech, and payments through a platform operating system.',
-    },
-    {
-      id: 'm7-l1-s6-ex3',
-      type: 'example',
-      company: 'McKinsey & Company · Consulting',
-      title: 'Case Study 03 – Knowledge & People as Core Assets',
-      text: 'McKinsey’s primary capability is skilled consultants, industry research, client relationships, and project execution rather than physical inventory.',
-    },
-    {
-      id: 'm7-l1-s6-ex4',
-      type: 'example',
-      company: 'Amul · Dairy Cooperative',
-      title: 'Case Study 04 – Network-Based Value Creation',
-      text: 'Amul connects dairy farmers, village collection centres, processing & QC plants, distribution networks, and retail shops—operating through a vast cooperative network.',
-    },
-
-    // 07. How Different Parts Connect (Table)
-    {
-      id: 'm7-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. How Different Parts of a Business Connect',
-    },
-    {
-      id: 'm7-l1-s7-tbl',
-      type: 'table',
-      headers: ['Business Element', 'Example (Pharmacy Inventory Software)'],
-      rows: [
-        ['Customer', 'Independent pharmacies'],
-        ['Offering', 'Inventory management software'],
-        ['Resources', 'Developers, software, cloud infrastructure'],
-        ['Activities', 'Software development, maintenance, customer support'],
-        ['Partners', 'Cloud providers, payment providers, technology partners'],
-        ['Operations', 'Customer onboarding, software updates, technical support'],
-        ['Financial Structure', 'Development costs, hosting expenses, employee costs'],
-      ],
-    },
-
-    // 08. What Makes a Business Model Strong?
-    {
-      id: 'm7-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. What Makes a Business Model Strong?',
-    },
-    {
-      id: 'm7-l1-s8-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Customer Relevance:** Serves a clearly identified customer group with a genuine requirement.',
-        '**Operational Feasibility:** Has (or can build) the resources and capabilities needed to run.',
-        '**Internal Alignment:** Offering, activities, resources and partnerships reinforce one another.',
-        '**Economic Viability:** Manages costs and generates sustainable financial value over time.',
-        '**Adaptability:** Responds effectively as customer habits, tech and competition evolve.',
-      ],
-    },
-
-    // 09. Business Model Innovation
-    {
-      id: 'm7-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Business Model Innovation',
-    },
-    {
-      id: 'm7-l1-s9-p1',
-      type: 'paragraph',
-      text: '**Business model innovation** changes how a business operates—for instance, Netflix shifting from DVD rentals to streaming and original content, or businesses moving from physical to digital delivery, launching platforms, automating manual workflows, or partnering for capabilities. **Innovation can happen in the way a business operates, not only in what it sells.**',
-    },
-
-    // 10. 7 Foundational Questions
-    {
-      id: 'm7-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Your First Business Model Design Framework',
-    },
-    {
-      id: 'm7-l1-s10-tbl',
-      type: 'table',
-      headers: ['Question', 'What You Need to Understand'],
-      rows: [
-        ['1. Who?', 'Who are the intended customers?'],
-        ['2. What?', 'What product or service will the business provide?'],
-        ['3. Why?', 'Why would customers choose this offering?'],
-        ['4. How?', 'How will the business create and deliver the offering?'],
-        ['5. With What?', 'Which resources and capabilities are required?'],
-        ['6. With Whom?', 'Which suppliers, partners or external organisations are needed?'],
-        ['7. Can It Work?', 'Can the complete operating structure be sustainable?'],
-      ],
-    },
-
-    // FOUNDER APPLICATION
-    {
-      id: 'm7-l1-task-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Application – Build Your First Business Model',
-    },
-    {
-      id: 'm7-l1-task-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'What is the name or basic idea of your business?',
-        'Who are your intended customers?',
-        'What product or service will you provide?',
-        'What resources and skills will you require?',
-        'Which activities must your business perform?',
-        'Which external partners might you need?',
-        'How will the complete business operate? (Also pick one real company and map its customers, resources, activities, partnerships and operations.)',
-      ],
-    },
-
-    // KEY TAKEAWAYS
-    {
-      id: 'm7-l1-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'A business model explains how a business operates as a connected system.',
-        'It connects customers, offerings, resources, activities, partnerships and financial structure.',
-        'Product, service, platform, marketplace and franchise are examples of different business model structures.',
-        'A business model is different from a business strategy and a business plan.',
-        'Companies such as Apple, Uber, McKinsey and Amul demonstrate different ways of organising a business.',
-        'Business model innovation can change how an organisation operates without necessarily inventing a new product.',
-        'A strong business model must be customer-relevant, operationally feasible, aligned and economically viable.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm7-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm7-l1-final-p1',
-      type: 'paragraph',
-      text: '**A business is not built by a product alone. It is built by the system that makes the product or service possible.** Understanding who does the work, what resources are needed, which partners support you, and how customers receive what you promise prepares you to build a real business.',
-    },
-    {
-      id: 'm7-l1-final-n1',
-      type: 'note',
-      label: 'Next Up',
-      variant: 'blue',
-      text: "In Lesson 02, we'll explore how businesses generate income through different revenue and monetisation strategies. **Keep thinking like a founder. Keep learning. Keep building. I'll see you in Lesson 02.**",
-    },
-  ],
-};
-
-export const MODULE_07_LESSON_02: Partial<Lesson> = {
-  title: 'Revenue Models & Monetisation Strategies',
-  description:
-    'Master 9 major revenue models, hybrid monetisation, pricing strategies and structures, revenue vs profit vs cash flow, and SaaS/growth metrics (MRR, ARR, ARPU, CAC, LTV, Churn).',
-  readingTime: 16,
-  contentBlocks: [
-    {
-      id: 'm7-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain the meaning of revenue models and monetisation.',
-        'Identify different ways businesses generate income from their products and services.',
-        'Distinguish between one-time, recurring, usage-based and transaction-based revenue.',
-        'Understand how pricing strategies influence customer purchasing decisions and business income.',
-        'Differentiate between revenue, profit, cash flow and recurring revenue.',
-        'Understand important revenue performance metrics such as MRR, ARR, CAC, LTV and churn.',
-        'Evaluate which monetisation approach may be suitable for a particular business.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm7-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm7-l2-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. Imagine you build an educational platform students love and recommend—but there is one crucial question: **How will this platform make money?** Monthly subscriptions, single course purchases, B2B plans, or advertising? These choices determine how the business generates income and sustains operations.",
-    },
-
-    // 01. What Is a Revenue Model?
-    {
-      id: 'm7-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is a Revenue Model?',
-    },
-    {
-      id: 'm7-l2-s1-p1',
-      type: 'paragraph',
-      text: 'A **revenue model** explains how a business earns money by answering four questions: (1) Who pays? (2) What are they paying for? (3) How much do they pay? (4) How and when do they pay? Netflix charges recurring subscriptions for its library; a clothing store earns per transaction. A business model covers the whole system, while a revenue model focuses on how income arrives.',
-    },
-
-    // 02. Revenue Model vs Monetisation vs Pricing
-    {
-      id: 'm7-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Revenue Model vs Monetisation vs Pricing',
-    },
-    {
-      id: 'm7-l2-s2-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Revenue Model',
-          description: 'How money comes in—e.g., subscription-based revenue.',
-        },
-        {
-          title: 'Monetisation Strategy',
-          description:
-            'How value or assets convert into income—e.g., offering basic software free and charging for advanced features.',
-        },
-        {
-          title: 'Pricing Strategy',
-          description:
-            'How much and under what conditions customers pay—e.g., ₹499/month for a premium plan.',
-        },
-      ],
-    },
-
-    // 03. Major Revenue Models
-    {
-      id: 'm7-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand the Major Revenue Models',
-    },
-    {
-      id: 'm7-l2-s3-cards1',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. One-Time Sales',
-          description:
-            'Single payment per product or project (smartphone, furniture, logo design). Simple, but requires continuous new customer acquisition.',
-        },
-        {
-          title: 'B. Subscription',
-          description:
-            'Recurring monthly/quarterly/annual access fees (Netflix, Spotify, Adobe, Zoho). Predictable revenue, but retention is critical.',
-        },
-        {
-          title: 'C. Usage-Based',
-          description:
-            'Pay per consumption (cloud compute, SMS, API calls, payment volume). Scales with usage, though monthly income can fluctuate.',
-        },
-        {
-          title: 'D. Freemium',
-          description:
-            'Ongoing free basic tier + paid upgrades (Canva, Dropbox, LinkedIn). Lowers adoption barrier, unlike a time-limited free trial.',
-        },
-      ],
-    },
-    {
-      id: 'm7-l2-s3-cards2',
-      type: 'cards',
-      items: [
-        {
-          title: 'E. Commission-Based',
-          description:
-            'Percentage/fixed fee per facilitated transaction (Uber, Airbnb, brokers)—e.g., 8% on ₹2,000 = ₹160. Must guard against off-platform deals.',
-        },
-        {
-          title: 'F. Advertising-Based',
-          description:
-            'Advertisers pay for impressions/clicks to reach your audience (YouTube, Google Search). Free for users, but excessive ads hurt UX.',
-        },
-        {
-          title: 'G. Licensing & Royalty',
-          description:
-            'Licensing IP, software, content or patents for agreed royalty fees—expanding reach without direct delivery to every end buyer.',
-        },
-        {
-          title: 'H. Rental & Leasing',
-          description:
-            'Charging for temporary access to reusable assets (commercial property, vehicles, machinery) while managing maintenance and idle time.',
-        },
-        {
-          title: 'I. Service & Retainer',
-          description:
-            'Charging project/hourly fees for expertise (agencies, consulting, accounting) or recurring retainers for ongoing work.',
-        },
-      ],
-    },
-
-    // 04. Hybrid Revenue Models
-    {
-      id: 'm7-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understanding Hybrid Revenue Models',
-    },
-    {
-      id: 'm7-l2-s4-p1',
-      type: 'paragraph',
-      text: 'A **hybrid revenue model** combines multiple income streams—like Amazon blending direct product sales, marketplace fees, advertising, and cloud computing, or Adobe pairing subscriptions with digital services. Combining streams diversifies income and serves varied segments, provided each stream makes commercial and operational sense.',
-    },
-
-    // 05. Pricing Strategies
-    {
-      id: 'm7-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understanding Pricing Strategies',
-    },
-    {
-      id: 'm7-l2-s5-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Cost-Plus Pricing',
-          description:
-            'Selling Price = Cost + Markup (e.g., ₹500 cost + ₹200 markup = ₹700). Simple, but may ignore willingness to pay.',
-        },
-        {
-          title: '2. Value-Based Pricing',
-          description:
-            'Priced on customer benefit—e.g., software saving 20 hours/month can command far more than its basic build cost.',
-        },
-        {
-          title: '3. Competitor-Based Pricing',
-          description:
-            'Benchmarking rivals (e.g., ₹500–₹900/month SaaS peers)—never copy blindly without checking your own value and costs.',
-        },
-        {
-          title: '4. Penetration Pricing',
-          description:
-            'Starting with a lower price to win fast adoption—must include a clear path to sustainable margins.',
-        },
-        {
-          title: '5. Premium Pricing',
-          description:
-            'Higher pricing backed by differentiated brand, quality and customer experience—high price alone never creates premium value.',
-        },
-      ],
-    },
-
-    // 06. Advanced Pricing Structures
-    {
-      id: 'm7-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand Advanced Pricing Structures',
-    },
-    {
-      id: 'm7-l2-s6-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Tiered Pricing:** Multiple plans with distinct limits/features (e.g., Basic ₹299, Pro ₹699, Business ₹1,499/month).',
-        '**Bundled Pricing:** Combining products/features in one package (accounting + inventory + reporting).',
-        '**Per-User Pricing:** Charging per active seat (e.g., ₹300/user/month).',
-        '**Dynamic Pricing:** Adjusting prices by demand, timing or supply (e.g., ride-hailing surge).',
-        '**Outcome-Based Pricing:** Linking fees to measurable, attributable project results.',
-      ],
-    },
-
-    // 07. Revenue Is Not the Same as Profit
-    {
-      id: 'm7-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Revenue Is Not the Same as Profit',
-    },
-    {
-      id: 'm7-l2-s7-p1',
-      type: 'paragraph',
-      text: 'Track **Revenue** (total sales before expenses), **Expenses** (operating costs), **Profit** (what remains after expenses), and **Cash Flow** (actual money moving in and out) separately. Unpaid invoices can show revenue on paper while cash is tight.',
-    },
-    {
-      id: 'm7-l2-s7-tbl',
-      type: 'table',
-      headers: ['Particulars', 'Monthly Amount'],
-      rows: [
-        ['Monthly Revenue', '₹1,00,000'],
-        ['Employee Expenses', '₹35,000'],
-        ['Software & Hosting', '₹10,000'],
-        ['Marketing', '₹15,000'],
-        ['Other Expenses', '₹10,000'],
-        ['**Total Expenses**', '**₹70,000**'],
-        ['**Operating Profit Before Other Items**', '**₹30,000**'],
-      ],
-    },
-
-    // 08. Important Revenue Metrics
-    {
-      id: 'm7-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Important Revenue Metrics Every Founder Should Know',
-    },
-    {
-      id: 'm7-l2-s8-formula',
-      type: 'formula',
-      label: 'Core Revenue & Growth Formulas',
-      lines: [
-        { label: 'MRR', expression: 'Active Subscribers × Monthly Fee (e.g., 100 × ₹499 = ₹49,900)', tone: 'blue' },
-        { label: 'ARR', expression: 'MRR × 12 (e.g., ₹50,000 × 12 = ₹6,00,000)', tone: 'blue' },
-        { label: 'ARPU', expression: 'Total Revenue ÷ Active Users (e.g., ₹60,000 ÷ 200 = ₹300)', tone: 'white' },
-        { label: 'CAC', expression: 'Total Acquisition Spend ÷ New Customers (e.g., ₹20,000 ÷ 40 = ₹500)', tone: 'white' },
-        { label: 'Churn Rate', expression: '(Lost Customers ÷ Starting Customers) × 100 (10 ÷ 200 = 5%)', tone: 'green' },
-      ],
-    },
-    {
-      id: 'm7-l2-s8-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: '**LTV (Customer Lifetime Value)** estimates total value generated across a customer relationship. Revenue growth requires both acquiring customers and retaining them by delivering ongoing value.',
-    },
-
-    // 09. CAC, LTV & Sustainable Growth
-    {
-      id: 'm7-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. The Relationship Between CAC, LTV & Sustainable Growth',
-    },
-    {
-      id: 'm7-l2-s9-tbl',
-      type: 'table',
-      headers: ['Metric', 'Company A', 'Company B'],
-      rows: [
-        ['Customer Acquisition Cost (CAC)', '₹1,000', '₹300'],
-        ['Estimated Lifetime Value (LTV)', '₹3,000', '₹1,200'],
-        ['LTV : CAC Ratio', '3 : 1', '4 : 1'],
-      ],
-    },
-    {
-      id: 'm7-l2-s9-p1',
-      type: 'paragraph',
-      text: 'Even with a higher LTV:CAC ratio, founders must also check gross margin, retention, payback period, service costs, and whether LTV estimates are realistic.',
-    },
-
-    // 10. Real-World Business Applications
-    {
-      id: 'm7-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Real-World Business Applications',
-    },
-    {
-      id: 'm7-l2-s10-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Netflix — Subscription (+ Ads)',
-          description: 'Continuous content access requires ongoing value to keep subscribers renewing.',
-        },
-        {
-          title: 'Uber — Transaction Platform Fees',
-          description: 'Earns platform fees on facilitated rides without owning every vehicle; separates gross booking value from platform revenue.',
-        },
-        {
-          title: 'Canva — Freemium & Subscription',
-          description: 'Free core design tools drive wide adoption; paid tiers add advanced value worth upgrading for.',
-        },
-        {
-          title: 'Adobe — Recurring Cloud Software',
-          description: 'Creative Cloud pairs recurring access with continuous updates and services.',
-        },
-        {
-          title: 'Amazon — Multiple Revenue Streams',
-          description: 'Combines retail sales, third-party seller services, ads and AWS cloud across distinct segments.',
-        },
-      ],
-    },
-
-    // 11. Choose the Right Revenue Model
-    {
-      id: 'm7-l2-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. How to Choose the Right Revenue Model',
-    },
-    {
-      id: 'm7-l2-s11-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**What are customers purchasing?** Product, completed service, continuous access, convenience or usage?',
-        '**How frequently do they need it?** One-time or recurring?',
-        '**Who is willing to pay?** End user directly or another organisation?',
-        '**How do customers prefer to pay?** One-time, subscription, usage or project fee?',
-        '**What does it cost to serve them?** Delivery, support, tech and maintenance.',
-        '**Can the model scale?** Can you serve more buyers without costs rising at the same pace?',
-        '**Can the business retain customers?** Will ongoing value drive renewals and repeat buys?',
-      ],
-    },
-
-    // 12. Founder Application
-    {
-      id: 'm7-l2-task-h',
-      type: 'heading',
-      level: 2,
-      text: '12. Founder Application – Design Your Revenue Strategy',
-    },
-    {
-      id: 'm7-l2-task-p1',
-      type: 'paragraph',
-      text: 'Pick one business idea and define: (1) target customers, (2) what they pay for, (3) primary revenue model, (4) secondary stream if any, (5) pricing approach & estimate, (6) delivery costs, (7) why buyers will pay, and (8) one major financial risk. Then compare two real competitors in the same industry to understand what is free vs paid and why.',
-    },
-
-    // KEY TAKEAWAYS
-    {
-      id: 'm7-l2-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'A revenue model explains how a business generates income.',
-        'Monetisation converts the value of a product, service or audience into income.',
-        'One-time sales, subscriptions, usage-based fees, commissions, advertising, licensing and rentals are common revenue approaches.',
-        'Businesses can combine multiple revenue models to create hybrid systems.',
-        'Pricing strategies influence customer decisions and business profitability.',
-        'Revenue, profit and cash flow are different financial concepts.',
-        'MRR, ARR, ARPU, CAC, LTV and churn help founders evaluate revenue performance.',
-        'Sustainable growth requires more than acquiring customers; it requires delivering value and retaining them.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm7-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm7-l2-final-p1',
-      type: 'paragraph',
-      text: '**A business does not become sustainable simply because people like its product. It becomes sustainable when the value it creates can support a reliable economic system.** Never copy a revenue model blindly—understand your customers first, then design monetisation that fits.',
-    },
-    {
-      id: 'm7-l2-final-n1',
-      type: 'note',
-      label: 'Next Module',
-      variant: 'blue',
-      text: "In Module 08, we'll turn these ideas into a structured business design using the Business Model Canvas and Lean Startup approach. **I'll see you in Module 08, Founder.**",
-    },
-  ],
-};
-
-export const MODULE_07_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision – Business Models',
-  description:
-    'Revise all key concepts from Module 07: business model system, 6 structures, model vs strategy vs plan, real company cases, revenue models, and monetisation decisions.',
-  readingTime: 6,
-  contentBlocks: [
-    // Welcome
-    {
-      id: 'm7-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Welcome to Smart Revision',
-    },
-    {
-      id: 'm7-sr-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome to your Module 07 Smart Revision. You have now completed both lessons of Business Models—let's connect how a business operates as a system and generates income.",
-    },
-
-    // 01
-    {
-      id: 'm7-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understand What a Business Model Is',
-    },
-    {
-      id: 'm7-sr-s1-p1',
-      type: 'paragraph',
-      text: 'A business model explains how a company is designed to operate as a complete system connecting:',
-    },
-    {
-      id: 'm7-sr-s1-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Customers',
-        'Products or services',
-        'Resources and capabilities',
-        'Activities and operations',
-        'Business partners',
-        'Financial structure',
-      ],
-    },
-    {
-      id: 'm7-sr-s1-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: 'A business model explains how all the important parts of a business work together.',
-    },
-
-    // 02
-    {
-      id: 'm7-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Understand Different Business Model Structures',
-    },
-    {
-      id: 'm7-sr-s2-tbl',
-      type: 'table',
-      headers: ['Model', 'How It Works', 'Example'],
-      rows: [
-        ['Product-Based', 'Provides physical or digital products', 'Apple'],
-        ['Service-Based', 'Provides professional services or expertise', 'McKinsey'],
-        ['Platform-Based', 'Connects different participants', 'Uber'],
-        ['Marketplace', 'Brings buyers and sellers together', 'Amazon Marketplace'],
-        ['Franchise', 'Allows others to operate using an established brand and system', "McDonald's"],
-        ['Hybrid', 'Combines multiple business structures', 'Amazon'],
-      ],
-    },
-
-    // 03
-    {
-      id: 'm7-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Business Model vs Strategy vs Business Plan',
-    },
-    {
-      id: 'm7-sr-s3-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Business Model:** Explains how the business works.',
-        '**Business Strategy:** Explains how the business competes and achieves its objectives.',
-        '**Business Plan:** Explains how the business intends to execute its plans.',
-      ],
-    },
-
-    // 04
-    {
-      id: 'm7-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understand How a Business Creates and Delivers Value',
-    },
-    {
-      id: 'm7-sr-s4-p1',
-      type: 'paragraph',
-      text: 'For example, a pharmacy inventory software company needs developers, cloud infrastructure, customer support, technology partners, and onboarding/maintenance processes—the software itself is only one part of the complete business system.',
-    },
-
-    // 05
-    {
-      id: 'm7-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Learn from Real Companies',
-    },
-    {
-      id: 'm7-sr-s5-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Apple:** Connects hardware, software, services and an integrated ecosystem.',
-        '**Uber:** Coordinates passengers and drivers through a technology platform.',
-        '**McKinsey:** Depends on professional expertise, research and consulting capabilities.',
-        '**Amul:** Coordinates farmers, milk collection, processing and distribution through a cooperative structure.',
-        '**Netflix:** Demonstrates business model innovation by changing how entertainment is delivered.',
-      ],
-    },
-
-    // 06
-    {
-      id: 'm7-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand Business Model Innovation',
-    },
-    {
-      id: 'm7-sr-s6-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Moving from physical distribution to digital delivery.',
-        'Connecting buyers and sellers through a platform.',
-        'Automating manual business processes.',
-        'Creating partnerships to access external capabilities.',
-      ],
-    },
-
-    // 07
-    {
-      id: 'm7-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Understand Revenue Models & Monetisation',
-    },
-    {
-      id: 'm7-sr-s7-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Direct Sales:** Customers purchase products or services.',
-        '**Subscription:** Customers pay periodically for continued access.',
-        '**Commission:** Percentage or fee earned from transactions.',
-        '**Advertising:** Income earned by providing advertising opportunities.',
-        '**Licensing:** Customers pay to use intellectual property or technology.',
-        '**Freemium:** Basic services are free, while advanced features are paid.',
-        '**Usage-Based:** Customers pay according to how much they use a service.',
-      ],
-    },
-    {
-      id: 'm7-sr-s7-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: 'A business model explains the complete operating system. **A revenue model focuses specifically on how income is generated.**',
-    },
-
-    // 08
-    {
-      id: 'm7-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Understand Monetisation Decisions',
-    },
-    {
-      id: 'm7-sr-s8-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Who will pay, and what are they paying for?',
-        'When and how frequently will they pay?',
-        'Does the payment structure match the value received?',
-        'Can the business sustain its operations through this structure?',
-      ],
-    },
-
-    // 09
-    {
-      id: 'm7-sr-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Complete Founder Framework',
-    },
-    {
-      id: 'm7-sr-s9-flow',
+      id: 'm7-s1-flow',
       type: 'flow',
-      title: 'Understand → Design → Organise → Deliver → Monetise → Improve',
+      title: 'A Business Model Explains How a Company:',
       steps: [
-        { label: '1. Understand', detail: 'Identify customers and their needs.' },
-        { label: '2. Design', detail: 'Decide what the business will offer.' },
-        { label: '3. Organise', detail: 'Arrange resources, activities and partnerships.' },
-        { label: '4. Deliver', detail: 'Provide the promised value to customers.' },
-        { label: '5. Monetise', detail: 'Decide how the business will generate income.' },
-        { label: '6. Improve', detail: 'Adapt the model as the business develops.' },
+        { label: '1. Creates Value', detail: 'What useful benefit does it provide?' },
+        { label: '2. Delivers Value', detail: 'How does that benefit reach the customer?' },
+        { label: '3. Captures Value', detail: 'How does the company earn enough money from it?' },
+      ],
+    },
+    {
+      id: 'm7-s1-p1',
+      type: 'paragraph',
+      text: "Consider a fitness centre vs. an online fitness platform: a physical gym creates value by improving fitness, delivers via trainers/equipment/facilities, and captures via monthly memberships and personal training; an online platform doesn't own a gym, instead connecting customers with independent trainers. Both serve people wanting better health, yet their operating structures, costs, experiences and revenue models are different.",
+    },
+    {
+      id: 'm7-s1-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'DEFINITION',
+      text: '**A business model is the logic behind how your business works and makes money.** A product describes what you offer. **A business model explains how the entire commercial system works around that offer.**',
+    },
+
+    // 2. The Three Layers of Every Business Model
+    {
+      id: 'm7-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '2. The Three Layers of Every Business Model',
+    },
+    {
+      id: 'm7-s2-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Layer 1 — Value Creation',
+          description:
+            'Give customers a reason to choose you: What problem are we solving? What benefit does the customer receive? Why does it matter? What makes it valuable? A product nobody needs does not become valuable just because the founder worked hard.',
+        },
+        {
+          title: 'Layer 2 — Value Delivery',
+          description:
+            'Deliver reliably: Where will customers access it? How will it reach them? Who manufactures, maintains or supports it? What tech, people and partners are needed? Can we deliver consistently as demand grows?',
+        },
+        {
+          title: 'Layer 3 — Value Capture',
+          highlight: 'Economic Return',
+          description:
+            'Generate sufficient economic returns: Who pays? How much and how frequently? What does it cost to serve them? Does the business retain enough money after costs? A company can create huge value and still fail if it cannot capture enough economic value.',
+        },
       ],
     },
 
-    // Founder Reflection
+    // 3. Learn from The Personal MBA: Understand the Forms of Value
     {
-      id: 'm7-sr-ref-h',
+      id: 'm7-s3-h',
       type: 'heading',
       level: 2,
-      text: 'Founder Reflection',
+      text: '3. Learn from The Personal MBA: Understand the Forms of Value',
     },
     {
-      id: 'm7-sr-ref-l1',
+      id: 'm7-s3-p1',
+      type: 'paragraph',
+      text: "Josh Kaufman's *The Personal MBA* explains that businesses can create value in several different forms — products and services are not the only possibilities (others also include lending, insurance, options and investment capital):",
+    },
+    {
+      id: 'm7-s3-table',
+      type: 'table',
+      headers: ['Form of value', 'How it works', 'Example'],
+      rows: [
+        ['Product', 'Create and sell a physical or digital item', 'A furniture manufacturer'],
+        ['Service', 'Charge for work or expertise', 'A consulting firm'],
+        ['Subscription', 'Charge repeatedly for ongoing access or benefits', 'Business software'],
+        ['Resale', 'Buy and sell products at a margin', 'A retail shop'],
+        ['Lease', 'Charge for temporary use of an asset', 'Equipment rental'],
+        ['Agency', "Sell or arrange another party's offering for a fee", 'A marketing agency'],
+        ['Shared resource', 'Allow multiple users to access a resource', 'A coworking space'],
+        ['Audience aggregation', 'Build an audience and monetise access to it', 'An advertising-supported media business'],
+        ['Licensing', 'Allow others to use intellectual property under agreed terms', 'Software or brand licensing'],
+      ],
+    },
+    {
+      id: 'm7-s3-p2',
+      type: 'paragraph',
+      text: 'One asset can support several business models — for example, a camera owner can sell the camera, rent it to photographers, offer photography services, create an online photography course, or build a platform connecting camera owners with people needing equipment.',
+    },
+    {
+      id: 'm7-s3-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'FOUNDER INSIGHT',
+      text: 'Don\'t limit your thinking to selling products. **Sometimes the opportunity is not in creating a completely new product. It is in discovering a better way to package, deliver or monetise existing value.**',
+    },
+
+    // 4. The Business Model Canvas: See the Entire Business on One Page
+    {
+      id: 'm7-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '4. The Business Model Canvas: See the Entire Business on One Page',
+    },
+    {
+      id: 'm7-s4-p1',
+      type: 'paragraph',
+      text: 'Developed by Alexander Osterwalder and Yves Pigneur, the **Business Model Canvas** helps entrepreneurs understand the nine building blocks of a business and how they depend on each other:',
+    },
+    {
+      id: 'm7-s4-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'A — Customer Segments',
+          description:
+            'Who you serve (students, small business owners, hospitals, enterprises, freelancers, retail customers). Avoid writing "everyone".',
+        },
+        {
+          title: 'B — Value Propositions',
+          description:
+            'The specific value offered (e.g., traditional bookkeeping & tax support vs. automated invoices, reports and expense tracking).',
+        },
+        {
+          title: 'C — Channels',
+          description:
+            'How customers discover, purchase and receive your offering (stores, websites, apps, distributors, retail partners, social media, direct sales, marketplaces).',
+        },
+        {
+          title: 'D — Customer Relationships',
+          description:
+            'How you attract, support and retain customers (personal assistance, self-service, automated support, dedicated account managers, communities, memberships).',
+        },
+        {
+          title: 'E — Revenue Streams',
+          description:
+            'Where money comes from (one-time purchases, monthly subscriptions, annual contracts, commissions, ads, licensing, service charges, membership fees).',
+        },
+        {
+          title: 'F — Key Resources',
+          description:
+            'Essential assets needed: skilled employees, technology, IP, manufacturing facilities, brand reputation, data, distribution networks, financial capital.',
+        },
+        {
+          title: 'G — Key Activities',
+          description:
+            'What the company must do well: product development, manufacturing, software maintenance, marketing, logistics, customer support, platform management.',
+        },
+        {
+          title: 'H — Key Partnerships',
+          description:
+            'External organisations or individuals helping operate: suppliers, payment gateways, logistics, tech providers, distributors, manufacturing partners, alliances.',
+        },
+        {
+          title: 'I — Cost Structure',
+          description:
+            'Major operating expenses: salaries, rent, tech infrastructure, manufacturing, marketing, logistics, customer support, payment processing.',
+        },
+      ],
+    },
+    {
+      id: 'm7-s4-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'FOUNDER EXERCISE',
+      text: 'These nine blocks are one connected system — changing your customer segment affects channels, relationships, resources, activities and costs. **Take any business you know and try to explain its nine building blocks on a single page.**',
+    },
+
+    // 5. Understand the Most Important Business Models
+    {
+      id: 'm7-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '5. Understand the Most Important Business Models',
+    },
+    {
+      id: 'm7-s5-p1',
+      type: 'paragraph',
+      text: 'A business model is not the same as an industry. Two companies in the same industry can use completely different revenue and delivery systems:',
+    },
+    {
+      id: 'm7-s5-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '5.1 Transaction-Based Model',
+          description:
+            'Customer orders → Business delivers → Customer pays (clothing store, restaurant, furniture retailer, electronics shop). Simple for occasional purchases, but revenue is unpredictable and repeat purchases are not guaranteed.',
+        },
+        {
+          title: '5.2 Subscription Model',
+          description:
+            'Regular monthly/annual payments (Salesforce, productivity software, streaming, online learning). Predictable revenue, but renewal requires ongoing value. Track MRR, ARR, Churn, LTV and CAC.',
+        },
+        {
+          title: '5.3 Freemium Model',
+          description:
+            'Free basic version + paid upgrades. Challenge: Free users are not automatically future paying customers — know what drives upgrades and what each free user costs.',
+        },
+        {
+          title: '5.4 Marketplace Model',
+          description:
+            'Connects two or more groups (buyers/sellers, students/tutors) for commissions or fees. Relies on Network Effects, but must solve trust, quality, payment, safety and two-sided liquidity.',
+        },
+        {
+          title: '5.5 Razor-and-Blades Model',
+          description:
+            'Initial product brings customers into the ecosystem; repeat complementary purchases generate revenue (razors/blades, printers/ink, coffee machines/capsules). Overpricing replacements damages trust.',
+        },
+        {
+          title: '5.6 Advertising-Based Model',
+          description:
+            'Build an audience with free content and earn from advertisers (display ads, sponsorships, video ads, brand partnerships). Must balance ad revenue against user experience.',
+        },
+        {
+          title: '5.7 Licensing Model',
+          description:
+            'Allow others to use technology, brand, software, design or IP for fixed fees, usage-based fees, royalties or contractual payments without operating every market directly.',
+        },
+        {
+          title: '5.8 Franchise Model',
+          description:
+            'Allow operators to run businesses using established brand, systems and operating methods for initial fees, royalties and supply deals. Depends on repeatable operations, training, quality control and local economics.',
+        },
+        {
+          title: '5.9 Direct-to-Consumer (D2C) Model',
+          description:
+            'Sell directly via own website, app, brand stores or campaigns. Gives stronger customer relationships and control, but requires handling acquisition, fulfilment, returns and service.',
+        },
+        {
+          title: '5.10 Platform and Ecosystem Model',
+          description:
+            'Connect users, developers, suppliers and partners through a shared system (e.g., Nintendo combining hardware, software, IP and entertainment experiences) rather than one isolated product.',
+        },
+      ],
+    },
+    {
+      id: 'm7-s5-formula',
+      type: 'formula',
+      label: 'SUBSCRIPTION EXAMPLE (MRR)',
+      lines: [
+        {
+          label: 'Monthly Subscription',
+          expression: '100 customers × ₹1,000 / month = ₹1,00,000 MRR',
+          tone: 'green',
+        },
+        {
+          label: 'Important Reminder',
+          expression: 'MRR is recurring revenue, not profit (still subtract delivery, staff, infra & marketing)',
+          tone: 'blue',
+        },
+      ],
+    },
+
+    // 6. Business Model Design: Learn from Shopify
+    {
+      id: 'm7-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '6. Business Model Design: Learn from Shopify',
+    },
+    {
+      id: 'm7-s6-ex',
+      type: 'example',
+      company: 'Shopify',
+      title: 'Shopify — Combining Multiple Revenue Streams Around One Customer Relationship',
+      text: 'Shopify provides commerce infrastructure combining two major revenue components: (1) Subscription Solutions (recurring plans and related services) and (2) Merchant Solutions (revenue tied to merchants\' business activity and supporting services).\n\nWhat should an entrepreneur learn? A business can combine multiple revenue streams around one core customer relationship (e.g., retail software offering monthly subscriptions, extra staff accounts, premium reporting, payment services and setup). Do not add every revenue stream from day one — first validate the primary value customers pay for, then expand carefully.',
+    },
+
+    // 7. Business Model Innovation: The Zero to One Perspective
+    {
+      id: 'm7-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '7. Business Model Innovation: The Zero to One Perspective',
+    },
+    {
+      id: 'm7-s7-compare',
+      type: 'compare',
+      leftTitle: '1 to N (Replicating)',
+      leftTone: 'rose',
+      leftItems: [
+        'Replicating or expanding something that already exists.',
+        'Launching the 101st online clothing store with the same products, experience and revenue approach creates little advantage.',
+      ],
+      rightTitle: '0 to 1 (Creating New Value)',
+      rightTone: 'green',
+      rightItems: [
+        'Creating something meaningfully new — e.g., helping independent clothing brands manage inventory, fulfil orders and sell across channels.',
+        'Creates a different kind of value and commercial structure.',
+      ],
+    },
+    {
+      id: 'm7-s7-list',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Can an existing service be delivered at a significantly lower cost?',
+        'Can customers access something that was previously difficult to obtain?',
+        'Can two disconnected industries be combined?',
+        'Can a traditional business process be redesigned using technology?',
+        'Can a business earn money in a way that better aligns with customer success?',
+      ],
+    },
+    {
+      id: 'm7-s7-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'IMPORTANT',
+      text: 'The goal is not to invent complexity — it is to find a better way to create and capture value. **A new business model does not guarantee a successful business. It still needs customer demand, operational capability and sustainable economics.**',
+    },
+
+    // 8. The Hard Thing About Business Models: Reality Is Different from the Plan
+    {
+      id: 'm7-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '8. The Hard Thing About Business Models: Reality Is Different from the Plan',
+    },
+    {
+      id: 'm7-s8-p1',
+      type: 'paragraph',
+      text: 'Ben Horowitz\'s *The Hard Thing About Hard Things* reminds founders that building a company involves difficult decisions and uncertainty that neat formulas cannot always solve.',
+    },
+    {
+      id: 'm7-s8-compare',
+      type: 'compare',
+      leftTitle: 'Original Plan (Delivery Business)',
+      leftTone: 'blue',
+      leftItems: [
+        'Customer pays ₹100',
+        'Delivery cost ₹40 + other variable costs ₹20',
+        'Retain ₹40 before fixed expenses — looks attractive.',
+      ],
+      rightTitle: 'Real-World Friction',
+      rightTone: 'rose',
+      rightItems: [
+        'Customers cancel orders; delivery partners unavailable at peak hours.',
+        'Support costs higher than expected; discounts reduce net collection; some locations expensive to serve.',
+        'Original model may no longer work.',
+      ],
+    },
+    {
+      id: 'm7-s8-list',
       type: 'list',
       style: 'numbered',
       items: [
-        'Can you explain how a business model works without simply describing its product?',
-        'Which business model structure would suit your business idea, and why?',
-        'What resources and partnerships would your business require?',
-        'Which revenue model could match your offering?',
-        'What would make your business model sustainable over time?',
+        'Are customers genuinely willing to pay?',
+        'Can we deliver the promised value consistently?',
+        'Are our costs increasing faster than revenue?',
+        'Can we acquire customers without spending too much?',
+        'Can this business survive if growth is slower than expected?',
+      ],
+    },
+    {
+      id: 'm7-s8-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'REMEMBER',
+      text: '**Your first business model is a hypothesis, not a permanent truth.** A founder must be willing to change the model when evidence shows the original assumptions are wrong.',
+    },
+
+    // 9. Unit Economics: Understand Whether Each Customer Makes Financial Sense
+    {
+      id: 'm7-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '9. Unit Economics: Understand Whether Each Customer Makes Financial Sense',
+    },
+    {
+      id: 'm7-s9-p1',
+      type: 'paragraph',
+      text: '**Unit economics** means understanding the revenue and costs associated with one defined unit of business activity (one customer, order, product, subscription, delivery or transaction).',
+    },
+    {
+      id: 'm7-s9-formula',
+      type: 'formula',
+      label: 'ONLINE STATIONERY STORE — UNIT ECONOMICS & METRICS',
+      lines: [
+        {
+          label: 'Order Revenue & Variable Costs',
+          expression: '₹500 Payment − (₹250 Stock + ₹20 Pack + ₹50 Delivery + ₹10 Payment Fee) = ₹170 Contribution',
+          tone: 'blue',
+        },
+        {
+          label: 'After Acquisition Cost',
+          expression: '₹170 Contribution − ₹120 CAC = ₹50 (before fixed costs & taxes)',
+          tone: 'green',
+        },
+        {
+          label: '1. CAC',
+          expression: 'CAC = Total acquisition and marketing costs ÷ New customers acquired',
+          tone: 'white',
+        },
+        {
+          label: '2. LTV',
+          expression: 'LTV = Average revenue per customer × Average customer lifespan (prefer gross margin/contribution)',
+          tone: 'white',
+        },
+        {
+          label: '3. Contribution Margin',
+          expression: 'Contribution = Revenue − Variable costs',
+          tone: 'green',
+        },
+      ],
+    },
+    {
+      id: 'm7-s9-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'ONE IMPORTANT WARNING',
+      text: 'A business can show rapid revenue growth while losing money on every transaction. **Growth does not automatically fix bad unit economics.** If every additional customer creates a larger loss, scaling can make the problem worse.',
+    },
+
+    // 10. The Four Questions Behind a Scalable Business Model
+    {
+      id: 'm7-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. The Four Questions Behind a Scalable Business Model',
+    },
+    {
+      id: 'm7-s10-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Repeatability',
+          description:
+            'Can you deliver the same value consistently? If every customer requires a completely different process, expansion becomes difficult.',
+        },
+        {
+          title: 'B. Profitability',
+          description:
+            'Does the business retain enough economic value after serving customers? Revenue growth without financial discipline creates serious problems.',
+        },
+        {
+          title: 'C. Capacity',
+          description:
+            'Can your team, technology, suppliers and operations handle higher demand?',
+        },
+        {
+          title: 'D. Customer Retention',
+          highlight: 'Compounding',
+          description:
+            'Do customers continue using or purchasing your offering? Strong retention means you do not have to replace every customer you acquire.',
+        },
+      ],
+    },
+    {
+      id: 'm7-s10-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'THE FOUNDER TEST',
+      text: '**"Can I serve ten times more customers without my costs, complexity and operational problems increasing at the same rate?"** There is no universal answer — it depends on the business model.',
+    },
+
+    // 11. How to Choose the Right Business Model
+    {
+      id: 'm7-s11-h',
+      type: 'heading',
+      level: 2,
+      text: '11. How to Choose the Right Business Model',
+    },
+    {
+      id: 'm7-s11-table',
+      type: 'table',
+      headers: ['Question', 'What it helps you decide'],
+      rows: [
+        ['How frequently does the customer need the solution?', 'One-time or recurring model'],
+        ['Who receives the value?', 'Customer and user structure'],
+        ['Who is willing to pay?', 'Payer and revenue design'],
+        ['What must be delivered?', 'Operational model'],
+        ['What costs increase with every sale?', 'Unit economics'],
+        ['What makes customers return?', 'Retention strategy'],
+        ['What can be standardised?', 'Scalability'],
+      ],
+    },
+    {
+      id: 'm7-s11-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Model A — Project-Based (Digital Agency)',
+          description:
+            'Build a website, charge a one-time project fee, deliver, and generate revenue from the next project.',
+        },
+        {
+          title: 'Model B — Retainer-Based',
+          description:
+            'Build and maintain websites, charge a monthly service fee, and provide agreed maintenance, updates and support.',
+        },
+        {
+          title: 'Model C — Productised Service',
+          description:
+            'Offer predefined website packages, standardise features/steps/pricing, reduce customisation and improve delivery efficiency.',
+        },
+        {
+          title: 'Model D — SaaS',
+          highlight: 'Scalable Platform',
+          description:
+            'Build a software product allowing multiple businesses to use the same platform and charge recurring subscription fees.',
+        },
+      ],
+    },
+    {
+      id: 'm7-s11-p1',
+      type: 'paragraph',
+      text: 'The founder may have the same technical skills, yet each model creates a different business — affecting pricing, customer relationships, staffing, technology, cash flow and long-term growth.',
+    },
+
+    // 12. Test Your Business Model Before Investing Heavily
+    {
+      id: 'm7-s12-h',
+      type: 'heading',
+      level: 2,
+      text: '12. Test Your Business Model Before Investing Heavily',
+    },
+    {
+      id: 'm7-s12-p1',
+      type: 'paragraph',
+      text: 'Assumptions like "Customers will pay ₹999/mo", "CAC is ₹300", or "Delivery cost stays below ₹200" are not facts until you have evidence. Use this testing process:',
+    },
+    {
+      id: 'm7-s12-flow',
+      type: 'flow',
+      title: '5-Step Business Model Testing Process',
+      steps: [
+        {
+          label: 'Step 1 — Write Assumptions',
+          detail: 'List the most important beliefs behind your business model',
+        },
+        {
+          label: 'Step 2 — Riskiest Assumption',
+          detail: 'Identify which wrong assumption could damage the whole business',
+        },
+        {
+          label: 'Step 3 — Small Experiment',
+          detail: 'Paid pilot, landing page enquiries, pre-sell, small trial, pricing test',
+        },
+        {
+          label: 'Step 4 — Measure Behaviour',
+          detail: 'Look for payments, repeat usage, renewals & referrals (not compliments)',
+        },
+        {
+          label: 'Step 5 — Improve Model',
+          detail: 'Adjust pricing, segment, delivery or revenue structure from evidence',
+        },
       ],
     },
 
-    // Final Takeaway
+    // 13. An EPEEX Original Framework: The B.U.S.I.N.E.S.S. Model
     {
-      id: 'm7-sr-final-h',
+      id: 'm7-s13-h',
       type: 'heading',
       level: 2,
-      text: 'Final Takeaway',
+      text: '13. An EPEEX Original Framework: The B.U.S.I.N.E.S.S. Model',
     },
     {
-      id: 'm7-sr-final-p1',
+      id: 'm7-s13-p1',
       type: 'paragraph',
-      text: 'Founder, a strong business is not simply about having something valuable to sell—it is about building a complete system that creates value, delivers it to customers and generates enough financial value to continue operating.',
+      text: 'This is an original EPEEX learning framework, not an established academic model. Use these eight checkpoints before investing significant resources:',
     },
     {
-      id: 'm7-sr-final-n1',
+      id: 'm7-s13-cards',
+      type: 'cards',
+      items: [
+        { title: 'B — Buyer', description: 'Who actually pays for the offering?' },
+        {
+          title: 'U — Unique Value',
+          description: 'What valuable outcome makes the customer choose you?',
+        },
+        {
+          title: 'S — Structure',
+          description: 'How will the business operate and deliver its promise?',
+        },
+        {
+          title: 'I — Income',
+          description: 'What are the revenue streams and payment methods?',
+        },
+        {
+          title: 'N — Numbers',
+          description: 'Do the unit economics and financial assumptions make sense?',
+        },
+        {
+          title: 'E — Engagement',
+          description: 'Why will customers return, renew or recommend the business?',
+        },
+        {
+          title: 'S — Scalability',
+          description: 'Can the model grow without creating unsustainable complexity?',
+        },
+        {
+          title: 'S — Sustainability',
+          highlight: 'Long-Term Viability',
+          description: 'Can the business remain financially and operationally viable over time?',
+        },
+      ],
+    },
+
+    // 14. Founder Challenge — Design a Business Model from Scratch
+    {
+      id: 'm7-s14-h',
+      type: 'heading',
+      level: 2,
+      text: '14. Founder Challenge — Design a Business Model from Scratch',
+    },
+    {
+      id: 'm7-s14-task',
+      type: 'callout',
+      variant: 'application',
+      title: 'Business Model Blueprint (Parts A–E)',
+      text: '• Part A — Define the Business: Business name, product/service, target customer segment, specific value created, and who actually pays.\n• Part B — Select Your Business Model: Choose primary model (Transaction, Subscription, Freemium, Marketplace, Advertising, Licensing, Franchise, D2C, Service/Agency, or Hybrid) and explain why others are less suitable.\n• Part C — Complete the Business Model Canvas: Answer all 9 sections (Customer Segments, Value Propositions, Channels, Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partnerships, Cost Structure).\n• Part D — Build a Basic Financial Model: Using realistic sample assumptions (e.g., Price ₹1,000, Variable Cost ₹400, Fixed Costs ₹20,000/mo, Monthly Sales 100), calculate (1) Monthly revenue, (2) Total variable costs, (3) Contribution, (4) Estimated operating profit before unlisted expenses.\n• Part E — Test the Model: Identify 3 assumptions that could be wrong, 1 experiment per assumption, the biggest financial/operational risk, and 1 change if customers do not respond as expected.',
+    },
+    {
+      id: 'm7-s14-q',
       type: 'note',
-      label: 'Module 07 Complete',
       variant: 'blue',
-      text: '**Your idea gives you a starting point. Your business model gives that idea a structure. Your execution turns that structure into a real business.** Next up: Module 08 — designing and testing a complete business model. — Satyajit Das, EPEEX',
+      label: 'FINAL FOUNDER QUESTION',
+      text: '**If your business receives 1,000 customers tomorrow, will your current business model be able to serve them profitably and reliably? Why or why not?** You are expected to think like someone who understands how a business actually works.',
+    },
+
+    // 15. Founder's Final Thought
+    {
+      id: 'm7-s15-h',
+      type: 'heading',
+      level: 2,
+      text: "15. Founder's Final Thought",
+    },
+    {
+      id: 'm7-s15-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'BUSINESS MODEL TRUTH',
+      text: "You don't build a company simply by selling something. **You build a company by creating a system in which customers repeatedly receive value, the business delivers that value reliably, and the economics allow the organisation to continue and grow.** Don't fall in love with your first business model. Fall in love with understanding the customer and building a model that genuinely works. In the next module, we'll take the business model you have designed and learn how to structure it into a practical, resource-conscious business. I'll see you in the next module, Founder!",
     },
   ],
+  summary: [
+    'A business model explains how a company creates, delivers and captures value.',
+    'A great product does not automatically create a sustainable business.',
+    'Businesses can generate value through products, services, subscriptions, access, licensing, resale and many other forms.',
+    'The Business Model Canvas helps founders understand nine connected parts of a business.',
+    'Different revenue models have different advantages, risks and operating requirements.',
+    'Business model innovation can create new ways to serve customers and generate revenue.',
+    'Unit economics helps you understand whether serving each customer or completing each transaction makes financial sense.',
+    'Revenue is not profit, and growth does not automatically mean sustainability.',
+    'Your first business model is a hypothesis that must be tested against real customer behaviour.',
+    'A strong business model must be desirable to customers, operationally feasible and economically viable.',
+  ],
+  references: [],
 };

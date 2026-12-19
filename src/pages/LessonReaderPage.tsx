@@ -57,16 +57,6 @@ export const LessonReaderPage: React.FC = () => {
     ? modules.find((m) => m.moduleId === lesson.moduleId)
     : undefined;
 
-  // Topic index within its chapter/module
-  const topicPosition = useMemo(() => {
-    if (!lesson) return 1;
-    const siblingTopics = orderedPublishedLessons.filter(
-      (l) => l.moduleId === lesson.moduleId
-    );
-    const idx = siblingTopics.findIndex((l) => l.lessonId === lesson.lessonId);
-    return idx >= 0 ? idx + 1 : lesson.order;
-  }, [lesson, orderedPublishedLessons]);
-
   const hasAccess = lesson ? canAccessLesson(lesson) : false;
 
   useEffect(() => {
@@ -121,23 +111,15 @@ export const LessonReaderPage: React.FC = () => {
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              onClick={() =>
-                module ? navigate(`/learn/module/${module.moduleId}`) : navigate('/learn')
-              }
+              onClick={() => navigate('/learn')}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer"
-              aria-label="Back to module"
+              aria-label="Back to modules"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F] truncate">
-                {module
-                  ? `Module ${module.order} · ${
-                      lesson.title.toLowerCase().includes('revision')
-                        ? 'Smart Revision'
-                        : `Lesson ${topicPosition}`
-                    }`
-                  : 'Lesson'}
+                {module ? `Module ${module.order}` : 'Module'}
                 {lesson.readingTime > 0 ? ` · ${lesson.readingTime} min read` : ''}
               </p>
               <h1 className="font-display text-base sm:text-xl font-extrabold leading-tight truncate">
@@ -178,6 +160,13 @@ export const LessonReaderPage: React.FC = () => {
               </Button>
             </div>
           </Card>
+        ) : lesson.contentBlocks.length === 0 ? (
+          <EmptyState
+            title="Module Content Coming Soon"
+            description="Content for this module will be added soon."
+            actionLabel="Back to 24 Modules"
+            onAction={() => navigate('/learn')}
+          />
         ) : (
           <>
             <LessonReader
@@ -220,13 +209,20 @@ export const LessonReaderPage: React.FC = () => {
             >
               <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Previous Topic
+                Previous Module
               </span>
               <p className="mt-1 font-display text-sm font-bold text-[#0F1E3E] line-clamp-1">
                 {prevLesson.title}
               </p>
             </button>
-          ) : (
+          ) : lesson.contentBlocks.length === 0 ? (
+          <EmptyState
+            title="Module Content Coming Soon"
+            description="Content for this module will be added soon."
+            actionLabel="Back to 24 Modules"
+            onAction={() => navigate('/learn')}
+          />
+        ) : (
             <div className="hidden sm:block" />
           )}
 
@@ -237,7 +233,7 @@ export const LessonReaderPage: React.FC = () => {
               className="rounded-2xl border border-[#DCE6F2] bg-white p-4 text-left sm:text-right hover:border-[#9CC2F6] transition-colors cursor-pointer"
             >
               <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0] sm:justify-end">
-                Next Topic
+                Next Module
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
               <p className="mt-1 font-display text-sm font-bold text-[#0F1E3E] line-clamp-1">

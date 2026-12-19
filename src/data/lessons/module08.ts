@@ -1,959 +1,606 @@
 import type { Lesson } from '@/types';
 
-export const MODULE_08_LESSON_01: Partial<Lesson> = {
-  title: 'Business Model Canvas: Designing Your Business',
+export const MODULE_08_CONTENT: Partial<Lesson> = {
+  title: 'Lean Business Design',
   description:
-    'Map an entire business on one page using all 9 building blocks of the Business Model Canvas, test Desirability, Feasibility & Viability, and avoid common design mistakes.',
-  readingTime: 16,
+    'From madness to method: Build-Measure-Learn, MVPs, experiment design, vanity vs. actionable metrics, pivot or persevere, Disciplined Entrepreneurship, Rework, Design Thinking, and the M.A.D.N.E.S.S. framework.',
+  readingTime: 30,
   contentBlocks: [
     {
-      id: 'm8-l1-obj',
+      id: 'm8-obj',
       type: 'objectives',
       items: [
-        'Explain the purpose and structure of the Business Model Canvas.',
-        'Identify and describe all nine building blocks of the BMC.',
-        'Connect customer segments with value propositions and delivery channels.',
-        'Identify the resources, activities and partnerships required to operate a business.',
-        'Understand how the nine blocks influence one another.',
-        'Create a basic Business Model Canvas for a business idea.',
-        'Identify gaps and inconsistencies in a proposed business model.',
+        'Distinguish between having an unusual idea and testing it like a disciplined founder.',
+        'Apply the Build–Measure–Learn feedback loop and design focused MVPs (Concierge, Wizard of Oz, Prototype).',
+        'Design structured experiments and separate vanity metrics from actionable behaviour metrics.',
+        'Decide when to persevere, pivot, pause or stop based on real customer evidence.',
+        'Prioritise critical assumptions using Disciplined Entrepreneurship, Rework and Design Thinking.',
+        'Execute a 7-day Idea-to-Evidence Sprint using the EPEEX M.A.D.N.E.S.S. Framework.',
       ],
     },
 
-    // Introduction
+    // Welcome Back, Founder!
     {
-      id: 'm8-l1-intro-h',
+      id: 'm8-s0-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Welcome Back, Founder!',
     },
     {
-      id: 'm8-l1-intro-p1',
+      id: 'm8-s0-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. You understand the problem, have spoken to real customers, and know what solution you want to build. Now ask: **Can you explain your entire business on a single page—customers, value, channels, resources and operations?** That is what the Business Model Canvas helps you do.",
-    },
-
-    // 01. What Is the Business Model Canvas?
-    {
-      id: 'm8-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is the Business Model Canvas?',
+      text: "Let me start with a question. Have you ever had an idea that sounded so unusual that you wondered whether anyone would take it seriously? Perhaps you wanted to build an app that solves a problem nobody around you has noticed, imagined a completely different way of running a traditional business, or thought of something people might call unrealistic. Good. There is a journey between imagination and execution — requiring creativity, experimentation, discipline, patience and the ability to accept that your first version may be wrong. I'm Satyajit Das, and welcome to EPEEX. In Module 7, we explored how a business creates, delivers and captures value. Now we move from paper to the real world using ideas from *The Lean Startup* by Eric Ries, *Disciplined Entrepreneurship* by Bill Aulet, *Rework* by Jason Fried and David Heinemeier Hansson, and design thinking — thinking like a founder with limited money, limited resources, an ambitious idea and a responsibility to make something useful.",
     },
     {
-      id: 'm8-l1-s1-p1',
-      type: 'paragraph',
-      text: 'Developed by Alexander Osterwalder and Yves Pigneur (*Business Model Generation*), the **Business Model Canvas (BMC)** turns a business idea into a one-page visual structure across nine connected blocks covering four areas: **Customers** (who you serve), **Value** (what you provide), **Infrastructure** (how you operate), and **Financial Structure** (costs and income).',
-    },
-
-    // 02. The Nine Building Blocks
-    {
-      id: 'm8-l1-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. The Nine Building Blocks of the Business Model Canvas',
-    },
-    {
-      id: 'm8-l1-s2-p1',
-      type: 'paragraph',
-      text: "Let's walk through all nine blocks using **PharmaTrack**, a software solution helping independent pharmacies manage their inventory.",
-    },
-    {
-      id: 'm8-l1-s2-cards1',
-      type: 'cards',
-      items: [
-        {
-          title: 'Block 01 – Customer Segments',
-          description:
-            'Who are you creating value for? Do not target everyone—pick a clear Target Segment (e.g., independent pharmacy owners struggling with manual stock tracking).',
-        },
-        {
-          title: 'Block 02 – Value Propositions',
-          description:
-            'Why should customers choose you? Translate features into value (Feature: automatic expiry alerts → Value: spot near-expiry stock early and take action).',
-        },
-        {
-          title: 'Block 03 – Channels',
-          description:
-            'How you communicate and deliver across 5 stages: Awareness, Evaluation, Purchase, Delivery, After-Sales (website, live demos, WhatsApp, online onboarding).',
-        },
-        {
-          title: 'Block 04 – Customer Relationships',
-          description:
-            'How you attract, support and retain buyers (personal assistance, self-service, automation, communities, co-creation)—e.g., guided onboarding, WhatsApp/email support, help docs.',
-        },
-        {
-          title: 'Block 05 – Revenue Streams',
-          description:
-            'Where income comes from, tied clearly to value delivered—e.g., software subscriptions, premium features, extra user seats, optional onboarding services.',
-        },
-      ],
-    },
-    {
-      id: 'm8-l1-s2-cards2',
-      type: 'cards',
-      items: [
-        {
-          title: 'Block 06 – Key Resources',
-          description:
-            'Essential Physical, Human, Intellectual and Financial assets—e.g., developers, cloud infrastructure, inventory tech, support team, IP and working capital.',
-        },
-        {
-          title: 'Block 07 – Key Activities',
-          description:
-            'Must-do work (production, problem-solving, platform, marketing/sales, operations)—e.g., software development, testing, maintenance, onboarding, support and updates.',
-        },
-        {
-          title: 'Block 08 – Key Partnerships',
-          description:
-            'External support (cloud & payment providers, security specialists, consultants). Distinguish suppliers (inputs) from strategic partners (shared capabilities).',
-        },
-        {
-          title: 'Block 09 – Cost Structure',
-          description:
-            'Major fixed costs (salaries, rent) and variable costs (transaction/packaging fees)—e.g., developer pay, cloud hosting, tools, marketing, support and security.',
-        },
-      ],
-    },
-
-    // 03. How the Nine Blocks Connect
-    {
-      id: 'm8-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. How the Nine Blocks Connect',
-    },
-    {
-      id: 'm8-l1-s3-p1',
-      type: 'paragraph',
-      text: 'Every block influences the others. Switching PharmaTrack from independent pharmacies to large hospital chains immediately reshapes product capabilities, sales processes, support, tech infrastructure, partnerships, and operating costs. **A business model must be designed as one connected system.**',
-    },
-
-    // 04. Three Tests of a Business Model
-    {
-      id: 'm8-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understand the Three Important Tests of a Business Model',
-    },
-    {
-      id: 'm8-l1-s4-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Desirability – Do Customers Want It?',
-          description: 'Does the target customer actually face this problem, value the solution, and consider adopting it?',
-        },
-        {
-          title: '2. Feasibility – Can We Build & Deliver It?',
-          description: 'Do we have the resources, activities, technology, people and partners to deliver reliably?',
-        },
-        {
-          title: '3. Viability – Can It Be Sustainable?',
-          description: 'Are revenue sources realistic, can costs be managed, and does the model hold up over time?',
-        },
-      ],
-    },
-    {
-      id: 'm8-l1-s4-n1',
+      id: 'm8-s0-note',
       type: 'note',
-      label: 'Remember',
-      variant: 'amber',
-      text: 'A canvas represents your current understanding and assumptions—not guaranteed market success.',
+      variant: 'blue',
+      label: 'CORE REALITY',
+      text: '**An unusual idea is not automatically a great business idea. And a great business idea is not automatically a successful business.**',
     },
 
-    // 05. Real-World Applications
+    // 1. The Difference Between Being Crazy and Thinking Like a Founder
     {
-      id: 'm8-l1-s5-h',
+      id: 'm8-s1-h',
       type: 'heading',
       level: 2,
-      text: '05. Real-World Application – How Companies Think in Business Models',
+      text: '1. The Difference Between Being Crazy and Thinking Like a Founder',
     },
     {
-      id: 'm8-l1-s5-ex1',
-      type: 'example',
-      company: 'Airbnb',
-      title: 'Two-Sided Marketplace Canvas',
-      text: 'Segments: Hosts & travellers · Value: Discover & book stays · Channels: Web & app · Relationships: Reviews & support · Resources: Tech, brand & network · Activities: Platform, trust & marketplace ops · Partners: Payment services. Both sides must see value.',
-    },
-    {
-      id: 'm8-l1-s5-ex2',
-      type: 'example',
-      company: 'Spotify',
-      title: 'Tech + Content Relationships',
-      text: 'Connects listeners and artists/rights holders via streaming & discovery tech, personalised playlists, and licensing partnerships—relying on both technology and external content relationships.',
-    },
-    {
-      id: 'm8-l1-s5-ex3',
-      type: 'example',
-      company: 'Zara',
-      title: 'Operations as Competitive Advantage',
-      text: 'Connects fashion design, fast supply chain coordination, inventory control, and retail/digital stores—turning operational speed into a core business model advantage.',
-    },
-
-    // 06. Common Mistakes
-    {
-      id: 'm8-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Common Mistakes When Creating a Business Model Canvas',
-    },
-    {
-      id: 'm8-l1-s6-l1',
-      type: 'list',
-      style: 'numbered',
+      id: 'm8-s1-cards',
+      type: 'cards',
       items: [
-        '**Targeting Everyone:** Fix by starting with one clearly defined customer segment.',
-        '**Confusing Features with Value:** Connect every major feature to a real customer pain or outcome.',
-        '**Ignoring Customer Relationships:** Plan support and retention, not just acquisition.',
-        '**Assuming All Resources Must Be Owned:** Access capabilities via suppliers, partners or external tools.',
-        '**Making Unrealistic Assumptions:** Flag guesses clearly and gather evidence before heavy commitment.',
-        '**Treating the Canvas as Permanent:** Update the canvas continuously as you learn.',
+        {
+          title: 'Person A',
+          description: 'Has 50 business ideas but never tests any of them.',
+        },
+        {
+          title: 'Person B',
+          description:
+            "Has one idea, spends six months building a complete product, launches it and discovers that customers don't want it.",
+        },
+        {
+          title: 'Person C',
+          highlight: 'Entrepreneur',
+          description:
+            'Has one idea, identifies its biggest uncertainty, creates a small experiment, learns from customers and improves the idea before investing heavily.',
+        },
       ],
     },
-
-    // 07. Practical Design Exercise
     {
-      id: 'm8-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Your Business Model Canvas – A Practical Design Exercise',
+      id: 'm8-s1-flow',
+      type: 'flow',
+      title: 'The Three Stages of a Business Idea',
+      steps: [
+        {
+          label: 'Stage 1 — Imagination',
+          detail: 'You see a possibility not yet in your market',
+        },
+        {
+          label: 'Stage 2 — Experimentation',
+          detail: 'Investigate if people need it, if you can build it & if it works',
+        },
+        {
+          label: 'Stage 3 — Execution',
+          detail: 'Develop a repeatable delivery system improved by feedback',
+        },
+      ],
     },
     {
-      id: 'm8-l1-s7-tbl',
+      id: 'm8-s1-p1',
+      type: 'paragraph',
+      text: 'The mistake many beginners make is jumping directly from imagination to full execution — skipping experimentation and spending months building something nobody wants.',
+    },
+    {
+      id: 'm8-s1-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'FOUNDER LESSON',
+      text: "**Don't kill your ambition. Give your ambition a testing process.**",
+    },
+
+    // 2. Start Small, Think Big: The Philosophy of Lean Entrepreneurship
+    {
+      id: 'm8-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '2. Start Small, Think Big: The Philosophy of Lean Entrepreneurship',
+    },
+    {
+      id: 'm8-s2-p1',
+      type: 'paragraph',
+      text: 'The word "lean" does not mean building a cheap or low-quality business — it means avoiding unnecessary waste while learning what is important. Waste includes developing unused features, hiring too early, buying expensive equipment before demand is proven, overspending on marketing without knowing conversion, building complicated systems early, and deciding on assumptions instead of evidence.',
+    },
+    {
+      id: 'm8-s2-compare',
+      type: 'compare',
+      leftTitle: 'Traditional Food Delivery Launch',
+      leftTone: 'rose',
+      leftItems: [
+        '1. Rent an office & hire a development team.',
+        '2. Build a complete mobile application & sign multiple restaurants.',
+        '3. Spend heavily on marketing and launch — risking major spend before knowing if customers will order.',
+      ],
+      rightTitle: 'Lean Experiment Approach',
+      rightTone: 'green',
+      rightItems: [
+        '1. Identify a specific customer group & speak to potential customers.',
+        '2. Partner with 1–2 restaurants, accept limited orders via a simple channel & coordinate delivery manually.',
+        '3. Observe whether customers order and return, then improve based on evidence.',
+      ],
+    },
+    {
+      id: 'm8-s2-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'A RULE WORTH REMEMBERING',
+      text: '**Build only what you need to learn the next important thing.** Not everything you imagine needs to be built immediately.',
+    },
+
+    // 3. The Lean Startup: Build, Measure, Learn
+    {
+      id: 'm8-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '3. The Lean Startup: Build, Measure, Learn',
+    },
+    {
+      id: 'm8-s3-p1',
+      type: 'paragraph',
+      text: 'Eric Ries introduced the Build–Measure–Learn feedback loop in *The Lean Startup* to reduce uncertainty through structured experiments (not random launches):',
+    },
+    {
+      id: 'm8-s3-flow',
+      type: 'flow',
+      title: 'Build → Measure → Learn → Build Again',
+      steps: [
+        {
+          label: 'A. Build',
+          detail:
+            'Smallest useful version (prototype, simple site, demo video, manual service, sample, landing page, pilot)',
+        },
+        {
+          label: 'B. Measure',
+          detail:
+            'Observe real behaviour: signups, first action, payments, returns, referrals & drop-offs',
+        },
+        {
+          label: 'C. Learn',
+          detail:
+            'Continue, improve a feature, change segment/pricing/delivery, or abandon failed assumptions',
+        },
+      ],
+    },
+    {
+      id: 'm8-s3-p2',
+      type: 'paragraph',
+      text: 'Example (Online Learning Platform): Instead of immediately building 100 modules to test if students will pay for practical business education, **Build** 3 high-quality modules + a simple landing page, **Measure** registrations, completion, enquiries and actual payments, and **Learn** which topics attract interest, where students struggle and whether a paid plan is justified.',
+    },
+
+    // 4. MVP: Build the Smallest Version That Can Teach You Something
+    {
+      id: 'm8-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '4. MVP: Build the Smallest Version That Can Teach You Something',
+    },
+    {
+      id: 'm8-s4-def',
+      type: 'note',
+      variant: 'blue',
+      label: 'DEFINITION — MVP',
+      text: '**MVP stands for Minimum Viable Product.** It is a basic version of a product designed to test an important business assumption and generate useful learning. **It is not an excuse to deliver a careless, broken or unsafe product.**',
+    },
+    {
+      id: 'm8-s4-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Example 1 — Healthy Lunch Service',
+          description:
+            'Instead of building an app, subscriptions, multiple kitchens, tracking and loyalty upfront, test a limited weekly lunch service with a small menu and fixed group to check taste, meal preference, reorders, price and delivery reliability.',
+        },
+        {
+          title: 'Example 2 — Retail Inventory Software',
+          description:
+            'Instead of a full enterprise suite, start with product entry, stock updates, basic sales recording and low-stock alerts to test if retailers actually use core functions.',
+        },
+        {
+          title: 'Example 3 — Digital Marketing Agency',
+          description:
+            'Instead of a big team, office and multiple departments, deliver one clearly defined service to a small number of paying clients to learn delivery time, value and willingness to pay.',
+        },
+      ],
+    },
+    {
+      id: 'm8-s4-cards2',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Concierge MVP',
+          description:
+            'Provide the service manually to a small group of customers before automating it.',
+        },
+        {
+          title: '2. Wizard of Oz MVP',
+          description:
+            'Customers experience what appears to be a functioning product while behind-the-scenes processes run manually (never mislead customers on safety, privacy, payment or capabilities).',
+        },
+        {
+          title: '3. Prototype MVP',
+          description:
+            'Create a simplified model or interactive demo to test whether customers understand and value the proposed solution.',
+        },
+      ],
+    },
+    {
+      id: 'm8-s4-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'IMPORTANT DISTINCTION',
+      text: 'A prototype tests aspects of an idea or experience. **An MVP tests a real value proposition with a sufficiently useful offering.** Not every prototype is an MVP.',
+    },
+
+    // 5. The Art of Experimentation: Stop Guessing, Start Testing
+    {
+      id: 'm8-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '5. The Art of Experimentation: Stop Guessing, Start Testing',
+    },
+    {
+      id: 'm8-s5-p1',
+      type: 'paragraph',
+      text: "A founder's biggest enemy is often not competition — it is an untested assumption that feels like a fact (e.g., \"Customers will pay ₹500/month\", \"Free trials increase paid conversions\"). For every major assumption, define five things:",
+    },
+    {
+      id: 'm8-s5-flow',
+      type: 'flow',
+      title: '5-Part Experiment Design',
+      steps: [
+        {
+          label: '1. Hypothesis',
+          detail: 'What do you believe? (e.g., Small retailers will pay for simple inventory)',
+        },
+        {
+          label: '2. Target Group',
+          detail: 'Whose behaviour are you testing? (e.g., Independent local retailers)',
+        },
+        {
+          label: '3. Experiment',
+          detail: 'What will you do? (e.g., Demo basic solution to 15 retailers & offer paid pilot)',
+        },
+        {
+          label: '4. Success Metric',
+          detail: 'Measurable behaviour (e.g., Defined number agree to pay for pilot)',
+        },
+        {
+          label: '5. Decision Rule',
+          detail: 'Next move if positive, negative or unclear (continue, modify or switch)',
+        },
+      ],
+    },
+    {
+      id: 'm8-s5-table',
       type: 'table',
-      headers: ['Building Block', 'Your Business'],
+      headers: ['Vanity metric', 'More useful evidence'],
       rows: [
-        ['Customer Segments', 'Who will you serve?'],
-        ['Value Propositions', 'What value will you provide?'],
-        ['Channels', 'How will you reach and deliver to customers?'],
-        ['Customer Relationships', 'How will you attract and retain customers?'],
-        ['Revenue Streams', 'Where will income come from?'],
-        ['Key Resources', 'What essential resources do you need?'],
-        ['Key Activities', 'What important work must be performed?'],
-        ['Key Partnerships', 'Who will support your business?'],
-        ['Cost Structure', 'What major costs will you face?'],
+        ['Total website visits', 'Visitors who complete a meaningful action'],
+        ['Social media followers', 'Qualified enquiries or paying customers'],
+        ['App downloads', 'Active and returning users'],
+        ['Video views', 'Relevant audience engagement and conversions'],
+        ['Compliments', 'Actual usage or payment'],
+        ['Number of features', 'Customer outcomes and retention'],
       ],
     },
     {
-      id: 'm8-l1-s7-l1',
+      id: 'm8-s5-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'FOUNDER INSIGHT',
+      text: 'A million views may feel exciting, but if you cannot convert attention into meaningful value, those views will not build a sustainable company. **Measure behaviour that helps you make decisions.**',
+    },
+
+    // 6. Pivot or Persevere: The Courage to Change Direction
+    {
+      id: 'm8-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '6. Pivot or Persevere: The Courage to Change Direction',
+    },
+    {
+      id: 'm8-s6-compare',
+      type: 'compare',
+      leftTitle: 'Persevere',
+      leftTone: 'green',
+      leftItems: [
+        'Continue with the current direction when evidence supports the main assumptions.',
+        'You may still need to improve the product, pricing or delivery.',
+      ],
+      rightTitle: 'Pivot',
+      rightTone: 'blue',
+      rightItems: [
+        'Make a significant strategic change when evidence suggests your current approach is not working.',
+        'Can change customer segment (e.g., individual shops → small retail chains needing centralised inventory), product, channel, pricing, revenue model or core problem.',
+      ],
+    },
+    {
+      id: 'm8-s6-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'PERSISTENCE VS STUBBORNNESS',
+      text: '**Persistence means continuing to work towards a meaningful objective. Stubbornness means refusing to accept evidence because you are emotionally attached to your original idea.** Also verify whether an unsuccessful experiment reached the right customers and measured the right behaviour before pivoting.',
+    },
+
+    // 7. The Disciplined Founder: Learn from MIT's Disciplined Entrepreneurship
+    {
+      id: 'm8-s7-h',
+      type: 'heading',
+      level: 2,
+      text: "7. The Disciplined Founder: Learn from MIT's Disciplined Entrepreneurship",
+    },
+    {
+      id: 'm8-s7-p1',
+      type: 'paragraph',
+      text: "Bill Aulet's *Disciplined Entrepreneurship* presents entrepreneurship as a craft learned through structured steps. **Don't try to solve every business problem at the same time. Identify the next critical uncertainty and address it.** If you don't know whether customers will pay, building more features is the wrong priority; if customers are paying but service is unreliable, focus on delivery quality.",
+    },
+    {
+      id: 'm8-s7-table',
+      type: 'table',
+      headers: ['Assumption', 'Potential impact'],
+      rows: [
+        ['Customers have the problem', 'Very high'],
+        ['Customers will pay', 'Very high'],
+        ['We can deliver the solution', 'Very high'],
+        ['The logo colour is attractive', 'Low'],
+        ['The dashboard animation is smooth', 'Usually low at the early stage'],
+      ],
+    },
+
+    // 8. Rework: Why You May Need Much Less Than You Think
+    {
+      id: 'm8-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '8. Rework: Why You May Need Much Less Than You Think',
+    },
+    {
+      id: 'm8-s8-p1',
+      type: 'paragraph',
+      text: '*Rework* by Jason Fried and David Heinemeier Hansson challenges the idea that every business needs a large team, substantial funding, an office and a complicated plan before starting. Your first customer may only need one working solution — start small and invest in resources as demand becomes clearer.',
+    },
+    {
+      id: 'm8-s8-list',
       type: 'list',
       style: 'numbered',
       items: [
-        'Start with one clear business idea and write short, meaningful points in every block.',
-        'Do not invent customer demand or financial results—mark uncertain items as assumptions.',
-        'Keep version 1 simple, and be ready to change it when better evidence arrives.',
+        'Is this resource essential right now?',
+        'Can I test the idea without purchasing it?',
+        'Can an existing tool solve the problem?',
+        'Can I perform the task manually at the beginning?',
+        'Will this investment create measurable value?',
       ],
     },
-
-    // KEY TAKEAWAYS
     {
-      id: 'm8-l1-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'The Business Model Canvas is a visual tool for designing and analysing a business model.',
-        'It contains nine connected building blocks.',
-        'Customer Segments identify whom the business serves.',
-        'Value Propositions explain why customers should choose the offering.',
-        'Channels and Customer Relationships explain how the business reaches and supports customers.',
-        'Revenue Streams and Cost Structure describe the financial side of the model.',
-        'Key Resources, Activities and Partnerships explain how the business operates.',
-        'Desirability, Feasibility and Viability help evaluate whether the model makes sense.',
-        'A canvas is a working model based on current knowledge and assumptions, not a guarantee of success.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm8-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm8-l1-final-p1',
-      type: 'paragraph',
-      text: 'Behind every successful business is a structure of decisions, people, resources, relationships and activities. Do not try to make your first canvas look impressive—make it realistic.',
-    },
-    {
-      id: 'm8-l1-final-n1',
+      id: 'm8-s8-note',
       type: 'note',
-      label: 'Next Up',
       variant: 'blue',
-      text: "**Your next step is not to make the biggest business model—it is to create a clear one you can examine, question and improve.** In Lesson 02, we'll explore the Lean Startup approach to test assumptions through experiments and feedback. I'll see you in Lesson 02.",
-    },
-  ],
-};
-
-export const MODULE_08_LESSON_02: Partial<Lesson> = {
-  title: 'Lean Startup: Testing, Learning & Improving',
-  description:
-    'Test your riskiest assumptions with Minimum Viable Products (MVPs), run Build–Measure–Learn experiments, track actionable metrics, and decide when to persevere, pivot, or stop.',
-  readingTime: 16,
-  contentBlocks: [
-    {
-      id: 'm8-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain the Lean Startup methodology and its importance in entrepreneurship.',
-        'Identify and prioritise risky assumptions within a business idea.',
-        'Understand the purpose and characteristics of a Minimum Viable Product (MVP).',
-        'Apply the Build–Measure–Learn feedback loop to business experiments.',
-        'Select meaningful metrics to evaluate customer behaviour and product performance.',
-        'Understand when to persevere, pivot or stop a business approach.',
-        'Design a simple experiment to test a business assumption with real customers.',
-      ],
+      label: 'THE FOUNDER RESOURCE RULE',
+      text: '**A business should not look bigger than its actual capability. It should become stronger as its capability grows.**',
     },
 
-    // Introduction
+    // 9. Design Thinking: Build Around Human Needs
     {
-      id: 'm8-l2-intro-h',
+      id: 'm8-s9-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: '9. Design Thinking: Build Around Human Needs',
     },
     {
-      id: 'm8-l2-intro-p1',
+      id: 'm8-s9-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. Imagine spending six months building an online learning platform—only to launch and watch visitors leave without returning or paying. The biggest mistake wasn't poor technology or marketing; **it was investing heavily before testing the assumptions behind the idea.**",
-    },
-
-    // 01. What Is the Lean Startup?
-    {
-      id: 'm8-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is the Lean Startup?',
+      text: 'IDEO describes design thinking through three considerations: **Desirability** (do people want/need it?), **Feasibility** (can we create and deliver it?), and **Viability** (can it work as a business?).',
     },
     {
-      id: 'm8-l2-s1-p1',
+      id: 'm8-s9-flow',
+      type: 'flow',
+      title: 'Example — Digital Appointment System for Small Clinics',
+      steps: [
+        { label: 'Step 1 — Observe', detail: 'Understand how patients currently book appointments' },
+        { label: 'Step 2 — Define', detail: 'Pinpoint specific confusion about available slots' },
+        { label: 'Step 3 — Generate Ideas', detail: 'Consider multiple possible solutions' },
+        { label: 'Step 4 — Prototype', detail: 'Create a simple booking interface' },
+        { label: 'Step 5 — Test', detail: 'Ask real users and clinic staff to try it' },
+        { label: 'Step 6 — Improve', detail: 'Refine where users get confused or stuck' },
+      ],
+    },
+    {
+      id: 'm8-s9-p2',
       type: 'paragraph',
-      text: 'Popularised by **Eric Ries** (*The Lean Startup*), the Lean Startup builds businesses through small experiments, real customer feedback, and continuous learning to reduce uncertainty before major investments.',
-    },
-    {
-      id: 'm8-l2-s1-cmp',
-      type: 'compare',
-      leftTitle: 'Traditional Approach',
-      leftTone: 'rose',
-      leftItems: [
-        '1. Develop a detailed plan.',
-        '2. Build the complete product.',
-        '3. Launch it.',
-        '4. Discover whether customers actually want it.',
-      ],
-      rightTitle: 'Lean Startup Approach',
-      rightTone: 'green',
-      rightItems: [
-        '1. Identify an important customer problem.',
-        '2. Form a testable assumption & small experiment.',
-        '3. Measure real customer behaviour.',
-        '4. Learn and improve or change direction.',
-      ],
-    },
-    {
-      id: 'm8-l2-s1-n1',
-      type: 'note',
-      label: 'Founder Learning',
-      variant: 'blue',
-      text: 'Your first idea is a **hypothesis** (an assumption that needs to be tested), not a proven business opportunity.',
+      text: 'The best solution is not necessarily the most technologically advanced one — it is the solution that creates the right outcome for the people using it while remaining feasible and viable.',
     },
 
-    // 02. Understand the Power of Assumptions
+    // 10. The Power of Constraints: Build with What You Have
     {
-      id: 'm8-l2-s2-h',
+      id: 'm8-s10-h',
       type: 'heading',
       level: 2,
-      text: '02. Understand the Power of Assumptions',
+      text: '10. The Power of Constraints: Build with What You Have',
     },
     {
-      id: 'm8-l2-s2-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Customer Assumptions',
-          description: 'Who has the problem, how often does it occur, and is it urgent enough to solve?',
-        },
-        {
-          title: '2. Solution Assumptions',
-          description: 'Will your proposed product or service actually solve the problem?',
-        },
-        {
-          title: '3. Operational Assumptions',
-          description: 'Can you build, deliver and maintain the solution with available resources?',
-        },
-        {
-          title: '4. Financial Assumptions',
-          description: 'Can the business generate enough income to cover its operating costs?',
-        },
-      ],
+      id: 'm8-s10-p1',
+      type: 'paragraph',
+      text: 'Constraints can encourage simpler methods — e.g., instead of building an AI-powered career guidance app with a huge library upfront, begin by selecting one student group, running a small guidance programme, conducting a few sessions, collecting feedback and checking what students will pay for.',
     },
     {
-      id: 'm8-l2-s2-n1',
+      id: 'm8-s10-note',
       type: 'note',
-      label: 'Prioritise Riskiest Assumptions',
       variant: 'amber',
-      text: 'Whether pharmacy owners will pay matters far more than whether they like your logo. **Test assumptions that are highly important to survival and currently have little supporting evidence.**',
+      label: 'THE IMPORTANT BALANCE',
+      text: 'Never compromise on: **Customer safety, Legal requirements, Data privacy, Product quality where failure can cause harm, Honest communication, and Basic service reliability.** A lean business should remove waste, not responsibility.',
     },
 
-    // 03. What Is an MVP?
+    // 11. Real-World Learning: Three Different Approaches to Starting Small
     {
-      id: 'm8-l2-s3-h',
+      id: 'm8-s11-h',
       type: 'heading',
       level: 2,
-      text: '03. What Is a Minimum Viable Product (MVP)?',
+      text: '11. Real-World Learning: Three Different Approaches to Starting Small',
     },
     {
-      id: 'm8-l2-s3-p1',
-      type: 'paragraph',
-      text: 'A **Minimum Viable Product (MVP)** is an early version containing only enough functionality to test a key hypothesis and learn from real users—like launching pharmacy software with product entry, stock tracking, expiry recording and basic alerts before building full analytics or multi-store tools.',
-    },
-    {
-      id: 'm8-l2-s3-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Landing Page MVP',
-          description: 'Simple webpage explaining the offer to measure sign-ups and genuine interest.',
-        },
-        {
-          title: '2. Prototype MVP',
-          description: 'Clickable design letting users experience the workflow before full coding.',
-        },
-        {
-          title: '3. Concierge MVP',
-          description: 'Deliver the service manually to a few customers before automating it.',
-        },
-        {
-          title: '4. Wizard of Oz MVP',
-          description: 'Customers see a working product while some back-end steps run manually.',
-        },
-        {
-          title: '5. Functional MVP',
-          description: 'Basic working software with only the essential features needed to test value.',
-        },
-      ],
-    },
-    {
-      id: 'm8-l2-s3-n1',
-      type: 'note',
-      label: 'Founder Learning',
-      variant: 'blue',
-      text: 'An MVP should be small in scope, not careless in quality—never ignore essential privacy or security. **Build only what you need to learn something important.**',
-    },
-
-    // 04. Build-Measure-Learn
-    {
-      id: 'm8-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. The Build–Measure–Learn Feedback Loop',
-    },
-    {
-      id: 'm8-l2-s4-flow',
-      type: 'flow',
-      title: 'BUILD → MEASURE → LEARN → BUILD AGAIN',
-      steps: [
-        {
-          label: 'Stage 01 — BUILD',
-          detail: 'Create an experiment or basic prototype testing one key assumption (e.g., pharmacy stock workflow).',
-        },
-        {
-          label: 'Stage 02 — MEASURE',
-          detail: 'Track real behaviour: trials started, products entered, repeat usage, friction points.',
-        },
-        {
-          label: 'Stage 03 — LEARN',
-          detail: 'Spot why friction happens (e.g., slow data entry) and use insights to guide the next version.',
-        },
-      ],
-    },
-
-    // 05. How to Design a Business Experiment
-    {
-      id: 'm8-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. How to Design a Business Experiment',
-    },
-    {
-      id: 'm8-l2-s5-flow',
-      type: 'flow',
-      title: '5-Step Experiment Design',
-      steps: [
-        {
-          label: 'Step 01 — Write a Hypothesis',
-          detail: '"We believe college students interested in entrepreneurship will sign up for a structured online programme."',
-        },
-        {
-          label: 'Step 02 — Choose Evidence',
-          detail: 'Track real actions: page visits, registrations, sample lesson completions, and return visits.',
-        },
-        {
-          label: 'Step 03 — Run the Experiment',
-          detail: 'Share a simple landing page with programme details, sample lesson and registration.',
-        },
-        {
-          label: 'Step 04 — Set Success Criteria First',
-          detail: 'Define targets upfront (e.g., 100 visitors → 20 sign-ups → 10 sample completions).',
-        },
-        {
-          label: 'Step 05 — Collect & Analyse',
-          detail: '25 sign-ups and 12 completions show initial interest—then design follow-up tests for payment & retention.',
-        },
-      ],
-    },
-
-    // 06. Vanity vs Actionable Metrics
-    {
-      id: 'm8-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Vanity Metrics vs Actionable Metrics',
-    },
-    {
-      id: 'm8-l2-s6-cmp',
-      type: 'compare',
-      leftTitle: 'Vanity Metrics',
-      leftTone: 'rose',
-      leftItems: [
-        'Social media followers, raw page visits, total app downloads, ad impressions.',
-        'Look impressive on paper but hide whether users actually get value.',
-      ],
-      rightTitle: 'Actionable Metrics',
-      rightTone: 'green',
-      rightItems: [
-        'Activation Rate, Retention Rate, Conversion Rate, CAC, Churn Rate.',
-        'Example: 1,000 downloads → 300 sign-ups → 100 complete lesson 1 → 20 return next week.',
-      ],
-    },
-
-    // 07. Persevere, Pivot or Stop
-    {
-      id: 'm8-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Persevere, Pivot or Stop',
-    },
-    {
-      id: 'm8-l2-s7-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Persevere',
-          description:
-            'Evidence supports core assumptions and users show meaningful engagement—continue improving the product.',
-        },
-        {
-          title: '2. Pivot',
-          description:
-            'Make a strategic shift based on learning—e.g., shifting from single pharmacies to small pharmacy chains needing centralised tracking.',
-        },
-        {
-          title: '3. Stop',
-          description:
-            'Evidence shows the problem is too rare or unviable across segments—stop spending on that approach.',
-        },
-      ],
-    },
-
-    // 08. Real-World Case Studies
-    {
-      id: 'm8-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Real-World Case Studies – Learning Through Experimentation',
-    },
-    {
-      id: 'm8-l2-s8-ex1',
+      id: 'm8-s11-ex1',
       type: 'example',
       company: 'Dropbox',
-      title: 'Case Study 01 – Demo Video Validation',
-      text: 'Drew Houston and Arash Ferdowsi used a simple demo video to explain file syncing and gauge early user interest before building the full cross-platform product.',
+      title: 'Case Study 1 — Dropbox: Demonstrating Value Before Building Everything',
+      text: 'Dropbox demonstrated its file-synchronisation concept via a demonstration video to communicate the experience and measure interest before committing to a complete launch.\n\nWhat founders can learn: A demonstration tests whether people understand an idea and measures interest before building every feature (though video interest alone does not prove long-term retention or willingness to pay).',
     },
     {
-      id: 'm8-l2-s8-ex2',
-      type: 'example',
-      company: 'Airbnb',
-      title: 'Case Study 02 – Learning Directly From Users',
-      text: 'Brian Chesky, Joe Gebbia and Nathan Blecharczyk worked directly with early hosts and guests to uncover real trust, listing-quality and booking friction.',
-    },
-    {
-      id: 'm8-l2-s8-ex3',
+      id: 'm8-s11-ex2',
       type: 'example',
       company: 'Zappos',
-      title: 'Case Study 03 – Manual Demand Test',
-      text: 'Nick Swinmurn tested online shoe demand by listing photos from local stores and fulfilling orders manually before investing in warehouses and inventory.',
-    },
-
-    // 09. Common Mistakes
-    {
-      id: 'm8-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Common Mistakes in the Lean Startup Process',
+      title: 'Case Study 2 — Zappos: Test the Business Assumption Before Building Infrastructure',
+      text: 'Displayed shoes online and fulfilled early orders by buying from local stores rather than building a massive inventory warehouse first — testing whether customers would buy shoes online.\n\nWhat founders can learn: Test the most important customer behaviour first, avoid heavy infrastructure before understanding demand, and learn manually before scaling.',
     },
     {
-      id: 'm8-l2-s9-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Building Too Much Too Early:** Start with the smallest useful experiment.',
-        '**Asking Leading Questions:** Ask about actual past behaviour, not "Would you use my app?"',
-        '**Treating Compliments as Validation:** Look for sign-ups, repeat usage, or payments.',
-        '**Ignoring Negative Feedback:** Investigate why users drop off or behave unexpectedly.',
-        '**Measuring the Wrong Things:** Focus on activation, retention and conversion, not vanity counts.',
-        '**Never Changing Direction:** Be ready to persevere, pivot or stop based on evidence.',
+      id: 'm8-s11-ex3',
+      type: 'example',
+      company: 'Buffer',
+      title: 'Case Study 3 — Buffer: Validate Interest Before Building a Complete Product',
+      text: 'Used a simple web presence/landing page to test whether people wanted the proposed social media management product and explore pricing before full development.\n\nWhat founders can learn: A landing page tests a value proposition and pricing expectations early through meaningful actions (though it alone does not prove product-market fit).',
+    },
+    {
+      id: 'm8-s11-table',
+      type: 'table',
+      headers: ['Company', 'Early learning approach', 'Main lesson'],
+      rows: [
+        ['Dropbox', 'Demonstration', 'Explain and test the concept'],
+        ['Zappos', 'Manual fulfilment', 'Test demand before heavy infrastructure'],
+        ['Buffer', 'Landing-page validation', 'Test interest before full development'],
       ],
     },
 
-    // 10. 7-Step Experimentation Framework
+    // 12. The Founder Decision Lab: What Should You Build First?
     {
-      id: 'm8-l2-s10-h',
+      id: 'm8-s12-h',
       type: 'heading',
       level: 2,
-      text: '10. Your Founder Experimentation Framework',
+      text: '12. The Founder Decision Lab: What Should You Build First?',
     },
     {
-      id: 'm8-l2-s10-flow',
-      type: 'flow',
-      title: '7-Step Lean Experiment Cycle',
-      steps: [
-        { label: '1. Identify', detail: 'Select an important business assumption.' },
-        { label: '2. Prioritise', detail: 'Pick the riskiest assumption with the least evidence.' },
-        { label: '3. Hypothesise', detail: 'Write a clear, testable statement.' },
-        { label: '4. Experiment', detail: 'Run the smallest practical test.' },
-        { label: '5. Measure', detail: 'Collect behavioural evidence.' },
-        { label: '6. Learn', detail: 'Analyse what the evidence actually shows.' },
-        { label: '7. Decide', detail: 'Persevere, pivot or stop—and repeat.' },
+      id: 'm8-s12-formula',
+      type: 'formula',
+      label: '₹50,000 BUDGET — WHAT SHOULD YOU BUILD FIRST?',
+      lines: [
+        {
+          label: 'Option A (High Commitment)',
+          expression: 'Spend ₹40,000 building a complete mobile application',
+          tone: 'white',
+        },
+        {
+          label: 'Option B (Tech Prototype)',
+          expression: 'Spend ₹10,000 creating a prototype and testing with potential customers',
+          tone: 'blue',
+        },
+        {
+          label: 'Option C (Manual Paid Pilot)',
+          expression: 'Spend ₹5,000 conducting a small paid pilot using a manual process',
+          tone: 'green',
+        },
       ],
     },
-
-    // FOUNDER APPLICATION
     {
-      id: 'm8-l2-task-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Application – Your First Lean Experiment',
-    },
-    {
-      id: 'm8-l2-task-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Task 01:** Select one business idea you genuinely want to build.',
-        '**Task 02:** List three assumptions about your customers, solution or business.',
-        '**Task 03:** Pick the single riskiest assumption.',
-        '**Task 04:** Design one small test (interviews, landing page, demo, clickable prototype, manual service, or small trial).',
-        '**Task 05:** Define measurable success criteria upfront.',
-        '**Task 06:** Record expected vs actual outcome, surprises, learnings and next change (never invent results).',
-      ],
-    },
-
-    // KEY TAKEAWAYS
-    {
-      id: 'm8-l2-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'Lean Startup is an approach based on experimentation, customer feedback and continuous learning.',
-        'Every early-stage business contains assumptions that need testing.',
-        'Riskiest assumptions should be tested before making major commitments.',
-        'A Minimum Viable Product is designed to test an important hypothesis with real users.',
-        'Build–Measure–Learn creates a continuous feedback loop.',
-        'Experiments should have clear hypotheses and measurable success criteria.',
-        'Actionable metrics reveal customer behaviour more effectively than vanity metrics.',
-        'Founders should know when to persevere, pivot or stop.',
-        'Customer evidence should influence business decisions.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm8-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm8-l2-final-p1',
-      type: 'paragraph',
-      text: 'You do not need to predict the future perfectly—you must become good at learning from reality. A failed experiment that teaches you something important can save you from a much bigger mistake later.',
-    },
-    {
-      id: 'm8-l2-final-n1',
+      id: 'm8-s12-note',
       type: 'note',
-      label: 'Module 08 Lessons Complete',
       variant: 'blue',
-      text: '**Build to learn. Measure to understand. Learn to improve.** Your responsibility is not to prove your first idea right—it is to discover what actually works. I’ll see you in the Smart Revision!',
-    },
-  ],
-};
-
-export const MODULE_08_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision – Your First Entrepreneurial Milestone',
-  description:
-    'Celebrate completing Modules 01–08 and revise the Business Model Canvas, Lean Startup, MVP, Build–Measure–Learn, actionable metrics, and Persevere/Pivot/Stop.',
-  readingTime: 7,
-  contentBlocks: [
-    // Welcome Milestone
-    {
-      id: 'm8-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your First Entrepreneurial Milestone',
-    },
-    {
-      id: 'm8-sr-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome to a very special moment in your EPEEX journey. You began by understanding entrepreneurship, explored business fundamentals, value creation, opportunity discovery, creative innovation, market intelligence, and customer discovery—and then mastered the Business Model Canvas and Lean Startup.",
-    },
-    {
-      id: 'm8-sr-intro-n1',
-      type: 'note',
-      label: 'Hats Off to Your Consistency',
-      variant: 'blue',
-      text: '**You have completed your first eight modules.** This journey is not a race to finish fast—it is about building the knowledge, judgement, and discipline to create something meaningful.',
+      label: 'A BETTER WAY TO THINK',
+      text: 'Base the decision on what you need to learn, not which option looks most impressive. Before spending money, complete this sentence: **"I am investing in this activity because I need to discover whether ______."** If you cannot explain what you are trying to learn, reconsider the investment.',
     },
 
-    // 01
+    // 13. The EPEEX Original Framework — M.A.D.N.E.S.S.
     {
-      id: 'm8-sr-s1-h',
+      id: 'm8-s13-h',
       type: 'heading',
       level: 2,
-      text: '01. Understand the Business Model Canvas',
+      text: '13. The EPEEX Original Framework — M.A.D.N.E.S.S.',
     },
     {
-      id: 'm8-sr-s1-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Customer Segments – Who will you serve?',
-        'Value Propositions – What value will you provide?',
-        'Channels – How will you reach customers?',
-        'Customer Relationships – How will you attract and retain them?',
-        'Revenue Streams – Where will income come from?',
-        'Key Resources – What resources will you need?',
-        'Key Activities – What work must be performed?',
-        'Key Partnerships – Who will help your business?',
-        'Cost Structure – What will it cost to operate?',
-      ],
-    },
-    {
-      id: 'm8-sr-s1-n1',
-      type: 'note',
-      label: 'Your Learning',
-      variant: 'blue',
-      text: 'A business is not just a product—it is a connected system of customers, value, operations and financial decisions.',
-    },
-
-    // 02
-    {
-      id: 'm8-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Learn to Design a Complete Business',
-    },
-    {
-      id: 'm8-sr-s2-p1',
-      type: 'paragraph',
-      text: 'All nine blocks must support one another—changing your target customer can reshape product, channels, resources, partnerships, and costs. Test every model across three lenses:',
-    },
-    {
-      id: 'm8-sr-s2-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Desirability:** Do customers actually want it?',
-        '**Feasibility:** Can you build and deliver it?',
-        '**Viability:** Can the business operate sustainably?',
-      ],
-    },
-
-    // 03
-    {
-      id: 'm8-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand the Lean Startup Approach',
-    },
-    {
-      id: 'm8-sr-s3-p1',
-      type: 'paragraph',
-      text: 'Every early-stage business contains assumptions. Instead of investing heavily on guesses, founders test their riskiest assumptions through small experiments—avoiding months spent building something customers may not want.',
-    },
-
-    // 04
-    {
-      id: 'm8-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understand the Minimum Viable Product (MVP)',
-    },
-    {
-      id: 'm8-sr-s4-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Landing Page MVP',
-        'Prototype MVP',
-        'Concierge MVP',
-        'Wizard of Oz MVP',
-        'Functional MVP',
-      ],
-    },
-    {
-      id: 'm8-sr-s4-n1',
-      type: 'note',
-      label: 'Your Learning',
-      variant: 'blue',
-      text: 'Start with the smallest practical experiment that answers an important business question—small does not mean careless or poor quality.',
-    },
-
-    // 05
-    {
-      id: 'm8-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Master the Build–Measure–Learn Loop',
-    },
-    {
-      id: 'm8-sr-s5-flow',
-      type: 'flow',
-      title: 'BUILD → MEASURE → LEARN',
-      steps: [
-        { label: 'Build', detail: 'Create a small experiment.' },
-        { label: 'Measure', detail: 'Observe actual customer behaviour.' },
-        { label: 'Learn', detail: 'Learn from the evidence, improve, and repeat.' },
-      ],
-    },
-
-    // 06
-    {
-      id: 'm8-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand Business Metrics',
-    },
-    {
-      id: 'm8-sr-s6-cmp',
-      type: 'compare',
-      leftTitle: 'Vanity Metrics',
-      leftTone: 'rose',
-      leftItems: ['Downloads, followers and raw website visits without meaningful context.'],
-      rightTitle: 'Actionable Metrics',
-      rightTone: 'green',
-      rightItems: ['Activation, retention, conversion, customer acquisition cost (CAC) and churn.'],
-    },
-
-    // 07
-    {
-      id: 'm8-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Learn When to Persevere, Pivot or Stop',
-    },
-    {
-      id: 'm8-sr-s7-cards',
+      id: 'm8-s13-cards',
       type: 'cards',
       items: [
         {
-          title: 'Persevere',
-          description: 'Continue when the current approach shows meaningful supporting evidence.',
+          title: 'M — Make the Idea Clear',
+          description: 'Describe the problem and the proposed solution in simple language.',
         },
         {
-          title: 'Pivot',
-          description: 'Change an important part of your approach based on what you learn.',
+          title: 'A — Ask What Is Unknown',
+          description: 'Identify the assumptions that could make the idea fail.',
         },
         {
-          title: 'Stop',
-          description: 'Discontinue an approach when evidence suggests it is not worth pursuing.',
+          title: 'D — Discover Real Evidence',
+          description: 'Talk to relevant people and investigate existing behaviour.',
+        },
+        {
+          title: 'N — Narrow the First Version',
+          description: 'Choose the smallest useful experiment that can test the biggest uncertainty.',
+        },
+        {
+          title: 'E — Execute the Experiment',
+          description: 'Put the prototype, pilot or initial service in front of real users.',
+        },
+        {
+          title: 'S — Study the Results',
+          description: 'Measure actual behaviour, feedback, cost and performance.',
+        },
+        {
+          title: 'S — Shift or Strengthen',
+          highlight: 'The Principle',
+          description:
+            'Improve the approach, change direction or continue based on evidence. Think boldly. Test intelligently. Build responsibly.',
         },
       ],
     },
+
+    // 14. Founder Challenge — The 7-Day Idea-to-Evidence Sprint
     {
-      id: 'm8-sr-s7-n1',
+      id: 'm8-s14-h',
+      type: 'heading',
+      level: 2,
+      text: '14. Founder Challenge — The 7-Day Idea-to-Evidence Sprint',
+    },
+    {
+      id: 'm8-s14-task',
+      type: 'callout',
+      variant: 'application',
+      title: 'The 7-Day Idea-to-Evidence Sprint (Days 1–7)',
+      text: '• Day 1 — The Crazy Idea: Write what you want to build, the problem, who needs it, and why it could work (5 sentences or fewer).\n• Day 2 — The Biggest Assumption: List 5 assumptions and pick the one that causes the greatest damage if wrong (e.g., "Small retailers will pay ₹499/mo").\n• Day 3 — Reality Check: Speak to at least 5 relevant people without pitching aggressively — learn current behaviour, alternatives, frustrations and actual spending.\n• Day 4 — Build the Smallest Experiment: Create a prototype, landing page, product sample, service demo, manual pilot or simple sales offer.\n• Day 5 — Put It in Front of People: Show potential customers and observe if they understand, try, ask for, or pay/commit to it.\n• Day 6 — Measure and Learn: Record approached, meaningful interest, tried, paid/committed, main objections and unexpected observations (never massage results).\n• Day 7 — Make a Founder Decision: Choose PERSEVERE, PIVOT, PAUSE or STOP and write a short report explaining why.\n\nFinal Challenge Question: If you had to build this business using only your existing resources for the first 30 days, what would you do?',
+    },
+
+    // 15. Founder's Final Thought
+    {
+      id: 'm8-s15-h',
+      type: 'heading',
+      level: 2,
+      text: "15. Founder's Final Thought",
+    },
+    {
+      id: 'm8-s15-note',
       type: 'note',
-      label: 'Your Learning',
       variant: 'blue',
-      text: 'Dropbox, Airbnb and Zappos proved you can test demand before heavy investment. **Be committed to solving the problem, not blindly attached to your first idea.**',
-    },
-
-    // 08
-    {
-      id: 'm8-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Your Complete Founder Framework',
-    },
-    {
-      id: 'm8-sr-s8-flow',
-      type: 'flow',
-      title: 'DESIGN → TEST → MEASURE → LEARN → IMPROVE',
-      steps: [
-        { label: '1. Design', detail: 'Map your business through the Business Model Canvas.' },
-        { label: '2. Test', detail: 'Identify and test your riskiest assumptions.' },
-        { label: '3. Measure', detail: 'Measure real customer behaviour.' },
-        { label: '4. Learn', detail: 'Extract insights from evidence.' },
-        { label: '5. Improve', detail: 'Refine your business model.' },
-      ],
-    },
-
-    // Look How Far You Have Come
-    {
-      id: 'm8-sr-prog-h',
-      type: 'heading',
-      level: 2,
-      text: 'Look How Far You Have Come',
-    },
-    {
-      id: 'm8-sr-prog-cards',
-      type: 'cards',
-      items: [
-        { title: '08 Modules', description: 'Weeks 1–4 foundation completed.' },
-        { title: '16 Lessons', description: 'Structured entrepreneurship frameworks mastered.' },
-        { title: '08 Smart Revisions', description: 'Connected mental models built.' },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm8-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm8-sr-ref-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Can you design a basic Business Model Canvas for your own business idea?',
-        'Can you identify the riskiest assumptions behind that idea?',
-        'Can you design a simple experiment to test customer demand?',
-        'Can you explain why an MVP is important?',
-        'Can you decide whether to persevere, pivot or stop based on evidence?',
-      ],
-    },
-
-    // Personal Message + Next Chapter
-    {
-      id: 'm8-sr-msg-h',
-      type: 'heading',
-      level: 2,
-      text: 'A Personal Message From Satyajit',
-    },
-    {
-      id: 'm8-sr-msg-p1',
-      type: 'paragraph',
-      text: 'You may be learning from your room, college or workplace without a company, team or funding yet—but every lesson completed, business analysed, and assumption challenged is building your entrepreneurial mind. Do not compare your beginning with someone else’s success. **Your consistency today is building the foundation for the decisions you will make tomorrow.**',
-    },
-    {
-      id: 'm8-sr-msg-n1',
-      type: 'note',
-      label: 'Your Next Chapter · 08 / 24 Modules Completed',
-      variant: 'blue',
-      text: 'Congratulations on completing your first eight modules! Next, we move into **Module 09 – Product Development**, turning validated ideas into real products people can use. — **Satyajit Das, Founder, EPEEX**',
+      label: 'EXECUTION OVER ILLUSION',
+      text: "You do not need to look like a big company on your first day — you don't need a massive office, 100 employees or an expensive app. You need to understand a real problem, develop a useful solution, test assumptions and learn faster than you make expensive mistakes. Think big, think differently, be ambitious — just don't let imagination become an excuse to avoid execution. **A crazy idea becomes a business only when someone is willing to test it, improve it and take responsibility for making it work.** I'll see you in the next module, Founder!",
     },
   ],
+  summary: [
+    'An unusual idea needs disciplined execution to become a business.',
+    'Lean entrepreneurship focuses on reducing waste and learning quickly.',
+    'Build-Measure-Learn turns assumptions into experiments and evidence.',
+    'An MVP is a useful minimum version for testing important assumptions, not a low-quality final product.',
+    'Measure customer behaviour rather than depending only on compliments and vanity metrics.',
+    'Pivot when meaningful evidence shows that your current direction needs to change.',
+    'Prioritise the assumptions that could cause the greatest damage.',
+    'Use design thinking to balance human desirability, technical feasibility and business viability.',
+    'Start with available resources when practical, but never compromise on essential responsibilities.',
+    'Your first experiment does not need to create a successful company. It needs to teach you something valuable about building one.',
+  ],
+  references: [],
 };

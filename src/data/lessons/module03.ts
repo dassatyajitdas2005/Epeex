@@ -1,1304 +1,872 @@
 import type { Lesson } from '@/types';
 
-export const MODULE_03_LESSON_01: Partial<Lesson> = {
-  title: 'Recognising Problems & Unmet Needs',
+export const MODULE_03_CONTENT: Partial<Lesson> = {
+  title: 'Opportunity Discovery',
   description:
-    'Learn how entrepreneurs uncover real problems, separate symptoms from root causes, spot unmet needs, and document problems clearly.',
-  readingTime: 11,
+    'How entrepreneurs observe problems, uncover root causes, evaluate opportunities, apply The Mom Test, size markets (TAM/SAM/SOM), and use the O.P.P.O.R.T.U.N.I.T.Y. framework.',
+  readingTime: 24,
   contentBlocks: [
     {
-      id: 'm3-l1-obj',
+      id: 'm3-obj',
       type: 'objectives',
       items: [
-        'Explain why problems are the starting point of many business opportunities.',
-        'Distinguish between a visible problem, its underlying cause and its consequences.',
-        'Recognise unmet needs and everyday customer frustrations.',
-        'Identify problems through observation, personal experience and existing workarounds.',
-        'Understand the difference between a real problem and an assumed problem.',
-        'Use a structured framework to document and describe a problem clearly.',
+        'Distinguish between a problem, an idea, an entrepreneurial opportunity and a business.',
+        'Uncover root causes using the Three Layers of a Problem and the Five Whys technique.',
+        'Recognise opportunities from everyday frustrations, inefficiencies, tech shifts, behaviour changes and industry gaps.',
+        'Assess pain points by frequency, severity, urgency, alternatives, willingness to pay and customer reach.',
+        'Apply The Mom Test, Desirability/Feasibility/Viability, TAM/SAM/SOM and Founder-Market Fit.',
+        'Use the 8-stage discovery process and the EPEEX O.P.P.O.R.T.U.N.I.T.Y. Framework.',
       ],
     },
-
-    // Introduction
+    // 01. Welcome to the Art of Finding Business Opportunities
     {
-      id: 'm3-l1-intro-h',
+      id: 'm3-s1-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: '01. Welcome to the Art of Finding Business Opportunities',
     },
     {
-      id: 'm3-l1-intro-p1',
+      id: 'm3-s1-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.",
+      text: 'Finally, your learning continues!',
     },
     {
-      id: 'm3-l1-intro-p2',
+      id: 'm3-s1-p2',
       type: 'paragraph',
-      text: 'Every successful business begins with an understanding of something that needs to be improved. Sometimes it is a major problem affecting millions of people. Sometimes it is a small inconvenience that people experience every day. Entrepreneurs learn to notice these situations—observing how people live, work, purchase, communicate and solve everyday problems.',
+      text: "Hello Founder! I'm Satyajit Das, and welcome back to EPEEX.",
     },
     {
-      id: 'm3-l1-intro-p3',
+      id: 'm3-s1-p3',
       type: 'paragraph',
-      text: 'In this lesson, we will explore how to recognise meaningful problems, identify unmet needs and develop the habit of observing the world with an entrepreneurial perspective.',
+      text: 'In our previous module, we understood how businesses work, how they create value, how they generate revenue and why customers choose one business over another. Now I want to ask you a different question.',
+    },
+    {
+      id: 'm3-s1-q',
+      type: 'note',
+      variant: 'blue',
+      label: 'KEY QUESTION',
+      text: '**Where do successful business ideas actually come from?** Do entrepreneurs simply wake up one morning with a billion-dollar idea? Does someone suddenly think of building a company like SpaceX, Amazon, Zerodha or Airbnb? Not exactly.',
+    },
+    {
+      id: 'm3-s1-p9',
+      type: 'paragraph',
+      text: 'Behind many successful businesses, there is something much more interesting. Someone noticed a problem, an unmet need, an inefficient process or a customer frustration that other people had either ignored or accepted as normal. They started asking questions: Why does this problem exist? Who experiences it? How serious is it? What are people currently doing to solve it? Could there be a better way? And most importantly, would someone actually value that better solution? That is where opportunity discovery begins.',
+    },
+    {
+      id: 'm3-s1-p19',
+      type: 'paragraph',
+      text: "I want you to change one habit from today. When you see something inconvenient, expensive, slow, confusing or unnecessarily complicated, don't immediately complain about it. Observe it. Question it. Understand it. Because sometimes, what people call a problem is exactly where an entrepreneur may discover an opportunity. Let's begin.",
     },
 
-    // 01. Why Do Entrepreneurs Look for Problems?
+    // 02. What Is an Entrepreneurial Opportunity?
     {
-      id: 'm3-l1-s1-h',
+      id: 'm3-s2-h',
       type: 'heading',
       level: 2,
-      text: '01. Why Do Entrepreneurs Look for Problems?',
+      text: '02. What Is an Entrepreneurial Opportunity?',
     },
     {
-      id: 'm3-l1-s1-p1',
+      id: 'm3-s2-p1',
       type: 'paragraph',
-      text: 'Most people experience problems and simply try to avoid them. Entrepreneurs look more closely and ask:',
+      text: 'First, understand the difference between a problem, an idea and an opportunity. These three concepts are connected, but they are not interchangeable.',
     },
     {
-      id: 'm3-l1-s1-l1',
+      id: 'm3-s2-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'A Problem',
+          description:
+            'A difficulty, frustration, unmet need or challenge experienced by a person, organisation or group (e.g., students struggling to find affordable resources, small retailers finding inventory difficult, businesses managing disconnected software, delays in services). A problem can exist without anyone having a business opportunity to solve it.',
+        },
+        {
+          title: 'An Idea',
+          description:
+            'A possible solution or approach to a problem (e.g., thinking "What if I create an online platform that teaches entrepreneurship through structured, practical content?"). An idea alone does not prove that a business can be built around it.',
+        },
+        {
+          title: 'An Opportunity',
+          highlight: 'Evidence-Backed',
+          description:
+            'Exists when a problem or unmet need can be addressed through a solution that creates meaningful value and has a realistic path towards a sustainable business — after investigating alternatives, willingness to pay and sustainable delivery costs.',
+        },
+      ],
+    },
+    {
+      id: 'm3-s2-flow',
+      type: 'flow',
+      title: 'Remember this distinction',
+      steps: [
+        { label: 'Problem', detail: 'Something worth investigating' },
+        { label: 'Idea', detail: 'Proposes a possible solution' },
+        { label: 'Opportunity', detail: 'Evidence of real-world value' },
+        { label: 'Business', detail: 'Organised system to pursue it' },
+      ],
+    },
+    {
+      id: 'm3-s2-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'REMEMBER',
+      text: 'Founder, never confuse excitement about an idea with evidence of an opportunity. You may love your idea. Your friends may love your idea. Even your family may tell you that it is brilliant. **But the market does not pay for your excitement. It pays for value.**',
+    },
+
+    // 03. The Most Important Skill: Learning to Observe Problems
+    {
+      id: 'm3-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. The Most Important Skill: Learning to Observe Problems',
+    },
+    {
+      id: 'm3-s3-p1',
+      type: 'paragraph',
+      text: "Let's understand how entrepreneurs discover problems. Many beginners believe that finding an opportunity means sitting in a room and thinking of creative ideas. Thinking is useful, but opportunity discovery requires much more than imagination. You need to observe the world around you — visiting a pharmacy where a medicine is unavailable, noticing students struggling for practical learning resources, speaking to a small business owner using handwritten inventory registers, or noticing a complicated website checkout process.",
+    },
+    {
+      id: 'm3-s3-p15',
+      type: 'paragraph',
+      text: 'But there is a difference between noticing something and understanding it. Suppose you observe that a pharmacy frequently runs out of medicines and immediately think: "I should build an inventory management application." Wait. Before developing anything, ask:',
+    },
+    {
+      id: 'm3-s3-list',
       type: 'list',
       style: 'bullet',
       items: [
-        'Why does this problem happen?',
-        'Who experiences it most often?',
-        'How are people currently dealing with it?',
-        'What makes the existing solution inconvenient?',
-        'Is there a better way to solve it?',
+        'Why does the pharmacy run out of medicines?',
+        'Is demand difficult to predict?',
+        'Are suppliers unreliable?',
+        'Is the owner unable to track stock?',
+        'Is the problem limited to certain medicines?',
+        'How often does it happen?',
+        'What financial impact does it create?',
+        'What system does the pharmacy currently use?',
       ],
     },
     {
-      id: 'm3-l1-s1-p2',
+      id: 'm3-s3-p21',
       type: 'paragraph',
-      text: 'A problem creates an opportunity to improve an existing situation. However, not every problem automatically becomes a business opportunity—it first needs to be understood properly.',
+      text: 'Perhaps the actual problem is not the absence of software. Perhaps the owner already has software but does not use it properly. Perhaps the supplier is responsible for the delays. Perhaps the pharmacy cannot afford to maintain sufficient inventory. The solution changes depending on the actual cause.',
     },
     {
-      id: 'm3-l1-s1-ex',
-      type: 'example',
-      company: 'Student Internships',
-      title: 'Investigating Before Building',
-      text: 'Imagine students regularly struggle to find reliable information about internships. A normal response is checking scattered websites and social groups. An entrepreneurial response investigates why information is scattered, whether students miss deadlines, whether listings are trustworthy, and whether companies struggle to reach suitable students—understanding the problem before building an app.',
-    },
-    {
-      id: 'm3-l1-s1-n1',
+      id: 'm3-s3-note',
       type: 'note',
-      label: 'Key Insight',
       variant: 'blue',
-      text: 'Do not begin by asking, "What product should I build?" **Begin by asking, "What problem deserves to be solved?"**',
+      label: 'KEY INSIGHT',
+      text: 'An entrepreneur does not simply observe what is happening. **An entrepreneur investigates why it is happening.**',
     },
 
-    // 02. Understanding the Three Layers of a Problem
+    // 04. Understand the Three Layers of a Problem
     {
-      id: 'm3-l1-s2-h',
+      id: 'm3-s4-h',
       type: 'heading',
       level: 2,
-      text: '02. Understanding the Three Layers of a Problem',
+      text: '04. Understand the Three Layers of a Problem',
     },
     {
-      id: 'm3-l1-s2-p1',
+      id: 'm3-s4-p1',
       type: 'paragraph',
-      text: 'A visible problem is not always the actual problem. Entrepreneurs must look beyond what they initially see across three layers:',
+      text: "One of the biggest mistakes entrepreneurs make is solving visible symptoms instead of understanding the underlying problem. Let's use a simple example: imagine a restaurant receives several negative customer reviews because food deliveries are consistently late.",
     },
     {
-      id: 'm3-l1-s2-cards',
+      id: 'm3-s4-cards',
       type: 'cards',
       items: [
         {
-          title: '1. Problem Symptom',
-          description: 'The visible sign that something is not working properly.',
+          title: 'Layer 1: The Symptom',
+          description: 'Customers receive their food late. This is what everyone can see.',
         },
         {
-          title: '2. Root Cause',
-          description: 'The underlying reason why the problem exists.',
+          title: 'Layer 2: The Immediate Cause',
+          description:
+            'The restaurant may be accepting more orders than its kitchen can prepare. This explains part of the problem.',
         },
         {
-          title: '3. Consequence',
-          description: 'The negative result created by the problem.',
+          title: 'Layer 3: The Root Cause',
+          highlight: 'Real System Issue',
+          description:
+            'No proper order management system; kitchen receives orders through multiple channels; unclear preparation priorities; delivery partners arrive before orders are ready; nobody monitors preparation time. It may need better order coordination and kitchen workflow management rather than another delivery partner.',
         },
       ],
     },
     {
-      id: 'm3-l1-s2-ex',
-      type: 'example',
-      company: 'Small Retail Pharmacy',
-      title: 'Symptom vs Root Cause vs Consequence',
-      text: 'Symptom: The pharmacy frequently runs out of certain medicines. Root Cause: Stock records are not updated regularly and demand is not monitored properly. Consequence: Customers cannot find needed medicines and the pharmacy loses sales. Buying more stock only treats the symptom; a simple inventory tracking system solves the root cause.',
+      id: 'm3-s4-sub4-h',
+      type: 'heading',
+      level: 3,
+      text: 'Use the Five Whys Technique',
     },
     {
-      id: 'm3-l1-s2-n1',
+      id: 'm3-s4-sub4-p1',
+      type: 'paragraph',
+      text: 'The Five Whys technique helps investigate the underlying causes of a problem by repeatedly asking why. Example — **Problem:** Customers are receiving late deliveries.',
+    },
+    {
+      id: 'm3-s4-flow',
+      type: 'flow',
+      title: 'Five Whys Investigation',
+      steps: [
+        { label: 'Why 1', detail: 'Orders are not prepared on time.' },
+        { label: 'Why 2', detail: 'Kitchen receives too many orders simultaneously.' },
+        { label: 'Why 3', detail: 'Orders are not scheduled or prioritised properly.' },
+        { label: 'Why 4', detail: 'Separate systems for online & walk-in orders.' },
+        { label: 'Why 5', detail: 'No integrated order management process.' },
+      ],
+    },
+    {
+      id: 'm3-s4-sub4-p9',
+      type: 'paragraph',
+      text: 'The fifth answer may reveal a deeper cause worth investigating. But remember, five is not a magical number. Some problems require fewer questions, while complex problems may require much deeper investigation. The objective is to understand the cause, not mechanically ask why five times.',
+    },
+    {
+      id: 'm3-s4-note',
       type: 'note',
-      label: 'Remember',
       variant: 'amber',
-      text: 'Solving a symptom may provide temporary relief. **Understanding the root cause can lead to a more effective solution.**',
+      label: 'FOUNDER PRINCIPLE',
+      text: '**Do not build a solution around the first explanation you hear.** Investigate until you understand the problem sufficiently.',
     },
 
-    // 03. What Are Unmet Needs?
+    // 05. Where Do Business Opportunities Come From?
     {
-      id: 'm3-l1-s3-h',
+      id: 'm3-s5-h',
       type: 'heading',
       level: 2,
-      text: '03. What Are Unmet Needs?',
+      text: '05. Where Do Business Opportunities Come From?',
     },
     {
-      id: 'm3-l1-s3-p1',
+      id: 'm3-s5-p1',
       type: 'paragraph',
-      text: 'An **unmet need** is something people require or expect but cannot satisfy properly through currently available solutions. It does not always mean no solution exists—sometimes existing solutions are too expensive, difficult to access, complicated to use, too slow or inconvenient, unreliable, or unsuitable for a specific group.',
+      text: "Now let's explore the major sources from which entrepreneurs can discover opportunities. There is no single method for finding a business idea. Different opportunities emerge from different environments.",
     },
     {
-      id: 'm3-l1-s3-ex',
-      type: 'example',
-      company: 'Rural Healthcare Access',
-      title: 'Identifying the Real Gap',
-      text: 'A patient in a remote area may have a nearby healthcare centre but still struggle to access specialist medical advice. The unmet need is not simply the absence of a hospital—it is the difficulty of reaching qualified specialists without travelling long distances.',
-    },
-    {
-      id: 'm3-l1-s3-cards',
+      id: 'm3-s5-cards',
       type: 'cards',
       items: [
         {
-          title: 'Functional Needs',
+          title: 'A. Everyday Frustrations',
           description:
-            'People need something to work better or help complete a task—e.g., a shopkeeper needing an easier way to track daily sales and inventory.',
+            'Long waiting times, complicated booking processes, difficult payment experiences, poor customer support, unnecessary paperwork, limited product availability. A small inconvenience may represent a meaningful opportunity when it affects enough customers.',
         },
         {
-          title: 'Convenience Needs',
+          title: 'B. Inefficient Existing Businesses',
           description:
-            'People want to save time, effort or unnecessary steps—e.g., comparing available services without visiting several locations.',
+            'Outdated, expensive or complicated processes — e.g., handwritten stock records, manual appointment scheduling, manual order coordination. Improving an existing process can create significant value.',
         },
         {
-          title: 'Accessibility Needs',
+          title: 'C. Changes in Technology',
           description:
-            'People need access to hard-to-reach offerings—e.g., small businesses in remote areas needing affordable digital payment and management tools.',
+            'AI, cloud computing, digital payments, automation, mobile apps, internet connectivity, data analytics. Remember: Technology is not automatically a business opportunity — it must solve a meaningful problem better, more affordably or more efficiently.',
+        },
+        {
+          title: 'D. Changes in Customer Behaviour',
+          description:
+            'Shifts in how people shop, learn, travel, communicate or pay (e.g., digital payments, online shopping expectations) reveal new needs before they become obvious to everyone.',
+        },
+        {
+          title: 'E. Demographic and Social Changes',
+          description:
+            'Population structure, urbanisation, education, income and lifestyle shifts driving demand for professional upskilling, healthcare access, convenient services, ageing population needs and small-enterprise services.',
+        },
+        {
+          title: 'F. Industry Gaps',
+          description:
+            'Groups poorly served because existing solutions are too expensive, complicated, or only available in metropolitan cities — creating room for simpler, affordable or accessible alternatives.',
+        },
+        {
+          title: 'G. Personal Experience & Knowledge',
+          description:
+            'Domain experience (e.g., working in a pharmacy and understanding inventory, expiry, distributors, prescriptions and customer buying behaviour) helps you spot problems others overlook.',
         },
       ],
-    },
-    {
-      id: 'm3-l1-s3-p2',
-      type: 'paragraph',
-      text: 'One problem can involve more than one type of unmet need.',
     },
 
-    // 04. Where Can Entrepreneurs Discover Problems?
+    // 06. The Difference Between a Pain Point and a Real Opportunity
     {
-      id: 'm3-l1-s4-h',
+      id: 'm3-s6-h',
       type: 'heading',
       level: 2,
-      text: '04. Where Can Entrepreneurs Discover Problems?',
+      text: '06. The Difference Between a Pain Point and a Real Opportunity',
     },
     {
-      id: 'm3-l1-s4-p1',
+      id: 'm3-s6-p1',
       type: 'paragraph',
-      text: 'You do not always need to invent a completely new idea. Many opportunities can be discovered by carefully observing existing situations across five sources:',
+      text: "Now we are entering a very important part of opportunity discovery. Not every problem is worth building a business around. A customer may complain about something, but that does not automatically mean they will pay for a solution. Let's understand how to assess the seriousness of a problem.",
     },
     {
-      id: 'm3-l1-s4-l1',
-      type: 'list',
-      style: 'numbered',
+      id: 'm3-s6-cards',
+      type: 'cards',
       items: [
-        '**Personal Experiences:** Daily situations where you waste time, spend extra money or struggle to complete a task (e.g., checking multiple platforms to find courses and internships).',
-        '**Everyday Observation:** Repeated delays, confusion, unnecessary effort and inefficient processes—such as long queues at a local service centre signalling poor appointment management.',
-        '**Workplace and Industry Problems:** Operational challenges across healthcare (appointments/records), retail (inventory visibility), education (practical resources), agriculture (connecting farmers with buyers), and logistics (delivery coordination).',
-        '**Customer Complaints and Feedback:** Recurring frustrations—such as repeated delivery delays pointing to tracking, logistics or communication gaps. Look for patterns rather than a single complaint.',
-        '**Existing Workarounds:** Alternative methods people invent when current tools fail—like a small business owner using multiple notebooks and spreadsheets because existing software is too complex.',
+        {
+          title: '1. Frequency',
+          description:
+            'How often does the problem occur? A problem occurring every day (e.g., daily inventory records) deserves more attention than something happening once in several years.',
+        },
+        {
+          title: '2. Severity',
+          description:
+            'How serious are the consequences — financial loss, wasted time, customer dissatisfaction or operational risk?',
+        },
+        {
+          title: '3. Urgency',
+          description:
+            'How quickly does the customer need a solution? Repeated stockouts losing sales create immediate urgency.',
+        },
+        {
+          title: '4. Existing Alternatives',
+          description:
+            'What are they using today — spreadsheet, notebook, employee, existing software, external provider or manual workaround? Spending time/money already signals the problem matters.',
+        },
+        {
+          title: '5. Willingness to Pay',
+          description:
+            'Look beyond "Yes, great idea" for stronger evidence: already paying for an alternative, allocated budget, actively searching, agreeing to a paid pilot, or willing to change their process.',
+        },
+        {
+          title: '6. Number of Affected Customers',
+          description:
+            'How many people or organisations experience it? Both a serious niche problem and a broad market problem can work depending on the economics of serving customers.',
+        },
       ],
     },
     {
-      id: 'm3-l1-s4-n1',
+      id: 'm3-s6-note',
       type: 'note',
-      label: 'Important',
       variant: 'amber',
-      text: '**A workaround is a useful signal, not automatic proof of demand.**',
+      label: 'REMEMBER',
+      text: '**Interest is not the same as demand, and demand is not automatically a profitable business.**',
     },
 
-    // 05. Learn to Recognise Strong Problem Signals
+    // 07. How to Recognise an Opportunity Before Everyone Else
     {
-      id: 'm3-l1-s5-h',
+      id: 'm3-s7-h',
       type: 'heading',
       level: 2,
-      text: '05. Learn to Recognise Strong Problem Signals',
+      text: '07. How to Recognise an Opportunity Before Everyone Else',
     },
     {
-      id: 'm3-l1-s5-p1',
+      id: 'm3-s7-p1',
       type: 'paragraph',
-      text: 'Not every inconvenience deserves the same level of attention. Entrepreneurs look for five signals when investigating a problem:',
+      text: "Let's discuss something that separates passive observers from active entrepreneurs: Opportunity recognition. An entrepreneur develops the habit of noticing patterns. Imagine you speak to ten small business owners and six independently mention struggling to manage customer enquiries across messaging apps, notebooks and spreadsheets — that repeated pattern is far more valuable than one isolated complaint. Look for these signals:",
     },
     {
-      id: 'm3-l1-s5-l1',
-      type: 'list',
-      style: 'numbered',
+      id: 'm3-s7-chips',
+      type: 'chips',
+      label: 'OPPORTUNITY SIGNALS',
       items: [
-        '**Frequency:** How often does the problem occur? Daily problems often deserve closer attention than rare ones.',
-        '**Severity:** How seriously does it affect people? Financial loss, major delays or operational disruption differ from minor annoyances.',
-        '**Time and Effort:** How much time or repeated manual effort do people spend dealing with it?',
-        '**Existing Spending:** Are people already spending money to manage the problem?',
-        '**Workarounds:** Are people combining different tools, services or manual methods to cope with gaps in current solutions?',
+        'Repeated Complaints',
+        'Workarounds',
+        'Unusual Spending',
+        'Time Waste',
+        'Process Breakdowns',
+        'Changing Expectations',
+        'Unserved Customer Groups',
       ],
     },
     {
-      id: 'm3-l1-s5-p2',
-      type: 'paragraph',
-      text: 'These signals help founders investigate problems more carefully. They are not a scoring formula and should not be treated as proof that customers will pay for a new solution.',
+      id: 'm3-s7-journal',
+      type: 'callout',
+      variant: 'application',
+      title: 'The Opportunity Journal',
+      text: 'Maintain an Opportunity Journal. Whenever you observe something interesting, write down:\n• What happened?\n• Who experienced the problem?\n• What exactly was difficult?\n• How often does it happen?\n• What does the person currently do?\n• What could be improved?\n• What evidence do I have?\n\nDo not immediately write a business solution. First collect observations. Over time, your journal may reveal patterns that you would otherwise overlook.',
     },
 
-    // 06. Real-World Examples of Problem Discovery
+    // 08. Let's Study How Great Companies Discovered Opportunities
     {
-      id: 'm3-l1-s6-h',
+      id: 'm3-s8-h',
       type: 'heading',
       level: 2,
-      text: '06. Real-World Examples of Problem Discovery',
+      text: "08. Let's Study How Great Companies Discovered Opportunities",
     },
     {
-      id: 'm3-l1-s6-ex1',
-      type: 'example',
-      company: 'Airbnb',
-      title: 'Making Better Use of Available Space',
-      text: "Airbnb's founders recognised that conference attendees were struggling to find affordable accommodation in San Francisco while they had unused space in their own apartment. Testing whether people would pay to stay in residential spaces became the foundation of a global accommodation platform. **Lesson:** Opportunities can begin by connecting an unused resource with an unmet need.",
+      id: 'm3-s8-p1',
+      type: 'paragraph',
+      text: "Now let's move from concepts to real businesses. Successful companies did not all follow the same path — some identified an existing customer frustration, some challenged industry economics, and some discovered opportunities through technological changes.",
     },
     {
-      id: 'm3-l1-s6-ex2',
+      id: 'm3-s8-ex1',
       type: 'example',
       company: 'Zerodha',
-      title: 'Improving the Trading Experience',
-      text: 'The founding team of Zerodha recognised that traditional stockbroking involved high costs and a complicated trading experience, and focused on making investing more accessible through a technology-driven discount-broking model. **Lesson:** Opportunities emerge from improving cost, accessibility and experience.',
+      title: 'Case Study 1: Zerodha — Challenging the Existing Brokerage Experience',
+      text: 'Founded by Nithin Kamath and Nikhil Kamath in 2010 to break barriers traders and investors faced in cost, support and technology. Existing situation: traditional brokerage created cost and experience barriers. Opportunity: develop an accessible, technology-led discount brokerage platform.\n\nWhat should you learn? Understand customer frustrations within existing industries; challenge unnecessary costs and complexity; technology can improve existing services; a new business does not always need a completely new category.',
     },
     {
-      id: 'm3-l1-s6-ex3',
+      id: 'm3-s8-ex2',
+      type: 'example',
+      company: 'Airbnb',
+      title: 'Case Study 2: Airbnb — Rethinking the Accommodation Experience',
+      text: 'Brian Chesky and Joe Gebbia explored offering temporary accommodation in their San Francisco apartment during a major design conference when hotels were full, later evolving into a global marketplace.\n\nWhat can we learn? Opportunities can emerge from unexpected situations; existing resources may have unused value; a marketplace can connect two groups; the first version of a business may evolve significantly (requiring trust, experience, supply and safety systems).',
+    },
+    {
+      id: 'm3-s8-ex3',
+      type: 'example',
+      company: 'SpaceX',
+      title: "Case Study 3: SpaceX — Challenging an Industry's Economics",
+      text: 'Founded by Elon Musk in 2002 to reduce the cost of space transportation and make rockets reusable instead of accepting expendable vehicles.\n\nWhat can we learn? Some opportunities come from challenging accepted industry assumptions; large problems may require deep technical knowledge; bold vision must be supported by execution; changing industry economics can create major opportunities. (Your opportunity must still match your capabilities, resources and ability to execute.)',
+    },
+    {
+      id: 'm3-s8-ex4',
       type: 'example',
       company: 'Darwinbox',
-      title: 'Improving HR Management',
-      text: 'Many organisations managed employee records, attendance and recruitment through disconnected systems or manual processes. Darwinbox built a cloud-based HR platform to unify these workflows. **Lesson:** Internal organisational problems create just as many opportunities as consumer problems.',
+      title: 'Case Study 4: Darwinbox — Understanding an Organisational Problem',
+      text: 'Developed an enterprise HR technology platform to connect employee records, attendance, recruitment, payroll-related workflows and performance.\n\nWhat can we learn? Business opportunities also exist inside organisations; B2B problems can be complex and valuable; software can improve coordination across departments; understanding how organisations actually work is essential.',
+    },
+    {
+      id: 'm3-s8-ex5',
+      type: 'example',
+      company: 'Odoo',
+      title: 'Case Study 5: Odoo — Finding Value in Connected Business Problems',
+      text: 'Growing businesses often suffer when sales, accounting, inventory, CRM and operations sit in disconnected tools. Odoo offers integrated business applications in a connected software ecosystem.\n\nWhat can we learn? One problem can be connected to several others; integration itself can create customer value; understand the complete workflow, not just one isolated task; opportunities can emerge from simplifying complicated systems.',
+    },
+    {
+      id: 'm3-s8-sub6-p1',
+      type: 'paragraph',
+      text: 'Zerodha, Airbnb, SpaceX, Darwinbox and Odoo operate in very different industries. But they all questioned how existing systems worked and explored ways to create value differently. That is the mindset I want you to develop.',
     },
 
-    // 07. Problem Discovery vs. Problem Assumption
+    // 09. A Powerful Book Concept: The Mom Test
     {
-      id: 'm3-l1-s7-h',
+      id: 'm3-s9-h',
       type: 'heading',
       level: 2,
-      text: '07. Problem Discovery vs. Problem Assumption',
+      text: '09. A Powerful Book Concept: The Mom Test',
     },
     {
-      id: 'm3-l1-s7-p1',
+      id: 'm3-s9-p1',
       type: 'paragraph',
-      text: 'One of the biggest mistakes new entrepreneurs make is assuming they already know what customers need. There is a clear difference between a founder opinion and real discovery:',
+      text: 'Founder, now I want to introduce you to one of the most practical books for early-stage entrepreneurs: **The Mom Test by Rob Fitzpatrick.** When you ask people about your business idea, family and friends may give positive feedback to encourage you — but that does not mean customers will purchase it. The book teaches entrepreneurs to ask better questions and learn from real customer behaviour rather than collecting compliments.',
     },
     {
-      id: 'm3-l1-s7-cmp',
+      id: 'm3-s9-compare',
       type: 'compare',
-      leftTitle: 'Problem Assumption',
+      leftTitle: 'A Bad Customer Question',
       leftTone: 'rose',
       leftItems: [
-        '"I think students need another learning app."',
-        'Based purely on personal opinion or preference without evidence.',
+        '"Would you use an application that helps manage your inventory?"',
+        'Owner replies: "Yes, definitely. It sounds useful."',
+        'What have you learned? Very little — you invited the person to agree with your idea.',
       ],
-      rightTitle: 'Problem Discovery',
+      rightTitle: 'A Better Customer Question',
       rightTone: 'green',
       rightItems: [
-        'After observing and speaking with students, a founder discovers they struggle to follow a structured path because resources are scattered.',
-        'A specific, evidence-backed problem ready for deeper investigation.',
+        '"How do you currently manage your medicine inventory?"',
+        '"Can you tell me about the last time you experienced a stock shortage? What happened? How did you manage it?"',
+        '"How much time or money did the situation cost you? Have you tried any software or other method? Why did you continue using your current approach?"',
       ],
     },
     {
-      id: 'm3-l1-s7-n1',
-      type: 'note',
-      label: 'Core Principle',
-      variant: 'blue',
-      text: '**Observe first. Ask questions. Look for evidence. Then form conclusions.** Do not treat your own preferences as proof of customer demand.',
-    },
-
-    // 08. A Simple Framework for Documenting Problems
-    {
-      id: 'm3-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. A Simple Framework for Documenting Problems',
-    },
-    {
-      id: 'm3-l1-s8-p1',
-      type: 'paragraph',
-      text: 'Whenever you discover a possible problem, write it down clearly using this five-part framework:',
-    },
-    {
-      id: 'm3-l1-s8-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Who experiences the problem?** Identify the people or organisations affected.',
-        '**What is the problem?** Describe the specific difficulty they face.',
-        '**When does it happen?** Understand the situation or circumstances in which it occurs.',
-        '**What is the current impact?** Identify the time, effort, cost or consequences.',
-        '**How do people currently manage it?** Document the existing solution or workaround.',
-      ],
-    },
-    {
-      id: 'm3-l1-s8-ex',
-      type: 'example',
-      company: 'Small Retail Stores',
-      title: 'Documenting a Problem Statement',
-      text: 'Who: Owners of small retail stores · What: Difficulty tracking stock across products · When: Daily sales, restocking and inventory checks · Impact: Wasted time, inaccurate records, unexpected stockouts · Current Method: Manual notebooks or basic spreadsheets. **Problem Statement:** *"Small retail store owners struggle to maintain accurate inventory records because their current methods require frequent manual updates, creating extra work and increasing the risk of stock errors."*',
-    },
-    {
-      id: 'm3-l1-s8-p2',
-      type: 'paragraph',
-      text: 'Notice that this statement describes the problem without immediately proposing a product—understand the situation before deciding what to build.',
-    },
-
-    // 09. Your Entrepreneurial Observation Habit
-    {
-      id: 'm3-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Your Entrepreneurial Observation Habit',
-    },
-    {
-      id: 'm3-l1-s9-p1',
-      type: 'paragraph',
-      text: 'Problem discovery should become a regular habit rather than a one-time brainstorming activity. Start observing your surroundings with these questions:',
-    },
-    {
-      id: 'm3-l1-s9-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'What regularly frustrates people?',
-        'Which activities involve unnecessary steps?',
-        'Where do people waste time or money?',
-        'What services are difficult to access?',
-        'Which tasks are still handled manually?',
-        'What do people repeatedly complain about?',
-        'What solutions are people creating for themselves?',
-      ],
-    },
-    {
-      id: 'm3-l1-s9-p2',
-      type: 'paragraph',
-      text: 'Maintain a simple **Problem Journal**: record the situation, who experiences it and how they currently manage it. Over time, these observations reveal patterns worth investigating.',
-    },
-
-    // 10. Key Takeaways
-    {
-      id: 'm3-l1-takeaway',
-      type: 'takeaway',
-      title: '10. Key Takeaways',
-      points: [
-        'Many business opportunities begin with understanding real problems.',
-        'A visible symptom may be different from the root cause.',
-        'Unmet needs exist when available solutions do not adequately satisfy people.',
-        'Personal experiences, observation, industry challenges and customer feedback can reveal problems.',
-        'Existing workarounds can indicate gaps in current solutions.',
-        'Frequency, severity, time, spending and repeated complaints are useful problem signals.',
-        'A founder must investigate a problem rather than depend only on personal assumptions.',
-        'A clearly documented problem provides a stronger starting point for further opportunity discovery.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm3-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm3-l1-final-p1',
-      type: 'paragraph',
-      text: 'Founder, remember one important thing: you do not need to create something extraordinary on your first day. Start by noticing things that others have accepted as normal—a long queue, a confusing process, an expensive service or a task that takes unnecessary effort.',
-    },
-    {
-      id: 'm3-l1-final-p2',
-      type: 'paragraph',
-      text: 'Your job at this stage is not to build the solution. Your job is to understand the problem deeply enough to recognise whether it deserves a solution.',
-    },
-    {
-      id: 'm3-l1-final-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: "**Great entrepreneurs do not just look for ideas. They learn to see problems that others overlook.** I'm Satyajit Das, and I'll see you in the next lesson of EPEEX.",
-    },
-  ],
-};
-
-export const MODULE_03_LESSON_02: Partial<Lesson> = {
-  title: 'From Problems to Business Opportunities',
-  description:
-    'Evaluate opportunities across demand, willingness to pay, market potential, feasibility, and timing, and build a daily Founder observation system.',
-  readingTime: 13,
-  contentBlocks: [
-    {
-      id: 'm3-l2-obj',
-      type: 'objectives',
-      items: [
-        'Differentiate between a problem, a business idea and a business opportunity.',
-        'Evaluate an opportunity using customer demand, market potential and business feasibility.',
-        'Identify the people who may benefit from a potential opportunity.',
-        'Understand how market trends and technological changes create new opportunities.',
-        'Recognise the importance of timing and existing alternatives.',
-        'Apply a structured framework to compare and prioritise business opportunities.',
-        'Develop a daily habit of observing, researching and recording potential opportunities.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm3-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm3-l2-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In our previous lesson, we learned how to recognise problems and unmet customer needs. But identifying a problem is only the beginning.",
-    },
-    {
-      id: 'm3-l2-intro-p2',
-      type: 'paragraph',
-      text: 'Imagine you notice that many people in your area struggle to find reliable home repair services. Does that automatically mean you should start a home services company? Not necessarily. You still need to understand how many people face this problem, whether existing services are inadequate, whether customers want a better solution and whether a business can realistically solve it.',
-    },
-    {
-      id: 'm3-l2-intro-p3',
-      type: 'paragraph',
-      text: 'In this lesson, we will learn how to recognise promising opportunities, evaluate their potential and develop a habit of discovering opportunities through everyday observation and global business trends.',
-    },
-
-    // 01. Problem, Idea and Opportunity
-    {
-      id: 'm3-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Problem, Idea and Opportunity: Understand the Difference',
-    },
-    {
-      id: 'm3-l2-s1-p1',
-      type: 'paragraph',
-      text: 'These three terms are connected, but they do not mean the same thing:',
-    },
-    {
-      id: 'm3-l2-s1-cards',
+      id: 'm3-s9-cards',
       type: 'cards',
       items: [
         {
-          title: 'Problem',
-          description:
-            'A difficulty or unmet need experienced by people—e.g., small shop owners struggling to track inventory accurately.',
+          title: 'Rule 1: Talk about their life, not your idea',
+          description: 'Understand their current experience before presenting your solution.',
         },
         {
-          title: 'Business Idea',
+          title: 'Rule 2: Ask about specific past behaviour',
           description:
-            'A possible way to solve that problem—e.g., creating a simple inventory management application.',
+            '"What happened last time?" is usually more useful than "Would you do this in the future?"',
         },
         {
-          title: 'Business Opportunity',
+          title: 'Rule 3: Look for evidence, not compliments',
           description:
-            'A possibility where a real need can be addressed sustainably for customers willing to use or pay for it—e.g., affordable inventory software built specifically for small retailers.',
+            'Real actions, spending decisions and existing workarounds are stronger signals than enthusiastic opinions.',
         },
       ],
     },
     {
-      id: 'm3-l2-s1-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: 'A business idea becomes a stronger opportunity only when there is evidence that customers need it and the business can realistically serve them. **A good idea sounds interesting. A good opportunity has evidence behind it.**',
+      id: 'm3-s9-sub3-p4',
+      type: 'paragraph',
+      text: 'This is one of the most valuable habits you can develop as a founder. Do not turn every conversation into a sales pitch. Your first responsibility is to learn.',
     },
 
-    // 02. The Five Dimensions of a Promising Opportunity
+    // 10. How to Evaluate Whether an Opportunity Is Worth Pursuing
     {
-      id: 'm3-l2-s2-h',
+      id: 'm3-s10-h',
       type: 'heading',
       level: 2,
-      text: '02. The Five Dimensions of a Promising Opportunity',
+      text: '10. How to Evaluate Whether an Opportunity Is Worth Pursuing',
     },
     {
-      id: 'm3-l2-s2-p1',
+      id: 'm3-s10-p1',
       type: 'paragraph',
-      text: 'Before investing time and money in an idea, evaluate it through five important dimensions:',
+      text: 'Now imagine you have discovered five possible business opportunities. Which one should you choose? You cannot pursue everything simultaneously. A useful approach comes from the three lenses of innovation popularised by IDEO (plus Timing):',
     },
     {
-      id: 'm3-l2-s2-a-h',
-      type: 'heading',
-      level: 3,
-      text: 'A. Customer Demand',
-    },
-    {
-      id: 'm3-l2-s2-a-p',
-      type: 'paragraph',
-      text: 'Are people genuinely experiencing the problem? Check how many people experience it, how frequently it happens, how seriously it affects them, and whether they are actively searching for a better solution.',
-    },
-    {
-      id: 'm3-l2-s2-b-h',
-      type: 'heading',
-      level: 3,
-      text: 'B. Willingness to Pay',
-    },
-    {
-      id: 'm3-l2-s2-b-p',
-      type: 'paragraph',
-      text: 'Are customers prepared to spend money to solve the problem? Saying they want something is different from paying for it—though note that some models are paid for by organisations, advertisers or third parties rather than the end user.',
-    },
-    {
-      id: 'm3-l2-s2-c-h',
-      type: 'heading',
-      level: 3,
-      text: 'C. Market Potential',
-    },
-    {
-      id: 'm3-l2-s2-c-p',
-      type: 'paragraph',
-      text: 'Is there a sufficient group of potential customers? Understand who needs the solution, how many exist, whether the market is growing, and how you can reach them. Even a specialised niche can become successful.',
-    },
-    {
-      id: 'm3-l2-s2-d-h',
-      type: 'heading',
-      level: 3,
-      text: 'D. Business Feasibility',
-    },
-    {
-      id: 'm3-l2-s2-d-p',
-      type: 'paragraph',
-      text: 'Can you realistically develop and deliver the solution? Check your skills, available technology, required resources and investment, operational consistency, and legal or operational barriers.',
-    },
-    {
-      id: 'm3-l2-s2-e-h',
-      type: 'heading',
-      level: 3,
-      text: 'E. Timing',
-    },
-    {
-      id: 'm3-l2-s2-e-p',
-      type: 'paragraph',
-      text: 'Why is this opportunity relevant now? New technology, shifting behaviour or better infrastructure—like the rise of digital payments enabling merchant tools and fintech—can make a solution viable today.',
-    },
-    {
-      id: 'm3-l2-s2-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: '**A promising opportunity needs more than customer interest. It must also be reachable, feasible and relevant at the right time.**',
-    },
-
-    // 03. Understand the Market Before Choosing an Opportunity
-    {
-      id: 'm3-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand the Market Before Choosing an Opportunity',
-    },
-    {
-      id: 'm3-l2-s3-p1',
-      type: 'paragraph',
-      text: 'A founder should not assume that everyone is a potential customer. Begin with **market segmentation**—dividing a broad market into smaller, clear groups:',
-    },
-    {
-      id: 'm3-l2-s3-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Demographic Segmentation:** Based on age, income, education or occupation (e.g., working professionals aged 25–40).',
-        '**Geographic Segmentation:** Based on location (e.g., small retailers in semi-urban towns).',
-        '**Behavioural Segmentation:** Based on purchasing habits and usage (e.g., customers regularly ordering groceries online).',
-        '**Needs-Based Segmentation:** Based on a specific requirement (e.g., small businesses needing affordable digital accounting).',
-      ],
-    },
-    {
-      id: 'm3-l2-s3-ex',
-      type: 'example',
-      company: 'Beachhead Market',
-      title: 'Start Narrow Before Expanding',
-      text: 'A **beachhead market** is a narrowly defined initial customer group a new business serves first. Instead of targeting every retailer in India, a founder might start with independent grocery stores in one city—making it easier to understand customers, test the solution and refine operations before expanding.',
-    },
-    {
-      id: 'm3-l2-s3-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: '**Start with a specific group. Understand it deeply. Expand when you have evidence that your solution works.**',
-    },
-
-    // 04. How Market Trends Create New Opportunities
-    {
-      id: 'm3-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. How Market Trends Create New Opportunities',
-    },
-    {
-      id: 'm3-l2-s4-p1',
-      type: 'paragraph',
-      text: 'A market trend is a significant change in customer behaviour, technology, the economy or society. Observe five major areas:',
-    },
-    {
-      id: 'm3-l2-s4-cards',
+      id: 'm3-s10-cards',
       type: 'cards',
       items: [
         {
-          title: 'A. Technology Trends',
+          title: 'A. Desirability',
           description:
-            'AI and automation, cloud computing, cybersecurity, robotics, and digital payments—e.g., affordable AI tools for small business admin.',
+            'Do people actually want or need the solution? Does the problem matter? Who experiences it? How frequently? Are customers seeking alternatives or willing to change behaviour?',
         },
         {
-          title: 'B. Consumer Behaviour Trends',
+          title: 'B. Feasibility',
           description:
-            'Demand for convenience, digital adoption, personalisation, and affordability—e.g., online ordering and customer messaging tools for local shops.',
+            'Can you realistically build and deliver it? Do you have the required knowledge, technology, people, quality capability and awareness of technical/operational barriers?',
         },
         {
-          title: 'C. Demographic Trends',
+          title: 'C. Viability',
           description:
-            'Population, age-group and urbanisation shifts—e.g., an ageing population driving demand for accessible healthcare and elderly-care support.',
+            'Can it become a sustainable business? Will customers pay, can revenue cover costs, is there a route to profitability, can you acquire/retain customers, and is there room to grow?',
         },
         {
-          title: 'D. Economic Trends',
+          title: 'Additional Lens: Timing',
           description:
-            'Changes in income, inflation and costs—e.g., rising operating expenses pushing small businesses toward productivity and waste-reduction tools.',
-        },
-        {
-          title: 'E. Environmental Trends',
-          description:
-            'Climate and sustainability pressures—e.g., better solutions for packaging waste, energy efficiency and resource management.',
+            'Is technology mature enough, are customers ready, has regulation or behaviour shifted, and is required infrastructure available? Timing strongly influences practicality.',
         },
       ],
     },
     {
-      id: 'm3-l2-s4-n1',
-      type: 'note',
-      label: 'Important',
-      variant: 'amber',
-      text: '**A trend is not automatically a business opportunity.** You must identify a specific customer problem created or influenced by that trend.',
-    },
-
-    // 05. Real-World Example: Turning a Market Gap into an Opportunity
-    {
-      id: 'm3-l2-s5-h',
+      id: 'm3-s10-sub5-h',
       type: 'heading',
-      level: 2,
-      text: '05. Real-World Example: Turning a Market Gap into an Opportunity',
+      level: 3,
+      text: 'The Opportunity Evaluation Matrix',
     },
     {
-      id: 'm3-l2-s5-ex',
-      type: 'example',
-      company: 'Canva',
-      title: 'Making Design More Accessible',
-      text: 'Melanie Perkins and her co-founders recognised that traditional design software was too difficult for people without professional design skills. Students, entrepreneurs and small businesses needed attractive designs without hiring professionals for every task. Canva built an accessible, browser-based design platform with templates and simple editing tools.',
-    },
-    {
-      id: 'm3-l2-s5-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Existing products may be too complicated for certain customers.',
-        'A large market can contain underserved customer groups.',
-        'Simplicity and accessibility can become competitive advantages.',
-        'A business can create value by making an existing activity easier.',
-      ],
-    },
-
-    // 06. The Opportunity Evaluation Framework
-    {
-      id: 'm3-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. The Opportunity Evaluation Framework',
-    },
-    {
-      id: 'm3-l2-s6-p1',
-      type: 'paragraph',
-      text: 'Evaluate any potential opportunity using six structured questions:',
-    },
-    {
-      id: 'm3-l2-s6-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Problem:** What specific problem needs to be solved?',
-        '**Customer:** Who experiences this problem?',
-        '**Demand:** How frequently and seriously do customers experience it?',
-        '**Alternatives:** How are people solving it today, and what is missing?',
-        '**Feasibility:** Can you realistically deliver a better solution?',
-        '**Commercial Potential:** Is there a sustainable way to earn revenue while creating customer value?',
-      ],
-    },
-    {
-      id: 'm3-l2-s6-tbl',
+      id: 'm3-s10-table',
       type: 'table',
-      headers: ['Evaluation Area', 'Observation (Local Home Repair Services)'],
+      headers: ['Evaluation Area', 'Key Question'],
       rows: [
-        ['Problem', 'Customers struggle to find dependable repair professionals.'],
-        ['Customer', 'Households in a particular town or city.'],
-        ['Demand', 'Repairs are needed repeatedly, though frequency differs by service.'],
-        ['Alternatives', 'Personal contacts, local shops and online listings.'],
-        ['Feasibility', 'A local directory and verification process may be possible.'],
-        ['Commercial Potential', 'Service commissions or paid business listings could be explored.'],
+        ['Problem Importance', 'Is the problem meaningful?'],
+        ['Frequency', 'How often does it occur?'],
+        ['Customer Demand', 'Are people actively looking for solutions?'],
+        ['Willingness to Pay', 'Will customers pay for improvement?'],
+        ['Market Potential', 'Is there a reachable customer group?'],
+        ['Feasibility', 'Can we build and deliver it?'],
+        ['Viability', 'Can it generate sustainable economics?'],
+        ['Timing', 'Is the market ready?'],
+        ['Founder Fit', 'Do we have the knowledge and motivation to pursue it?'],
+        ['Competition', 'Can we offer a meaningful reason to be chosen?'],
       ],
     },
     {
-      id: 'm3-l2-s6-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: '**A framework helps organise your thinking. Evidence helps you make decisions.** Always talk to customers and professionals and test assumptions before launching.',
+      id: 'm3-s10-sub5-p2',
+      type: 'paragraph',
+      text: 'Do not treat this as a formula that guarantees success. It is a decision-making tool that helps you identify assumptions and compare opportunities more carefully.',
     },
 
-    // 07. The Opportunity Mindset: Learn to Connect Different Signals
+    // 11. Understanding Market Potential: Is There a Big Enough Opportunity?
     {
-      id: 'm3-l2-s7-h',
+      id: 'm3-s11-h',
       type: 'heading',
       level: 2,
-      text: '07. The Opportunity Mindset: Learn to Connect Different Signals',
+      text: '11. Understanding Market Potential: Is There a Big Enough Opportunity?',
     },
     {
-      id: 'm3-l2-s7-p1',
+      id: 'm3-s11-p1',
       type: 'paragraph',
-      text: 'Strong opportunities often emerge when two or more developments intersect—for instance, when new technology becomes affordable, customer behaviour shifts, an industry still uses outdated processes, or new rules create fresh needs.',
+      text: 'Suppose you discover a problem and find a possible solution. How many customers could realistically benefit from it? You do not need to calculate a complicated market size early on, but you should understand the difference between three useful concepts:',
     },
     {
-      id: 'm3-l2-s7-ex',
-      type: 'example',
-      company: 'India Digital Payments',
-      title: 'Second-Order Opportunities from Infrastructure Shifts',
-      text: 'As digital payment infrastructure grew in India, new opportunities emerged around digital billing, payment reconciliation, merchant analytics and financial management—solving the secondary problems businesses faced as payment behaviour changed.',
-    },
-    {
-      id: 'm3-l2-s7-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: 'Do not observe trends in isolation. **Ask what new problems those trends create and which customers will experience them.**',
-    },
-
-    // 08. Your Daily Founder Learning System
-    {
-      id: 'm3-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Your Daily Founder Learning System',
-    },
-    {
-      id: 'm3-l2-s8-p1',
-      type: 'paragraph',
-      text: 'Successful entrepreneurs continuously learn about markets, technology, customers, competitors and economic changes. Build a simple **20-Minute Daily Routine**:',
-    },
-    {
-      id: 'm3-l2-s8-flow',
-      type: 'flow',
-      title: 'Your 20-Minute Daily Routine',
-      steps: [
-        {
-          label: '1. Read — 10 Minutes',
-          detail:
-            'Read one business, tech or economic article and ask what is changing, which industry is affected, and what new customer needs emerge.',
-        },
-        {
-          label: '2. Observe — 5 Minutes',
-          detail: 'Notice how people around you work, purchase, manage tasks and solve problems.',
-        },
-        {
-          label: '3. Record — 5 Minutes',
-          detail: 'Write down one possible problem or opportunity in your Founder Journal.',
-        },
-      ],
-    },
-    {
-      id: 'm3-l2-s8-cards',
+      id: 'm3-s11-cards',
       type: 'cards',
       items: [
         {
-          title: 'Global Business & Strategy',
-          description: 'Forbes · Harvard Business Review · World Economic Forum',
+          title: 'TAM — Total Addressable Market',
+          description:
+            'The total potential demand if the business could serve the entire relevant market (e.g., all relevant pharmacies that could theoretically buy pharmacy software).',
         },
         {
-          title: 'Startups & Innovation',
-          description: 'YourStory · Inc42 · TechCrunch',
+          title: 'SAM — Serviceable Available Market',
+          description:
+            'The portion of the total market your business can serve based on product, geography, segment and model (e.g., independent pharmacies in selected Indian states).',
         },
         {
-          title: 'Economy & Industry',
-          description: 'RBI · NITI Aayog · McKinsey Insights',
+          title: 'SOM — Serviceable Obtainable Market',
+          highlight: 'First Target',
+          description:
+            'The realistic portion you could capture within a defined period (e.g., your first target of 100 paying pharmacies in a particular region).',
         },
       ],
     },
     {
-      id: 'm3-l2-s8-n1',
+      id: 'm3-s11-note',
       type: 'note',
-      label: 'Reading Rule',
       variant: 'amber',
-      text: '**Do not measure your learning by how many articles you finish. Measure it by how many useful insights you understand.**',
+      label: 'REMEMBER',
+      text: '**A large TAM does not automatically mean a good business opportunity.** Your actual customer access, competition, pricing, costs and ability to execute matter. A smaller market with urgent demand and reachable customers may be a better starting point than a massive market you cannot realistically enter.',
     },
 
-    // FOUNDER TASKS
+    // 12. Founder-Market Fit: Why You May Be the Right Person to Solve a Problem
     {
-      id: 'm3-l2-tasks-h',
+      id: 'm3-s12-h',
       type: 'heading',
       level: 2,
-      text: 'Founder Tasks — Put Your Learning into Action',
+      text: '12. Founder-Market Fit: Why You May Be the Right Person to Solve a Problem',
     },
     {
-      id: 'm3-l2-tasks-p1',
+      id: 'm3-s12-p1',
       type: 'paragraph',
-      text: 'These four activities are designed to make you practise opportunity discovery in real life:',
+      text: "Founder-market fit describes the relationship between a founder's knowledge, experience, skills, interests and the market they choose to serve. For example, someone who worked in pharmaceutical distribution understands stock challenges faster; a developer who worked with small businesses spots workflow gaps; an educator understands why learners struggle.",
     },
     {
-      id: 'm3-l2-tasks-cards',
+      id: 'm3-s12-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'FOUNDER-MARKET FIT',
+      text: '**Personal experience gives you a starting advantage. It does not automatically prove that a business opportunity exists.** You must still validate the customer problem and business potential.',
+    },
+    {
+      id: 'm3-s12-sub1-h',
+      type: 'heading',
+      level: 3,
+      text: 'Ask Yourself',
+    },
+    {
+      id: 'm3-s12-sub1-list',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'What industries do I understand?',
+        'What problems have I personally experienced?',
+        'Which customer groups can I access?',
+        'What skills can I bring?',
+        'What would I be willing to learn?',
+        'Can I remain committed when the work becomes difficult?',
+      ],
+    },
+    {
+      id: 'm3-s12-sub1-p1',
+      type: 'paragraph',
+      text: 'A good opportunity should not only look attractive on paper. It should also be something you are capable of understanding and pursuing.',
+    },
+
+    // 13. Why Some Business Ideas Fail Before They Even Begin
+    {
+      id: 'm3-s13-h',
+      type: 'heading',
+      level: 2,
+      text: '13. Why Some Business Ideas Fail Before They Even Begin',
+    },
+    {
+      id: 'm3-s13-p1',
+      type: 'paragraph',
+      text: "Founder, this section is important. Many entrepreneurs spend months developing ideas without properly examining the underlying opportunity. Let's understand common mistakes:",
+    },
+    {
+      id: 'm3-s13-list',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Mistake 1: Starting with a Solution Instead of a Problem:** Building an application just because apps are popular, without identifying a meaningful customer problem.',
+        '**Mistake 2: Assuming Everyone Is a Customer:** If your target customer is everybody, you struggle to know whom to serve first. Start with a clearly defined customer group.',
+        '**Mistake 3: Trusting Compliments:** People may appreciate your idea without ever intending to purchase it. Look for evidence of real behaviour.',
+        '**Mistake 4: Ignoring Existing Alternatives:** Customers already solve problems somehow; without understanding their current alternatives, you may offer little improvement.',
+        '**Mistake 5: Falling in Love with Your Idea:** Your idea is not your identity. If evidence shows customers do not need it, improve it, change it or abandon it.',
+        '**Mistake 6: Copying Successful Companies Without Understanding Their Context:** You cannot simply copy Amazon, Odoo or Zerodha and expect similar results. Learn the principles; do not blindly copy the outcome.',
+        '**Mistake 7: Confusing a Large Market with Easy Success:** A large market attracts competition. You still need a clear customer, meaningful problem and reason to be chosen.',
+        '**Mistake 8: Building Too Much Before Learning:** The Lean Startup approach encourages testing important assumptions through conversations, simple demos or small experiments before making large commitments.',
+      ],
+    },
+
+    // 14. A Practical Opportunity Discovery Process
+    {
+      id: 'm3-s14-h',
+      type: 'heading',
+      level: 2,
+      text: '14. A Practical Opportunity Discovery Process',
+    },
+    {
+      id: 'm3-s14-p1',
+      type: 'paragraph',
+      text: "Let's combine what we have learned into a process you can actually use. Follow these stages whenever you explore a new business opportunity:",
+    },
+    {
+      id: 'm3-s14-flow',
+      type: 'flow',
+      title: '8-Stage Opportunity Discovery Process',
+      steps: [
+        { label: '1. Observe', detail: 'Spot repeated problems & frustrations' },
+        { label: '2. Identify', detail: 'Pinpoint specific customer group' },
+        { label: '3. Investigate', detail: 'Speak with customers & check alternatives' },
+        { label: '4. Define', detail: 'Write a clear problem statement' },
+        { label: '5. Explore', detail: 'Generate multiple solutions' },
+        { label: '6. Evaluate', detail: 'Check desirability, feasibility, viability & fit' },
+        { label: '7. Validate', detail: 'Test assumptions with real behaviour' },
+        { label: '8. Decide', detail: 'Pursue, modify, study or reject' },
+      ],
+    },
+    {
+      id: 'm3-s14-p11',
+      type: 'paragraph',
+      text: 'This is a continuous learning process. You may return to earlier stages when new evidence changes your understanding.',
+    },
+
+    // 15. THE EPEEX O.P.P.O.R.T.U.N.I.T.Y. FRAMEWORK
+    {
+      id: 'm3-s15-h',
+      type: 'heading',
+      level: 2,
+      text: '15. THE EPEEX O.P.P.O.R.T.U.N.I.T.Y. FRAMEWORK',
+    },
+    {
+      id: 'm3-s15-p1',
+      type: 'paragraph',
+      text: 'Use this framework whenever you are exploring a potential business opportunity:',
+    },
+    {
+      id: 'm3-s15-cards',
       type: 'cards',
       items: [
+        { title: 'O — Observe', description: 'Identify repeated problems and unusual patterns.' },
+        { title: 'P — People', description: 'Determine who experiences the problem.' },
         {
-          title: 'Task 01 — The Home Observation Challenge',
-          description:
-            'Walk around your home (kitchen, groceries, utilities, cleaning, deliveries, bills) and document at least 3 small problems—what it is, who faces it, frequency, current method, and inconvenience—without building a solution yet.',
+          title: 'P — Problem Depth',
+          description: 'Understand the frequency, severity, urgency and consequences.',
         },
         {
-          title: 'Task 02 — Observe Your Surroundings',
-          description:
-            'Tomorrow, observe a grocery shop, pharmacy, restaurant, railway station, college, or small business and record 2 problems affecting customers or employees.',
+          title: 'O — Existing Alternatives',
+          description: 'Discover how customers currently solve the problem.',
         },
         {
-          title: 'Task 03 — Global Trend Discovery',
-          description:
-            'Read one article from Forbes, HBR or WEF and note the main development, affected industry, emerging customer need, and one potential opportunity.',
+          title: 'R — Research',
+          description: 'Collect evidence through interviews, observation and market information.',
         },
         {
-          title: 'Task 04 — Opportunity Evaluation',
-          description:
-            'Pick one problem from your tasks and evaluate it against the 6 questions: real problem, customer, importance, alternatives, feasibility, and sustainable business model.',
+          title: 'T — Test',
+          description: 'Examine your assumptions using practical experiments.',
+        },
+        {
+          title: 'U — Understand Economics',
+          description: 'Investigate customer willingness to pay, costs and market potential.',
+        },
+        {
+          title: 'N — Need and Fit',
+          description: 'Evaluate desirability, feasibility, viability and founder-market fit.',
+        },
+        {
+          title: 'I — Improve',
+          description: 'Refine your understanding and potential solution.',
+        },
+        {
+          title: 'T — Timing',
+          description: 'Assess whether the market and environment are ready.',
+        },
+        {
+          title: 'Y — Your Decision',
+          highlight: 'Commit or Pivot',
+          description: 'Decide whether to pursue, modify or reject the opportunity.',
         },
       ],
     },
-
-    // YOUR FOUNDER JOURNAL
     {
-      id: 'm3-l2-journal-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your Founder Journal',
-    },
-    {
-      id: 'm3-l2-journal-p1',
+      id: 'm3-s15-p3',
       type: 'paragraph',
-      text: 'Maintain one document or notebook throughout your EPEEX journey using this simple format:',
-    },
-    {
-      id: 'm3-l2-journal-tbl',
-      type: 'table',
-      headers: ['Date', 'Observation', 'Problem / Trend', 'Possible Opportunity'],
-      rows: [
-        ['Day 01', 'Home', 'Grocery tracking difficulty', 'Household inventory tool'],
-        ['Day 02', 'Local market', 'Customer waiting time', 'Better queue management'],
-        ['Day 03', 'Business article', 'Industry transformation', 'To be investigated'],
-      ],
+      text: 'This is the EPEEX opportunity discovery framework. It is designed to help you think systematically rather than jump from a random idea directly into building a business.',
     },
 
-    // KEY TAKEAWAYS
+    // 16. YOUR FOUNDER CHALLENGE: FIND AN OPPORTUNITY IN THE REAL WORLD
     {
-      id: 'm3-l2-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'A problem, business idea and business opportunity are three different things.',
-        'A promising opportunity needs customer demand, market potential and practical feasibility.',
-        'Market segmentation helps founders focus on a specific customer group.',
-        'Market trends can create new needs and open new markets.',
-        'Existing solutions may leave certain customer groups underserved.',
-        'Opportunity evaluation should be based on evidence, not excitement alone.',
-        'Regular reading and observation help founders recognise patterns.',
-        'A Founder Journal turns everyday experiences into structured learning.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm3-l2-final-h',
+      id: 'm3-s16-h',
       type: 'heading',
       level: 2,
-      text: "Founder's Final Thought",
+      text: '16. YOUR FOUNDER CHALLENGE: FIND AN OPPORTUNITY IN THE REAL WORLD',
     },
     {
-      id: 'm3-l2-final-p1',
+      id: 'm3-s16-p1',
       type: 'paragraph',
-      text: 'Founder, from today, I want you to look at the world a little differently. When you visit a shop, observe how the business operates. When you read a business article, understand what changed in the market and why the company found an opportunity. When you are at home, ask why small inconveniences happen.',
+      text: 'Now, Founder, I want you to do something different. For this task, I do not want you to start by thinking about a billion-dollar company. I want you to become an observer. Your challenge is to discover one real business opportunity around you (college, local market, pharmacy, restaurant, small manufacturing business, distributor, service provider, digital platform, or an industry you understand).',
     },
     {
-      id: 'm3-l2-final-p2',
+      id: 'm3-s16-task',
+      type: 'callout',
+      variant: 'application',
+      title: '6-Part Opportunity Discovery Challenge (Parts A–F)',
+      text: '• PART A — FIND THE PROBLEM: Identify one genuine problem — who experiences it, what happens, how frequently, and why it matters.\n• PART B — INVESTIGATE THE CUSTOMER: Speak with at least 5 relevant people without pitching. Ask about the last time it occurred, how they handle it, hardest part, consequences, alternatives tried, and money/time cost.\n• PART C — UNDERSTAND THE EXISTING MARKET: Identify existing solutions, direct competitors, alternative methods, gaps, and why customers might switch.\n• PART D — DEVELOP POSSIBLE SOLUTIONS: Generate at least 3 different ways to address the problem and explain how each creates value.\n• PART E — EVALUATE THE OPPORTUNITY: Answer: (1) Is it important? (2) Are customers actively trying to solve it? (3) Would they pay? (4) Can I deliver it? (5) Can it be sustainable?\n• PART F — WRITE YOUR OPPORTUNITY REPORT: Opportunity Name, Target Customer, Problem Description, Evidence Collected, Existing Alternatives, Three Possible Solutions, Chosen Direction, Business Potential, Major Risks and Unknowns, Next Experiment.',
+    },
+    {
+      id: 'm3-s16-sub7-h',
+      type: 'heading',
+      level: 3,
+      text: 'Your Final Founder Question',
+    },
+    {
+      id: 'm3-s16-sub7-p1',
       type: 'paragraph',
-      text: 'You do not need to discover a million-dollar business idea today—you need to develop the ability to recognise opportunities before others do.',
+      text: 'Imagine you spend six months developing your solution, but after launch, customers show very little interest. Would you continue because you have already invested so much time, or would you reconsider your assumptions and make changes? Explain your decision. Remember, the objective is not to prove that your original idea is perfect. The objective is to discover what the market actually needs.',
     },
-    {
-      id: 'm3-l2-final-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: "**Read with curiosity. Observe with attention. Think with evidence.** I'm Satyajit Das, and I'll see you in the Smart Revision of Module 03.",
-    },
-  ],
-};
 
-export const MODULE_03_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision – Opportunity Discovery',
-  description:
-    'Revise all key concepts from Module 03: problem layers, unmet needs, problem signals, opportunity evaluation, market trends, and daily Founder habits.',
-  readingTime: 6,
-  contentBlocks: [
-    // Welcome
+    // 17. BOOKS AND RESEARCH THAT WILL MAKE YOU A BETTER OPPORTUNITY DISCOVERER
     {
-      id: 'm3-sr-intro-h',
+      id: 'm3-s17-h',
       type: 'heading',
       level: 2,
-      text: 'Welcome to Smart Revision',
+      text: '17. BOOKS AND RESEARCH THAT WILL MAKE YOU A BETTER OPPORTUNITY DISCOVERER',
     },
     {
-      id: 'm3-sr-intro-p1',
+      id: 'm3-s17-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In this module, you learned that entrepreneurship does not always begin with a new invention—it often begins by noticing problems, understanding people's needs and recognising opportunities to create value. Let's connect everything you have learned.",
-    },
-
-    // 01
-    {
-      id: 'm3-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Think Like an Opportunity-Driven Entrepreneur',
+      text: 'Founder, if you want to go deeper into this subject, I recommend studying the following books. These are not books you should simply memorise. Study their thinking and apply their ideas.',
     },
     {
-      id: 'm3-sr-s1-p1',
-      type: 'paragraph',
-      text: 'An entrepreneur observes the world differently. Instead of accepting every inconvenience as normal, they ask:',
-    },
-    {
-      id: 'm3-sr-s1-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Why does this problem exist?',
-        'Who experiences it?',
-        'What causes it?',
-        'How is it currently being managed?',
-        'Could the situation be improved?',
-      ],
-    },
-    {
-      id: 'm3-sr-s1-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Opportunity discovery begins with curiosity, observation and problem-solving.',
-    },
-
-    // 02
-    {
-      id: 'm3-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Understand the Three Layers of a Problem',
-    },
-    {
-      id: 'm3-sr-s2-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Problem Symptom:** What is visibly going wrong?',
-        '**Root Cause:** Why is it happening?',
-        '**Consequence:** What negative result does it create?',
-      ],
-    },
-    {
-      id: 'm3-sr-s2-ex',
-      type: 'example',
-      company: 'Pharmacy Example',
-      title: 'Symptom vs Root Cause vs Consequence',
-      text: 'Symptom: Products are unavailable. Root Cause: Poor inventory tracking. Consequence: Lost sales and dissatisfied customers.',
-    },
-    {
-      id: 'm3-sr-s2-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Understanding the root cause helps identify more effective solutions.',
-    },
-
-    // 03
-    {
-      id: 'm3-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Recognise Unmet Customer Needs',
-    },
-    {
-      id: 'm3-sr-s3-p1',
-      type: 'paragraph',
-      text: 'An unmet need exists when available solutions do not adequately satisfy people’s requirements across three types:',
-    },
-    {
-      id: 'm3-sr-s3-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Functional Needs:** Something needs to work better.',
-        '**Convenience Needs:** People want to save time and effort.',
-        '**Accessibility Needs:** People need easier access to a product or service.',
-      ],
-    },
-    {
-      id: 'm3-sr-s3-p2',
-      type: 'paragraph',
-      text: 'Five important problem signals to observe:',
-    },
-    {
-      id: 'm3-sr-s3-l2',
-      type: 'list',
-      style: 'numbered',
-      items: ['Frequency', 'Severity', 'Time and effort', 'Existing spending', 'Workarounds'],
-    },
-    {
-      id: 'm3-sr-s3-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Customer frustrations and existing workarounds can reveal gaps in the market.',
-    },
-
-    // 04
-    {
-      id: 'm3-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Discover Problems Through Observation',
-    },
-    {
-      id: 'm3-sr-s4-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Personal experiences.',
-        'Homes and everyday activities.',
-        'Local markets and businesses.',
-        'Workplace and industry operations.',
-        'Customer complaints and feedback.',
-        'Existing workarounds.',
-      ],
-    },
-    {
-      id: 'm3-sr-s4-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'You do not need to invent a problem. Learn to notice problems that already exist.',
-    },
-
-    // 05
-    {
-      id: 'm3-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understand Problem, Idea and Opportunity',
-    },
-    {
-      id: 'm3-sr-s5-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Problem:** A difficulty experienced by people (e.g., small retailers struggling with inventory management).',
-        '**Business Idea:** A possible way to solve that difficulty (e.g., building an inventory application).',
-        '**Business Opportunity:** A commercially and practically promising possibility supported by evidence of customer need (e.g., affordable inventory software built for underserved retailers).',
-      ],
-    },
-    {
-      id: 'm3-sr-s5-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'A good idea becomes a stronger business opportunity when customer demand and business feasibility are supported by evidence.',
-    },
-
-    // 06
-    {
-      id: 'm3-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Evaluate a Potential Business Opportunity',
-    },
-    {
-      id: 'm3-sr-s6-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Customer Demand:** Do people genuinely need a solution?',
-        '**Willingness to Pay:** Are customers prepared to spend money?',
-        '**Market Potential:** Is there a reachable group of potential customers?',
-        '**Business Feasibility:** Can the solution realistically be delivered?',
-        '**Timing:** Why is the opportunity relevant now?',
-      ],
-    },
-    {
-      id: 'm3-sr-s6-p1',
-      type: 'paragraph',
-      text: 'Market segmentation helps identify specific customer groups, and a **beachhead market** provides a focused starting point.',
-    },
-    {
-      id: 'm3-sr-s6-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Do not target everyone immediately. Understand a specific customer group first.',
-    },
-
-    // 07
-    {
-      id: 'm3-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Recognise Opportunities Through Market Trends',
-    },
-    {
-      id: 'm3-sr-s7-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Technology trends.',
-        'Consumer behaviour trends.',
-        'Demographic trends.',
-        'Economic trends.',
-        'Environmental trends.',
-      ],
-    },
-    {
-      id: 'm3-sr-s7-p1',
-      type: 'paragraph',
-      text: 'For example, the growth of digital payments created opportunities for merchant tools, payment management and financial technology services.',
-    },
-    {
-      id: 'm3-sr-s7-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Do not simply follow trends. Identify the new problems and needs created by those trends.',
-    },
-
-    // 08
-    {
-      id: 'm3-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Apply the Six-Question Opportunity Framework',
-    },
-    {
-      id: 'm3-sr-s8-l1',
+      id: 'm3-s17-list1',
       type: 'list',
       style: 'numbered',
       items: [
-        'What problem needs to be solved?',
-        'Who experiences this problem?',
-        'How important is the problem?',
-        'What alternatives already exist?',
-        'Can a better solution realistically be delivered?',
-        'Could a sustainable business model exist?',
+        '**The Mom Test — Rob Fitzpatrick:** Learn how to speak with customers, ask useful questions and avoid misleading feedback.',
+        '**The Lean Startup — Eric Ries:** Understand validated learning, experimentation, customer feedback and the Build-Measure-Learn cycle.',
+        '**Zero to One — Peter Thiel with Blake Masters:** Explore how businesses discover differentiated opportunities, challenge assumptions and create new value instead of simply copying competitors.',
+        '**Disciplined Entrepreneurship — Bill Aulet:** Study a structured approach to identifying customers, selecting markets and developing a venture.',
+        "**The Startup Owner's Manual — Steve Blank and Bob Dorf:** Understand customer development and why founders must learn directly from the market.",
+        '**Competing Against Luck — Clayton M. Christensen and co-authors:** Explore Jobs to Be Done thinking and understand why customers choose products and services to make progress in particular situations.',
+        "**The Innovator's Dilemma — Clayton M. Christensen:** Understand how established companies can miss important market changes and disruptive opportunities.",
       ],
     },
     {
-      id: 'm3-sr-s8-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Evidence is more valuable than assumptions.',
-    },
-
-    // 09
-    {
-      id: 'm3-sr-s9-h',
+      id: 'm3-s17-sub8-h',
       type: 'heading',
-      level: 2,
-      text: '09. Build Your Daily Founder Learning Habit',
+      level: 3,
+      text: 'Research and Learning Resources',
     },
     {
-      id: 'm3-sr-s9-l1',
+      id: 'm3-s17-sub8-list',
       type: 'list',
       style: 'bullet',
       items: [
-        '**Read:** Explore business, technology and economic developments.',
-        '**Observe:** Look for problems in your surroundings.',
-        '**Record:** Maintain a Founder Journal of problems, trends and potential opportunities.',
+        'Y Combinator Startup School: How to Get and Evaluate Startup Ideas.',
+        'Y Combinator: How to Get and Test Ideas by Michael Seibel.',
+        'Stanford d.school: Design Thinking Bootleg.',
+        'IDEO: Design Thinking and the three lenses of desirability, feasibility and viability.',
+        'The Lean Startup methodology by Eric Ries.',
       ],
     },
     {
-      id: 'm3-sr-s9-p1',
+      id: 'm3-s17-sub8-p2',
       type: 'paragraph',
-      text: 'Useful sources include Forbes, Harvard Business Review, World Economic Forum, YourStory, Inc42, RBI and McKinsey Insights.',
+      text: 'The aim is to combine practical entrepreneurial experience with structured research and customer evidence.',
+    },
+
+    // 18. Founder's Final Thought
+    {
+      id: 'm3-s18-h',
+      type: 'heading',
+      level: 2,
+      text: "18. Founder's Final Thought",
     },
     {
-      id: 'm3-sr-s9-n1',
+      id: 'm3-s18-p1',
+      type: 'paragraph',
+      text: 'Founder, I want to leave you with one thought. The world is full of problems. Some are small. Some are complicated. Some have existed for decades. Some are emerging because technology, society and customer behaviour are changing. But not every problem needs a new company. Your job is to recognise which problems matter, understand the people experiencing them and investigate whether you can create a better solution. Do not become an entrepreneur who only collects business ideas. Become someone who understands people, notices patterns and asks better questions. You do not need to discover the next SpaceX tomorrow. You can begin by identifying one genuine problem in your college, your town or an industry you understand. Then investigate it properly. That is how entrepreneurial judgement develops.',
+    },
+    {
+      id: 'm3-s18-note',
       type: 'note',
-      label: 'Key Learning',
       variant: 'blue',
-      text: 'Consistent observation and reading improve your ability to recognise business opportunities.',
-    },
-
-    // 10
-    {
-      id: 'm3-sr-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Your Complete Opportunity Discovery Framework',
-    },
-    {
-      id: 'm3-sr-s10-flow',
-      type: 'flow',
-      title: 'OBSERVE → IDENTIFY → UNDERSTAND → EVALUATE → PRIORITISE',
-      steps: [
-        { label: '1. Observe', detail: 'Notice problems in everyday life and different industries.' },
-        { label: '2. Identify', detail: 'Recognise the people experiencing those problems.' },
-        {
-          label: '3. Understand',
-          detail: 'Investigate root causes, unmet needs and existing workarounds.',
-        },
-        {
-          label: '4. Evaluate',
-          detail: 'Examine demand, market potential, feasibility and timing.',
-        },
-        {
-          label: '5. Prioritise',
-          detail: 'Select the opportunities that deserve deeper research.',
-        },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm3-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm3-sr-ref-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Can you now distinguish a real problem from an assumed problem?',
-        'Can you identify the root cause behind an everyday inconvenience?',
-        'Can you explain why a business idea is not automatically a business opportunity?',
-        'Can you evaluate an opportunity using customer demand and feasibility?',
-        'Can you connect a market trend with a new customer need?',
-      ],
-    },
-    {
-      id: 'm3-sr-ref-p1',
-      type: 'paragraph',
-      text: 'You do not need perfect answers. You need the habit of asking better questions and looking for evidence.',
-    },
-
-    // Your Final Takeaway
-    {
-      id: 'm3-sr-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your Final Takeaway',
-    },
-    {
-      id: 'm3-sr-final-p1',
-      type: 'paragraph',
-      text: 'Founder, in Module 03, you learned an important entrepreneurial skill: seeing opportunities in situations that other people may overlook. You learned to observe problems, understand unmet needs, investigate their causes and evaluate whether they can become sustainable business opportunities.',
-    },
-    {
-      id: 'm3-sr-final-n1',
-      type: 'note',
-      label: 'Module 03 Complete',
-      variant: 'blue',
-      text: '**Problems create possibilities. Research reveals potential. Execution creates value.** Keep observing, keep learning and keep questioning. — Satyajit Das, EPEEX',
+      label: 'EVIDENCE OVER EXCITEMENT',
+      text: "**Great opportunities are not created by excitement alone. They are discovered through observation, understanding, evidence and action.** Complete your Founder Challenge. Speak to real people. Write down what you learn. Let evidence challenge your assumptions. We are not here to collect ideas. We are here to learn how to recognise opportunities worth building. I'll see you in the next module, Founder! — Satyajit Das, Founder, EPEEX",
     },
   ],
+  summary: [
+    'Problem → Idea → Opportunity → Business: An opportunity exists only when evidence shows a solution creates real-world value sustainably.',
+    'Investigate why a problem happens, not just what is happening — use the Three Layers (Symptom, Immediate Cause, Root Cause) and Five Whys.',
+    'Opportunities come from everyday frustrations, inefficient businesses, tech shifts, customer behaviour, demographic changes, industry gaps and domain experience.',
+    'Assess pain points by Frequency, Severity, Urgency, Existing Alternatives, Willingness to Pay and Number of Affected Customers.',
+    'Keep an Opportunity Journal to spot repeated complaints, workarounds, unusual spending, time waste and process breakdowns.',
+    'Apply The Mom Test: talk about their life, ask about specific past behaviour, and look for evidence rather than compliments.',
+    'Evaluate opportunities across Desirability, Feasibility, Viability, Timing and Founder-Market Fit.',
+    'Size markets realistically using TAM (Total Addressable), SAM (Serviceable Available) and SOM (Serviceable Obtainable).',
+    'Avoid common traps: starting with a solution, assuming everyone is a customer, trusting compliments, ignoring alternatives and overbuilding before learning.',
+    'Use the 8-Stage Process and the EPEEX O.P.P.O.R.T.U.N.I.T.Y. Framework to decide systematically.',
+  ],
+  references: [],
 };

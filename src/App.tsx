@@ -4,6 +4,7 @@ import { InstallAppBanner } from '@/components/ui/InstallAppBanner';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CurriculumProvider } from '@/contexts/CurriculumContext';
 import { AuthPage } from '@/pages/AuthPage';
+import { BusinessBlueprintPage } from '@/pages/BusinessBlueprintPage';
 import { ChapterDetailPage } from '@/pages/ChapterDetailPage';
 import { CourseOverviewPage } from '@/pages/CourseOverviewPage';
 import { HomePage } from '@/pages/HomePage';
@@ -25,6 +26,7 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/learn/overview" element={<CourseOverviewPage />} />
+            <Route path="/learn/blueprint" element={<BusinessBlueprintPage />} />
             <Route path="/learn/module/:moduleId" element={<ModuleDetailPage />} />
             <Route path="/learn/chapter/:chapterId" element={<ChapterDetailPage />} />
             <Route path="/learn/lesson/:lessonId" element={<LessonReaderPage />} />

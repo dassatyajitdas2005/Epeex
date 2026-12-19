@@ -1,1350 +1,663 @@
 import type { Lesson } from '@/types';
 
-export const MODULE_04_LESSON_01: Partial<Lesson> = {
-  title: 'Creative Thinking & Idea Generation',
+export const MODULE_04_CONTENT: Partial<Lesson> = {
+  title: 'Creative Innovation',
   description:
-    'Develop creative thinking, apply divergent and convergent thinking, and use Brainstorming, Mind Mapping, SCAMPER, and analogy to generate business ideas.',
-  readingTime: 13,
+    'Creativity vs. innovation, the four dimensions of innovation, questioning assumptions, first-principles thinking, divergent/convergent thinking, SCAMPER, case studies, and the C.R.E.A.T.E. framework.',
+  readingTime: 22,
   contentBlocks: [
     {
-      id: 'm4-l1-obj',
+      id: 'm4-obj',
       type: 'objectives',
       items: [
-        'Explain creative thinking and its importance in entrepreneurship.',
-        'Understand how creativity differs from imagination and innovation.',
-        'Identify common mental barriers that restrict creative thinking.',
-        'Apply divergent and convergent thinking to generate and organise ideas.',
-        'Use brainstorming, mind mapping and SCAMPER to develop different solutions.',
-        'Connect existing concepts and technologies to create new possibilities.',
-        'Build a repeatable process for generating useful business ideas.',
+        'Explain the difference between creativity, innovation, execution and adoption.',
+        'Apply the four dimensions of innovation: Product, Process, Business Model and Service & Experience.',
+        'Question existing assumptions and use First-Principles Thinking to rebuild solutions from facts.',
+        'Separate Divergent Thinking (exploring options) from Convergent Thinking (selecting solutions).',
+        'Use SCAMPER and the 6-step creative process to improve existing businesses even under tight constraints.',
+        'Apply the EPEEX C.R.E.A.T.E. Framework to design and prototype better solutions.',
       ],
     },
-
-    // Introduction
+    // 01. Welcome Back, Founder!
     {
-      id: 'm4-l1-intro-h',
+      id: 'm4-s1-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: '01. Welcome Back, Founder!',
     },
     {
-      id: 'm4-l1-intro-p1',
+      id: 'm4-s1-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In Module 03, we learned how to identify problems and discover potential business opportunities. Now imagine you have identified a problem. What happens next? You begin thinking about possible ways to solve it.",
+      text: "I hope you have completed all the tasks from our previous module. More importantly, I hope you did not simply finish them for the sake of completion. I want you to develop a habit of observing businesses, questioning existing solutions and thinking independently. Hello Founder! I'm Satyajit Das, and welcome back to EPEEX.",
     },
     {
-      id: 'm4-l1-intro-p2',
-      type: 'paragraph',
-      text: 'But here is something important: the first idea that comes to your mind is not necessarily the best one. Creative entrepreneurs explore different possibilities, connect unrelated concepts and look at familiar situations from new perspectives. This ability is called **creative thinking**.',
-    },
-    {
-      id: 'm4-l1-intro-p3',
-      type: 'paragraph',
-      text: 'In this lesson, we will learn how to develop creative thinking, generate multiple business ideas and use practical techniques to turn observations into possible solutions.',
-    },
-
-    // 01. What Is Creative Thinking?
-    {
-      id: 'm4-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Creative Thinking?',
-    },
-    {
-      id: 'm4-l1-s1-p1',
-      type: 'paragraph',
-      text: 'Creative thinking is the ability to explore different perspectives, connect ideas and develop new or improved ways of approaching a problem. It does not always mean inventing something that has never existed—sometimes creativity means:',
-    },
-    {
-      id: 'm4-l1-s1-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Improving an existing product.',
-        'Combining two existing services.',
-        'Making a complicated process simpler.',
-        'Finding a new use for an existing resource.',
-        'Adapting an idea from one industry to another.',
-      ],
-    },
-    {
-      id: 'm4-l1-s1-ex',
-      type: 'example',
-      company: 'Local Grocery Store',
-      title: 'Looking Beyond the First Obvious Solution',
-      text: 'Imagine a local grocery store struggles to manage customer orders during busy hours. You could explore several different solutions: a WhatsApp ordering system, a simple online product catalogue, a scheduled pickup service, a digital token system, or a subscription-based delivery service. Same problem—different creative approaches.',
-    },
-    {
-      id: 'm4-l1-s1-n1',
+      id: 'm4-s1-q',
       type: 'note',
-      label: 'Remember',
       variant: 'blue',
-      text: 'Creativity is not limited to artists, designers or inventors. **Entrepreneurs use creativity to solve business problems.**',
+      label: 'KEY QUESTION',
+      text: 'Have you ever looked at a successful company and wondered, "Why didn\'t I think of that?" Why did nobody think of putting a camera, music player, internet browser and communication device into one smartphone before it became mainstream? Why did Dell explore a direct-to-customer computer sales model when traditional retail channels were common? Why did someone imagine that people could communicate with an AI system through natural conversation?',
+    },
+    {
+      id: 'm4-s1-p5',
+      type: 'paragraph',
+      text: 'These are not simply stories of intelligence. They are stories of creative thinking, experimentation, engineering, timing and execution. In our previous module, we learned how to recognise business opportunities. But identifying an opportunity is only the beginning. **The next question is: Can you think of a better way to solve it?** That is where creative innovation begins. In this module, I want you to move beyond copying existing businesses. I want you to develop the ability to question assumptions, combine unrelated ideas, explore different possibilities and create solutions that deliver meaningful value.',
     },
 
-    // 02. Creativity, Imagination and Innovation
+    // 02. Creativity and Innovation: Understand the Difference
     {
-      id: 'm4-l1-s2-h',
+      id: 'm4-s2-h',
       type: 'heading',
       level: 2,
-      text: '02. Creativity, Imagination and Innovation: Understand the Difference',
+      text: '02. Creativity and Innovation: Understand the Difference',
     },
     {
-      id: 'm4-l1-s2-cards',
+      id: 'm4-s2-p1',
+      type: 'paragraph',
+      text: 'People often use creativity and innovation as if they mean the same thing. They are connected, but they are not identical.',
+    },
+    {
+      id: 'm4-s2-compare',
+      type: 'compare',
+      leftTitle: 'Creativity',
+      leftTone: 'blue',
+      leftItems: [
+        'The ability to generate original and useful ideas.',
+        'Example: Noticing customers wait for food and thinking of a system to place orders before reaching the restaurant.',
+        'Generates possibilities.',
+      ],
+      rightTitle: 'Innovation',
+      rightTone: 'green',
+      rightItems: [
+        'The process of turning ideas into practical solutions that create value.',
+        'Example: Developing the ordering system, testing it, improving the process and introducing it so customers save time.',
+        'Converts selected possibilities into value.',
+      ],
+    },
+    {
+      id: 'm4-s2-flow',
+      type: 'flow',
+      title: 'Remember this distinction',
+      steps: [
+        { label: 'Creativity', detail: 'Generates possibilities' },
+        { label: 'Innovation', detail: 'Converts possibilities into value' },
+        { label: 'Execution', detail: 'Makes innovation real' },
+        { label: 'Adoption', detail: 'Determines whether people actually use it' },
+      ],
+    },
+    {
+      id: 'm4-s2-p8',
+      type: 'paragraph',
+      text: 'An idea can be creative but commercially useless. An innovation must work in the real world.',
+    },
+
+    // 03. The Myth: You Must Be Born Creative
+    {
+      id: 'm4-s3-h',
+      type: 'heading',
+      level: 2,
+      text: '03. The Myth: You Must Be Born Creative',
+    },
+    {
+      id: 'm4-s3-p1',
+      type: 'paragraph',
+      text: 'Let me challenge a common belief. Many people say, "I\'m not creative. I cannot generate new ideas." I disagree. Creativity is not limited to artists, designers, inventors or technology founders. It is a thinking ability that can be developed through curiosity, observation, experimentation and practice. Think about a local shop owner: noticing customers ask for unavailable products, the owner accepts orders via WhatsApp and delivers to nearby customers — no complicated technology, yet clear creative thinking. A student organising notes, a pharmacist improving inventory, a manufacturer reducing waste and a software developer simplifying a process are all using creativity.',
+    },
+    {
+      id: 'm4-s3-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'KEY INSIGHT',
+      text: '**Creativity begins when you stop accepting every existing method as the only possible method.** You do not need to invent something that has never existed. Sometimes, improving an existing solution can create enormous value.',
+    },
+
+    // 04. The Four Dimensions of Innovation
+    {
+      id: 'm4-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. The Four Dimensions of Innovation',
+    },
+    {
+      id: 'm4-s4-p1',
+      type: 'paragraph',
+      text: 'Innovation does not always mean launching a completely new product. Businesses innovate in different ways.',
+    },
+    {
+      id: 'm4-s4-cards',
       type: 'cards',
       items: [
         {
-          title: 'Imagination',
+          title: '1. Product Innovation',
           description:
-            'The ability to picture possibilities that may not currently exist—e.g., imagining a grocery store where customers never wait in a queue.',
+            'Creating a new product or significantly improving an existing one (smartphone imaging, nutritional food profiles, effective software). Company perspective — vivo: developed its own V1 imaging chip, showing product innovation can invest in underlying technology to improve customer experience.',
         },
         {
-          title: 'Creativity',
+          title: '2. Process Innovation',
           description:
-            'Developing original or useful ideas from imagination, knowledge and experience—e.g., thinking of advance ordering with scheduled pickup slots.',
+            'Finding a better way to produce, deliver or operate (redesigning workflow, reducing waste, improving speed, quality, delivery time, resource utilisation and operational cost).',
         },
         {
-          title: 'Innovation',
+          title: '3. Business Model Innovation',
           description:
-            'Developing and applying a new or improved solution that creates practical value—e.g., launching and refining the scheduled pickup service from feedback.',
+            'Changing how a business creates, delivers or captures value. Company perspective — Dell: direct business model selling customised build-to-order systems directly to customers, challenging conventional retail distribution.',
+        },
+        {
+          title: '4. Service and Experience Innovation',
+          description:
+            'Improving the complete experience while using a product or service (e.g., online hospital appointments, digital reports, reminders and organised communication) through convenience, accessibility, personalisation, reliability and support.',
         },
       ],
     },
     {
-      id: 'm4-l1-s2-flow',
-      type: 'flow',
-      title: 'From Idea to Impact',
-      steps: [
-        { label: 'Imagination', detail: 'Picture new possibilities.' },
-        { label: 'Creativity', detail: 'Develop original, useful ideas.' },
-        { label: 'Innovation', detail: 'Apply solutions that create real value.' },
-      ],
-    },
-    {
-      id: 'm4-l1-s2-p1',
-      type: 'paragraph',
-      text: 'However, innovation does not always require a completely new invention. Improving an existing product, service or process can also be innovative.',
-    },
-
-    // 03. Why Do Entrepreneurs Need Creative Thinking?
-    {
-      id: 'm4-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Why Do Entrepreneurs Need Creative Thinking?',
-    },
-    {
-      id: 'm4-l1-s3-p1',
-      type: 'paragraph',
-      text: 'Businesses operate in changing environments where customer expectations, technology, competition and markets evolve continuously:',
-    },
-    {
-      id: 'm4-l1-s3-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Finding Different Solutions:** Prevents founders from depending on only one approach.',
-        '**Improving Existing Products:** Enhances products, services and customer experiences by fixing what is inconvenient.',
-        '**Using Limited Resources:** Helps achieve objectives creatively even without a large budget or team.',
-        '**Differentiating from Competitors:** Builds a distinct customer experience through how value is delivered.',
-        '**Adapting to Change:** Helps founders pivot and explore alternatives when an approach stops working.',
-      ],
-    },
-    {
-      id: 'm4-l1-s3-ex',
-      type: 'example',
-      company: 'Small Restaurant',
-      title: 'Marketing on a Tight Budget',
-      text: 'A small restaurant has limited marketing funds. Instead of spending heavily on ads right away, the owner can create a referral programme, collaborate with local creators, or introduce a customer loyalty system—exploring creative options before choosing.',
-    },
-
-    // 04. The Two Modes of Creative Thinking
-    {
-      id: 'm4-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. The Two Modes of Creative Thinking',
-    },
-    {
-      id: 'm4-l1-s4-p1',
-      type: 'paragraph',
-      text: 'Both divergent and convergent thinking are essential, and each serves a different purpose:',
-    },
-    {
-      id: 'm4-l1-s4-cmp',
-      type: 'compare',
-      leftTitle: 'Divergent Thinking — Generate',
-      leftTone: 'blue',
-      leftItems: [
-        'Explore many different ideas without judging them early.',
-        'Example (Student Internships): central listing platform, college alerts, verified directory, personalised recommendations, referral network, weekly newsletter.',
-      ],
-      rightTitle: 'Convergent Thinking — Select & Refine',
-      rightTone: 'green',
-      rightItems: [
-        'Analyse, narrow down, combine, or reject ideas based on effectiveness, practicality, testability with limited resources, and customer value.',
-      ],
-    },
-    {
-      id: 'm4-l1-s4-flow',
-      type: 'flow',
-      title: 'The Creative Thinking Cycle',
-      steps: [
-        { label: 'Explore' },
-        { label: 'Generate' },
-        { label: 'Evaluate' },
-        { label: 'Refine' },
-      ],
-    },
-    {
-      id: 'm4-l1-s4-n1',
+      id: 'm4-s4-note',
       type: 'note',
-      label: 'Founder Insight',
       variant: 'amber',
-      text: 'A common mistake is judging every idea while generating it, which stops useful ideas from developing. **Generate broadly before selecting carefully.**',
+      label: 'FOUNDER LESSON',
+      text: 'Before asking, "What new product can I create?", also ask, **"What can I improve about the way this product is delivered, purchased, used or supported?"**',
     },
 
-    // 05. Practical Technique 01 — Brainstorming
+    // 05. Learn to Think Differently: Question Existing Assumptions
     {
-      id: 'm4-l1-s5-h',
+      id: 'm4-s5-h',
       type: 'heading',
       level: 2,
-      text: '05. Practical Technique 01 — Brainstorming',
+      text: '05. Learn to Think Differently: Question Existing Assumptions',
     },
     {
-      id: 'm4-l1-s5-p1',
+      id: 'm4-s5-p1',
       type: 'paragraph',
-      text: 'Brainstorming helps you generate multiple ideas around a specific problem rather than settling on one early solution:',
+      text: 'One of the most important creative abilities is learning to question assumptions. An assumption is something you accept as true without properly examining it — for example: a restaurant must have a physical menu, a customer must visit a shop to order, a business must hire more people to increase output, learning must happen only in traditional classrooms, or a company must sell through distributors. Are these always true? No. A restaurant can use a digital menu, orders can happen via an app, repetitive work can be automated, learning can happen digitally, and companies can explore direct sales. Traditional methods are not wrong, but they are not the only possible methods.',
     },
     {
-      id: 'm4-l1-s5-l1',
+      id: 'm4-s5-sub1-h',
+      type: 'heading',
+      level: 3,
+      text: 'The "Why Must It Be This Way?" Exercise',
+    },
+    {
+      id: 'm4-s5-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Define the Problem:** Write one clear problem statement (e.g., small retailers struggling with stock records).',
-        '**Set a Time Limit:** Give yourself 5–10 minutes to generate ideas.',
-        '**Generate Multiple Ideas:** Write down possible solutions without rejecting them immediately.',
-        '**Explore Different Directions:** Think across technology, services, partnerships, pricing, and process improvements.',
-        '**Review the Ideas:** Spot similarities, combine strong elements, and pick a few for deeper investigation.',
+        'Why is it currently done this way?',
+        'What happens if we remove one step?',
+        'Can technology make it simpler?',
+        'Can two separate activities be combined?',
+        'Can the same result be achieved with fewer resources?',
+        'What would happen if we redesigned the entire experience?',
       ],
     },
     {
-      id: 'm4-l1-s5-l2',
+      id: 'm4-s5-p8',
+      type: 'paragraph',
+      text: 'This habit helps you move from ordinary thinking towards creative problem-solving.',
+    },
+
+    // 06. First-Principles Thinking: Build Your Thinking from the Basics
+    {
+      id: 'm4-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. First-Principles Thinking: Build Your Thinking from the Basics',
+    },
+    {
+      id: 'm4-s6-p1',
+      type: 'paragraph',
+      text: 'First-principles thinking means breaking a complicated problem into its fundamental facts instead of simply copying what others are doing.',
+    },
+    {
+      id: 'm4-s6-compare',
+      type: 'compare',
+      leftTitle: 'Traditional Thinker',
+      leftTone: 'rose',
+      leftItems: [
+        '"Delivery companies need a large fleet, warehouses, employees and expensive technology."',
+      ],
+      rightTitle: 'First-Principles Thinker',
+      rightTone: 'green',
+      rightItems: [
+        'Asks: What does the customer actually need? What is the essential job of a delivery service? Which resources are absolutely necessary? Which activities can partners handle? Can we start in one locality and test before investing heavily?',
+      ],
+    },
+    {
+      id: 'm4-s6-p5',
+      type: 'paragraph',
+      text: 'You have not removed the real requirements of the business. You have separated essential requirements from assumptions about how the business must operate.',
+    },
+    {
+      id: 'm4-s6-flow',
+      type: 'flow',
+      title: 'How to Apply First-Principles Thinking',
+      steps: [
+        { label: 'Step 1: Define', detail: 'What exactly are you trying to solve?' },
+        { label: 'Step 2: Assumptions', detail: 'What are you accepting without evidence?' },
+        { label: 'Step 3: Facts vs Beliefs', detail: 'What do you actually know?' },
+        { label: 'Step 4: Break Down', detail: 'Identify essential components.' },
+        { label: 'Step 5: Reconstruct', detail: 'Explore different ways to achieve the result.' },
+      ],
+    },
+    {
+      id: 'm4-s6-p7',
+      type: 'paragraph',
+      text: 'Remember, first-principles thinking is not about rejecting every existing method. It is about understanding why a method exists before deciding whether to follow it.',
+    },
+
+    // 07. Divergent and Convergent Thinking
+    {
+      id: 'm4-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Divergent and Convergent Thinking',
+    },
+    {
+      id: 'm4-s7-p1',
+      type: 'paragraph',
+      text: 'Creative problem-solving requires two different modes of thinking.',
+    },
+    {
+      id: 'm4-s7-compare',
+      type: 'compare',
+      leftTitle: 'Divergent Thinking: Generate Possibilities',
+      leftTone: 'blue',
+      leftItems: [
+        'Exploring multiple possible solutions without immediately judging them.',
+        'Example (organising study materials): digital notes organiser, subject-wise storage, shared notes platform, daily study planner, AI revision assistant, handwritten-to-searchable text, physical + digital tracker.',
+        'Expands your options — do not reject an idea just because it seems difficult.',
+      ],
+      rightTitle: 'Convergent Thinking: Select the Best Possibilities',
+      rightTone: 'green',
+      rightItems: [
+        'Evaluate ideas by asking: Does it solve a real problem? Can we build it? Will people use it? What resources will it require? Is there a simpler solution? Can we test on a small scale?',
+        'Helps you make decisions.',
+      ],
+    },
+    {
+      id: 'm4-s7-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'A COMMON MISTAKE',
+      text: '**People judge ideas too early.** They generate two or three possibilities and immediately select the first one. Give your thinking enough room to explore before you decide.',
+    },
+
+    // 08. SCAMPER: A Practical Tool for Generating Ideas
+    {
+      id: 'm4-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. SCAMPER: A Practical Tool for Generating Ideas',
+    },
+    {
+      id: 'm4-s8-p1',
+      type: 'paragraph',
+      text: 'SCAMPER is a structured creative-thinking technique that helps you improve an existing product, service or process through seven different questions (applied below to a traditional local grocery shop):',
+    },
+    {
+      id: 'm4-s8-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'S — Substitute',
+          description:
+            'Can you replace one element with another? Example: Replace paper-based order recording with a simple digital order system.',
+        },
+        {
+          title: 'C — Combine',
+          description:
+            'Can you combine two or more things? Example: Combine grocery ordering with scheduled home delivery.',
+        },
+        {
+          title: 'A — Adapt',
+          description:
+            'Can you borrow an approach from another industry? Example: Adapt the appointment-booking model used by clinics so customers can reserve delivery slots.',
+        },
+        {
+          title: 'M — Modify',
+          description:
+            'Can you change the size, design, features or experience? Example: Create customised monthly grocery packages for different household sizes.',
+        },
+        {
+          title: 'P — Put to Another Use',
+          description:
+            "Can an existing resource be used differently? Example: Use an existing shop's customer communication channel to share product availability and receive advance orders.",
+        },
+        {
+          title: 'E — Eliminate',
+          description:
+            'Can you remove an unnecessary step? Example: Remove repeated manual order entry by using a standard digital order format.',
+        },
+        {
+          title: 'R — Reverse or Rearrange',
+          description:
+            'Can you change the sequence or structure of the process? Example: Instead of customers placing orders whenever they visit, allow them to schedule their weekly grocery requirements in advance.',
+        },
+      ],
+    },
+    {
+      id: 'm4-s8-p3',
+      type: 'paragraph',
+      text: 'Notice something? We did not invent an entirely new industry. We explored multiple ways to improve an existing business. That is the practical power of structured creativity.',
+    },
+
+    // 09. Learn from Companies That Think Differently
+    {
+      id: 'm4-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Learn from Companies That Think Differently',
+    },
+    {
+      id: 'm4-s9-p1',
+      type: 'paragraph',
+      text: "Now let's move beyond definitions. I want you to understand how innovation appears in different industries and why no single innovation formula works for every company.",
+    },
+    {
+      id: 'm4-s9-ex1',
+      type: 'example',
+      company: 'PepsiCo',
+      title: 'Case Study 1: PepsiCo — Innovation Beyond the Product',
+      text: 'Innovation in a large food and beverage company involves R&D, ingredient science, consumer understanding, product design and operational transformation using technology and data.\n\nWhat should you learn? A product customers enjoy today may not satisfy their expectations tomorrow. A company must keep learning, researching and adapting. Innovation is not a one-time event — it is an ongoing business capability.',
+    },
+    {
+      id: 'm4-s9-ex2',
+      type: 'example',
+      company: 'OpenAI',
+      title: 'Case Study 2: OpenAI — Research, Experimentation and Deployment',
+      text: 'AI products involve research, model development, experimentation and deployment — making complex technology understandable and useful to ordinary users.\n\nWhat should you learn? A technological breakthrough and a successful product are not automatically the same thing. Ask: What can it do? Who benefits? How can people use it easily? What limitations must be addressed? How can it be deployed responsibly? Innovation becomes meaningful when technology connects with real human needs.',
+    },
+    {
+      id: 'm4-s9-ex3',
+      type: 'example',
+      company: 'vivo',
+      title: 'Case Study 3: vivo — Innovation Behind the Camera',
+      text: "Creating a better imaging experience requires work across hardware, software, image processing and computational technology. vivo's V1 imaging chip involved a 24-month effort and ~300 R&D members and imaging experts.\n\nWhat should you learn? Do not focus only on what the customer can see. Sometimes, the most valuable innovation happens behind the product — in engineering, software, processes or underlying technology.",
+    },
+    {
+      id: 'm4-s9-ex4',
+      type: 'example',
+      company: 'Dell',
+      title: 'Case Study 4: Dell — Rethinking How Products Reach Customers',
+      text: "Dell's direct business model challenged traditional retail distribution, building direct customer relationships connected to information systems and production.\n\nWhat should you learn? Sometimes the biggest opportunity is not changing what you sell. It is changing how you sell it, customise it or deliver it.",
+    },
+    {
+      id: 'm4-s9-ex5',
+      type: 'example',
+      company: 'Samsung',
+      title: 'Case Study 5: Samsung — Design with Human Purpose',
+      text: "Samsung's design philosophy places importance on understanding people and creating meaningful, understandable, functional experiences — not just attractive looks.\n\nWhat should you learn? Innovation should not be measured only by how advanced a product looks. It should also be measured by how naturally it fits into people's lives.",
+    },
+    {
+      id: 'm4-s9-ex6',
+      type: 'example',
+      company: 'SAP',
+      title: 'Case Study 6: SAP — Innovation Through Connected Systems',
+      text: "SAP focuses on connecting applications, data and business processes across finance, operations, supply chains and people so information isn't siloed across departments.\n\nWhat should you learn? Innovation does not always mean creating another independent application. Sometimes the real value comes from connecting existing systems so they work better together. Look at the complete system, not just one feature.",
+    },
+
+    // 10. Innovation Requires Constraints, Not Unlimited Resources
+    {
+      id: 'm4-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Innovation Requires Constraints, Not Unlimited Resources',
+    },
+    {
+      id: 'm4-s10-p1',
+      type: 'paragraph',
+      text: 'Many beginners believe that innovation requires a large budget, a big team or advanced technology. That is not always true. Constraints are limitations such as limited money, time, people, equipment or technical knowledge. When used intelligently, constraints can encourage focused thinking. Imagine you have ₹5,000 to test a business idea — you cannot afford a large office, full-time team or custom app, but you can:',
+    },
+    {
+      id: 'm4-s10-list',
       type: 'list',
       style: 'bullet',
       items: [
-        'Do not judge ideas too early.',
-        'Encourage unusual possibilities.',
-        'Focus on the problem rather than your favourite solution.',
-        'Build on existing ideas.',
-        'Aim for variety, not just quantity.',
+        'Create a basic landing page.',
+        'Interview potential customers.',
+        'Demonstrate the service manually.',
+        'Use existing software tools.',
+        'Deliver the first few orders yourself.',
+        'Collect feedback before investing further.',
       ],
     },
     {
-      id: 'm4-l1-s5-p2',
-      type: 'paragraph',
-      text: 'For example, inventory ideas might include a mobile app, barcode scanning, low-stock alerts, or a simple spreadsheet service—not every idea needs to become a product.',
-    },
-
-    // 06. Practical Technique 02 — Mind Mapping
-    {
-      id: 'm4-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Practical Technique 02 — Mind Mapping',
-    },
-    {
-      id: 'm4-l1-s6-p1',
-      type: 'paragraph',
-      text: 'Mind mapping is a visual technique for organising thoughts and spotting connections from one central topic:',
-    },
-    {
-      id: 'm4-l1-s6-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Education (Student Needs)',
-          description: 'Learning resources · Practical training · Career guidance',
-        },
-        {
-          title: 'Technology',
-          description: 'Study tools · Productivity applications · Digital platforms',
-        },
-        {
-          title: 'Career',
-          description:
-            'Internship discovery (listings, tracking, verified alerts) · Skill development · Job preparation',
-        },
-        {
-          title: 'Daily Life',
-          description: 'Affordable supplies · Transport · Accommodation',
-        },
-      ],
-    },
-    {
-      id: 'm4-l1-s6-n1',
+      id: 'm4-s10-note',
       type: 'note',
-      label: 'When to Use It',
-      variant: 'blue',
-      text: 'Use mind mapping when exploring a broad topic, organising research, or connecting different business possibilities that may not look obvious in a plain list.',
-    },
-
-    // 07. Practical Technique 03 — SCAMPER
-    {
-      id: 'm4-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Practical Technique 03 — SCAMPER',
-    },
-    {
-      id: 'm4-l1-s7-p1',
-      type: 'paragraph',
-      text: 'SCAMPER is a structured creative-thinking technique that helps you improve or rethink an existing product, service or process:',
-    },
-    {
-      id: 'm4-l1-s7-tbl',
-      type: 'table',
-      headers: ['Letter', 'Meaning', 'Question'],
-      rows: [
-        ['S', 'Substitute', 'What can be replaced?'],
-        ['C', 'Combine', 'What can be joined together?'],
-        ['A', 'Adapt', 'What can be adapted from somewhere else?'],
-        ['M', 'Modify', 'What can be changed or improved?'],
-        ['P', 'Put to another use', 'Can it serve another purpose?'],
-        ['E', 'Eliminate', 'What can be removed?'],
-        ['R', 'Reverse or Rearrange', 'What can be changed in order or direction?'],
-      ],
-    },
-    {
-      id: 'm4-l1-s7-ex',
-      type: 'example',
-      company: 'Traditional Grocery Store',
-      title: 'Applying SCAMPER in Practice',
-      text: 'Substitute paper order records with digital ones · Combine grocery ordering with scheduled delivery · Adapt appointment booking for pickup slots · Modify with smaller customised bundles · Put return-trip delivery vans to use collecting recyclable packaging · Eliminate unnecessary ordering steps · Reverse by letting customers order before arriving instead of picking every item inside.',
-    },
-
-    // 08. Practical Technique 04 — Analogy and Cross-Industry Thinking
-    {
-      id: 'm4-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Practical Technique 04 — Analogy and Cross-Industry Thinking',
-    },
-    {
-      id: 'm4-l1-s8-p1',
-      type: 'paragraph',
-      text: 'Analogy-based thinking adapts a useful concept from one industry to solve a similar problem in another:',
-    },
-    {
-      id: 'm4-l1-s8-ex1',
-      type: 'example',
-      company: 'Subscription Model',
-      title: 'Adapting Recurring Access Across Industries',
-      text: 'Streaming platforms normalised recurring subscriptions in entertainment. Similar recurring models can apply to monthly office supplies, regular maintenance services, or continuous learning platforms—wherever recurring access fits customer needs and economics.',
-    },
-    {
-      id: 'm4-l1-s8-ex2',
-      type: 'example',
-      company: 'Queue Management',
-      title: 'From Hospitals to Restaurants',
-      text: 'Hospitals and service centres use appointment and queue systems. Restaurants can adapt these into digital waiting lists, estimated wait times, advance table reservations, and customer notifications.',
-    },
-    {
-      id: 'm4-l1-s8-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'You do not always need to start from zero. **Sometimes the best idea comes from adapting an existing concept to a new context.**',
-    },
-
-    // 09. What Blocks Creative Thinking?
-    {
-      id: 'm4-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. What Blocks Creative Thinking?',
-    },
-    {
-      id: 'm4-l1-s9-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Fear of Failure',
-          description:
-            'Avoiding ideas out of fear of being wrong. Fix: Treat early ideas as possibilities to explore, not final decisions.',
-        },
-        {
-          title: 'B. First-Idea Thinking',
-          description:
-            'Accepting the very first solution without exploring alternatives. Fix: Generate at least five different approaches first.',
-        },
-        {
-          title: 'C. Fixed Assumptions',
-          description:
-            'Assuming things must always work one way. Fix: Ask, "What if we did this differently?"',
-        },
-        {
-          title: 'D. Excessive Dependence on Existing Methods',
-          description:
-            'Blindly copying competitors restricts original thinking. Fix: Study existing solutions to spot what they miss.',
-        },
-        {
-          title: 'E. Fear of Judgement',
-          description:
-            'Holding back unusual ideas due to expected criticism. Fix: Separate idea generation from evaluation.',
-        },
-        {
-          title: 'F. Limited Exposure',
-          description:
-            'Thinking inside a single industry limits connections. Fix: Explore varied industries, models and experiences.',
-        },
-      ],
-    },
-    {
-      id: 'm4-l1-s9-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: 'Creative thinking is a skill that improves through practice, curiosity and exposure to different perspectives.',
-    },
-
-    // 10. Real-World Example — Dyson
-    {
-      id: 'm4-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Real-World Example — Dyson and Rethinking an Existing Product',
-    },
-    {
-      id: 'm4-l1-s10-ex',
-      type: 'example',
-      company: 'Dyson',
-      title: 'Questioning Accepted Limitations',
-      text: 'James Dyson observed that conventional vacuum cleaners lost suction as dust bags filled. Instead of accepting this limit, he explored industrial cyclone separation technology and, after extensive experimentation, introduced a bagless vacuum cleaner based on cyclonic separation.',
-    },
-    {
-      id: 'm4-l1-s10-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Existing products can contain opportunities for improvement.',
-        'Questioning accepted limitations can lead to new approaches.',
-        'Ideas often emerge by connecting knowledge from different fields.',
-        'Creative thinking requires experimentation, not just imagination.',
-      ],
-    },
-
-    // 11. Build Your Personal Idea Generation Process
-    {
-      id: 'm4-l1-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Build Your Personal Idea Generation Process',
-    },
-    {
-      id: 'm4-l1-s11-flow',
-      type: 'flow',
-      title: '6-Step Repeatable Idea Process',
-      steps: [
-        { label: 'Step 01 — Define', detail: 'Write the problem in one clear sentence.' },
-        { label: 'Step 02 — Explore', detail: 'Understand people, situation and existing methods.' },
-        {
-          label: 'Step 03 — Generate',
-          detail: 'Use brainstorming, mind mapping or SCAMPER for multiple possibilities.',
-        },
-        {
-          label: 'Step 04 — Connect',
-          detail: 'Adapt ideas from other industries, technologies or business models.',
-        },
-        { label: 'Step 05 — Refine', detail: 'Combine similar ideas and strengthen the best ones.' },
-        {
-          label: 'Step 06 — Record',
-          detail: 'Save useful concepts in an idea journal for evaluation and validation.',
-        },
-      ],
-    },
-
-    // FOUNDER TASKS
-    {
-      id: 'm4-l1-tasks-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Tasks — Practise Creative Thinking',
-    },
-    {
-      id: 'm4-l1-tasks-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Task 01 — The 10-Idea Challenge',
-          description:
-            'Pick one problem from Module 03 and generate at least 10 different solutions—including unusual ones—without judging cost early (divergent thinking).',
-        },
-        {
-          title: 'Task 02 — SCAMPER at Home',
-          description:
-            'Choose an everyday home item (water bottle, bag, container, study table) and apply at least 4 SCAMPER questions to design an improved concept.',
-        },
-        {
-          title: 'Task 03 — Cross-Industry Inspiration',
-          description:
-            'Pick two industries (e.g., healthcare & tech, retail & logistics) and explain how one method from the first could solve a problem in the second.',
-        },
-        {
-          title: 'Task 04 — Founder Idea Journal',
-          description:
-            'Start a "My Business Ideas" section recording Problem, Target Customer, Possible Solution, Differentiation, and Open Questions.',
-        },
-      ],
-    },
-
-    // KEY TAKEAWAYS
-    {
-      id: 'm4-l1-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'Creative thinking means exploring new and useful approaches to problems.',
-        'Imagination creates possibilities, creativity develops ideas and innovation applies them to create value.',
-        'Divergent thinking generates possibilities; convergent thinking evaluates and refines them.',
-        'Brainstorming helps generate multiple solutions.',
-        'Mind mapping helps organise ideas and discover connections.',
-        'SCAMPER provides structured questions for improving existing products and processes.',
-        'Analogy-based thinking helps transfer useful concepts between industries.',
-        'Fear of failure, fixed assumptions and first-idea thinking can restrict creativity.',
-        'Creative thinking improves through regular practice and exposure to different perspectives.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm4-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm4-l1-final-p1',
-      type: 'paragraph',
-      text: 'Founder, never believe that creativity belongs only to people who can draw, design or invent something extraordinary. Creativity is also about asking better questions, connecting different ideas and finding a new way to solve an existing problem.',
-    },
-    {
-      id: 'm4-l1-final-p2',
-      type: 'paragraph',
-      text: 'The next time you use a product, visit a business or observe a process, ask: *"Could this work better? Could two things be combined? Could this process become simpler?"*',
-    },
-    {
-      id: 'm4-l1-final-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: "**Do not limit your thinking to what already exists. Explore what could exist.** I'm Satyajit Das, and I'll see you in the next lesson of EPEEX.",
-    },
-  ],
-};
-
-export const MODULE_04_LESSON_02: Partial<Lesson> = {
-  title: 'Critical Thinking & Creative Problem-Solving',
-  description:
-    'Separate facts from assumptions, apply First-Principles thinking, the Five Whys, Systems thinking, and Decision Matrices to solve business challenges logically.',
-  readingTime: 13,
-  contentBlocks: [
-    {
-      id: 'm4-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain the role of critical thinking in entrepreneurial decision-making.',
-        'Distinguish between facts, assumptions, opinions and evidence.',
-        'Recognise common thinking errors that affect business decisions.',
-        'Apply structured thinking frameworks to complex problems.',
-        'Use first-principles thinking and the Five Whys to examine challenges.',
-        'Generate, compare and select solutions using logical reasoning.',
-        'Develop a repeatable approach to creative problem-solving.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm4-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm4-l2-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In our previous lesson, we explored creativity and innovation and how new ideas can improve the way people live and businesses operate. But having creative ideas is not enough.",
-    },
-    {
-      id: 'm4-l2-intro-p2',
-      type: 'paragraph',
-      text: "Imagine you have ten different ideas for improving a company's customer experience. How will you decide which idea is worth developing? How will you recognise weak assumptions, avoid poor decisions and select the most effective solution? This requires **Critical Thinking**—examining information, challenging assumptions, comparing alternatives and deciding through logical reasoning rather than guesswork.",
-    },
-
-    // 01. What Is Critical Thinking?
-    {
-      id: 'm4-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Critical Thinking?',
-    },
-    {
-      id: 'm4-l2-s1-p1',
-      type: 'paragraph',
-      text: 'Critical thinking is the ability to examine information carefully, question ideas, evaluate evidence and reach reasoned conclusions—not accepting every statement or business idea without testing it.',
-    },
-    {
-      id: 'm4-l2-s1-ex',
-      type: 'example',
-      company: 'Falling Sales Diagnosis',
-      title: 'Look Beyond the First Explanation',
-      text: 'A business owner says: "Our sales are falling because our product price is too high." A critical thinker asks: Have customers complained about price? Are competitors offering better value? Has quality changed? Are fewer customers visiting? Has marketing become ineffective? The real cause may be completely different.',
-    },
-    {
-      id: 'm4-l2-s1-formula',
-      type: 'formula',
-      label: 'The Critical Thinking Formula',
-      lines: [
-        {
-          label: 'Critical Thinking',
-          expression: 'Questioning + Analysing + Evaluating + Reasoning',
-          tone: 'blue',
-        },
-      ],
-    },
-
-    // 02. Separate Facts, Assumptions, Opinions and Evidence
-    {
-      id: 'm4-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Separate Facts, Assumptions, Opinions and Evidence',
-    },
-    {
-      id: 'm4-l2-s2-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Facts',
-          description:
-            'Information that can be verified—e.g., a company recorded 500 orders last month.',
-        },
-        {
-          title: 'B. Assumptions',
-          description:
-            'Beliefs accepted without sufficient verification—e.g., assuming customers do not buy because the website design is unattractive.',
-        },
-        {
-          title: 'C. Opinions',
-          description:
-            'Personal views or judgments that differ across people—e.g., "This product is the best in the market."',
-        },
-        {
-          title: 'D. Evidence',
-          description:
-            'Data collected to support or challenge a claim (interviews, transactions, experiments, surveys, analytics)—e.g., analytics showing visitors drop off at checkout.',
-        },
-      ],
-    },
-    {
-      id: 'm4-l2-s2-ex',
-      type: 'example',
-      company: 'Mobile App vs Mobile Web',
-      title: 'Validating Before Building',
-      text: 'A founder believes customers want a mobile application. Instead of immediately building one, the founder studies customer behaviour, interviews potential users and tests whether a mobile website solves the same problem—making the final decision evidence-backed.',
-    },
-    {
-      id: 'm4-l2-s2-n1',
-      type: 'note',
-      label: 'Remember',
       variant: 'amber',
-      text: '**A confident statement is not necessarily a correct statement.**',
+      label: 'REMEMBER',
+      text: 'This does not mean every business should remain small or avoid investment. It means you should learn what is necessary before spending heavily. **A founder should not confuse expensive execution with intelligent innovation.**',
     },
 
-    // 03. Understand the Different Levels of Thinking
+    // 11. The Creative Process: From Thinking to Testing
     {
-      id: 'm4-l2-s3-h',
+      id: 'm4-s11-h',
       type: 'heading',
       level: 2,
-      text: '03. Understand the Different Levels of Thinking',
+      text: '11. The Creative Process: From Thinking to Testing',
     },
     {
-      id: 'm4-l2-s3-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Level 1 — Reactive Thinking',
-          description:
-            'Responding immediately without examining the situation—e.g., sales fall, so the owner immediately cuts prices.',
-        },
-        {
-          title: 'Level 2 — Analytical Thinking',
-          description:
-            'Breaking the situation into smaller parts—e.g., examining pricing, traffic, quality and conversion rates.',
-        },
-        {
-          title: 'Level 3 — Critical Thinking',
-          description:
-            'Questioning explanations, checking evidence and evaluating alternatives—e.g., testing whether price or shifting preferences caused the drop.',
-        },
-        {
-          title: 'Level 4 — Strategic Thinking',
-          description:
-            'Considering long-term consequences across the whole business—e.g., improving the product, repositioning the brand or entering a new segment.',
-        },
-      ],
-    },
-
-    // 04. First-Principles Thinking
-    {
-      id: 'm4-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. First-Principles Thinking: Question What Everyone Accepts',
-    },
-    {
-      id: 'm4-l2-s4-p1',
+      id: 'm4-s11-p1',
       type: 'paragraph',
-      text: 'First-principles thinking breaks a problem down into its most basic truths and rebuilds a solution from there—instead of blindly copying existing methods.',
+      text: 'Creativity becomes more useful when you give it a practical process. Here is a simple process you can use when working on a business challenge:',
     },
     {
-      id: 'm4-l2-s4-flow',
+      id: 'm4-s11-flow',
       type: 'flow',
-      title: 'First-Principles Example: Business Software',
+      title: '6-Step Creative Process',
       steps: [
         {
-          label: 'Step 1 — Identify the Belief',
-          detail: '"Professional business software is always expensive."',
+          label: 'Step 1: Define',
+          detail: 'Specific challenge (e.g., reduce order & confirmation time)',
         },
         {
-          label: 'Step 2 — Question the Belief',
-          detail: 'What actually makes software expensive?',
+          label: 'Step 2: Explore',
+          detail: 'Brainstorming, first-principles or SCAMPER',
         },
         {
-          label: 'Step 3 — Break Into Components',
-          detail: 'Development, hosting/infrastructure, support, feature bloat, maintenance.',
+          label: 'Step 3: Combine',
+          detail: 'Merge ideas into a stronger solution',
         },
         {
-          label: 'Step 4 — Rebuild the Solution',
-          detail: 'Offer a focused, essential-features product for small businesses at lower cost.',
+          label: 'Step 4: Evaluate',
+          detail: 'Value, feasibility, cost, time, complexity & risks',
+        },
+        {
+          label: 'Step 5: Prototype',
+          detail: 'Sketch, diagram, clickable screen or manual demo',
+        },
+        {
+          label: 'Step 6: Test & Improve',
+          detail: 'Show to users, spot friction & iterate',
         },
       ],
     },
     {
-      id: 'm4-l2-s4-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: '**Do not assume that something must be done a certain way simply because everyone has always done it that way.**',
+      id: 'm4-s11-p5',
+      type: 'paragraph',
+      text: 'A prototype is an early representation of a solution used to explore and communicate how it might work. Testing and revising is an iterative process (a process of repeating and improving through multiple cycles). Stanford d.school describes design thinking through five modes: **Empathize, Define, Ideate, Prototype and Test.** These modes can be revisited as your understanding develops. Remember: you do not have to follow a rigid sequence every time. The purpose is to learn, explore and improve.',
     },
 
-    // 05. The Five Whys
+    // 12. Why Creative Ideas Fail
     {
-      id: 'm4-l2-s5-h',
+      id: 'm4-s12-h',
       type: 'heading',
       level: 2,
-      text: '05. The Five Whys: Go Beyond the First Explanation',
+      text: '12. Why Creative Ideas Fail',
     },
     {
-      id: 'm4-l2-s5-p1',
+      id: 'm4-s12-p1',
       type: 'paragraph',
-      text: 'Associated with the Toyota Production System, the **Five Whys** repeatedly asks "Why?" to uncover underlying causes rather than stopping at surface symptoms:',
+      text: 'Not every creative idea becomes a successful innovation. Here are some common reasons:',
     },
     {
-      id: 'm4-l2-s5-flow',
-      type: 'flow',
-      title: 'Example: Late Deliveries',
-      steps: [
-        { label: 'Why 1: Why are deliveries late?', detail: 'Delivery staff leave the warehouse late.' },
-        { label: 'Why 2: Why do they leave late?', detail: 'Orders are not prepared on time.' },
-        {
-          label: 'Why 3: Why are orders not ready?',
-          detail: 'The warehouse team receives order information late.',
-        },
-        {
-          label: 'Why 4: Why is information late?',
-          detail: 'Orders are processed manually in batches.',
-        },
-        {
-          label: 'Why 5: Why processed manually?',
-          detail: 'No effective order-processing workflow exists.',
-        },
-      ],
-    },
-    {
-      id: 'm4-l2-s5-n1',
-      type: 'note',
-      label: 'Important',
-      variant: 'amber',
-      text: 'Five is not a compulsory number—some problems take fewer or more questions. **The goal is to uncover root causes, not count mechanically to five.**',
-    },
-
-    // 06. Systems Thinking
-    {
-      id: 'm4-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Systems Thinking: Understand How Everything Connects',
-    },
-    {
-      id: 'm4-l2-s6-p1',
-      type: 'paragraph',
-      text: 'A business is not a set of isolated departments—marketing, website performance, inventory, logistics, support, and finance all influence one another.',
-    },
-    {
-      id: 'm4-l2-s6-ex',
-      type: 'example',
-      company: 'E-Commerce Discount Campaign',
-      title: 'How One Decision Ripples Across the System',
-      text: 'A major discount campaign boosts sales initially, but order volume spikes, warehouse workload surges, deliveries slow down, customer complaints grow, and refund costs rise. One marketing decision affected operations, logistics, support and finance.',
-    },
-    {
-      id: 'm4-l2-s6-l1',
+      id: 'm4-s12-list',
       type: 'list',
       style: 'numbered',
       items: [
-        'What other parts of the business will this decision affect?',
-        'What unintended consequences could appear?',
-        'Will the improvement remain sustainable over time?',
+        '**Creativity without usefulness:** An idea may look exciting but solve no meaningful problem.',
+        '**Copying without understanding:** Copying a product from another country without considering local customers, infrastructure, pricing or behaviour.',
+        '**Falling in love with your own idea:** Becoming emotionally attached and ignoring evidence that it needs improvement.',
+        '**Ignoring execution:** Having a good idea but never developing a practical way to implement it.',
+        '**Overcomplicating the solution:** Adding unnecessary features, steps and technology, making the product harder to use.',
+        '**Confusing novelty with value:** Something being new does not automatically make it useful.',
       ],
     },
     {
-      id: 'm4-l2-s6-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: '**A solution that improves one department but damages the overall business may not be a good solution.**',
-    },
-
-    // 07. Recognise Common Thinking Errors
-    {
-      id: 'm4-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Recognise Common Thinking Errors',
-    },
-    {
-      id: 'm4-l2-s7-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Confirmation Bias',
-          description:
-            'Only noticing evidence that confirms your belief (e.g., reading only positive reviews). Fix: Actively look for disconfirming evidence.',
-        },
-        {
-          title: 'B. Anchoring Bias',
-          description:
-            'Over-relying on the first number heard (e.g., judging all quotes against an initial ₹10,000 quote). Fix: Check independent market benchmarks.',
-        },
-        {
-          title: 'C. Sunk Cost Fallacy',
-          description:
-            'Continuing a failing project just because ₹5 lakh was already spent. Fix: Judge future value and costs, not past spending.',
-        },
-        {
-          title: 'D. Overconfidence Bias',
-          description:
-            'Assuming predictions are guaranteed without research. Fix: List what you do not know and test core assumptions.',
-        },
-        {
-          title: 'E. Groupthink',
-          description:
-            'Teams agreeing silently just to preserve harmony around a founder’s idea. Fix: Invite respectful dissent and diverse viewpoints.',
-        },
-      ],
-    },
-    {
-      id: 'm4-l2-s7-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: 'Good decision-making does not mean always being right. **It means creating a process that helps you recognise when you may be wrong.**',
-    },
-
-    // 08. The Art of Asking Better Questions
-    {
-      id: 'm4-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. The Art of Asking Better Questions',
-    },
-    {
-      id: 'm4-l2-s8-p1',
+      id: 'm4-s12-p3',
       type: 'paragraph',
-      text: 'Weak questions create limited thinking; reframing a challenge opens better possibilities:',
-    },
-    {
-      id: 'm4-l2-s8-tbl',
-      type: 'table',
-      headers: ['Weak Question', 'Better Question'],
-      rows: [
-        ['How can we sell more?', 'Why are potential customers not purchasing?'],
-        ['How can we reduce costs?', 'Which costs do not contribute enough value?'],
-        ['How can we build an app?', "What is the simplest way to solve the customer's problem?"],
-        ['Why are employees slow?', 'What prevents employees from completing work efficiently?'],
-        ['How can we beat competitors?', 'What customer needs are competitors not serving well?'],
-      ],
-    },
-    {
-      id: 'm4-l2-s8-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: '**Before trying to solve a problem, make sure you are solving the right problem.**',
+      text: 'A founder must remember that the goal is not to impress people with complicated ideas. The goal is to create something that genuinely improves a situation.',
     },
 
-    // 09. Generate and Evaluate Solutions
+    // 13. Suno, Ek Important Baat!
     {
-      id: 'm4-l2-s9-h',
+      id: 'm4-s13-h',
       type: 'heading',
       level: 2,
-      text: '09. Generate and Evaluate Solutions',
+      text: '13. Suno, Ek Important Baat!',
     },
     {
-      id: 'm4-l2-s9-cmp',
+      id: 'm4-s13-compare',
       type: 'compare',
-      leftTitle: 'Stage 1 — Divergent Thinking',
-      leftTone: 'blue',
+      leftTitle: 'Person A (Tech-First)',
+      leftTone: 'rose',
       leftItems: [
-        'Explore multiple options without early rejection.',
-        'Restaurant wait-time ideas: digital ordering, kitchen coordination, advance booking, simpler menu, takeaway slots.',
+        '"I want to build an application with AI, advanced features, a modern interface and many different tools."',
       ],
-      rightTitle: 'Stage 2 — Convergent Thinking',
+      rightTitle: 'Person B (Problem-Solver)',
       rightTone: 'green',
       rightItems: [
-        'Score options by customer benefit, cost, time, complexity, and impact.',
-        'Select the strongest starting point (e.g., kitchen coordination first).',
+        '"I want to understand why small shop owners struggle to manage their daily orders. Then I will explore the simplest way to help them."',
       ],
     },
     {
-      id: 'm4-l2-s9-flow',
-      type: 'flow',
-      title: 'From Options to Decision',
-      steps: [
-        { label: 'Explore Possibilities' },
-        { label: 'Evaluate Alternatives' },
-        { label: 'Select a Solution' },
-      ],
-    },
-
-    // 10. Use a Decision Matrix to Compare Solutions
-    {
-      id: 'm4-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Use a Decision Matrix to Compare Solutions',
-    },
-    {
-      id: 'm4-l2-s10-p1',
+      id: 'm4-s13-p5',
       type: 'paragraph',
-      text: 'A decision matrix compares options against identical criteria (1 = least favourable, 5 = most favourable). Example for a small pharmacy improving inventory:',
+      text: 'Who is thinking more like a problem-solver? Person B. Technology can be a powerful tool, but technology should not become the starting point of every business idea. Start with the value you want to create. Then decide whether technology, a physical product, a service, a process improvement or a combination of these is the right solution.',
     },
     {
-      id: 'm4-l2-s10-tbl',
-      type: 'table',
-      headers: ['Criteria', 'Option A: Notebook', 'Option B: Spreadsheet', 'Option C: Software'],
-      rows: [
-        ['Low Cost', '5', '4', '2'],
-        ['Ease of Use', '5', '3', '4'],
-        ['Accuracy Potential', '2', '3', '5'],
-        ['Scalability', '1', '3', '5'],
-        ['Automation', '1', '2', '5'],
-        ['**Total**', '**14**', '**15**', '**21**'],
-      ],
-    },
-    {
-      id: 'm4-l2-s10-p2',
-      type: 'paragraph',
-      text: 'Software scores highest, yet the pharmacy must still consider budget, staff skills, and operational fit. A decision matrix organises comparisons—it does not replace judgment or evidence.',
-    },
-
-    // 11. Learn from Real Business Thinking
-    {
-      id: 'm4-l2-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Learn from Real Business Thinking',
-    },
-    {
-      id: 'm4-l2-s11-ex1',
-      type: 'example',
-      company: 'Toyota',
-      title: 'Continuous Improvement',
-      text: 'Toyota built a philosophy around spotting problems and improving processes via practices like the Five Whys—not just fixing visible errors, but improving the underlying system.',
-    },
-    {
-      id: 'm4-l2-s11-ex2',
-      type: 'example',
-      company: 'Netflix',
-      title: 'Rethinking the Existing Model',
-      text: 'Netflix questioned the long-term future of DVD rentals and pivoted into streaming as technology and customer habits evolved—showing willingness to rethink even successful models.',
-    },
-    {
-      id: 'm4-l2-s11-ex3',
-      type: 'example',
-      company: 'Amazon',
-      title: 'Working Backwards',
-      text: 'Amazon starts from the desired customer experience and works backwards to decide what to build—keeping teams anchored on customer outcomes rather than technology alone.',
-    },
-
-    // 12. Your Complete Critical Thinking Framework
-    {
-      id: 'm4-l2-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. Your Complete Critical Thinking Framework',
-    },
-    {
-      id: 'm4-l2-s12-flow',
-      type: 'flow',
-      title: '7-Step Critical Problem-Solving Process',
-      steps: [
-        { label: '1. Define', detail: 'Describe the challenge clearly.' },
-        { label: '2. Question', detail: 'Identify assumptions and unknowns.' },
-        { label: '3. Analyse', detail: 'Break the challenge down and examine information.' },
-        { label: '4. Explore', detail: 'Generate multiple possible solutions.' },
-        { label: '5. Evaluate', detail: 'Compare alternatives using evidence, cost, impact and feasibility.' },
-        { label: '6. Decide', detail: 'Select the most suitable approach.' },
-        { label: '7. Review', detail: 'Observe results and learn whether it worked.' },
-      ],
-    },
-
-    // 13. Key Takeaways
-    {
-      id: 'm4-l2-takeaway',
-      type: 'takeaway',
-      title: '13. Key Takeaways',
-      points: [
-        'Critical thinking helps entrepreneurs make reasoned decisions.',
-        'Facts, assumptions, opinions and evidence must be treated differently.',
-        'First-principles thinking helps question conventional methods.',
-        'The Five Whys helps investigate underlying causes.',
-        'Systems thinking reveals how decisions affect connected business activities.',
-        'Cognitive biases can distort judgment and decision-making.',
-        'Better questions help founders reframe challenges.',
-        'Divergent thinking generates possibilities, while convergent thinking evaluates them.',
-        'Decision matrices help compare alternatives systematically.',
-        'Continuous review helps businesses improve their decisions over time.',
-      ],
-    },
-
-    // FOUNDER'S FINAL THOUGHT
-    {
-      id: 'm4-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Final Thought",
-    },
-    {
-      id: 'm4-l2-final-p1',
-      type: 'paragraph',
-      text: 'Founder, creativity helps you imagine what could be possible. Critical thinking helps you understand whether an idea makes sense and how to improve it. Never become so attached to your own idea that you stop questioning it.',
-    },
-    {
-      id: 'm4-l2-final-p2',
-      type: 'paragraph',
-      text: 'Ask questions. Examine evidence. Listen to different perspectives. Be willing to change your mind when new information appears. A strong founder is not someone who always has the answer—a strong founder knows how to think through a difficult question.',
-    },
-    {
-      id: 'm4-l2-final-n1',
+      id: 'm4-s13-note',
       type: 'note',
-      label: 'Remember',
       variant: 'blue',
-      text: "**Think creatively. Question intelligently. Decide logically. Improve continuously.** I'm Satyajit Das, and I'll see you in the Smart Revision of Module 04.",
+      label: 'AND ONE MORE THING',
+      text: '**Never assume that a complicated solution is automatically a better solution.** Sometimes, the most innovative idea is the one that removes complexity.',
     },
-  ],
-};
 
-export const MODULE_04_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision – Creative Innovation',
-  description:
-    'Revise all key concepts from Module 04: creativity vs innovation, critical thinking, First-Principles, Five Whys, Systems Thinking, cognitive biases, and solution evaluation.',
-  readingTime: 6,
-  contentBlocks: [
-    // Welcome
+    // 14. The EPEEX C.R.E.A.T.E. Framework
     {
-      id: 'm4-sr-intro-h',
+      id: 'm4-s14-h',
       type: 'heading',
       level: 2,
-      text: 'Welcome to Smart Revision',
+      text: '14. The EPEEX C.R.E.A.T.E. Framework',
     },
     {
-      id: 'm4-sr-intro-p1',
+      id: 'm4-s14-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. In Module 04, you learned that innovation is not simply about having new ideas—it is about thinking differently, questioning existing methods and developing solutions that create meaningful value. Let's connect everything you have learned.",
-    },
-
-    // 01
-    {
-      id: 'm4-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understand Creativity and Innovation',
+      text: 'To bring the ideas in this module together, I want to introduce a practical framework for EPEEX learners. This is an EPEEX learning framework, not a claim of an established external academic model.',
     },
     {
-      id: 'm4-sr-s1-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Creativity:** The ability to generate new and useful ideas.',
-        '**Innovation:** Turning useful ideas into practical solutions that create value.',
-      ],
-    },
-    {
-      id: 'm4-sr-s1-p1',
-      type: 'paragraph',
-      text: 'Creativity helps you imagine possibilities. Innovation helps you put those possibilities into action.',
-    },
-    {
-      id: 'm4-sr-s1-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'An idea becomes meaningful when it can improve a real situation.',
-    },
-
-    // 02
-    {
-      id: 'm4-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Develop Your Creative Thinking',
-    },
-    {
-      id: 'm4-sr-s2-p1',
-      type: 'paragraph',
-      text: 'Creative thinking requires you to explore possibilities beyond conventional approaches:',
-    },
-    {
-      id: 'm4-sr-s2-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Challenge existing methods.',
-        'Explore different perspectives.',
-        'Connect unrelated ideas.',
-        'Question limitations.',
-        'Consider alternative ways of solving problems.',
-      ],
-    },
-    {
-      id: 'm4-sr-s2-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Do not limit your thinking to how things are currently done.',
-    },
-
-    // 03
-    {
-      id: 'm4-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand Critical Thinking',
-    },
-    {
-      id: 'm4-sr-s3-p1',
-      type: 'paragraph',
-      text: 'Critical thinking helps you examine information, evaluate ideas and reach logical conclusions by distinguishing:',
-    },
-    {
-      id: 'm4-sr-s3-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Facts:** Information that can be verified.',
-        '**Assumptions:** Beliefs without sufficient verification.',
-        '**Opinions:** Personal judgments.',
-        '**Evidence:** Information supporting or challenging a claim.',
-      ],
-    },
-    {
-      id: 'm4-sr-s3-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Do not make business decisions based only on personal beliefs. Look for evidence.',
-    },
-
-    // 04
-    {
-      id: 'm4-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Apply Structured Problem-Solving',
-    },
-    {
-      id: 'm4-sr-s4-cards',
+      id: 'm4-s14-cards',
       type: 'cards',
       items: [
         {
-          title: 'First-Principles Thinking',
+          title: 'C — Challenge the Assumption',
           description:
-            'Break a problem into its basic truths and rebuild a solution without blindly following existing methods.',
+            'Question why the current method exists. Identify what people take for granted.',
         },
         {
-          title: 'The Five Whys',
-          description:
-            'Repeatedly ask why a problem occurs to investigate its underlying cause.',
+          title: 'R — Research Different Possibilities',
+          description: 'Explore different approaches, industries, technologies and examples.',
         },
         {
-          title: 'Systems Thinking',
+          title: 'E — Expand Your Ideas',
+          description: 'Generate multiple possibilities before selecting one.',
+        },
+        {
+          title: 'A — Assemble and Adapt',
+          description: 'Combine, modify or adapt ideas to create a stronger solution.',
+        },
+        {
+          title: 'T — Test the Concept',
           description:
-            'Understand how different business activities connect and influence one another.',
+            'Create a simple representation and examine whether the proposed solution works.',
+        },
+        {
+          title: 'E — Evolve Through Learning',
+          highlight: 'Iterate',
+          description: 'Use feedback and evidence to improve the idea.',
         },
       ],
     },
     {
-      id: 'm4-sr-s4-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Understand the real cause of a problem before selecting a solution.',
-    },
-
-    // 05
-    {
-      id: 'm4-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Recognise Thinking Errors',
-    },
-    {
-      id: 'm4-sr-s5-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Confirmation Bias** — Looking mainly for information that supports existing beliefs.',
-        '**Anchoring Bias** — Depending too heavily on the first information received.',
-        '**Sunk Cost Fallacy** — Continuing something unsuccessful because of past investment.',
-        '**Overconfidence Bias** — Overestimating your knowledge or ability.',
-        '**Groupthink** — Avoiding disagreement to maintain group harmony.',
-      ],
-    },
-    {
-      id: 'm4-sr-s5-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'A good founder must be willing to question personal decisions and accept different perspectives.',
-    },
-
-    // 06
-    {
-      id: 'm4-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Generate and Evaluate Better Solutions',
-    },
-    {
-      id: 'm4-sr-s6-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Divergent Thinking:** Generate multiple possible solutions.',
-        '**Convergent Thinking:** Compare the alternatives and select suitable solutions.',
-      ],
-    },
-    {
-      id: 'm4-sr-s6-p1',
+      id: 'm4-s14-p3',
       type: 'paragraph',
-      text: 'A **Decision Matrix** helps compare options using criteria such as cost, customer benefit, feasibility and expected impact.',
-    },
-    {
-      id: 'm4-sr-s6-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Generate possibilities first, then evaluate them logically.',
+      text: 'Use this framework whenever you face a business challenge that requires a new approach.',
     },
 
-    // 07
+    // 15. FOUNDER CHALLENGE: Create Something Better
     {
-      id: 'm4-sr-s7-h',
+      id: 'm4-s15-h',
       type: 'heading',
       level: 2,
-      text: '07. Learn from Real Businesses',
+      text: '15. FOUNDER CHALLENGE: Create Something Better',
     },
     {
-      id: 'm4-sr-s7-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Toyota:** Continuous improvement and investigating root causes of problems.',
-        '**Netflix:** Adapting its business model as technology and customer behaviour changed.',
-        '**Amazon:** Working Backwards by starting with the desired customer experience.',
-      ],
-    },
-    {
-      id: 'm4-sr-s7-n1',
-      type: 'note',
-      label: 'Key Learning',
-      variant: 'blue',
-      text: 'Innovation requires continuous questioning, customer understanding and willingness to improve existing methods.',
-    },
-
-    // 08
-    {
-      id: 'm4-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Your Complete Creative Problem-Solving Framework',
-    },
-    {
-      id: 'm4-sr-s8-flow',
-      type: 'flow',
-      title: 'IMAGINE → QUESTION → ANALYSE → EXPLORE → EVALUATE → IMPROVE',
-      steps: [
-        { label: '1. Imagine', detail: 'Generate new possibilities.' },
-        { label: '2. Question', detail: 'Challenge assumptions and conventional thinking.' },
-        { label: '3. Analyse', detail: 'Understand the problem and available evidence.' },
-        { label: '4. Explore', detail: 'Develop multiple possible solutions.' },
-        { label: '5. Evaluate', detail: 'Compare alternatives using logical reasoning.' },
-        { label: '6. Improve', detail: 'Test the selected approach and learn from the results.' },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm4-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm4-sr-ref-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Can you explain the difference between creativity and innovation?',
-        'Can you distinguish facts from assumptions?',
-        'Can you use First-Principles Thinking to question an existing method?',
-        'Can you investigate a problem using the Five Whys?',
-        'Can you recognise cognitive biases in your own decisions?',
-        'Can you generate and evaluate multiple solutions?',
-        'Can you explain why a business solution should be reviewed and improved?',
-      ],
-    },
-
-    // Your Final Takeaway
-    {
-      id: 'm4-sr-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your Final Takeaway',
-    },
-    {
-      id: 'm4-sr-final-p1',
+      id: 'm4-s15-p1',
       type: 'paragraph',
-      text: 'Founder, remember that creativity without practical thinking can remain only an idea, and critical thinking without creativity can limit new possibilities. You need both: creativity helps you see what could be possible, and critical thinking helps you decide what is worth pursuing.',
+      text: 'This is your practical assignment for Module 4. I do not want you to simply write definitions of creativity and innovation. I want you to use the techniques you have learned. Choose one existing product, service or business process that you believe can be improved (a local grocery shop, restaurant, pharmacy, coaching centre, delivery service, college-related service, digital application, or any business you understand).',
     },
     {
-      id: 'm4-sr-final-n1',
+      id: 'm4-s15-task',
+      type: 'callout',
+      variant: 'application',
+      title: '5-Part Innovation Challenge (Parts A–E)',
+      text: '• Part A: Understand the Existing Solution — (1) What did you select? (2) How does it currently work? (3) What is inconvenient, slow, expensive or complicated? (4) Who experiences this difficulty?\n• Part B: Generate New Ideas — Use SCAMPER to generate at least 5 improvement ideas (focus on useful possibilities, not forcing every letter).\n• Part C: Think Differently — Apply first-principles thinking: What is the actual purpose? Which steps are essential? Which can be removed? Can the same result be achieved differently?\n• Part D: Design Your Solution — Select your strongest idea and explain what you propose, how it works, resources needed, why it is better, and what could go wrong.\n• Part E: Create a Simple Prototype — Make a basic representation (paper sketch, simple digital design, process diagram or manual demonstration).',
+    },
+    {
+      id: 'm4-s15-sub6-h',
+      type: 'heading',
+      level: 3,
+      text: 'Final Founder Question',
+    },
+    {
+      id: 'm4-s15-sub6-p1',
+      type: 'paragraph',
+      text: 'Imagine that someone tells you: "This idea already exists. Someone has already built something similar." What would you do? Would you abandon the idea immediately, copy the existing solution or investigate how you could make it more useful, accessible, affordable or convenient for a particular group of customers? Write your answer with a practical explanation.',
+    },
+    {
+      id: 'm4-s15-note',
       type: 'note',
-      label: 'Module 04 Complete',
       variant: 'blue',
-      text: '**Think differently. Question deeply. Create intelligently. Innovate continuously.** — Satyajit Das, EPEEX',
+      label: 'REMEMBER',
+      text: 'Your objective is not to invent something just to call yourself an innovator. **Your objective is to learn how to think, improve and create value.**',
+    },
+
+    // 16. Founder's Final Thought
+    {
+      id: 'm4-s16-h',
+      type: 'heading',
+      level: 2,
+      text: "16. Founder's Final Thought",
+    },
+    {
+      id: 'm4-s16-p1',
+      type: 'paragraph',
+      text: 'In this module, you learned that creativity and innovation are connected but different. Creativity generates ideas, while innovation turns selected ideas into practical value. You explored four dimensions of innovation: product, process, business model and service experience. You also learned how to question assumptions, apply first-principles thinking, generate ideas through divergent thinking and select stronger ideas through convergent thinking. You studied SCAMPER as a practical idea-generation technique and examined how different companies approach innovation in their own industries. Most importantly, you learned that innovation is not always about creating something completely new — it can also mean improving an existing product, redesigning a process, connecting systems or making an experience simpler.',
+    },
+    {
+      id: 'm4-s16-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'CREATIVE HABIT',
+      text: "**Founder, creativity is not a special gift reserved for a few people. It is a habit of observing, questioning, imagining and improving.** Build that habit. I'll see you in the next module, Founder!",
     },
   ],
+  summary: [
+    'Creativity generates original and useful ideas; Innovation turns selected ideas into practical solutions that create real-world value.',
+    'Creativity is not an inborn gift — it is a habit developed through curiosity, observation, experimentation and practice.',
+    'Innovate across four dimensions: Product, Process, Business Model and Service & Experience.',
+    'Question existing assumptions ("Why must it be this way?") and apply First-Principles Thinking to separate essential facts from conventions.',
+    'Separate Divergent Thinking (generate possibilities) from Convergent Thinking (select the best options).',
+    'Use SCAMPER (Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse) to improve existing businesses systematically.',
+    'Constraints like limited money or time can sharpen focus and help you test ideas before heavy investment.',
+    'Remember These Five Principles: (1) Do not accept existing methods without understanding why they exist. (2) Generate multiple possibilities before selecting a solution. (3) New does not automatically mean valuable. (4) Test ideas before making large investments. (5) Keep improving through experimentation and learning.',
+  ],
+  references: [],
 };

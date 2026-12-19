@@ -1,1236 +1,849 @@
 import type { Lesson } from '@/types';
 
-export const MODULE_05_LESSON_01: Partial<Lesson> = {
-  title: 'Market Research & Understanding Your Market',
+export const MODULE_05_CONTENT: Partial<Lesson> = {
+  title: 'Market Intelligence',
   description:
-    'Learn primary and secondary research, qualitative vs quantitative methods, industry and competitor analysis, segmentation, and TAM/SAM/SOM market sizing.',
-  readingTime: 14,
+    'Market intelligence vs. market information, industry value chains, six market forces, PESTLE analysis, primary/secondary research, evidence validation, market metrics, scenario analysis, and the M.A.R.K.E.T. framework.',
+  readingTime: 26,
   contentBlocks: [
     {
-      id: 'm5-l1-obj',
+      id: 'm5-obj',
       type: 'objectives',
       items: [
-        'Define market research and understand its importance in business.',
-        'Differentiate between primary and secondary market research.',
-        'Understand qualitative and quantitative research methods.',
-        'Analyse industry conditions, market trends and competitive activity.',
-        'Identify direct competitors, indirect competitors and alternative solutions.',
-        'Understand basic market sizing through TAM, SAM and SOM.',
-        'Prepare a basic market research plan using reliable information sources.',
+        'Differentiate between market information and actionable market intelligence across markets, industries and businesses.',
+        'Map an industry value chain and analyse the six forces shaping a market.',
+        'Conduct structured PESTLE analysis and combine primary and credible secondary research (including Indian official sources).',
+        'Separate verified facts, estimates, forecasts and opinions using the Three-Source Rule.',
+        'Distinguish trends, fads and structural shifts, and interpret industry life cycles, concentration and key metrics (Growth Rate, CAGR, Market Share, ASP, Capacity Utilisation).',
+        'Build a monitoring dashboard, run Scenario Analysis and apply the EPEEX M.A.R.K.E.T. Framework.',
       ],
     },
-
-    // Introduction
+    // 01. Welcome Back, Founder!
     {
-      id: 'm5-l1-intro-h',
+      id: 'm5-s1-h',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: '01. Welcome Back, Founder!',
     },
     {
-      id: 'm5-l1-intro-p1',
+      id: 'm5-s1-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. Imagine you want to open a business selling healthy snacks. You personally like the idea, your friends say it is interesting, and you believe many people will buy your products.",
+      text: "I hope you have completed the Founder Challenge from our previous module. I also hope you are beginning to notice something interesting: every business around you is operating inside a much bigger system. A restaurant is affected by food prices, customer spending, delivery platforms, rental costs and changing lifestyles. A smartphone company is affected by technology, global supply chains, consumer preferences, component prices and government policies. A software company is affected by artificial intelligence, cybersecurity, business spending, regulations and the changing needs of organisations. None of these businesses operates in isolation. Hello Founder! I'm Satyajit Das, and welcome back to EPEEX.",
     },
     {
-      id: 'm5-l1-intro-p2',
-      type: 'paragraph',
-      text: "But before investing money, have you investigated how many people actually buy healthy snacks, what alternatives already exist, how much customers spend, which brands they trust, and what makes them choose one product over another? **A founder should never confuse personal interest with market demand.** In this lesson, we'll learn how to research an industry, understand market conditions, identify competitors, and make better decisions with reliable market intelligence.",
-    },
-
-    // 01. What Is Market Research?
-    {
-      id: 'm5-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Market Research?',
-    },
-    {
-      id: 'm5-l1-s1-p1',
-      type: 'paragraph',
-      text: 'Market research is the systematic process of collecting, analysing and interpreting information about customers, competitors, industries and market conditions to reduce uncertainty before making business decisions.',
-    },
-    {
-      id: 'm5-l1-s1-ex',
-      type: 'example',
-      company: 'Pharmacy Software',
-      title: 'Questions Before Building',
-      text: 'Before building a pharmacy software product, investigate: How many small pharmacies could use it? What software do they currently use? What difficulties do they face? How much are they willing to spend? Which competitors already exist, and what features are missing?',
-    },
-    {
-      id: 'm5-l1-s1-flow',
-      type: 'flow',
-      title: 'Market Research Flow',
-      steps: [
-        { label: 'Collect Information' },
-        { label: 'Analyse Findings' },
-        { label: 'Understand the Market' },
-        { label: 'Make Better Decisions' },
-      ],
-    },
-
-    // 02. Why Is Market Research Important?
-    {
-      id: 'm5-l1-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Why Is Market Research Important?',
-    },
-    {
-      id: 'm5-l1-s2-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Understanding Customers:** Identify who your customers are, what they need and how they make purchasing decisions.',
-        '**Measuring Market Demand:** Estimate whether enough potential customers exist for your offering.',
-        '**Understanding Competitors:** Reveal what other businesses offer, how they operate and where gaps exist.',
-        '**Reducing Business Risk:** Spot potential problems before investing significant resources.',
-        '**Supporting Business Decisions:** Inform pricing, product development, marketing, positioning and expansion.',
-      ],
-    },
-    {
-      id: 'm5-l1-s2-ex',
-      type: 'example',
-      company: 'College Café',
-      title: 'Research Reshapes Pricing & Model',
-      text: 'Without research, you might open a café near a college selling expensive speciality coffee. Research may reveal that students prefer affordable beverages, quick service and comfortable seating—completely changing your pricing and business model.',
-    },
-    {
-      id: 'm5-l1-s2-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: '**Do not build a business around what you personally like. Understand what the market actually needs.**',
-    },
-
-    // 03. Primary vs Secondary Research
-    {
-      id: 'm5-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. The Two Main Types of Market Research',
-    },
-    {
-      id: 'm5-l1-s3-p1',
-      type: 'paragraph',
-      text: '**Primary Research** collects new information directly from customers or the market (interviews, surveys, observation, focus groups, product testing)—like visiting five pharmacies to ask owners how they manage stock. **Secondary Research** uses already published data (government reports, CDSCO/IBEF studies, annual reports, research papers, news).',
-    },
-    {
-      id: 'm5-l1-s3-tbl',
-      type: 'table',
-      headers: ['Primary Research', 'Secondary Research'],
-      rows: [
-        ['Collect new information', 'Use existing information'],
-        ['Direct customer interaction', 'Reports, databases and publications'],
-        ['Specific to your research', 'May have been created for another purpose'],
-        ['Can require more time', 'Often quicker to access'],
-        ['Example: Customer interviews', 'Example: Industry reports'],
-      ],
-    },
-    {
-      id: 'm5-l1-s3-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: 'Use secondary research to understand the bigger picture and primary research to investigate what is actually happening with your target customers.',
-    },
-
-    // 04. Qualitative vs Quantitative Research
-    {
-      id: 'm5-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Qualitative vs Quantitative Research',
-    },
-    {
-      id: 'm5-l1-s4-p1',
-      type: 'paragraph',
-      text: '**Qualitative Research** explores experiences, motivations and frustrations (e.g., interviewing ten pharmacy owners to learn why software feels too complex). **Quantitative Research** measures numerical patterns and frequency (e.g., surveying 100 owners and finding 65 struggle with stock expiry tracking).',
-    },
-    {
-      id: 'm5-l1-s4-tbl',
-      type: 'table',
-      headers: ['Qualitative', 'Quantitative'],
-      rows: [
-        ['Explores reasons and experiences', 'Measures numbers and patterns'],
-        ['Usually descriptive', 'Usually numerical'],
-        ['Interviews and observations', 'Surveys and structured data'],
-        ['Answers "Why?" and "How?"', 'Answers "How many?" and "How much?"'],
-      ],
-    },
-    {
-      id: 'm5-l1-s4-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: 'Qualitative research helps you understand behaviour. Quantitative research helps you measure patterns. Both complement each other.',
-    },
-
-    // 05. Understand Your Industry
-    {
-      id: 'm5-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understand Your Industry Before Entering It',
-    },
-    {
-      id: 'm5-l1-s5-p1',
-      type: 'paragraph',
-      text: 'Before entering a market, study five areas of your industry (for pharmacy software, this spans pharmaceutical retail, healthcare tech, inventory software, and small-business tech):',
-    },
-    {
-      id: 'm5-l1-s5-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Industry Size:** How large is the industry in revenue, customers or activity?',
-        '**Industry Growth:** Is it expanding, stable or declining?',
-        '**Industry Trends:** What technological, economic or social changes affect it?',
-        '**Industry Challenges:** What difficulties do businesses in it face?',
-        '**Industry Regulations:** What laws, licences, standards or compliance rules apply?',
-      ],
-    },
-    {
-      id: 'm5-l1-s5-ex',
-      type: 'example',
-      company: "India's Digital Payments Industry",
-      title: 'Studying Ecosystem Needs',
-      text: 'Expanding digital payments changed how merchants accept payments and created demand for payment reconciliation, digital billing and merchant tools. A founder should study both payment adoption and the operational needs it creates.',
-    },
-    {
-      id: 'm5-l1-s5-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'amber',
-      text: 'An industry can be growing while a particular business opportunity within it is still unattractive. **Always investigate the specific market you plan to serve.**',
-    },
-
-    // 06. Understand Your Competitors
-    {
-      id: 'm5-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand Your Competitors',
-    },
-    {
-      id: 'm5-l1-s6-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Direct Competitors',
-          description:
-            'Offer similar products/services to the same target customers—e.g., two companies selling pharmacy inventory software.',
-        },
-        {
-          title: 'B. Indirect Competitors',
-          description:
-            'Offer different products solving the same underlying problem—e.g., spreadsheet-based inventory systems.',
-        },
-        {
-          title: 'C. Substitute Solutions',
-          description:
-            'Existing habits customers use instead—e.g., a pharmacy owner tracking stock in a paper notebook.',
-        },
-      ],
-    },
-    {
-      id: 'm5-l1-s6-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'What products or services do they offer, and to whom?',
-        'What pricing models do they use, and how do they reach customers?',
-        'What do customers appreciate, and what complaints repeat?',
-        'What makes their offering different—and where are customers still underserved?',
-      ],
-    },
-
-    // 07. Market Segmentation
-    {
-      id: 'm5-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Market Segmentation: Understand the Different Groups',
-    },
-    {
-      id: 'm5-l1-s7-cards',
-      type: 'cards',
-      items: [
-        {
-          title: '1. Demographic',
-          description: 'Age, income, education, occupation—e.g., college students on monthly budgets.',
-        },
-        {
-          title: '2. Geographic',
-          description: 'Location—e.g., independent retailers in smaller Indian cities.',
-        },
-        {
-          title: '3. Behavioural',
-          description: 'Purchasing habits & usage—e.g., regular mobile-app grocery buyers.',
-        },
-        {
-          title: '4. Psychographic',
-          description: 'Lifestyle, attitudes & values—e.g., eco-conscious consumers.',
-        },
-      ],
-    },
-    {
-      id: 'm5-l1-s7-n1',
-      type: 'note',
-      label: 'Key Insight',
-      variant: 'blue',
-      text: 'A broad learning platform could target school students, college students, professionals, or founders—each with different needs and budgets. **Define who you serve first.**',
-    },
-
-    // 08. TAM, SAM and SOM
-    {
-      id: 'm5-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Understand Market Size: TAM, SAM and SOM',
-    },
-    {
-      id: 'm5-l1-s8-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'TAM — Total Addressable Market',
-          description: 'Total potential demand if the business served the entire relevant market.',
-        },
-        {
-          title: 'SAM — Serviceable Available Market',
-          description: 'The portion of TAM reachable by your product, geography and business model.',
-        },
-        {
-          title: 'SOM — Serviceable Obtainable Market',
-          description: 'The portion of SAM you can realistically capture given competition and capacity.',
-        },
-      ],
-    },
-    {
-      id: 'm5-l1-s8-tbl',
-      type: 'table',
-      headers: ['Market Level', 'Hypothetical Calculation (₹6,000/yr)', 'Annual Revenue Potential'],
-      rows: [
-        ['TAM', '1,00,000 × ₹6,000', '₹60 crore'],
-        ['SAM', '20,000 × ₹6,000', '₹12 crore'],
-        ['SOM', '500 × ₹6,000', '₹30 lakh'],
-      ],
-    },
-    {
-      id: 'm5-l1-s8-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'amber',
-      text: 'These are hypothetical figures—the entire market is never automatically yours. **A realistic smaller estimate is more useful than an unsupported big claim.**',
-    },
-
-    // 09. The Market Research Process
-    {
-      id: 'm5-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Understand the Market Research Process',
-    },
-    {
-      id: 'm5-l1-s9-flow',
-      type: 'flow',
-      title: '6-Step Market Research Process',
-      steps: [
-        {
-          label: 'Step 1 — Define Problem',
-          detail: 'Identify what you want to understand (e.g., why pharmacy owners dislike current tools).',
-        },
-        {
-          label: 'Step 2 — Set Objectives',
-          detail: 'List specific info needed: practices, pain points, tool usage, budget.',
-        },
-        {
-          label: 'Step 3 — Select Methods',
-          detail: 'Choose interviews, surveys, observation, reports, or a mix.',
-        },
-        { label: 'Step 4 — Collect Information', detail: 'Gather primary and secondary data.' },
-        {
-          label: 'Step 5 — Analyse Findings',
-          detail: 'Spot repeated patterns, differences and concerns.',
-        },
-        {
-          label: 'Step 6 — Make a Decision',
-          detail: 'Decide what to investigate, improve or test next.',
-        },
-      ],
-    },
-
-    // 10. Reliable Sources & Quality Rule
-    {
-      id: 'm5-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Where Can You Find Reliable Market Information?',
-    },
-    {
-      id: 'm5-l1-s10-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'India-Focused Sources',
-          description: 'MoSPI · RBI · Ministry of Commerce & Industry · NITI Aayog · IBEF · MCA',
-        },
-        {
-          title: 'Global Business & Industry',
-          description: 'Forbes · Harvard Business Review · World Economic Forum · McKinsey Insights · World Bank',
-        },
-        {
-          title: 'Competitor & Market Observation',
-          description: 'Company pricing pages · Product reviews · App stores · Annual reports · Trade events',
-        },
-      ],
-    },
-    {
-      id: 'm5-l1-s10-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Who published it?',
-        'When was it published?',
-        'Where did the data come from?',
-        'Does it measure the market you are studying?',
-        'Is it supported by another reliable source?',
-      ],
-    },
-
-    // 11. Practical Example: Local Pharmacy
-    {
-      id: 'm5-l1-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Practical Market Research Example: A Local Pharmacy',
-    },
-    {
-      id: 'm5-l1-s11-ex',
-      type: 'example',
-      company: 'Independent Pharmacies',
-      title: 'Bringing Primary, Secondary & Competitor Research Together',
-      text: 'Research Question: Do independent pharmacies need a better inventory system? Primary: Speak with owners, watch stock & expiry tracking. Secondary: Study Indian pharma retail & healthcare tech reports. Competitors: Compare existing tools, pricing and reviews. Findings to test: manual records vs digital software, complexity, and varied budgets—leading to: "Is there a clearly defined group of pharmacy owners underserved by existing solutions?"',
-    },
-
-    // 12. Key Takeaways
-    {
-      id: 'm5-l1-takeaway',
-      type: 'takeaway',
-      title: '12. Key Takeaways',
-      points: [
-        'Market research helps businesses understand customers, competitors and industry conditions.',
-        'Primary research collects new information directly from the market.',
-        'Secondary research uses existing information and reports.',
-        'Qualitative research explores experiences and reasons.',
-        'Quantitative research measures patterns and numerical information.',
-        'Industry analysis helps founders understand market conditions and changes.',
-        'Competitors include direct competitors, indirect competitors and substitute solutions.',
-        'Market segmentation helps identify specific customer groups.',
-        'TAM, SAM and SOM help estimate different levels of market potential.',
-        'Reliable information and careful analysis support stronger business decisions.',
-      ],
-    },
-
-    // FOUNDER INTERACTION — FIELDWORK
-    {
-      id: 'm5-l1-fw-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Interaction — Your Market Research Fieldwork',
-    },
-    {
-      id: 'm5-l1-fw-p1',
-      type: 'paragraph',
-      text: 'Become a market researcher in your own surroundings—visit a real business and speak to real people:',
-    },
-    {
-      id: 'm5-l1-fw-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'Task 01 — Choose One Real Business',
-          description:
-            'Pick a local pharmacy, grocery store, café, clothing shop, mobile repair shop, coaching centre, or salon.',
-        },
-        {
-          title: 'Task 02 — Observe the Market (10–15 min)',
-          description:
-            'Note offerings, main customers, popular items, how it attracts buyers, and nearby alternatives—record only what you observe.',
-        },
-        {
-          title: 'Task 03 — Have a Real Conversation',
-          description:
-            'Politely ask: (1) Most common customers? (2) Top products/services? (3) Common customer difficulties? (4) What makes you different? (5) One thing to improve? Do not ask private sales figures.',
-        },
-        {
-          title: 'Task 04 — Identify Two Competitors',
-          description:
-            'Compare 2 similar businesses on range, public pricing, customer experience, location, and strengths.',
-        },
-        {
-          title: 'Task 05 — Market Research Report',
-          description:
-            'Document Business Name, Industry, Location, Target Customers, Offerings, Two Competitors, Customer Needs, Market Gap, One Improvement, and Key Learning.',
-        },
-      ],
-    },
-
-    // PERSONAL FOUNDER CHALLENGE
-    {
-      id: 'm5-l1-chal-h',
-      type: 'heading',
-      level: 2,
-      text: 'Personal Founder Challenge',
-    },
-    {
-      id: 'm5-l1-chal-n1',
-      type: 'note',
-      label: 'Reflect & Answer',
-      variant: 'blue',
-      text: '**If you had to start a small business in your current surroundings, which industry would you personally choose, and why?**',
-    },
-  ],
-};
-
-export const MODULE_05_LESSON_02: Partial<Lesson> = {
-  title: 'Customer Psychology & Buying Behaviour',
-  description:
-    'Understand customer needs, wants, purchase motivations, the 5-stage buying journey, trust, perceived risk, pricing psychology, and customer experience.',
-  readingTime: 14,
-  contentBlocks: [
-    {
-      id: 'm5-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain how psychological factors influence customer purchasing decisions.',
-        'Distinguish between customer needs, wants and purchase motivations.',
-        'Understand how perception, emotions and personal beliefs affect buying behaviour.',
-        'Describe the customer buying journey from initial interest to post-purchase evaluation.',
-        'Recognise the influence of trust, social proof and perceived risk on purchase decisions.',
-        'Understand how customers evaluate price and perceived value.',
-        "Apply customer psychology concepts to improve a business's customer experience.",
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm5-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm5-l2-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome back to EPEEX. Remember one important idea: customers do not simply buy products—they buy solutions, convenience, confidence, experiences and sometimes even a feeling.",
-    },
-    {
-      id: 'm5-l2-intro-p2',
-      type: 'paragraph',
-      text: 'One customer buying a laptop wants better performance, while another wants professional status or a reliable device for learning. The product may be the same, but the reasons behind the purchase are very different. Understanding those reasons is the foundation of customer psychology.',
-    },
-
-    // 01. What Is Customer Psychology?
-    {
-      id: 'm5-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Customer Psychology?',
-    },
-    {
-      id: 'm5-l2-s1-p1',
-      type: 'paragraph',
-      text: "**Customer psychology** is the study of how people's thoughts, emotions, motivations and perceptions influence their decisions to purchase, use and recommend products or services—explaining why buyers pick one brand, pay more, trust peer recommendations, abandon carts, or buy again.",
-    },
-    {
-      id: 'm5-l2-s1-ex',
-      type: 'example',
-      company: 'Wireless Headphones',
-      title: 'Specs vs Trustworthy Communication',
-      text: 'Company A highlights only technical specs, while Company B communicates sound quality, comfort, reliability and after-sales support. Customers often choose Company B because its communication makes the offering feel more suitable and trustworthy.',
-    },
-    {
-      id: 'm5-l2-s1-n1',
-      type: 'note',
-      label: 'Lesson',
-      variant: 'blue',
-      text: '**A purchasing decision is influenced by more than the product itself.**',
-    },
-
-    // 02. Needs, Wants & Purchase Motivation
-    {
-      id: 'm5-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Needs, Wants & Purchase Motivation',
-    },
-    {
-      id: 'm5-l2-s2-cmp',
+      id: 'm5-s1-compare',
       type: 'compare',
-      leftTitle: 'Customer Needs',
-      leftTone: 'blue',
+      leftTitle: 'Founder A (Guesswork)',
+      leftTone: 'rose',
       leftItems: [
-        'A basic requirement or problem to solve.',
-        'Examples: student needing college travel, business managing records, family needing healthcare.',
+        '"This industry is growing. Everyone is talking about it. I think there is a huge opportunity."',
       ],
-      rightTitle: 'Customer Wants',
+      rightTitle: 'Founder B (Market Intelligence)',
       rightTone: 'green',
       rightItems: [
-        'The specific product, service or experience preferred to satisfy that need.',
-        'Example: choosing a bicycle, motorcycle, bus pass, or car for college travel.',
+        '"I have studied the industry\'s growth, major developments, customer spending patterns, distribution channels, regulations, technology shifts and major uncertainties. I understand which parts of the market are changing and why."',
       ],
     },
     {
-      id: 'm5-l2-s2-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Convenience:** Saving time and effort.',
-        '**Security:** Feeling safe and reducing uncertainty.',
-        '**Achievement:** Improving personal or professional performance.',
-        '**Belonging:** Feeling connected to a group or community.',
-        '**Comfort:** Making everyday life easier.',
-        '**Recognition:** Expressing identity, status or personal achievement.',
-      ],
-    },
-    {
-      id: 'm5-l2-s2-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: "A product's features explain what it does. **Understanding customer motivation explains why someone may want it.**",
-    },
-
-    // 03. The Psychology Behind Buying Decisions
-    {
-      id: 'm5-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. The Psychology Behind Buying Decisions',
-    },
-    {
-      id: 'm5-l2-s3-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Perception',
-          description:
-            'How a person interprets information—one sees a premium phone as an investment, another as an unnecessary expense. Shaped by quality, packaging, design, CX and reputation.',
-        },
-        {
-          title: 'B. Emotions',
-          description:
-            'Smooth shopping creates satisfaction; reliable service builds confidence; poor support causes disappointment. Emotional appeal must always be backed by real quality.',
-        },
-        {
-          title: 'C. Beliefs and Attitudes',
-          description:
-            'Beliefs (what a buyer thinks is true) and attitudes (overall positive/negative evaluation) grow from experience, reviews, recommendations and communication.',
-        },
-        {
-          title: 'D. Attention',
-          description:
-            'In a crowded market, a clear message, relevant benefit, useful design or recognisable brand earns initial attention—before trust closes the sale.',
-        },
-      ],
-    },
-
-    // 04. Understanding the Customer Buying Journey
-    {
-      id: 'm5-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understanding the Customer Buying Journey',
-    },
-    {
-      id: 'm5-l2-s4-flow',
-      type: 'flow',
-      title: 'Five Stages of the Buying Journey',
-      steps: [
-        {
-          label: 'Stage 1: Need Recognition',
-          detail: 'Realising a problem—e.g., manual customer records are getting hard to manage.',
-        },
-        {
-          label: 'Stage 2: Information Search',
-          detail: 'Searching Google, watching demos, asking peers, reading reviews, visiting stores.',
-        },
-        {
-          label: 'Stage 3: Evaluation of Alternatives',
-          detail: 'Comparing price, quality, features, reliability, convenience, support, reputation.',
-        },
-        {
-          label: 'Stage 4: Purchase Decision',
-          detail: 'Selecting an option—hidden delivery fees, payment friction or low trust can still stop checkout.',
-        },
-        {
-          label: 'Stage 5: Post-Purchase Evaluation',
-          detail: 'Satisfaction, Delight, or Dissatisfaction shapes repeat buys, reviews and loyalty.',
-        },
-      ],
-    },
-    {
-      id: 'm5-l2-s4-n1',
-      type: 'note',
-      label: 'Important',
-      variant: 'amber',
-      text: 'Routine purchases happen quickly, while expensive or unfamiliar purchases usually involve deeper evaluation.',
-    },
-
-    // 05. What Influences a Customer's Purchase Decision?
-    {
-      id: 'm5-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: "05. What Influences a Customer's Purchase Decision?",
-    },
-    {
-      id: 'm5-l2-s5-cards',
-      type: 'cards',
-      items: [
-        {
-          title: 'A. Personal Factors',
-          description:
-            'Age, life stage, income, lifestyle, occupation, preferences and past experiences (e.g., student vs working professional laptop priorities).',
-        },
-        {
-          title: 'B. Social Factors & Social Proof',
-          description:
-            'Family, friends, online reviews, experts and communities. Social proof helps uncertain buyers gain confidence from peers like them.',
-        },
-        {
-          title: 'C. Cultural Factors',
-          description:
-            'Shared values, traditions, beliefs and regional patterns shaping food, clothing and festive buying.',
-        },
-      ],
-    },
-
-    // 06. Trust, Risk & Purchase Confidence
-    {
-      id: 'm5-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Trust, Risk & Purchase Confidence',
-    },
-    {
-      id: 'm5-l2-s6-p1',
+      id: 'm5-s1-p5',
       type: 'paragraph',
-      text: '**Perceived risk** is the possibility of a negative outcome imagined by the customer across five areas:',
+      text: 'Who is making a more informed decision? Founder B. That is the difference between simply observing a market and developing market intelligence. In Module 3, we learned how to discover opportunities. In Module 4, we explored creative innovation. Now we will learn how to understand the environment in which a business operates. By the end of this module, I want you to think beyond individual products and companies. I want you to understand entire industries.',
+    },
+
+    // 02. What Is Market Intelligence?
+    {
+      id: 'm5-s2-h',
+      type: 'heading',
+      level: 2,
+      text: '02. What Is Market Intelligence?',
     },
     {
-      id: 'm5-l2-s6-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Financial risk:** What if the money is wasted?',
-        '**Performance risk:** What if the product does not work properly?',
-        '**Time risk:** What if the service wastes valuable time?',
-        '**Privacy risk:** What if personal information is misused?',
-        '**Social risk:** What if others disapprove of the purchase?',
-      ],
+      id: 'm5-s2-def',
+      type: 'note',
+      variant: 'blue',
+      label: 'DEFINITION',
+      text: '**Market intelligence is the systematic process of collecting, analysing and interpreting information** about a market, its industry, customers, competitors, suppliers, distribution systems and external environment to make better business decisions.',
     },
     {
-      id: 'm5-l2-s6-l2',
+      id: 'm5-s2-p1',
+      type: 'paragraph',
+      text: "Let's simplify this. Suppose you want to start a packaged food business. You should not immediately start designing packaging or manufacturing products. First, understand the market:",
+    },
+    {
+      id: 'm5-s2-list',
       type: 'list',
       style: 'bullet',
       items: [
-        'Transparent pricing, clear terms, and clear return/refund policies.',
-        'Genuine customer reviews and product demonstrations.',
-        'Verified contact details, secure payments, reliable support, and consistent quality.',
+        'What categories of packaged food are growing?',
+        'What products are customers purchasing?',
+        'Which companies dominate different categories?',
+        'What are the common price ranges?',
+        'How do products reach customers?',
+        'What are the important raw materials?',
+        'Are input costs increasing or decreasing?',
+        'What regulations apply to food production?',
+        'What new technologies are changing manufacturing or distribution?',
       ],
     },
     {
-      id: 'm5-l2-s6-n1',
-      type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: '**Trust is not created by saying "Trust us." It is built through consistent actions and reliable experiences.**',
+      id: 'm5-s2-p3',
+      type: 'paragraph',
+      text: 'You are collecting information, but the real work begins when you connect the information and understand what it means. For example: you discover that a particular category is growing, but its packaging costs are increasing, retailers expect reliable supply and customers are sensitive to price. These findings may influence your packaging choices, pricing, production volume and distribution strategy. That is market intelligence becoming a business decision.',
+    },
+    {
+      id: 'm5-s2-compare',
+      type: 'compare',
+      leftTitle: 'Market Information',
+      leftTone: 'blue',
+      leftItems: [
+        'A report says that demand for a particular category has increased.',
+        'Information tells you something.',
+      ],
+      rightTitle: 'Market Intelligence',
+      rightTone: 'green',
+      rightItems: [
+        'You investigate why demand increased, which customer segments are contributing to the increase, whether the growth is sustainable and how your business could respond.',
+        'Intelligence helps you decide what to do with it.',
+      ],
     },
 
-    // 07. Price Perception & Customer Value
+    // 03. Understand the Market, Industry and Business
     {
-      id: 'm5-l2-s7-h',
+      id: 'm5-s3-h',
       type: 'heading',
       level: 2,
-      text: '07. Price Perception & Customer Value',
+      text: '03. Understand the Market, Industry and Business',
     },
     {
-      id: 'm5-l2-s7-formula',
+      id: 'm5-s3-p1',
+      type: 'paragraph',
+      text: 'Before analysing anything, you must understand three different levels:',
+    },
+    {
+      id: 'm5-s3-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Market',
+          description:
+            'Consists of buyers and sellers involved in exchanging a particular product or service (e.g., the Indian smartphone market includes buyers and supplying businesses).',
+        },
+        {
+          title: 'Industry',
+          description:
+            'Consists of businesses producing or providing related products and services (e.g., smartphone manufacturers, component suppliers, chip designers, OS providers, assembly partners, distributors, repair providers).',
+        },
+        {
+          title: 'Business',
+          description:
+            'An individual organisation operating within an industry and serving a particular market (e.g., Samsung operating in consumer electronics, smartphones and semiconductors).',
+        },
+      ],
+    },
+    {
+      id: 'm5-s3-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'THINK LIKE A PROFESSIONAL',
+      text: 'A company may operate in multiple industries, and an industry may serve multiple markets. **Never assume that one company, one product and one market are the same thing.**',
+    },
+
+    // 04. Understand the Structure of an Industry
+    {
+      id: 'm5-s4-h',
+      type: 'heading',
+      level: 2,
+      text: '04. Understand the Structure of an Industry',
+    },
+    {
+      id: 'm5-s4-p1',
+      type: 'paragraph',
+      text: 'Every industry has a structure. Products do not simply appear in stores — they pass through different stages involving suppliers, manufacturers, distributors, retailers, service providers and customers. This complete system is often studied through an industry value chain.',
+    },
+    {
+      id: 'm5-s4-flow',
+      type: 'flow',
+      title: 'A Simplified Smartphone Industry Value Chain',
+      steps: [
+        { label: '1. Raw Materials', detail: 'Silicon, copper, lithium & specialised materials' },
+        { label: '2. Components', detail: 'Processors, displays, batteries, sensors, cameras' },
+        { label: '3. Design & Eng.', detail: 'Device design, integration & software' },
+        { label: '4. Manufacturing', detail: 'Assembled into finished devices' },
+        { label: '5. Distribution', detail: 'Distributors, retailers & online channels' },
+        { label: '6. Purchase', detail: 'Individuals & organisations buy product' },
+        { label: '7. After-Sales', detail: 'Repairs, updates, accessories & warranties' },
+      ],
+    },
+    {
+      id: 'm5-s4-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'ECOSYSTEM LESSON',
+      text: "**You do not always need to compete at the final product level.** You can build a business by serving one important part of an industry's ecosystem (accessories, repair services, device management software, specialised components) — useful across pharmaceuticals, agriculture, food processing, education, logistics, manufacturing and software.",
+    },
+
+    // 05. The Six Forces That Shape a Market
+    {
+      id: 'm5-s5-h',
+      type: 'heading',
+      level: 2,
+      text: '05. The Six Forces That Shape a Market',
+    },
+    {
+      id: 'm5-s5-p1',
+      type: 'paragraph',
+      text: 'A market changes because different forces influence businesses and customers. Learn to observe these forces instead of focusing only on product popularity:',
+    },
+    {
+      id: 'm5-s5-cards',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Demand',
+          description:
+            'Quantity customers are willing and able to purchase at different prices. Driven by income, preferences, population, availability, price changes, seasonal needs and technology (e.g., AC demand shaped by temperature, income, electricity costs and urbanisation).',
+        },
+        {
+          title: '2. Supply',
+          description:
+            'Quantity businesses are willing and able to offer. Affected by raw materials, capacity, labour, transport, technology, regulations and production costs. Strong demand without consistent supply still causes failure.',
+        },
+        {
+          title: '3. Pricing Environment',
+          description:
+            'Influenced by demand, supply, costs, expectations, substitutes, distribution and market conditions. Study average selling prices, category differences, discounts, input cost shifts, price sensitivity and channel differences.',
+        },
+        {
+          title: '4. Technology',
+          description:
+            'Changes how industries produce, distribute, sell and support (e.g., cloud computing, AI). Ask which technologies are becoming accessible, what can be automated, and what new risks emerge.',
+        },
+        {
+          title: '5. Regulation and Policy',
+          description:
+            'Food safety, drug regulations, financial rules, privacy & data protection. Ignoring regulation can create a serious problem after investing money.',
+        },
+        {
+          title: '6. Society & Consumer Behaviour',
+          description:
+            'Income, education, lifestyles, family structures, culture and tech adoption (e.g., digital payments). Investigate who is adopting a change, how quickly and under what conditions.',
+        },
+      ],
+    },
+
+    // 06. PESTLE Analysis: Read the External Environment
+    {
+      id: 'm5-s6-h',
+      type: 'heading',
+      level: 2,
+      text: '06. PESTLE Analysis: Read the External Environment',
+    },
+    {
+      id: 'm5-s6-p1',
+      type: 'paragraph',
+      text: 'PESTLE is one of the most useful frameworks for analysing the external environment of a business across six categories of external forces:',
+    },
+    {
+      id: 'm5-s6-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'P — Political Factors',
+          description:
+            'Government policies, taxation priorities, trade restrictions, public investment and political stability (e.g., import duty changes affecting imported components).',
+        },
+        {
+          title: 'E — Economic Factors',
+          description:
+            'Inflation, interest rates, exchange rates, employment, income levels and economic growth (e.g., higher borrowing costs delaying expansion).',
+        },
+        {
+          title: 'S — Social Factors',
+          description:
+            'Demographics, lifestyle changes, education, culture, population patterns and social attitudes (e.g., changing work patterns driving coworking, collaboration software & ready-to-eat food).',
+        },
+        {
+          title: 'T — Technological Factors',
+          description:
+            'AI, automation, research, digital infrastructure, manufacturing methods and adoption (e.g., battery tech influencing EV supply chains).',
+        },
+        {
+          title: 'L — Legal Factors',
+          description:
+            'Business laws, labour regulations, licensing, consumer protection, IP and data protection.',
+        },
+        {
+          title: 'E — Environmental Factors',
+          description:
+            'Climate change, energy consumption, resource availability, pollution, waste management and sustainability expectations (e.g., rethinking packaging & waste).',
+        },
+      ],
+    },
+    {
+      id: 'm5-s6-table',
+      type: 'table',
+      headers: ['External factor', 'Market development', 'Possible business impact'],
+      rows: [
+        ['Economic', 'Raw material prices increase', 'Higher production costs'],
+        ['Technological', 'Automation becomes more affordable', 'Opportunity to improve efficiency'],
+        ['Legal', 'New compliance requirements', 'Additional operating responsibilities'],
+        ['Social', 'Customers prefer convenient services', 'Changing product and delivery expectations'],
+        ['Environmental', 'Greater focus on waste reduction', 'Need to improve packaging and processes'],
+      ],
+    },
+    {
+      id: 'm5-s6-p3',
+      type: 'paragraph',
+      text: 'A common mistake is to create six lists and assume the analysis is complete. For each factor, ask: (1) What is changing? (2) Why is it changing? (3) Which businesses are affected? (4) How important is the change? (5) What should a founder monitor or do? PESTLE is not a prediction machine — it is a structured way to avoid overlooking important external developments.',
+    },
+
+    // 07. Market Research: Where Does Reliable Information Come From?
+    {
+      id: 'm5-s7-h',
+      type: 'heading',
+      level: 2,
+      text: '07. Market Research: Where Does Reliable Information Come From?',
+    },
+    {
+      id: 'm5-s7-p1',
+      type: 'paragraph',
+      text: 'Founder, you cannot develop strong market intelligence using random social media posts, forwarded messages or one attractive industry report. You need reliable evidence across two major categories:',
+    },
+    {
+      id: 'm5-s7-compare',
+      type: 'compare',
+      leftTitle: '1. Primary Research',
+      leftTone: 'green',
+      leftItems: [
+        'Collecting information directly for your own research objective.',
+        'Interviews with industry professionals, surveys, visits to shops and factories, discussions with distributors, direct observation, pilot projects, experiments.',
+        'Example (packaged drinking water): visit local retailers to see brands stocked, fast movers, reorder frequency, delivery issues and shelf space.',
+      ],
+      rightTitle: '2. Secondary Research',
+      rightTone: 'blue',
+      rightItems: [
+        'Using information already collected or published by someone else.',
+        'Government reports, industry association reports, company annual reports, academic research, economic surveys, regulatory publications, market research & business newspapers.',
+        'Helps you understand the bigger picture before spending time and money collecting your own data.',
+      ],
+    },
+    {
+      id: 'm5-s7-sub3-h',
+      type: 'heading',
+      level: 3,
+      text: 'Important Indian Market Intelligence Sources',
+    },
+    {
+      id: 'm5-s7-list',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Ministry of Statistics and Programme Implementation (MoSPI):** National accounts, industrial production, prices and labour statistics — https://mospi.gov.in/',
+        '**Reserve Bank of India (RBI):** Banking, monetary policy, inflation, financial statistics and credit — https://www.rbi.org.in/ & https://data.rbi.org.in/',
+        '**Ministry of Commerce and Industry:** Trade-related information, exports, imports and industrial developments — https://commerce.gov.in/',
+        '**Department for Promotion of Industry and Internal Trade (DPIIT):** Industrial policy, investment developments and India startup ecosystem — https://dpiit.gov.in/',
+        '**National Stock Exchange and BSE:** Listed companies, financial disclosures, announcements and annual reports — https://www.nseindia.com/ & https://www.bseindia.com/',
+        '**Industry Associations:** Sector developments, industry practices, regulations and challenges (FICCI, CII, ASSOCHAM, NASSCOM, ACMA).',
+        '**Company Annual Reports:** How established businesses describe operations, risks, market conditions and financial performance (investor-relations sites & exchange filings).',
+      ],
+    },
+    {
+      id: 'm5-s7-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'MY ADVICE',
+      text: '**Start with official and primary sources whenever possible.** Use market research firms, consulting reports and news publications to add context, but always examine their assumptions and methodology.',
+    },
+
+    // 08. Learn to Separate Facts, Estimates and Opinions
+    {
+      id: 'm5-s8-h',
+      type: 'heading',
+      level: 2,
+      text: '08. Learn to Separate Facts, Estimates and Opinions',
+    },
+    {
+      id: 'm5-s8-p1',
+      type: 'paragraph',
+      text: 'Imagine you find three statements: "The industry generated ₹10,000 crore in revenue last year" (historical figure), "The industry could grow significantly over the next five years" (forecast), and "This is the best industry to enter right now" (opinion). Never treat all three as established facts.',
+    },
+    {
+      id: 'm5-s8-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Verified Fact',
+          description: 'Supported by a credible source and a clearly defined measurement.',
+        },
+        {
+          title: 'Estimate',
+          description: 'A calculated approximation based on available information and assumptions.',
+        },
+        {
+          title: 'Forecast',
+          description: 'A projection about what may happen in the future.',
+        },
+        {
+          title: 'Opinion',
+          description: 'An interpretation or personal judgement.',
+        },
+      ],
+    },
+    {
+      id: 'm5-s8-sub2-h',
+      type: 'heading',
+      level: 3,
+      text: 'The Three-Source Rule (Triangulation)',
+    },
+    {
+      id: 'm5-s8-sub2-p1',
+      type: 'paragraph',
+      text: 'For important market decisions, compare information from three independent sources (e.g., for EVs: (1) official government/industry data, (2) company disclosures and industry reports, (3) independent research or credible reporting). Also check publication date, research methodology, geographic coverage, sample size, definitions used, and who funded or published the research.',
+    },
+
+    // 09. Market Trends, Fads and Structural Shifts
+    {
+      id: 'm5-s9-h',
+      type: 'heading',
+      level: 2,
+      text: '09. Market Trends, Fads and Structural Shifts',
+    },
+    {
+      id: 'm5-s9-cards',
+      type: 'cards',
+      items: [
+        {
+          title: 'Trend',
+          description:
+            'A pattern of change that develops over time (e.g., increasing adoption of cloud-based software across business activities).',
+        },
+        {
+          title: 'Fad',
+          description:
+            'A short-lived surge in popularity that may fade quickly (e.g., temporary social media attention).',
+        },
+        {
+          title: 'Structural Shift',
+          highlight: 'Long-Term Change',
+          description:
+            'A deeper change in how an industry, economy or society operates (e.g., business activities moving towards digital systems, online distribution and connected platforms).',
+        },
+      ],
+    },
+    {
+      id: 'm5-s9-sub1-h',
+      type: 'heading',
+      level: 3,
+      text: 'How to Identify a Serious Market Trend',
+    },
+    {
+      id: 'm5-s9-list',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        'Is the change happening over multiple years or only a few weeks?',
+        'Is adoption increasing across different customer groups?',
+        'Is there evidence beyond social media attention?',
+        'Are companies investing money in this direction?',
+        'Is the technology or infrastructure improving?',
+        'Are regulations or economic conditions supporting or limiting adoption?',
+        'Does the change solve a lasting problem?',
+      ],
+    },
+    {
+      id: 'm5-s9-p2',
+      type: 'paragraph',
+      text: 'Example — Artificial Intelligence: When AI becomes popular, ask which AI applications are used in real businesses, which activities companies pay to automate, implementation costs, accuracy/reliability, privacy/security risks, and strongest practical use cases. Popularity of a technology is not the same as commercial success of every business built around it.',
+    },
+
+    // 10. Understand the Market Life Cycle
+    {
+      id: 'm5-s10-h',
+      type: 'heading',
+      level: 2,
+      text: '10. Understand the Market Life Cycle',
+    },
+    {
+      id: 'm5-s10-flow',
+      type: 'flow',
+      title: 'Industry Life-Cycle Model',
+      steps: [
+        {
+          label: '1. Introduction',
+          detail: 'Low awareness, developing tech, high costs, uncertain models',
+        },
+        {
+          label: '2. Growth',
+          detail: 'Customer adoption rises, new entrants, better distribution',
+        },
+        {
+          label: '3. Maturity',
+          detail: 'Growth slows, established competition, focus on efficiency & retention',
+        },
+        {
+          label: '4. Decline / Transform',
+          detail: 'Substitutes, new tech or changing behaviour',
+        },
+      ],
+    },
+    {
+      id: 'm5-s10-note',
+      type: 'note',
+      variant: 'amber',
+      label: 'FOUNDER PERSPECTIVE',
+      text: 'Not every industry follows a neat four-stage sequence — some remain mature for decades or experience repeated disruption. **An emerging market requires experimentation and customer education; a mature market requires operational efficiency, specialised positioning or a new model; a declining market requires adaptation or a considered exit.**',
+    },
+
+    // 11. Market Concentration: Who Holds the Power?
+    {
+      id: 'm5-s11-h',
+      type: 'heading',
+      level: 2,
+      text: '11. Market Concentration: Who Holds the Power?',
+    },
+    {
+      id: 'm5-s11-compare',
+      type: 'compare',
+      leftTitle: 'Fragmented Industry (Industry A)',
+      leftTone: 'blue',
+      leftItems: [
+        'Ten thousand small businesses operate with relatively small individual market shares.',
+        'Opportunities may exist to improve organisation, technology, service quality or distribution.',
+        'Low margins, poor demand or operational complexity can still make it difficult.',
+      ],
+      rightTitle: 'Concentrated Industry (Industry B)',
+      rightTone: 'rose',
+      rightItems: [
+        'Four companies control most of the industry sales.',
+        'Established players hold advantages in distribution, brand recognition, technology, capital, supplier relationships and economies of scale.',
+      ],
+    },
+    {
+      id: 'm5-s11-p3',
+      type: 'paragraph',
+      text: 'Do not confuse revenue with market share. Before making a market-share claim, define: the exact product category, geographical market, measurement period, metric (revenue, units sold or customers) and data source.',
+    },
+
+    // 12. Market Intelligence Through Numbers
+    {
+      id: 'm5-s12-h',
+      type: 'heading',
+      level: 2,
+      text: '12. Market Intelligence Through Numbers',
+    },
+    {
+      id: 'm5-s12-formula',
       type: 'formula',
-      label: 'Perceived Value Equation',
+      label: 'ESSENTIAL MARKET METRICS',
       lines: [
         {
-          label: 'Perceived Value',
-          expression: "Customer's Perceived Benefits − Customer's Perceived Sacrifices (money, time, effort, risk)",
+          label: '1. Market Growth Rate',
+          expression: 'Growth Rate = ((Current Value − Previous Value) / Previous Value) × 100   [e.g., ₹100 Cr → ₹120 Cr = 20%]',
           tone: 'blue',
         },
+        {
+          label: '2. CAGR (Compound Annual Growth Rate)',
+          expression: 'CAGR = (Ending Value / Beginning Value)^(1/n) − 1   [e.g., ₹100 Cr → ₹172.8 Cr in 3 yrs ≈ 20%]',
+          tone: 'green',
+        },
+        {
+          label: '3. Market Share',
+          expression: 'Market Share = (Company Sales / Total Market Sales) × 100   [e.g., ₹20 Cr / ₹100 Cr = 20%]',
+          tone: 'blue',
+        },
+        {
+          label: '4. Average Selling Price (ASP)',
+          expression: 'ASP = Total Sales Revenue / Units Sold',
+          tone: 'white',
+        },
+        {
+          label: '5. Capacity Utilisation',
+          expression: 'Capacity Utilisation = (Actual Output / Maximum Practical Capacity) × 100   [e.g., 7,000 / 10,000 = 70%]',
+          tone: 'green',
+        },
       ],
     },
     {
-      id: 'm5-l2-s7-p1',
-      type: 'paragraph',
-      text: 'Customers do not always pick the cheapest option—a ₹600/month tool that saves hours of work can beat a ₹300/month tool with limited features.',
-    },
-    {
-      id: 'm5-l2-s7-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Price Anchoring:** Comparing an introductory ₹1,500 price against a ₹2,000 reference price makes it feel more affordable.',
-        '**Price-Quality Perception:** Higher prices are sometimes associated with higher quality (though not automatically guaranteed).',
-        '**Convenience Value:** Buyers pay more for faster delivery, easier access, better support or reduced effort.',
-        '**Total Cost of Ownership:** Buyers weigh maintenance, subscriptions, training and future expenses beyond the sticker price.',
-      ],
-    },
-    {
-      id: 'm5-l2-s7-n1',
+      id: 'm5-s12-note',
       type: 'note',
-      label: 'Founder Insight',
-      variant: 'blue',
-      text: '**Do not compete only by reducing prices.** Understand what customers value and build an offering that justifies its cost.',
+      variant: 'amber',
+      label: 'A PROFESSIONAL WARNING',
+      text: '**Never use a number without understanding its definition.** Revenue growth does not necessarily mean profit growth. Market growth does not guarantee that every company in that market will grow. High market share does not automatically mean high profitability.',
     },
 
-    // 08. Customer Experience & Repeat Purchasing
+    // 13. Build an Intelligence System, Not a One-Time Report
     {
-      id: 'm5-l2-s8-h',
+      id: 'm5-s13-h',
       type: 'heading',
       level: 2,
-      text: '08. Customer Experience & Repeat Purchasing',
+      text: '13. Build an Intelligence System, Not a One-Time Report',
     },
     {
-      id: 'm5-l2-s8-p1',
+      id: 'm5-s13-p1',
       type: 'paragraph',
-      text: '**Customer Experience (CX)** is the total impression across discovery, website/store browsing, team communication, payment, delivery, product use, and support.',
+      text: 'Market intelligence should not happen only when you start a business. Markets keep changing. Identify the indicators that could materially affect your business (for example, in agricultural equipment: agricultural production, policies, equipment prices, fuel/energy costs, rural income, competitor launches, dealer feedback and tech).',
     },
     {
-      id: 'm5-l2-s8-cards',
+      id: 'm5-s13-compare',
+      type: 'compare',
+      leftTitle: 'Leading Indicators (Early Signals)',
+      leftTone: 'green',
+      leftItems: [
+        'New investment announcements',
+        'Changes in customer enquiries',
+        'New product registrations',
+        'Supplier order activity',
+        'Hiring trends',
+        'Early adoption of new technology',
+      ],
+      rightTitle: 'Lagging Indicators (Already Occurred)',
+      rightTone: 'blue',
+      rightItems: [
+        'Reported annual revenue',
+        'Historical sales',
+        'Completed production figures',
+        'Published unemployment statistics',
+        'Previous-period financial results',
+      ],
+    },
+    {
+      id: 'm5-s13-table',
+      type: 'table',
+      headers: ['Intelligence area', 'What to monitor', 'Frequency'],
+      rows: [
+        ['Industry', 'Growth, capacity and major developments', 'Monthly'],
+        ['Economy', 'Inflation, interest rates and income trends', 'Monthly'],
+        ['Technology', 'New products and important innovations', 'Monthly'],
+        ['Regulation', 'Relevant policy and compliance updates', 'As announced'],
+        ['Distribution', 'Channel developments and supply issues', 'Monthly'],
+        ['Customer market', 'Demand patterns and purchasing changes', 'Monthly'],
+        ['Financial environment', 'Input prices and relevant costs', 'Monthly'],
+      ],
+    },
+
+    // 14. Think Like a Professional: Scenario Analysis
+    {
+      id: 'm5-s14-h',
+      type: 'heading',
+      level: 2,
+      text: '14. Think Like a Professional: Scenario Analysis',
+    },
+    {
+      id: 'm5-s14-p1',
+      type: 'paragraph',
+      text: 'You cannot know the future with certainty, but you can prepare for different possible futures (Scenario Analysis). Suppose you are planning a business that imports electronic components:',
+    },
+    {
+      id: 'm5-s14-cards',
       type: 'cards',
       items: [
         {
-          title: 'Customer Satisfaction',
-          description: 'How well the experience meets customer expectations (can still switch if a better option appears).',
+          title: 'Scenario A: Favourable Conditions',
+          highlight: 'Expand Carefully',
+          description:
+            'Import costs remain manageable, demand increases, supply is reliable. Response: Expand carefully while monitoring margins and working capital.',
         },
         {
-          title: 'Customer Retention',
-          description: "A business's ability to keep customers over time.",
+          title: 'Scenario B: Challenging Conditions',
+          description:
+            'Currency movements increase import costs, demand slows, customers become price-sensitive. Response: Reassess pricing, reduce unnecessary inventory and explore alternative suppliers.',
         },
         {
-          title: 'Customer Loyalty',
-          description: 'A stronger preference and commitment to continue choosing the business.',
+          title: 'Scenario C: Major Industry Change',
+          description:
+            'New technology reduces demand for current components and customers shift. Response: Explore new product categories, reassess supplier agreements and plan a transition.',
         },
       ],
     },
     {
-      id: 'm5-l2-s8-p2',
-      type: 'paragraph',
-      text: 'Repeat customers generate recurring revenue, lower acquisition effort, refer others, share feedback, and clarify long-term needs.',
-    },
-
-    // 09. Real-World Business Applications
-    {
-      id: 'm5-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Real-World Business Applications',
-    },
-    {
-      id: 'm5-l2-s9-ex1',
-      type: 'example',
-      company: 'Apple',
-      title: 'Case 01: Experience & Brand Perception',
-      text: 'Apple builds a consistent experience around design, ecosystem integration, usability and brand identity—showing that customer perception extends beyond technical specifications.',
-    },
-    {
-      id: 'm5-l2-s9-ex2',
-      type: 'example',
-      company: 'Amazon',
-      title: 'Case 02: Convenience & Purchase Confidence',
-      text: 'Product details, customer reviews, clear delivery options and a streamlined checkout reduce uncertainty and friction, making purchasing easier.',
-    },
-    {
-      id: 'm5-l2-s9-ex3',
-      type: 'example',
-      company: 'Zomato',
-      title: 'Case 03: Convenience & Customer Experience',
-      text: 'Live order tracking, ratings and delivery updates make discovery and ordering effortless—showing customers value convenience and reduced effort as much as the food itself.',
-    },
-
-    // 10. The Founder's Customer Psychology Framework
-    {
-      id: 'm5-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: "10. The Founder's Customer Psychology Framework",
-    },
-    {
-      id: 'm5-l2-s10-l1',
+      id: 'm5-s14-list',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Need:** What does the customer actually need?',
-        '**Motivation:** Why does the customer want to solve this problem?',
-        '**Perception:** How does the customer currently view the available solutions?',
-        "**Influence:** Who or what affects the customer's decision?",
-        '**Trust:** What concerns might prevent the customer from purchasing?',
-        '**Value:** Why would the customer believe the price is worth paying?',
-        '**Experience:** What would make the customer satisfied enough to return?',
+        'What if the market grows faster than expected?',
+        'What if the market performs worse than expected?',
+        'What if the market changes in a way we did not originally anticipate?',
       ],
     },
 
-    // FOUNDER APPLICATION TASK
+    // 15. Case Studies: How Different Businesses Read Their Markets
     {
-      id: 'm5-l2-task-h',
+      id: 'm5-s15-h',
       type: 'heading',
       level: 2,
-      text: 'Founder Application Task — Customer Behaviour Observer',
+      text: '15. Case Studies: How Different Businesses Read Their Markets',
     },
     {
-      id: 'm5-l2-task-flow',
-      type: 'flow',
-      title: '4-Step Field Observation',
-      steps: [
-        {
-          label: 'Step 01 — Observe (10–15 min)',
-          detail:
-            'Watch what attracts attention, what buyers explore, what questions they ask, and what sways decisions—without assuming motivation.',
-        },
-        {
-          label: 'Step 02 — Understand',
-          detail:
-            'Voluntarily ask customers/staff what matters most, what builds trust, what causes hesitation, and why buyers return (no private data).',
-        },
-        {
-          label: 'Step 03 — Analyse',
-          detail:
-            'Report business type, offerings, needs served, choice reasons, decision influencers, trust/hesitation drivers, and 1 improvement.',
-        },
-        {
-          label: 'Step 04 — Founder Reflection',
-          detail:
-            'Complete: "If I owned this business, I would improve the customer experience by ___ because ___."',
-        },
+      id: 'm5-s15-ex1',
+      type: 'example',
+      company: 'Netflix',
+      title: 'Case Study 1: Netflix — Understanding a Changing Entertainment Market',
+      text: 'Began as a DVD rental business and transitioned towards internet-based streaming as internet access, digital distribution, viewing habits and delivery tech evolved.\n\nFounder takeaway: Do not study only what customers are buying today. Study how the way they access, consume and experience a product may change.',
+    },
+    {
+      id: 'm5-s15-ex2',
+      type: 'example',
+      company: 'Toyota',
+      title: 'Case Study 2: Toyota — Understanding the Wider Production Ecosystem',
+      text: 'Toyota Production System emphasises continuous improvement and reducing waste across supplier relationships, production flow, inventory and quality.\n\nFounder takeaway: A market opportunity can be attractive, but your supply chain and operating environment determine whether you can serve it reliably.',
+    },
+    {
+      id: 'm5-s15-ex3',
+      type: 'example',
+      company: 'NVIDIA',
+      title: 'Case Study 3: NVIDIA — Understanding a Shift in Computing Demand',
+      text: 'Evolved from graphics-focused computing towards accelerated computing and AI-related infrastructure (processors, networking, data centres).\n\nFounder takeaway: Watch the developments happening around an industry, not just inside your immediate product category.',
+    },
+    {
+      id: 'm5-s15-ex4',
+      type: 'example',
+      company: 'IKEA',
+      title: "Case Study 4: IKEA — Understanding the Customer's Complete Experience",
+      text: "Developed retail around product design, store formats, self-service, flat-pack packaging and distribution.\n\nFounder takeaway: A product's market position can depend on its complete journey — from design and manufacturing to packaging, transportation and customer use.",
+    },
+    {
+      id: 'm5-s15-ex5',
+      type: 'example',
+      company: 'Amul',
+      title: 'Case Study 5: Amul — Understanding an Industry Ecosystem',
+      text: 'Organised cooperative ecosystem connecting producer network, collection systems, processing infrastructure, cold-chain, distribution, product categories and consumer demand.\n\nFounder takeaway: Sometimes the strength of a business depends on how effectively it coordinates an entire ecosystem.',
+    },
+    {
+      id: 'm5-s15-ex6',
+      type: 'example',
+      company: 'UPI',
+      title: 'Case Study 6: UPI — Understanding Market Infrastructure',
+      text: 'Enabled interoperable real-time payments across participating banks and apps, transforming how customers, merchants, banks and digital businesses interact.\n\nFounder takeaway: Market opportunities can emerge when the underlying infrastructure of an industry changes.',
+    },
+
+    // 16. Common Market Intelligence Mistakes
+    {
+      id: 'm5-s16-h',
+      type: 'heading',
+      level: 2,
+      text: '16. Common Market Intelligence Mistakes',
+    },
+    {
+      id: 'm5-s16-list',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        '**Believing Every Industry Report:** Reports may have old data, limited geography or mismatched assumptions.',
+        '**Confusing Popularity with Demand:** Millions of online views do not mean willingness to pay.',
+        '**Using Global Data to Make Local Decisions:** US or China trends may not apply directly to a small Indian city.',
+        '**Ignoring Informal Markets:** In India, local retailers, small manufacturers, distributors and unorganised businesses are vital.',
+        '**Studying Only Large Companies:** Study small businesses and specialised players too.',
+        '**Assuming Past Growth Will Continue:** Markets can slow down, change direction or face disruption.',
+        '**Collecting Data Without Making Decisions:** A 100-page report is useless if it does not answer a business question.',
+        '**Ignoring Contradictory Evidence:** Investigate contradictions instead of cherry-picking supportive data.',
       ],
     },
 
-    // KEY TAKEAWAYS
+    // 17. The EPEEX M.A.R.K.E.T. Intelligence Framework
     {
-      id: 'm5-l2-takeaway',
-      type: 'takeaway',
-      title: 'Key Takeaways',
-      points: [
-        'Customer psychology explains the thoughts, emotions and motivations behind purchasing decisions.',
-        'Needs describe what customers require, while wants describe their preferred solutions.',
-        'Perception, emotions, beliefs and attention influence how customers respond to products.',
-        'The buying journey includes need recognition, information search, evaluation, purchase and post-purchase behaviour.',
-        'Social proof, trust and perceived risk can influence purchase confidence.',
-        'Customers evaluate price in relation to the benefits and sacrifices involved.',
-        'A positive customer experience can encourage retention, repeat purchases and recommendations.',
-      ],
-    },
-
-    // YOUR FOUNDER MINDSET
-    {
-      id: 'm5-l2-final-h',
+      id: 'm5-s17-h',
       type: 'heading',
       level: 2,
-      text: 'Your Founder Mindset',
+      text: '17. The EPEEX M.A.R.K.E.T. Intelligence Framework',
     },
     {
-      id: 'm5-l2-final-cmp',
-      type: 'compare',
-      leftTitle: 'Product-Focused Entrepreneur',
-      leftTone: 'rose',
-      leftItems: ['Asks: "What can I sell?"'],
-      rightTitle: 'Customer-Focused Entrepreneur',
-      rightTone: 'green',
-      rightItems: ['Asks: "Why would someone choose to buy it, trust it and continue using it?"'],
-    },
-    {
-      id: 'm5-l2-final-n1',
-      type: 'note',
-      label: 'Remember, Founder',
-      variant: 'blue',
-      text: "**You cannot understand customers only by looking at sales figures. You must understand the people behind those numbers.** I'm Satyajit Das, and I'll see you in the next Module at EPEEX.",
-    },
-  ],
-};
-
-export const MODULE_05_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision – Market Intelligence',
-  description:
-    'Revise all key concepts from Module 05: market research, competitors, customer needs & psychology, buying journey, trust, perceived value, and CX.',
-  readingTime: 6,
-  contentBlocks: [
-    // Welcome
-    {
-      id: 'm5-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Welcome to Smart Revision',
-    },
-    {
-      id: 'm5-sr-intro-p1',
+      id: 'm5-s17-p1',
       type: 'paragraph',
-      text: "Hi Founder! I'm Satyajit Das, and welcome to your Module 05 Smart Revision. In this module, you learned two important sides of business intelligence:",
+      text: 'This is an original EPEEX learning framework designed to help founders organise their market analysis:',
     },
     {
-      id: 'm5-sr-intro-cmp',
-      type: 'compare',
-      leftTitle: 'Market Intelligence',
-      leftTone: 'blue',
-      leftItems: ['Understanding the market, industry, competitors and opportunities.'],
-      rightTitle: 'Customer Intelligence',
-      rightTone: 'green',
-      rightItems: ['Understanding customer needs, motivations and purchasing behaviour.'],
-    },
-
-    // 01
-    {
-      id: 'm5-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understand Your Market',
-    },
-    {
-      id: 'm5-sr-s1-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Industry conditions and market trends.',
-        'Customer segments and target markets.',
-        'Direct and indirect competitors.',
-        'Existing alternatives and market gaps.',
-        'Market size through TAM, SAM and SOM.',
-      ],
-    },
-    {
-      id: 'm5-sr-s1-n1',
-      type: 'note',
-      label: 'Remember',
-      variant: 'blue',
-      text: 'A market may look attractive, but research helps determine whether a genuine business opportunity exists.',
-    },
-
-    // 02
-    {
-      id: 'm5-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Learn How to Conduct Market Research',
-    },
-    {
-      id: 'm5-sr-s2-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Primary Research:** Collecting new information directly through interviews, surveys and observations.',
-        '**Secondary Research:** Studying existing information from reports, publications, government sources and industry research.',
-        '**Qualitative Research:** Explores opinions, experiences and motivations.',
-        '**Quantitative Research:** Examines measurable information such as numbers, percentages and patterns.',
-      ],
-    },
-
-    // 03
-    {
-      id: 'm5-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Understand Your Competitors',
-    },
-    {
-      id: 'm5-sr-s3-cards',
+      id: 'm5-s17-cards',
       type: 'cards',
       items: [
         {
-          title: 'Direct Competitors',
-          description: 'Offer similar products or services to similar customers.',
+          title: 'M — Map the Market',
+          description:
+            'Define the industry, geographical area, product category, important participants and where your business fits.',
         },
         {
-          title: 'Indirect Competitors',
-          description: 'Offer different solutions to satisfy a similar need.',
+          title: 'A — Analyse the Environment',
+          description:
+            'Study demand, supply, pricing, economic conditions, technology, society, regulation and environmental factors (PESTLE).',
         },
         {
-          title: 'Substitute Solutions',
-          description: 'Alternative ways customers can solve the same problem.',
+          title: 'R — Research Reliable Evidence',
+          description:
+            'Collect primary and secondary information. Compare sources, check publication dates and record assumptions.',
+        },
+        {
+          title: 'K — Know the Industry Structure',
+          description:
+            'Understand the value chain, distribution channels, market concentration, suppliers and important dependencies.',
+        },
+        {
+          title: 'E — Examine Market Movements',
+          description:
+            'Study trends, structural shifts, market life cycles, leading indicators and changes in business activity.',
+        },
+        {
+          title: 'T — Translate Intelligence into Decisions',
+          highlight: 'Action',
+          description:
+            'Identify risks, possible scenarios, business implications and actions worth considering.',
         },
       ],
     },
+
+    // 18. FOUNDER CHALLENGE: Become a Market Intelligence Analyst
     {
-      id: 'm5-sr-s3-p1',
+      id: 'm5-s18-h',
+      type: 'heading',
+      level: 2,
+      text: '18. FOUNDER CHALLENGE: Become a Market Intelligence Analyst',
+    },
+    {
+      id: 'm5-s18-p1',
       type: 'paragraph',
-      text: 'The objective is not simply to copy competitors—it is to identify gaps and discover where your business can create additional value.',
-    },
-
-    // 04
-    {
-      id: 'm5-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Understand Customer Needs & Motivation',
+      text: 'Select one real industry (Pharmaceutical, Smartphone, Electric Vehicle, Food & Beverage, AI, Software & SaaS, E-commerce, Renewable Energy, EdTech, or Logistics) and prepare a structured Market Intelligence Report with headings, tables, source links and a short executive summary in your own words:',
     },
     {
-      id: 'm5-sr-s4-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Need:** What a customer requires.',
-        '**Want:** The preferred solution to satisfy that need.',
-        '**Purchase Motivation:** The reason that encourages a customer to take action (functional, emotional and social motivations).',
-      ],
-    },
-
-    // 05
-    {
-      id: 'm5-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understand Customer Psychology',
+      id: 'm5-s18-task',
+      type: 'callout',
+      variant: 'application',
+      title: '8-Part Market Intelligence Report (Parts A–H)',
+      text: '• Part A — Define Your Market: Industry, geographical market, category, and why you chose it.\n• Part B — Understand Industry Structure: Suppliers, manufacturers/providers, distributors/channels, customer groups, supporting businesses, infrastructure, and a value-chain diagram.\n• Part C — Study Market Conditions: Growth/stability/decline, demand & supply drivers, pricing, changing tech, regulations (with credible sources & dates).\n• Part D — Complete a PESTLE Analysis: At least one meaningful factor per PESTLE category and its business impact.\n• Part E — Identify Market Movements: 2 trends, 1 structural shift, 1 temporary fad (if relevant), and 1 major uncertainty.\n• Part F — Analyse the Evidence: At least 3 credible independent sources — record info, source, date, classification (fact/estimate/forecast/opinion), and meaning.\n• Part G — Build Three Future Scenarios: Favourable, Challenging, and Major-Change scenarios + business responses.\n• Part H — Your Founder Recommendation: Should you enter? Which part of the value chain? Biggest risks? Missing info? Next investigation? (A well-researched "no" can be more valuable than weak enthusiasm.)',
     },
     {
-      id: 'm5-sr-s5-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Perception:** How customers interpret a product or brand.',
-        '**Emotions:** How feelings influence decisions.',
-        '**Beliefs:** What customers think is true.',
-        '**Attention:** What attracts their interest.',
-        "**Social Proof:** How other people's experiences influence decisions.",
-      ],
-    },
-
-    // 06
-    {
-      id: 'm5-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Understand the Customer Buying Journey',
-    },
-    {
-      id: 'm5-sr-s6-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Need Recognition:** The customer identifies a requirement.',
-        '**Information Search:** The customer looks for solutions.',
-        '**Evaluation:** The customer compares available options.',
-        '**Purchase Decision:** The customer selects and buys.',
-        '**Post-Purchase Evaluation:** The customer judges the actual experience (influencing satisfaction, retention and referrals).',
-      ],
-    },
-
-    // 07
-    {
-      id: 'm5-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Build Trust & Communicate Value',
-    },
-    {
-      id: 'm5-sr-s7-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Transparent pricing and clear policies.',
-        'Genuine reviews and product demonstrations.',
-        'Reliable support and consistent quality.',
-      ],
-    },
-    {
-      id: 'm5-sr-s7-p1',
-      type: 'paragraph',
-      text: '**Perceived Value** compares benefits received against money, time and effort sacrificed. A higher price can be acceptable when customers believe the additional value justifies it.',
-    },
-
-    // 08
-    {
-      id: 'm5-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Create Better Customer Experiences',
-    },
-    {
-      id: 'm5-sr-s8-l1',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Easy discovery, product selection and simple purchasing.',
-        'Reliable delivery, helpful support and consistent quality.',
-        'Positive post-purchase experiences—connecting satisfaction, retention and loyalty.',
-      ],
-    },
-
-    // 09
-    {
-      id: 'm5-sr-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Your Complete Market Intelligence Framework',
-    },
-    {
-      id: 'm5-sr-s9-flow',
-      type: 'flow',
-      title: 'RESEARCH → UNDERSTAND → EVALUATE → CONNECT → IMPROVE',
-      steps: [
-        { label: '1. Research', detail: 'Study the industry, market size, trends and competitors.' },
-        {
-          label: '2. Understand',
-          detail: 'Identify customer needs, motivations and behaviour.',
-        },
-        {
-          label: '3. Evaluate',
-          detail: 'Analyse alternatives, customer expectations and business opportunities.',
-        },
-        { label: '4. Connect', detail: 'Build trust and communicate meaningful value.' },
-        {
-          label: '5. Improve',
-          detail: 'Use customer feedback and experience to improve the business.',
-        },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm5-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm5-sr-ref-l1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'What is the difference between primary and secondary research?',
-        'Why should an entrepreneur analyse indirect competitors?',
-        'How are customer needs different from customer wants?',
-        'What are the five stages of the customer buying journey?',
-        'Why can a customer choose a higher-priced product over a cheaper alternative?',
-        'How can a business build trust with a first-time customer?',
-      ],
-    },
-
-    // Module 05 Complete
-    {
-      id: 'm5-sr-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Module 05 Complete',
-    },
-    {
-      id: 'm5-sr-final-p1',
-      type: 'paragraph',
-      text: "You have now learned how to study a market and understand the people who participate in it. **Your next entrepreneurial step:** Stop looking at a business only from the seller's perspective—start understanding it from the customer's perspective.",
-    },
-    {
-      id: 'm5-sr-final-n1',
+      id: 'm5-s18-q',
       type: 'note',
-      label: 'Remember, Founder',
       variant: 'blue',
-      text: "**Market research tells you where the opportunity exists. Customer psychology helps you understand why people may choose it.** I'm Satyajit Das, and I'll see you in the next module at EPEEX.",
+      label: 'FINAL FOUNDER QUESTION',
+      text: 'Imagine your research tells you the industry is growing rapidly, but the market is already crowded, operating costs are increasing and customer demand is uncertain. Would you still enter? **A professional founder considers evidence, business model, resources, risks and specialised entry points.**',
+    },
+
+    // 19. Founder's Final Thought
+    {
+      id: 'm5-s19-h',
+      type: 'heading',
+      level: 2,
+      text: "19. Founder's Final Thought",
+    },
+    {
+      id: 'm5-s19-p1',
+      type: 'paragraph',
+      text: 'Founder, market intelligence is the ability to understand the environment in which a business operates and use that understanding to make informed decisions. A founder who understands only their own product may miss what is happening around the business. A founder who understands the market can recognise changes, prepare for uncertainty and make more informed decisions.',
+    },
+    {
+      id: 'm5-s19-note',
+      type: 'note',
+      variant: 'blue',
+      label: 'MARKET REALITY',
+      text: "**Keep observing. Keep questioning. Keep researching.** I'll see you in the next module, Founder!",
     },
   ],
+  summary: [
+    'Never enter a market based only on popularity.',
+    'Understand the complete industry ecosystem, not just the final product.',
+    'Separate facts, estimates, forecasts and opinions.',
+    'Use multiple reliable sources to validate important findings (The Three-Source Rule / Triangulation).',
+    'Distinguish temporary popularity (fad) from long-term structural change.',
+    'Monitor the market continuously using both leading and lagging indicators instead of researching only once.',
+    'Turn every important market insight into a business question, scenario plan or decision using PESTLE and M.A.R.K.E.T.',
+  ],
+  references: [],
 };

@@ -118,6 +118,61 @@ export const ProgressBar: React.FC<{
   );
 };
 
+const SmoothInlineArrow: React.FC = () => (
+  <svg
+    viewBox="0 0 22 14"
+    fill="none"
+    aria-hidden="true"
+    className="inline-block w-4 h-3 text-[#FF5A5F] mx-1 -mt-0.5 shrink-0"
+  >
+    <path
+      d="M2 7h16m0 0l-4.5-4.5M18 7l-4.5 4.5"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+function renderSmoothDashes(text: string): React.ReactNode {
+  if (!text.includes(' — ')) return text;
+  const parts = text.split(' — ');
+  return parts.map((part, idx) => (
+    <React.Fragment key={idx}>
+      {part}
+      {idx < parts.length - 1 && <SmoothInlineArrow />}
+    </React.Fragment>
+  ));
+}
+
+export const HandDrawnTickDoodle: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 36 36"
+    fill="none"
+    aria-hidden="true"
+    className={cn('w-5 h-5 shrink-0 select-none pointer-events-none', className)}
+  >
+    {/* Offset teal circle fill */}
+    <circle cx="19" cy="19" r="12.5" fill="#00C4A7" />
+    {/* Crisp dark-ink open circle */}
+    <path
+      d="M24.5 7.8A12.5 12.5 0 1 0 29.8 18"
+      stroke="#0F1E3E"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+    />
+    {/* Crisp dark-ink checkmark */}
+    <path
+      d="M12.5 18.2l4.2 4.3 9.8-10.5"
+      stroke="#0F1E3E"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export const InlineRichText: React.FC<{ text: string }> = ({ text }) => {
   const tokens = parseInlineFormatting(text);
   return (
@@ -126,18 +181,18 @@ export const InlineRichText: React.FC<{ text: string }> = ({ text }) => {
         if (token.bold) {
           return (
             <strong key={i} className="font-semibold text-[#0F1E3E]">
-              {token.text}
+              {renderSmoothDashes(token.text)}
             </strong>
           );
         }
         if (token.italic) {
           return (
             <em key={i} className="italic text-slate-700">
-              {token.text}
+              {renderSmoothDashes(token.text)}
             </em>
           );
         }
-        return <React.Fragment key={i}>{token.text}</React.Fragment>;
+        return <React.Fragment key={i}>{renderSmoothDashes(token.text)}</React.Fragment>;
       })}
     </>
   );

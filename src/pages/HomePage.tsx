@@ -29,19 +29,19 @@ const WEEK_BLOCKS: Array<{
 }> = [
     {
       week: 'Weeks 1 - 4',
-      phaseLabel: 'Entrepreneurial Foundation & Business Building',
+      phaseLabel: 'Month 1 · Foundation & Business Creation',
       rangeLabel: 'Modules 01 – 08',
       summary: 'Mindset, fundamentals, discovery, innovation, market, customers, models & lean design',
     },
     {
       week: 'Weeks 5 - 8',
-      phaseLabel: 'Business Building & Business Management',
+      phaseLabel: 'Month 2 · Product, Strategy, Growth & Operations',
       rangeLabel: 'Modules 09 – 16',
       summary: 'Product, competitive & strategic management, marketing, sales, finance & operations',
     },
     {
       week: 'Weeks 9 - 12',
-      phaseLabel: 'Business Management & Leadership & Growth',
+      phaseLabel: 'Month 3 · Management, Technology & Scaling',
       rangeLabel: 'Modules 17 – 24',
       summary: 'Business law, leadership, communication, digital, analytics, risk, expansion & ESG',
     },
@@ -60,8 +60,8 @@ const WEEK_PROGRESS_CARDS: Array<{
 }> = [
     {
       id: 'w1-4',
-      label: 'Weeks 1 - 4',
-      phaseTag: 'Foundation & Building',
+      label: 'Month 1 · Weeks 1–4',
+      phaseTag: 'Foundation & Business Creation',
       moduleRange: 'Modules 01–08',
       minOrder: 1,
       maxOrder: 8,
@@ -71,8 +71,8 @@ const WEEK_PROGRESS_CARDS: Array<{
     },
     {
       id: 'w5-8',
-      label: 'Weeks 5 - 8',
-      phaseTag: 'Building & Management',
+      label: 'Month 2 · Weeks 5–8',
+      phaseTag: 'Product, Strategy, Growth & Ops',
       moduleRange: 'Modules 09–16',
       minOrder: 9,
       maxOrder: 16,
@@ -82,8 +82,8 @@ const WEEK_PROGRESS_CARDS: Array<{
     },
     {
       id: 'w9-12',
-      label: 'Weeks 9 - 12',
-      phaseTag: 'Leadership & Growth',
+      label: 'Month 3 · Weeks 9–12',
+      phaseTag: 'Management, Tech & Scaling',
       moduleRange: 'Modules 17–24',
       minOrder: 17,
       maxOrder: 24,
@@ -367,7 +367,7 @@ export const HomePage: React.FC = () => {
                       {overallProgress.completedModules} of {overallProgress.totalModules} Modules
                     </h2>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      {overallProgress.completedLessons} of {overallProgress.totalLessons} lessons completed
+                      {overallProgress.completedModules} of {overallProgress.totalModules} modules completed
                     </p>
                   </div>
                 </div>
@@ -386,7 +386,7 @@ export const HomePage: React.FC = () => {
                       <p className="text-xs text-slate-500">
                         {streakData.studiedToday
                           ? 'Active today — keep it going'
-                          : 'Open a lesson to light today'}
+                          : 'Open a module to light today'}
                       </p>
                     </div>
                   </div>
@@ -427,10 +427,10 @@ export const HomePage: React.FC = () => {
             {/* 12-Week Course Overview Card */}
             <Card className="bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md">
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                12 Weeks Entrepreneurship Course
+                3-Month (12-Week) Completion Strategy · 2 Modules / Week
               </span>
               <h2 className="mt-1.5 font-display text-lg sm:text-xl font-extrabold leading-snug">
-                Course Overview & 24 Modules
+                Course Overview, 24 Modules & Business Blueprint
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Designed for Students, Working Professionals, and Entrepreneurs.

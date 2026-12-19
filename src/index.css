@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", "Plus Jakarta Sans", cursive;
 
   --color-vp-bg: #FAF8F5;
   --color-vp-surface: #FFFFFF;
@@ -39,6 +40,12 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
     font-variant-ligatures: none;
     font-feature-settings: "liga" 0, "clig" 0;
   }

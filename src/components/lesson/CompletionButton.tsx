@@ -1,6 +1,5 @@
 import React from 'react';
-import { Check, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/ui/Primitives';
+import { Button, HandDrawnTickDoodle } from '@/components/ui/Primitives';
 
 interface CompletionButtonProps {
   completed: boolean;
@@ -17,7 +16,7 @@ export const CompletionButton: React.FC<CompletionButtonProps> = ({
     return (
       <div className="flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-700">
-          <Check className="h-4 w-4" />
+          <HandDrawnTickDoodle className="w-4.5 h-4.5" />
           Completed
         </span>
         <Button
@@ -42,7 +41,7 @@ export const CompletionButton: React.FC<CompletionButtonProps> = ({
       size="md"
       className="w-full sm:w-auto"
     >
-      <CheckCircle2 className="h-4.5 w-4.5" />
+      <HandDrawnTickDoodle className="w-5 h-5" />
       <span>{loading ? 'Saving...' : 'Mark as Complete'}</span>
     </Button>
   );

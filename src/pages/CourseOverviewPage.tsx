@@ -7,43 +7,37 @@ import { Button, Card } from '@/components/ui/Primitives';
 const MODULE_PHASES = [
   {
     num: '01',
-    title: 'Entrepreneurial Foundation',
+    title: 'Month 1: Foundation & Business Creation (Modules 01–08 · Weeks 1–4)',
     modules: [
       'Entrepreneurial Mindset',
       'Business Fundamentals',
       'Opportunity Discovery',
       'Creative Innovation',
-    ],
-  },
-  {
-    num: '02',
-    title: 'Business Building',
-    modules: [
       'Market Intelligence',
       'Customer Discovery',
       'Business Models',
       'Lean Business Design',
-      'Product Development',
-      'Competitive Strategy',
     ],
   },
   {
-    num: '03',
-    title: 'Business Management',
+    num: '02',
+    title: 'Month 2: Product, Strategy, Growth & Operations (Modules 09–16 · Weeks 5–8)',
     modules: [
+      'Product Development',
+      'Competitive Strategy',
       'Strategic Management',
       'Marketing & Branding',
       'Sales & Acquisition',
       'Financial Intelligence',
       'Financial Management',
       'Operations Management',
-      'Business Law & Compliance',
     ],
   },
   {
-    num: '04',
-    title: 'Leadership & Growth',
+    num: '03',
+    title: 'Month 3: Management, Technology & Scaling (Modules 17–24 · Weeks 9–12)',
     modules: [
+      'Business Law & Compliance',
       'Leadership & People',
       'Business Communication',
       'Digital Transformation',

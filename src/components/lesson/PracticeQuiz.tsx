@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
-import { Button, Card, ProgressBar } from '@/components/ui/Primitives';
+import { HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { Button, Card, HandDrawnTickDoodle, ProgressBar } from '@/components/ui/Primitives';
 import { cn } from '@/lib/utils';
 import type { QuizQuestion } from '@/types';
 
@@ -154,7 +154,7 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
 
             <div className="flex items-center justify-center gap-2.5 pt-1">
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+                <HandDrawnTickDoodle className="w-4 h-4" />
                 {score} Correct
               </span>
               {incorrectCount > 0 && (
@@ -225,7 +225,7 @@ export const PracticeQuiz: React.FC<PracticeQuizProps> = ({
                     </span>
                     <span className="flex-1 leading-snug font-medium">{option}</span>
                     {isAnswered && isCorrect && (
-                      <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600 shrink-0" />
+                      <HandDrawnTickDoodle className="w-5 h-5" />
                     )}
                     {isAnswered && isSelected && !isCorrect && (
                       <XCircle className="h-4.5 w-4.5 text-rose-600 shrink-0" />

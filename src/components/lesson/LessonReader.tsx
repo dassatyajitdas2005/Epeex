@@ -7,7 +7,6 @@ import {
   BookOpen,
   Building2,
   Check,
-  CheckCircle2,
   ChevronDown,
   Compass,
   ExternalLink,
@@ -17,7 +16,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { Card, InlineRichText, ProgressBar } from '@/components/ui/Primitives';
+import { Card, HandDrawnTickDoodle, InlineRichText, ProgressBar } from '@/components/ui/Primitives';
 import { cn } from '@/lib/utils';
 import type { ContentBlock, LessonReference } from '@/types';
 
@@ -166,7 +165,460 @@ function StarRibbonBadge({ className }: { className?: string }) {
   );
 }
 
-function RedMarkerHighlightDoodle({ className }: { className?: string }) {
+function StarCornerTab({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        'inline-flex h-10 w-10 items-center justify-center rounded-b-full bg-[#F8FAFC] border-x border-b border-slate-200/80 shadow-2xs',
+        className
+      )}
+    >
+      <StarPointDoodle className="w-5 h-5" />
+    </div>
+  );
+}
+
+function LightbulbDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 44"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-8 h-9 shrink-0 select-none pointer-events-none', className)}
+    >
+      {/* Offset warm amber glow */}
+      <path
+        d="M20 5c-6.6 0-12 5.2-12 11.7 0 4.2 2.2 7.8 5.5 9.9.9.6 1.5 1.5 1.7 2.5l.3 1.4h9l.3-1.4c.2-1 .8-1.9 1.7-2.5 3.3-2.1 5.5-5.7 5.5-9.9C32 10.2 26.6 5 20 5z"
+        fill="#FBBF24"
+        transform="translate(2, 1.5)"
+      />
+      {/* Crisp dark ink outline */}
+      <path
+        d="M20 5c-6.6 0-12 5.2-12 11.7 0 4.2 2.2 7.8 5.5 9.9.9.6 1.5 1.5 1.7 2.5l.3 1.4h9l.3-1.4c.2-1 .8-1.9 1.7-2.5 3.3-2.1 5.5-5.7 5.5-9.9C32 10.2 26.6 5 20 5z"
+        stroke="#0F1E3E"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Filament */}
+      <path
+        d="M17.5 30.5v-8.2c0-1.6-1.8-2.5-1.8-4.3 0-1.4 1.1-2.5 2.5-2.5 1.2 0 1.8.8 1.8 1.8 0-1 .6-1.8 1.8-1.8 1.4 0 2.5 1.1 2.5 2.5 0 1.8-1.8 2.7-1.8 4.3v8.2"
+        stroke="#0F1E3E"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Base lines */}
+      <path
+        d="M15.5 34h9M16.5 37.5h7"
+        stroke="#0F1E3E"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function SmoothArrowDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-4.5 h-3.5 shrink-0 select-none pointer-events-none text-[#FF5A5F]', className)}
+    >
+      <path
+        d="M2 8.2c5.5-.3 11.5-.3 18-.1m0 0l-4.8-4.6M20 8.1l-4.8 4.6"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function SpiralBulletDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-4 h-4 shrink-0 select-none pointer-events-none', className)}
+    >
+      <path
+        d="M12.5 11.5c.8 0 1.4.7 1.2 1.5-.3 1.2-1.7 1.9-2.9 1.5-1.8-.5-2.6-2.5-2-4.2.8-2.2 3.4-3.3 5.6-2.4 2.8 1.1 4 4.4 2.8 7.1-1.4 3.2-5.3 4.6-8.5 3.1-3.6-1.7-5-6.1-3.2-9.7"
+        stroke="#F59E0B"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function RedBrushCircleDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 50"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none select-none absolute -inset-x-2.5 -inset-y-1.5 w-[calc(100%+20px)] h-[calc(100%+12px)] z-0',
+        className
+      )}
+    >
+      <path
+        d="M92 9C66 3 22 6 9 20c-12 13 10 24 47 25 36 1 58-9 56-21-2-10-28-16-54-14"
+        stroke="#FF5A5F"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function pickCardIconByMeaning(title: string, description: string): React.ReactNode | null {
+  const text = `${title} ${description}`.toLowerCase();
+  if (/\b(product|inventory|package|deliver|operations|supply|scamper|prototype|asset)\b/.test(text)) {
+    return <BoxPackageDoodle className="mt-0.5" />;
+  }
+  if (/\b(business|market|company|enterprise|b2b|b2c|c2c|d2c|ownership|startup|stakeholder|industry|ecosystem)\b/.test(text)) {
+    return <BriefcaseDoodle className="mt-0.5" />;
+  }
+  if (/\b(action|execute|execution|risk|urgency|speed|test|decide|decision|respond|builder|discipline|pivot)\b/.test(text)) {
+    return <LightningBoltDoodle className="mt-0.5" />;
+  }
+  if (/\b(idea|creativ|innovat|learn|think|mindset|observe|insight|value|strength|motivation|research)\b/.test(text)) {
+    return <LightbulbDoodle className="w-7 h-8 mt-0.5" />;
+  }
+  return null;
+}
+
+function DashedLoopArrowDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 96 40"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-16 h-7 shrink-0 select-none pointer-events-none', className)}
+    >
+      <path
+        d="M4 28C22 34 38 10 48 16c8 5 2 18-7 13-8-4-4-19 13-20 14-1 26 6 35 12"
+        stroke="#CBD5E1"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeDasharray="5 5"
+      />
+      <path
+        d="M84 14l6 7-8.5 1.5"
+        stroke="#CBD5E1"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CurrencySparkDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 48"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-12 h-9 shrink-0 select-none pointer-events-none', className)}
+    >
+      {/* Spark rays */}
+      <path
+        d="M36 7l-1.5 7M46 13l-6 4.5M50 23l-7 0.5"
+        stroke="#FF5A5F"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      {/* Rupee / currency doodle */}
+      <path
+        d="M10 14h15M10 21h15M14 14c4.5 0 7 2.2 7 5.5S18.5 25 13 25l8 11"
+        stroke="#FF5A5F"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M27 24h11M27 29.5h11M30 24c3.5 0 5.5 1.7 5.5 4.2S33.5 32.5 29 32.5l6.5 8.5"
+        stroke="#F59E0B"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PushpinDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-9 h-9 shrink-0 select-none pointer-events-none drop-shadow-xs', className)}
+    >
+      {/* White sticker outline behind pin */}
+      <path
+        d="M27 6l11 11-4 4-3-1-6 6 2 5-3 3-7-7-8 8-2-2 8-8-7-7 3-3 5 2 6-6-1-3 4-4z"
+        fill="#FFFFFF"
+        stroke="#FFFFFF"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      {/* Pin needle */}
+      <path
+        d="M16 28L7 37"
+        stroke="#0F1E3E"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      {/* Pin head & body in EPEEX red */}
+      <path
+        d="M27 7l10 10-3.5 3.5-3-1-6 6 1.5 4.5-3 3-12-12 3-3 4.5 1.5 6-6-1-3L27 7z"
+        fill="#FF5A5F"
+        stroke="#0F1E3E"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const COMPANY_DOMAIN_MAP: Record<string, string> = {
+  spacex: 'spacex.com',
+  tesla: 'tesla.com',
+  apple: 'apple.com',
+  airbnb: 'airbnb.com',
+  zerodha: 'zerodha.com',
+  darwinbox: 'darwinbox.com',
+  odoo: 'odoo.com',
+  zoho: 'zoho.com',
+  amul: 'amul.com',
+  pepsico: 'pepsico.com',
+  openai: 'openai.com',
+  vivo: 'vivo.com',
+  dell: 'dell.com',
+  samsung: 'samsung.com',
+  sap: 'sap.com',
+  netflix: 'netflix.com',
+  toyota: 'toyota.com',
+  nvidia: 'nvidia.com',
+  ikea: 'ikea.com',
+  upi: 'npci.org.in',
+  amazon: 'amazon.com',
+  uber: 'uber.com',
+  google: 'google.com',
+  nike: 'nike.com',
+  canva: 'canva.com',
+  spotify: 'spotify.com',
+  duolingo: 'duolingo.com',
+  lenskart: 'lenskart.com',
+  wise: 'wise.com',
+  flipkart: 'flipkart.com',
+  zomato: 'zomato.com',
+  swiggy: 'swiggy.com',
+  razorpay: 'razorpay.com',
+  meesho: 'meesho.com',
+  dunzo: 'dunzo.com',
+  boat: 'boat-lifestyle.com',
+  'd-mart': 'dmartindia.com',
+  dyson: 'dyson.com',
+  'cirque du soleil': 'cirquedusoleil.com',
+  'lijjat papad': 'lijjat.com',
+  'southwest airlines': 'southwest.com',
+  'reliance jio': 'jio.com',
+  stripe: 'stripe.com',
+  shopify: 'shopify.com',
+  salesforce: 'salesforce.com',
+  nintendo: 'nintendo.com',
+  dropbox: 'dropbox.com',
+  zappos: 'zappos.com',
+  buffer: 'buffer.com',
+  microsoft: 'microsoft.com',
+  meta: 'meta.com',
+  mckinsey: 'mckinsey.com',
+  bain: 'bain.com',
+  'coca-cola': 'coca-cola.com',
+  "mcdonald's": 'mcdonalds.com',
+};
+
+function CompanyLogoBadge({ company }: { company: string }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const key = company.trim().toLowerCase();
+  const domain =
+    COMPANY_DOMAIN_MAP[key] ??
+    Object.entries(COMPANY_DOMAIN_MAP).find(([k]) => key.includes(k))?.[1];
+
+  const logoUrl = domain
+    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`
+    : null;
+
+  return (
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs overflow-hidden">
+      {logoUrl && !imgFailed ? (
+        <img
+          src={logoUrl}
+          alt={`${company} logo`}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <span className="font-display text-sm font-extrabold text-[#FF5A5F]">
+          {company.slice(0, 2).toUpperCase()}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function BoxPackageDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-8 h-8 shrink-0 select-none pointer-events-none', className)}
+    >
+      <rect x="8" y="9" width="28" height="27" rx="5" fill="#14B8A6" transform="translate(2, 2)" />
+      <rect x="7" y="8" width="28" height="27" rx="5" stroke="#0F1E3E" strokeWidth="2.2" />
+      <path d="M16 8v10h10V8" stroke="#0F1E3E" strokeWidth="2.2" strokeLinejoin="round" />
+      <path
+        d="M21 29v-6m0 0l-2.5 2.5M21 23l2.5 2.5M28 29v-6m0 0l-2.5 2.5M28 23l2.5 2.5M19 32h11"
+        stroke="#0F1E3E"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function BriefcaseDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-8 h-8 shrink-0 select-none pointer-events-none', className)}
+    >
+      <rect x="8" y="14" width="28" height="21" rx="5" fill="#0EA5E9" transform="translate(2, 2)" />
+      <rect x="7" y="13" width="28" height="21" rx="5" stroke="#0F1E3E" strokeWidth="2.2" />
+      <path d="M16 13v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#0F1E3E" strokeWidth="2.2" />
+      <path d="M7 22h28M15 22v3M27 22v3" stroke="#0F1E3E" strokeWidth="2.1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function LightningBoltDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 44"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-7 h-8 shrink-0 select-none pointer-events-none', className)}
+    >
+      <path
+        d="M23 5L9 23h10l-3 15 15-19H21l2-14z"
+        fill="#FBBF24"
+        transform="translate(2, 2)"
+      />
+      <path
+        d="M23 5L9 23h10l-3 15 15-19H21l2-14z"
+        stroke="#0F1E3E"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CartoonAvatarDoodle({
+  variant = 0,
+  className,
+}: {
+  variant?: number;
+  className?: string;
+}) {
+  const palettes = [
+    { bg: '#FFE4E6', shirt: '#FF5A5F', hair: '#4C1D95' }, // Coral Red
+    { bg: '#FEF3C7', shirt: '#F59E0B', hair: '#78350F' }, // Warm Amber
+    { bg: '#D1FAE5', shirt: '#10B981', hair: '#1E293B' }, // Mint Green
+    { bg: '#E0F2FE', shirt: '#0EA5E9', hair: '#312E81' }, // Sky Blue
+  ];
+  const p = palettes[variant % palettes.length];
+  return (
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      aria-hidden="true"
+      className={cn('w-11 h-11 rounded-xl shrink-0 select-none pointer-events-none', className)}
+    >
+      <rect width="56" height="56" rx="14" fill={p.bg} />
+      {/* Shoulders / Shirt */}
+      <path
+        d="M10 56c1.5-10 8.5-15 18-15s16.5 5 18 15H10z"
+        fill={p.shirt}
+      />
+      {/* Neck */}
+      <rect x="24" y="34" width="8" height="8" rx="3" fill="#FFFFFF" stroke="#0F1E3E" strokeWidth="1.8" />
+      {/* Face */}
+      <path
+        d="M19 23c0-6 4-10 9-10s9 4 9 10v6c0 5-4 9-9 9s-9-4-9-9v-6z"
+        fill="#FFFFFF"
+        stroke="#0F1E3E"
+        strokeWidth="2"
+      />
+      {/* Hair */}
+      <path
+        d="M18 22c0-7 4.5-12 10.5-12 5.5 0 9.5 4 9.5 10 0 1.5-.3 2.5-.8 3.2-2-2.5-4.5-3.7-9.2-3.7-4 0-7.2 1.2-10 3.5z"
+        fill={p.hair}
+      />
+      {/* Eyes & Smile */}
+      <circle cx="25" cy="24.5" r="1.3" fill="#0F1E3E" />
+      <circle cx="31.5" cy="24.5" r="1.3" fill="#0F1E3E" />
+      <path
+        d="M25.5 29.5c1.5 1.4 3.8 1.4 5.2 0"
+        stroke="#0F1E3E"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      {/* Coral/Gold Glasses on variant 3 */}
+      {variant % 4 === 3 && (
+        <g stroke="#FF5A5F" strokeWidth="1.5">
+          <circle cx="25" cy="24.5" r="3" />
+          <circle cx="31.5" cy="24.5" r="3" />
+          <path d="M28 24.5h.5" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+const MARKER_PALETTE = [
+  { light: '#FF7B80', dark: '#FF6B70' }, // Coral Red
+  { light: '#FF8A8E', dark: '#FF5A5F' }, // Theme Red
+];
+
+const UNDERLINE_PALETTE = ['#FF5A5F', '#FF5A5F'];
+
+function RedMarkerHighlightDoodle({
+  className,
+  paletteIndex = 0,
+}: {
+  className?: string;
+  paletteIndex?: number;
+}) {
+  const tone = MARKER_PALETTE[paletteIndex % MARKER_PALETTE.length];
   return (
     <svg
       viewBox="0 0 120 34"
@@ -180,24 +632,24 @@ function RedMarkerHighlightDoodle({ className }: { className?: string }) {
     >
       <path
         d="M6 10.5C38 9 82 8.2 114 9.5"
-        stroke="#FF7B80"
+        stroke={tone.light}
         strokeWidth="9.5"
         strokeLinecap="round"
-        opacity="0.85"
+        opacity="0.72"
       />
       <path
         d="M4 17.5C40 16.2 86 15.8 117 17"
-        stroke="#FF6B70"
+        stroke={tone.dark}
         strokeWidth="10"
         strokeLinecap="round"
-        opacity="0.85"
+        opacity="0.65"
       />
       <path
         d="M9 24.5C42 23.2 78 22.8 111 24"
-        stroke="#FF7B80"
+        stroke={tone.light}
         strokeWidth="9"
         strokeLinecap="round"
-        opacity="0.8"
+        opacity="0.68"
       />
     </svg>
   );
@@ -206,9 +658,11 @@ function RedMarkerHighlightDoodle({ className }: { className?: string }) {
 function CircledHeadingText({
   text,
   enableCircle,
+  paletteIndex = 0,
 }: {
   text: string;
   enableCircle: boolean;
+  paletteIndex?: number;
 }) {
   if (!enableCircle) return <>{text}</>;
   const words = text.trim().split(/\s+/);
@@ -217,12 +671,17 @@ function CircledHeadingText({
     return <>{text}</>;
   }
   const prefix = words.slice(0, -1).join(' ');
+  const useOvalCircle = paletteIndex % 2 === 1;
   return (
     <>
       {prefix}{' '}
-      <span className="relative inline-block px-1">
+      <span className="relative inline-block px-1.5">
         <span className="relative z-10">{last}</span>
-        <RedMarkerHighlightDoodle />
+        {useOvalCircle ? (
+          <RedBrushCircleDoodle />
+        ) : (
+          <RedMarkerHighlightDoodle paletteIndex={paletteIndex} />
+        )}
       </span>
     </>
   );
@@ -489,13 +948,18 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         return (
           <div
             key={block.id}
-            className="rounded-xl border border-[#C9DDFB] bg-[#F5F9FE] p-4 space-y-3"
+            className="relative overflow-hidden rounded-2xl border border-[#FFD6D8] bg-[#FFF8F8] p-4 space-y-3"
           >
-            {block.title && (
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                {block.title}
-              </p>
-            )}
+            <div className="flex items-center justify-between gap-2">
+              {block.title ? (
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
+                  {block.title}
+                </p>
+              ) : (
+                <span />
+              )}
+              <DashedLoopArrowDoodle className="w-14 h-6 opacity-80" />
+            </div>
             {block.steps.length > 4 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {block.steps.map((step, idx) => (
@@ -571,7 +1035,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           );
         }
         return (
-          <ul key={block.id} className="space-y-2">
+          <ul key={block.id} className="space-y-2.5">
             {block.items.map((item, idx) => (
               <li
                 key={idx}
@@ -580,7 +1044,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                   textScaleClass
                 )}
               >
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#D97706] shrink-0" />
+                <SpiralBulletDoodle className="mt-1.5" />
                 <span><InlineRichText text={item} /></span>
               </li>
             ))}
@@ -647,30 +1111,61 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
           </figure>
         );
 
-      case 'cards':
+      case 'cards': {
+        const showAvatars = block.items.length <= 4;
         return (
-          <div key={block.id} className="space-y-2.5">
-            {block.items.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-3.5 rounded-xl border border-[#DCE6F2] bg-[#F7FAFE] p-3.5"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-xs font-extrabold text-white mt-0.5">
-                  {idx + 1}
-                </span>
-                <div className="min-w-0">
-                  <p className="font-display text-sm font-bold text-[#0F1E3E]">{item.title}</p>
-                  <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <div key={block.id} className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {block.items.map((item, idx) => {
+              const isHighlighted = Boolean(item.highlight);
+              const semanticIcon = showAvatars
+                ? <CartoonAvatarDoodle variant={idx} className="mt-0.5" />
+                : pickCardIconByMeaning(item.title, item.description);
+              return (
+                <div
+                  key={idx}
+                  className={cn(
+                    'relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-2xs',
+                    isHighlighted
+                      ? 'border-2 border-[#FF5A5F] bg-gradient-to-b from-[#FFF1F1] via-white to-white'
+                      : 'border-[#E5E7EB] bg-white hover:border-[#FF5A5F]/40'
+                  )}
+                >
+                  <StarCornerTab className="absolute right-3 top-0" />
+                  <div className="flex items-start gap-3 pr-10">
+                    {semanticIcon}
+                    <div className="min-w-0">
+                      {item.highlight && (
+                        <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#BE123C] mb-1.5">
+                          {item.highlight}
+                        </span>
+                      )}
+                      <p className="font-display text-[15px] font-bold text-[#0F1E3E] leading-snug">
+                        {item.title.includes(' — ') ? (
+                          <>
+                            {item.title.split(' — ').map((part, pIdx, arr) => (
+                              <React.Fragment key={pIdx}>
+                                <span>{part}</span>
+                                {pIdx < arr.length - 1 && (
+                                  <SmoothArrowDoodle className="inline-block mx-1.5 -mt-0.5" />
+                                )}
+                              </React.Fragment>
+                            ))}
+                          </>
+                        ) : (
+                          item.title
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-2.5 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
                     <InlineRichText text={item.description} />
                   </p>
-                  {item.highlight && (
-                    <p className="mt-1 text-xs font-semibold text-[#0E7490]">{item.highlight}</p>
-                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         );
+      }
 
       case 'chips':
         return (
@@ -682,7 +1177,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               {block.items.map((chip, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center rounded-full border border-[#C9DDFB] bg-[#EEF5FF] px-3 py-1 text-xs font-semibold text-[#0F1E3E]"
+                  className="inline-flex items-center rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-3 py-1 text-xs font-semibold text-[#9F1239]"
                 >
                   {chip}
                 </span>
@@ -713,27 +1208,37 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         const rightStyle = toneMap[block.rightTone ?? 'rose'];
 
         return (
-          <div key={block.id} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className={cn('rounded-xl border overflow-hidden', leftStyle.wrap)}>
+          <div key={block.id} className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 py-1">
+            <div
+              className={cn(
+                'rounded-2xl border overflow-hidden shadow-2xs transition-transform sm:-rotate-[0.6deg] hover:rotate-0',
+                leftStyle.wrap
+              )}
+            >
               <div className={cn('px-3.5 py-2 text-xs font-bold text-center', leftStyle.head)}>
                 {block.leftTitle}
               </div>
               <ul className={cn('divide-y', leftStyle.divider)}>
                 {block.leftItems.map((item, idx) => (
-                  <li key={idx} className="px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+                  <li key={idx} className="px-3.5 py-2.5 text-xs sm:text-sm text-slate-700">
                     <InlineRichText text={item} />
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className={cn('rounded-xl border overflow-hidden', rightStyle.wrap)}>
+            <div
+              className={cn(
+                'rounded-2xl border overflow-hidden shadow-2xs transition-transform sm:rotate-[0.6deg] hover:rotate-0',
+                rightStyle.wrap
+              )}
+            >
               <div className={cn('px-3.5 py-2 text-xs font-bold text-center', rightStyle.head)}>
                 {block.rightTitle}
               </div>
               <ul className={cn('divide-y', rightStyle.divider)}>
                 {block.rightItems.map((item, idx) => (
-                  <li key={idx} className="px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+                  <li key={idx} className="px-3.5 py-2.5 text-xs sm:text-sm text-slate-700">
                     <InlineRichText text={item} />
                   </li>
                 ))}
@@ -747,24 +1252,39 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
         return (
           <div
             key={block.id}
-            className="rounded-xl bg-[#1E293B] p-4 sm:p-5 text-white shadow-sm space-y-2"
+            className="rounded-2xl border border-[#FFD6D8] bg-[#FAF8F5] bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] p-4 sm:p-5 space-y-3"
           >
-            <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">
-              {block.label}
-            </p>
-            <div className="space-y-1.5 font-mono text-xs sm:text-[13.5px] leading-relaxed">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <CurrencySparkDoodle />
+                <div>
+                  <span className="inline-block rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#BE123C]">
+                    {block.label}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/90 bg-white shadow-xs divide-y divide-slate-100 overflow-hidden">
               {block.lines.map((line, idx) => (
-                <div key={idx} className="flex flex-wrap items-baseline gap-x-2">
-                  {line.label && (
-                    <span className="text-[#7DD3FC] font-semibold">{line.label}</span>
+                <div
+                  key={idx}
+                  className={cn(
+                    'flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 px-4 py-3 text-xs sm:text-sm',
+                    line.tone === 'green' && 'bg-[#FFF8F8]'
                   )}
+                >
+                  <span className="font-semibold text-[#9F1239] shrink-0">
+                    {line.label ?? `Step ${idx + 1}`}
+                  </span>
                   <span
                     className={cn(
+                      'font-mono text-xs sm:text-[13px] sm:text-right break-words',
                       line.tone === 'green'
-                        ? 'text-[#6EE7B7] font-semibold'
+                        ? 'font-bold text-[#0F1E3E]'
                         : line.tone === 'blue'
-                          ? 'text-[#93C5FD]'
-                          : 'text-white'
+                          ? 'font-semibold text-[#1E293B]'
+                          : 'font-medium text-slate-700'
                     )}
                   >
                     {line.expression}
@@ -878,7 +1398,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                       : 'border-[#DCE6F2] bg-[#F7FAFE] text-[#0F1E3E] hover:border-[#1D6CE0] hover:text-[#1D6CE0]'
                   )}
                 >
-                  {isRev && <Check className="h-3 w-3 text-emerald-600" />}
+                  {isRev && <HandDrawnTickDoodle className="w-4 h-4" />}
                   <span>{shortLabel}</span>
                 </button>
               );
@@ -902,7 +1422,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               <ul className="mt-3 space-y-2">
                 {single.items.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <HandDrawnTickDoodle className="w-5 h-5 mt-0.5" />
                     <span><InlineRichText text={item} /></span>
                   </li>
                 ))}
@@ -923,22 +1443,37 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
 
         if (single?.type === 'example') {
           return (
-            <Card key={group.id} className="p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[#0E7490]">
+            <Card
+              key={group.id}
+              className="relative overflow-hidden border-2 border-[#FF5A5F]/85 bg-gradient-to-b from-[#FFF1F1]/75 via-white to-white p-5 sm:p-6 shadow-sm"
+            >
+              <StarCornerTab className="absolute right-4 top-0" />
+              <div className="flex items-center gap-2 text-[#FF5A5F] pr-12">
                 <Building2 className="h-4 w-4 shrink-0" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.06em]">
                   Real-World Example · {single.company}
                 </span>
               </div>
-              <h3 className="mt-2 font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E]">
-                {single.title}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-700">
+              <div className="mt-2.5 flex items-start gap-3 pr-10">
+                <CompanyLogoBadge company={single.company} />
+                <div>
+                  <h3 className="font-hand text-2xl sm:text-[26px] font-bold text-[#0F1E3E] leading-tight">
+                    <InlineRichText text={single.title} />
+                  </h3>
+                  <BrushUnderlineDoodle color="#FF5A5F" className="w-20" />
+                </div>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line">
                 <InlineRichText text={single.text} />
               </p>
-              {single.source && (
-                <p className="mt-3 text-xs text-slate-400">Source: {single.source}</p>
-              )}
+              <div className="mt-2 flex items-center justify-between">
+                {single.source ? (
+                  <p className="text-xs text-slate-400">Source: {single.source}</p>
+                ) : (
+                  <span />
+                )}
+                <DashedLoopArrowDoodle className="opacity-75" />
+              </div>
             </Card>
           );
         }
@@ -954,27 +1489,75 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                   ? Compass
                   : Info;
 
+          if (!isLegal) {
+            return (
+              <div key={group.id} className="relative pt-2 pb-1">
+                <PushpinDoodle className="absolute -right-1.5 -top-1.5 z-20" />
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm flex">
+                  {/* Notebook punch-hole strip + vertical red margin line */}
+                  <div
+                    aria-hidden="true"
+                    className="flex w-9 sm:w-11 shrink-0 flex-col items-center justify-center gap-3.5 border-r border-[#FF5A5F]/60 bg-[#FAF8F5]/70 py-5"
+                  >
+                    <span className="h-3 w-3 rounded-full bg-slate-200/80 shadow-inner" />
+                    <span className="h-3 w-3 rounded-full bg-slate-200/80 shadow-inner" />
+                    <span className="h-3 w-3 rounded-full bg-slate-200/80 shadow-inner" />
+                  </div>
+
+                  {/* Task Content */}
+                  <div className="min-w-0 flex-1 p-5 sm:p-6 pr-10">
+                    <div className="flex items-start gap-2.5">
+                      <LightningBoltDoodle className="w-6 h-7 -mt-0.5" />
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#FF5A5F]">
+                          {single.title}
+                        </span>
+                        <BrushUnderlineDoodle color="#FF5A5F" className="w-20" />
+                      </div>
+                    </div>
+                    <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-700">
+                      {single.text.split('\n').map((line, lIdx) => {
+                        const trimmed = line.trim();
+                        if (!trimmed) return <div key={lIdx} className="h-1" />;
+                        if (trimmed.startsWith('• ')) {
+                          return (
+                            <div key={lIdx} className="flex items-start gap-2.5">
+                              <SmoothArrowDoodle className="mt-1.5" />
+                              <span>
+                                <InlineRichText text={trimmed.slice(2)} />
+                              </span>
+                            </div>
+                          );
+                        }
+                        return (
+                          <p key={lIdx}>
+                            <InlineRichText text={trimmed} />
+                          </p>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
           return (
             <Card
               key={group.id}
-              className={
-                isLegal
-                  ? 'p-5 sm:p-6 border-amber-200 bg-amber-50/70'
-                  : 'p-5 sm:p-6'
-              }
+              className="relative overflow-hidden p-5 sm:p-6 border-amber-200 bg-amber-50/70"
             >
-              <div
-                className={`flex items-center gap-2 ${isLegal ? 'text-amber-800' : 'text-[#0E7490]'
-                  }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.06em]">
-                  {single.title}
-                </span>
+              <div className="flex items-start gap-2.5">
+                <Icon className="h-4.5 w-4.5 shrink-0 text-amber-800 mt-0.5" />
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-amber-800">
+                    {single.title}
+                  </span>
+                </div>
               </div>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 border-l-4 border-[#1D6CE0] bg-[#F5F9FE] px-4 py-3 rounded-r-xl">
+              <div className="mt-3 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line rounded-xl px-4 py-3.5 border-l-4 border-amber-500 bg-white/80">
                 <InlineRichText text={single.text} />
-              </p>
+              </div>
             </Card>
           );
         }
@@ -1013,7 +1596,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               <div className="flex items-start gap-3 pr-10">
                 <StarRibbonBadge className="-mt-5 shrink-0" />
                 <div>
-                  <h2 className="font-display text-lg font-extrabold text-white">
+                  <h2 className="font-hand text-2xl sm:text-[26px] font-bold text-white leading-tight">
                     {single.title ?? 'Lesson Summary & Key Takeaways'}
                   </h2>
                   <BrushUnderlineDoodle color="#FF5A5F" className="w-20" />
@@ -1050,13 +1633,20 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
               <div className="min-w-0">
                 {group.title ? (
                   <>
-                    <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+                    <h2 className="font-hand text-2xl sm:text-[28px] font-bold text-[#0F1E3E] leading-tight">
                       <CircledHeadingText
                         text={group.title}
                         enableCircle={groupIdx % 2 === 1}
+                        paletteIndex={Math.floor(groupIdx / 2)}
                       />
                     </h2>
-                    {groupIdx % 2 === 0 && <BrushUnderlineDoodle color="#FF5A5F" />}
+                    {groupIdx % 2 === 0 && (
+                      <BrushUnderlineDoodle
+                        color={
+                          UNDERLINE_PALETTE[Math.floor(groupIdx / 2) % UNDERLINE_PALETTE.length]
+                        }
+                      />
+                    )}
                   </>
                 ) : (
                   <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#0E7490]">
@@ -1077,7 +1667,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                         : 'border-[#DCE6F2] bg-white text-slate-600 hover:border-[#1D6CE0] hover:text-[#1D6CE0]'
                     )}
                   >
-                    <Check className="h-3 w-3" />
+                    <HandDrawnTickDoodle className="w-4 h-4" />
                     <span>{isRevised ? 'Revised' : 'Mark Revised'}</span>
                   </button>
                   <button

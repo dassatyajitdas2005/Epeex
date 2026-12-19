@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { BookOpen, Check, ChevronLeft, ChevronRight, Crown, Lock } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton';
@@ -65,6 +65,10 @@ export const ModuleDetailPage: React.FC = () => {
     );
   }
 
+  if (moduleLessons.length === 1 && moduleLessons[0].contentBlocks.length > 0) {
+    return <Navigate to={`/learn/lesson/${moduleLessons[0].lessonId}`} replace />;
+  }
+
   const weekLabel = getModuleWeekGroup(currentModule);
   const isProLocked =
     effectiveRole !== 'pro' &&
@@ -102,9 +106,8 @@ export const ModuleDetailPage: React.FC = () => {
             <Badge variant="blue">{weekLabel}</Badge>
           </div>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            {moduleLessons.length > 0
-              ? `${currentModule.phase ? `${currentModule.phase} · ` : ''}This module contains ${moduleLessons.length} sections (Lesson 01, Lesson 02, Smart Revision).`
-              : `This is Module ${currentModule.order} of the 12-week Entrepreneurship Course.`}
+            {currentModule.phase ? `${currentModule.phase} · ` : ''}
+            {`This is Module ${currentModule.order} of the 12-week Entrepreneurship Course.`}
           </p>
 
           {isProLocked && (
@@ -122,11 +125,11 @@ export const ModuleDetailPage: React.FC = () => {
           )}
         </Card>
 
-        {moduleLessons.length === 0 ? (
+        {moduleLessons.length === 0 || moduleLessons.every((l) => l.contentBlocks.length === 0) ? (
           <EmptyState
             icon={<BookOpen className="h-6 w-6" />}
-            title="Lessons Coming Soon"
-            description={`Module ${currentModule.order} (${currentModule.title}) is ready in the 12-week syllabus. Lesson content will be added next.`}
+            title="Module Content Coming Soon"
+            description={`Module ${currentModule.order} (${currentModule.title}) is ready in the 12-week syllabus. Content will be added next.`}
             actionLabel="Back to 24 Modules"
             onAction={() => navigate('/learn')}
           />

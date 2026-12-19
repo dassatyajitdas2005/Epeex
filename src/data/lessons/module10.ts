@@ -1,1207 +1,1515 @@
-import type { Lesson } from '@/types';
+import { Lesson } from '../../types';
 
-export const MODULE_10_LESSON_01: Partial<Lesson> = {
-  title: 'Understanding the Competitive Landscape',
-  description:
-    'Map direct, indirect, and substitute competitors, analyse industry structure using Porter’s Five Forces, identify strategic groups, gather ethical competitor intelligence, and build a Competitive Comparison Matrix.',
-  readingTime: 22,
+export const MODULE_10_CONTENT: Partial<Lesson> = {
+  title:
+    "Competitive Strategy: Don't Just Compete. Build an Advantage That Others Struggle to Copy.",
   contentBlocks: [
     {
-      id: 'm10-l1-obj',
+      id: 'b10-1',
       type: 'objectives',
       items: [
-        'Explain what a competitive landscape is and why it matters.',
-        'Identify direct, indirect, and substitute competitors.',
-        'Understand the five competitive forces that influence an industry.',
-        'Analyse competitive intensity and industry attractiveness.',
-        'Identify strategic groups and competitive gaps within an industry.',
-        'Collect and interpret competitor intelligence ethically.',
-        'Prepare a structured Competitive Landscape Analysis.',
+        'Distinguish direct, indirect, and substitute competitors and understand what competitive advantage really means.',
+        "Analyse industry forces using Michael Porter's Five Forces framework.",
+        "Choose between Porter's Generic Strategies (Cost Leadership, Differentiation, Focus) and understand strategic trade-offs.",
+        'Craft a clear Strategic Positioning statement and apply Blue Ocean Strategy (Four Actions & Strategy Canvas).',
+        "Identify operational advantages inside Porter's Value Chain and build durable Economic Moats and Network Effects.",
+        'Evaluate strategic capabilities with VRIO and learn from real-world case studies (D-Mart, Lijjat Papad, Southwest Airlines, Reliance Jio).',
+        "Apply Richard Rumelt's Strategy Kernel, Playing to Win, Game Theory, Asymmetric Strategy, and the EPEEX A.D.V.A.N.T.A.G.E. framework.",
       ],
     },
-
-    // Introduction
     {
-      id: 'm10-l1-intro-h',
+      id: 'b10-2',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Welcome to a Higher Level of Business Thinking, Founder!',
     },
     {
-      id: 'm10-l1-intro-p1',
+      id: 'b10-3',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Let me start with a situation. Imagine you've developed a useful business idea. You've identified a real problem, spoken to potential customers, and designed a product that could solve it. But when you prepare to launch, you discover that several businesses are already solving the same problem—some have more money, some have stronger brands, some already have thousands of customers, and some are offering lower prices.",
+      text: 'Let me begin with a situation.',
     },
     {
-      id: 'm10-l1-intro-p2',
+      id: 'b10-4',
       type: 'paragraph',
-      text: "**Does that mean you should give up? Absolutely not.** But it does mean you need to understand the competitive environment before making your next move. One of the biggest mistakes founders make is assuming that competition means only businesses selling the same product. That's a very narrow way of thinking. Your actual competition may come from a completely different industry, a cheaper alternative, an existing customer habit, or even a solution that doesn't look like a business at all. In this lesson, we'll learn how to understand the competitive landscape before deciding how to compete.",
-    },
-
-    // 01. What Is a Competitive Landscape?
-    {
-      id: 'm10-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is a Competitive Landscape?',
+      text: 'Imagine you start a small company with five employees. You have limited money, limited brand recognition and almost no market presence.',
     },
     {
-      id: 'm10-l1-s1-p1',
+      id: 'b10-5',
       type: 'paragraph',
-      text: '**Definition:** A competitive landscape is the overall environment in which a business competes, including existing competitors, potential entrants, substitute solutions, customers, suppliers, and other forces that influence its market position. In simple words, it helps you understand:',
+      text: 'Across the street, there is a company with:',
     },
     {
-      id: 'm10-l1-s1-list1',
+      id: 'b10-6',
       type: 'list',
       style: 'bullet',
       items: [
-        'Who is competing for the same customers?',
-        'What alternatives do customers already have?',
-        'Why do customers choose one business over another?',
-        'How difficult is it for a new business to enter?',
-        'What external forces could affect profitability?',
-        'Where might an opportunity exist?',
+        '500 employees.',
+        '20 years of industry experience.',
+        'A large customer base.',
+        'An established distribution network.',
+        'A significant marketing budget.',
       ],
     },
     {
-      id: 'm10-l1-s1-p2',
+      id: 'b10-7',
       type: 'paragraph',
-      text: "Imagine you want to start an online education platform for business and entrepreneurship. Your competitors aren't limited to other entrepreneurship courses—your potential competition may include established online learning platforms, business schools and universities, independent business educators, YouTube educational channels, books and free learning resources, and people learning directly from experienced entrepreneurs. Not every competitor sells the same product, yet they all compete for the learner's time, attention, money, and willingness to learn.",
+      text: 'How will you compete? Will you reduce your prices? Will you copy its products? Will you spend more on advertising? Will you hire more employees? Or will you find a completely different way to win?',
     },
     {
-      id: 'm10-l1-s1-note',
+      id: 'b10-8',
+      type: 'paragraph',
+      text: 'This is where competitive strategy begins. A founder who understands only products and marketing may spend years trying to become better than competitors at everything. A founder who understands strategy asks a much more powerful question:',
+    },
+    {
+      id: 'b10-9',
       type: 'note',
-      label: 'Key Principle',
-      text: "**A founder must understand the customer's alternatives,** not just the businesses selling similar products.",
+      label: 'STRATEGIC QUESTION',
+      text: '**What can we do differently that creates meaningful value for customers and gives competitors a difficult position to challenge?**',
+    },
+    {
+      id: 'b10-10',
+      type: 'paragraph',
+      text: "I'm Satyajit Das, and welcome to Module 10 of EPEEX.",
+    },
+    {
+      id: 'b10-11',
+      type: 'paragraph',
+      text: "In our previous modules, we learned how to identify opportunities, understand customers, design business models, build lean businesses and develop products. Now we're going to understand how companies compete, why some companies consistently outperform others and how a small business can build an advantage without having the biggest budget.",
+    },
+    {
+      id: 'b10-12',
+      type: 'paragraph',
+      text: "Our learning will draw from Michael Porter's *Competitive Strategy*, *Competitive Advantage*, Richard Rumelt's *Good Strategy/Bad Strategy*, Chan Kim and Renée Mauborgne's *Blue Ocean Strategy*, Roger Martin and A.G. Lafley's *Playing to Win*, and the strategic ideas in *7 Powers* by Hamilton Helmer.",
+    },
+    {
+      id: 'b10-13',
+      type: 'paragraph',
+      text: 'This is not a module about copying famous companies. It is about learning how to think like the people who make the decisions that determine whether a company wins, survives or disappears.',
     },
 
-    // 02. The Three Types of Competitors
     {
-      id: 'm10-l1-s2-h',
+      id: 'b10-14',
       type: 'heading',
       level: 2,
-      text: '02. The Three Types of Competitors',
+      text: 'PART I — UNDERSTANDING THE GAME',
     },
     {
-      id: 'm10-l1-s2-h3-a',
+      id: 'b10-15',
+      type: 'heading',
+      level: 2,
+      text: '1. Competition Is Not What Most Founders Think',
+    },
+    {
+      id: 'b10-16',
+      type: 'paragraph',
+      text: "Let's take a simple example. Imagine there are three tea shops in the same locality.",
+    },
+    {
+      id: 'b10-17',
+      type: 'cards',
+      items: [
+        {
+          title: 'Tea Shop A',
+          description:
+            'Sells tea at ₹10. Competes mainly on price. May attract price-sensitive customers.',
+        },
+        {
+          title: 'Tea Shop B',
+          description:
+            'Sells tea at ₹15. Offers consistent taste, cleanliness and quick service. May attract students and office workers who value convenience and consistency.',
+        },
+        {
+          title: 'Tea Shop C',
+          description:
+            'Sells tea at ₹30. Offers premium tea varieties, comfortable seating and a specialised experience. May attract customers who want a premium experience.',
+        },
+      ],
+    },
+    {
+      id: 'b10-18',
+      type: 'paragraph',
+      text: 'All three sell tea. But they are not necessarily competing for exactly the same customer or providing the same value. The important lesson is that competition is not simply about selling the same category of product. It is about how customers compare available alternatives.',
+    },
+    {
+      id: 'b10-19',
       type: 'heading',
       level: 3,
-      text: 'A. Direct Competitors',
+      text: 'Direct and Indirect Competition',
     },
     {
-      id: 'm10-l1-s2-pa',
-      type: 'paragraph',
-      text: 'Direct competitors offer similar products or services to the same target customers. Example: Imagine you launch a food delivery platform in India. Your direct competitors could include **Zomato** and **Swiggy**—both platforms connect customers with restaurants and compete for similar food-ordering occasions.',
+      id: 'b10-20',
+      type: 'compare',
+      leftTitle: 'Direct Competitors',
+      leftTone: 'rose',
+      leftItems: [
+        'Businesses offering similar products or services to similar customers.',
+        'Example: Two local pharmacies competing for customers in the same neighbourhood.',
+      ],
+      rightTitle: 'Indirect Competitors',
+      rightTone: 'blue',
+      rightItems: [
+        'Businesses solving the same customer problem through different solutions.',
+        'Example: A customer who wants to learn business skills could choose a paid online course, a book, YouTube, a mentor, a college programme, or an AI learning tool.',
+        "These are different offerings, but they compete for the customer's time, attention and learning budget.",
+      ],
     },
     {
-      id: 'm10-l1-s2-h3-b',
-      type: 'heading',
-      level: 3,
-      text: 'B. Indirect Competitors',
-    },
-    {
-      id: 'm10-l1-s2-pb',
-      type: 'paragraph',
-      text: 'Indirect competitors offer different products or services but satisfy a similar customer need. For example, someone who wants to learn business management might choose an online business course, a university management programme, a business coaching service, or a professional training workshop. These offerings are different, yet they address a related learning need.',
-    },
-    {
-      id: 'm10-l1-s2-h3-c',
-      type: 'heading',
-      level: 3,
-      text: 'C. Substitute Competitors',
-    },
-    {
-      id: 'm10-l1-s2-pc',
-      type: 'paragraph',
-      text: "Substitutes are alternative solutions that customers can use instead of your offering to achieve a similar outcome. For example, if you launch a paid business learning application, a potential customer might decide not to purchase it and instead watch free YouTube videos, read business books, learn from a mentor, or use free online resources. These alternatives can reduce demand for your product even if they aren't direct competitors.",
-    },
-    {
-      id: 'm10-l1-s2-note',
+      id: 'b10-21',
       type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: "**Sometimes your biggest competitor isn't another company.** It's the customer's decision to continue doing things the old way.",
+      label: 'STRATEGIC LESSON',
+      text: 'Never analyse only the businesses that look like yours. Ask: **"Which alternatives could make my product unnecessary?"** That question often reveals more competition than a simple list of similar companies.',
     },
 
-    // 03. Porter's Five Forces Framework
     {
-      id: 'm10-l1-s3-h',
+      id: 'b10-22',
       type: 'heading',
       level: 2,
-      text: "03. Understand Competition Beyond Your Competitors — Porter's Five Forces",
+      text: '2. The Real Objective: Competitive Advantage',
     },
     {
-      id: 'm10-l1-s3-p1',
+      id: 'b10-23',
       type: 'paragraph',
-      text: 'Developed by Harvard Business School professor **Michael E. Porter** in his 1979 Harvard Business Review article *How Competitive Forces Shape Strategy*, this framework helps businesses understand the five forces that shape competition and influence industry profitability:',
+      text: "A company has a competitive advantage when it can create superior value or achieve superior economic performance relative to relevant competitors in a way that can be sustained. Let's understand with a practical example. Imagine two online businesses selling similar products. Both charge ₹500.",
     },
     {
-      id: 'm10-l1-s3-h3-1',
+      id: 'b10-24',
+      type: 'compare',
+      leftTitle: 'Business A',
+      leftTone: 'rose',
+      leftItems: [
+        'Spends ₹150 to acquire each customer.',
+        'Has high delivery costs.',
+        'Experiences frequent returns.',
+        'Depends heavily on discounts.',
+      ],
+      rightTitle: 'Business B',
+      rightTone: 'green',
+      rightItems: [
+        'Has a strong referral network.',
+        'Acquires customers at a lower cost.',
+        'Has efficient fulfilment.',
+        'Receives more repeat purchases.',
+      ],
+    },
+    {
+      id: 'b10-25',
+      type: 'paragraph',
+      text: 'Even if both sell at the same price, Business B may have a stronger competitive position. Why? Because its system is more difficult to compete against economically.',
+    },
+    {
+      id: 'b10-26',
+      type: 'heading',
+      level: 3,
+      text: 'Five Sources of Competitive Advantage',
+    },
+    {
+      id: 'b10-27',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Cost Advantage',
+          description:
+            'You can provide comparable value at a lower cost because your operating system is more efficient.',
+        },
+        {
+          title: '2. Differentiation Advantage',
+          description:
+            'Customers prefer your offering because it provides a distinctive benefit.',
+        },
+        {
+          title: '3. Distribution Advantage',
+          description:
+            'You can reach customers more effectively than competitors.',
+        },
+        {
+          title: '4. Trust and Brand Advantage',
+          description:
+            'Customers are more confident choosing your company.',
+        },
+        {
+          title: '5. Capability Advantage',
+          description:
+            'Your organisation possesses skills, technology, processes or relationships that competitors find difficult to reproduce.',
+        },
+      ],
+    },
+    {
+      id: 'b10-28',
+      type: 'paragraph',
+      text: 'These advantages can overlap. A strong company often develops several reinforcing advantages rather than depending on only one.',
+    },
+
+    {
+      id: 'b10-29',
+      type: 'heading',
+      level: 2,
+      text: "3. Michael Porter's Five Forces: Understand the Entire Competitive Battlefield",
+    },
+    {
+      id: 'b10-30',
+      type: 'paragraph',
+      text: "Michael Porter's Five Forces is one of the most influential frameworks in competitive strategy. It helps analyse the forces that influence competition and the distribution of economic value within an industry. The five forces are: 1. Competitive rivalry. 2. Threat of new entrants. 3. Bargaining power of buyers. 4. Bargaining power of suppliers. 5. Threat of substitutes.",
+    },
+    {
+      id: 'b10-31',
       type: 'heading',
       level: 3,
       text: 'Force 1 — Competitive Rivalry',
     },
     {
-      id: 'm10-l1-s3-p2',
+      id: 'b10-32',
       type: 'paragraph',
-      text: 'Measures the intensity of competition among existing businesses: how many established competitors exist, whether they compete mainly through price, whether products are difficult to differentiate, whether the industry is growing or saturated, and how aggressively competitors fight for customers. **Example (Indian Food Delivery):** Zomato and Swiggy compete through delivery experience, restaurant partnerships, customer offers, platform convenience, and brand positioning. Strong rivalry puts pressure on pricing, marketing expenses, and profitability.',
+      text: 'How intensely do existing businesses compete? Imagine five companies selling similar products to the same customers. If customers can easily switch between them, and companies continuously reduce prices to attract buyers, competition may become intense.',
     },
     {
-      id: 'm10-l1-s3-h3-2',
+      id: 'b10-33',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'There are many competitors.',
+        'Products are difficult to differentiate.',
+        'Market growth is slow.',
+        'Customers can switch easily.',
+        'Companies have high fixed costs.',
+        "Competitors repeatedly respond to each other's pricing.",
+      ],
+    },
+    {
+      id: 'b10-34',
+      type: 'paragraph',
+      text: '**Founder question:** What makes customers choose your business instead of the next available option?',
+    },
+    {
+      id: 'b10-35',
       type: 'heading',
       level: 3,
       text: 'Force 2 — Threat of New Entrants',
     },
     {
-      id: 'm10-l1-s3-p3',
+      id: 'b10-36',
       type: 'paragraph',
-      text: "Measures how easily new businesses can enter an industry: initial investment required, licences or regulatory approvals, established brand recognition, access to distribution, and specialised technology or expertise. **Example (Telecommunications):** Entering telecom as a network operator requires substantial infrastructure investment, spectrum access, regulatory compliance, and operational capability, creating high barriers to entry—whereas launching a digital service using existing telecom infrastructure is much easier. **Founder Insight:** A market can look attractive, but if entering it requires resources you don't have, your business model may need to be different.",
+      text: 'How easily can a new company enter your market? Imagine opening a small online clothing store. The initial barriers may be relatively low. You can source products, build a website and start selling. Now compare this with entering commercial aircraft manufacturing. The investment, engineering expertise, regulatory requirements, manufacturing capabilities and supplier relationships create much higher barriers.',
     },
     {
-      id: 'm10-l1-s3-h3-3',
-      type: 'heading',
-      level: 3,
-      text: 'Force 3 — Bargaining Power of Suppliers',
-    },
-    {
-      id: 'm10-l1-s3-p4',
-      type: 'paragraph',
-      text: 'Suppliers provide the resources, materials, technology, or services your business needs. Their bargaining power is stronger when only a few suppliers exist, their products are hard to replace, switching suppliers is expensive, your business depends heavily on one supplier, or suppliers can directly serve your customers. **Example (Smartphone Manufacturing):** Smartphone manufacturers depend on specialised components such as advanced processors and displays from a limited number of suppliers, exposing them to higher costs, delays, or supply disruptions.',
-    },
-    {
-      id: 'm10-l1-s3-h3-4',
-      type: 'heading',
-      level: 3,
-      text: 'Force 4 — Bargaining Power of Buyers',
-    },
-    {
-      id: 'm10-l1-s3-p5',
-      type: 'paragraph',
-      text: 'Buyers are the customers who purchase your product or service. Their power is stronger when customers have many alternatives, switching is easy, products are largely similar, customers buy in large volumes, and customers are highly price-sensitive. **Example (Online Shopping):** Customers compare prices, delivery times, reviews, and specifications across platforms easily, forcing businesses to continuously improve value and customer experience.',
-    },
-    {
-      id: 'm10-l1-s3-h3-5',
-      type: 'heading',
-      level: 3,
-      text: 'Force 5 — Threat of Substitute Products or Services',
-    },
-    {
-      id: 'm10-l1-s3-p6',
-      type: 'paragraph',
-      text: 'Measures the possibility that customers choose a different solution to satisfy the same need. **Example (Video Conferencing):** A business meeting can happen through Zoom, Microsoft Teams, Google Meet, a traditional in-person meeting, or a telephone call—different options that substitute for one another. Focus on what customers are actually trying to achieve, not just your product category.',
-    },
-    {
-      id: 'm10-l1-s3-table',
-      type: 'table',
-      headers: ['Force', 'Main Question'],
-      rows: [
-        ['Competitive Rivalry', 'How aggressively do existing businesses compete?'],
-        ['New Entrants', 'How easily can new competitors enter?'],
-        ['Supplier Power', 'How much influence do suppliers have?'],
-        ['Buyer Power', 'How much influence do customers have?'],
-        ['Substitutes', 'What alternative solutions can replace the offering?'],
+      id: 'b10-37',
+      type: 'chips',
+      label: 'Common barriers to entry include:',
+      items: [
+        'Capital requirements',
+        'Regulatory requirements',
+        'Brand trust',
+        'Technology',
+        'Distribution access',
+        'Economies of scale',
+        'Customer switching costs',
+        'Established supplier relationships',
       ],
     },
     {
-      id: 'm10-l1-s3-note',
+      id: 'b10-38',
+      type: 'paragraph',
+      text: 'A market with easy entry may attract new competitors whenever attractive profits appear.',
+    },
+    {
+      id: 'b10-39',
+      type: 'heading',
+      level: 3,
+      text: 'Force 3 — Bargaining Power of Buyers',
+    },
+    {
+      id: 'b10-40',
+      type: 'paragraph',
+      text: 'How much power do customers have over price and terms? Imagine you sell a standard product that is available from 20 other suppliers. A large customer can compare prices and demand discounts. But imagine your product is highly specialised and difficult to replace. The customer may have fewer alternatives.',
+    },
+    {
+      id: 'b10-41',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Customers have many alternatives.',
+        'Switching costs are low.',
+        'Products are similar.',
+        'Customers purchase in large quantities.',
+        'Customers can produce the offering themselves.',
+      ],
+    },
+    {
+      id: 'b10-42',
+      type: 'paragraph',
+      text: '**Founder question:** If your largest customer leaves tomorrow, how much damage will your business experience?',
+    },
+    {
+      id: 'b10-43',
+      type: 'heading',
+      level: 3,
+      text: 'Force 4 — Bargaining Power of Suppliers',
+    },
+    {
+      id: 'b10-44',
+      type: 'paragraph',
+      text: 'How much influence do suppliers have over your business? Imagine you manufacture a product that requires a specialised component. Only two suppliers can provide it. If one supplier increases prices or delays delivery, your business may face serious problems.',
+    },
+    {
+      id: 'b10-45',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'There are few alternative suppliers.',
+        'The supplied input is specialised.',
+        'Switching suppliers is expensive.',
+        'The supplier can sell directly to your customers.',
+        'Your company depends heavily on one supplier.',
+      ],
+    },
+    {
+      id: 'b10-46',
+      type: 'paragraph',
+      text: '**Founder question:** Does your business control its critical inputs, or does another organisation control an essential part of your success?',
+    },
+    {
+      id: 'b10-47',
+      type: 'heading',
+      level: 3,
+      text: 'Force 5 — Threat of Substitutes',
+    },
+    {
+      id: 'b10-48',
+      type: 'paragraph',
+      text: 'This is one of the most overlooked competitive forces. A substitute is a different product or service that satisfies a similar customer need.',
+    },
+    {
+      id: 'b10-49',
+      type: 'table',
+      headers: ['Customer need', 'Possible alternatives'],
+      rows: [
+        ['Travel locally', 'Bus, metro, taxi, bicycle'],
+        ['Learn a skill', 'Course, book, mentor, free video'],
+        ['Transfer money', 'Bank transfer, UPI, cash'],
+        ['Communicate', 'Email, messaging, phone call'],
+        ['Buy food', 'Restaurant, home cooking, delivery'],
+      ],
+    },
+    {
+      id: 'b10-50',
+      type: 'paragraph',
+      text: "Your competitor may not be another company selling the same product. It may be an entirely different way of solving the customer's problem.",
+    },
+    {
+      id: 'b10-51',
+      type: 'heading',
+      level: 3,
+      text: 'The Five Forces: Strategic Interpretation',
+    },
+    {
+      id: 'b10-52',
+      type: 'table',
+      headers: ['Force', 'What you should investigate'],
+      rows: [
+        ['Rivalry', 'How intense is competition?'],
+        ['New entrants', 'How easily can others enter?'],
+        ['Buyer power', 'How much control do customers have?'],
+        ['Supplier power', 'How much control do suppliers have?'],
+        ['Substitutes', 'What other solutions can replace yours?'],
+      ],
+    },
+    {
+      id: 'b10-53',
       type: 'note',
-      label: 'Remember',
-      text: '**Strong competitive forces can put pressure on industry profitability.** Weaker forces may create a more attractive environment, although no industry is automatically profitable.',
+      label: 'FIVE FORCES PRINCIPLE',
+      text: '**Important:** Five Forces is not a simple scoring game. The purpose is to understand **why competition affects profitability** and **how your strategic position can respond to those pressures**.',
     },
 
-    // 04. Understanding Industry Attractiveness
     {
-      id: 'm10-l1-s4-h',
+      id: 'b10-54',
       type: 'heading',
       level: 2,
-      text: '04. Understanding Industry Attractiveness',
+      text: 'PART II — CHOOSING HOW TO WIN',
     },
     {
-      id: 'm10-l1-s4-p1',
+      id: 'b10-55',
+      type: 'heading',
+      level: 2,
+      text: "4. Porter's Generic Strategies: You Cannot Win Every Battle",
+    },
+    {
+      id: 'b10-56',
       type: 'paragraph',
-      text: "A large market doesn't automatically mean a good business opportunity. An industry may have millions of potential customers but still be difficult to enter or operate profitably:",
+      text: 'Michael Porter identified three broad competitive strategies: 1. Cost leadership. 2. Differentiation. 3. Focus. These describe different ways of establishing a competitive position.',
     },
     {
-      id: 'm10-l1-s4-compare',
+      id: 'b10-57',
+      type: 'heading',
+      level: 3,
+      text: 'A. Cost Leadership',
+    },
+    {
+      id: 'b10-58',
+      type: 'paragraph',
+      text: 'The company aims to operate at a lower cost than competitors while serving a broad market. It does not necessarily mean selling the cheapest product at any cost. It means developing an operating system that enables competitive pricing and attractive economics.',
+    },
+    {
+      id: 'b10-59',
+      type: 'example',
+      company: 'D-Mart',
+      title: 'Example: D-Mart',
+      text: 'D-Mart is an important Indian example. Its annual reporting describes an Everyday Low Cost / Everyday Low Price approach. Rather than depending only on temporary discounts, its strategy emphasises procurement and operational efficiency to offer everyday value.\n\nThink about what this means strategically. A retailer cannot simply announce low prices. It needs:\n• Efficient procurement.\n• Strong supplier relationships.\n• Cost discipline.\n• Inventory management.\n• Suitable store locations.\n• Operational consistency.\n\nThe low-price promise must be supported by the entire business system.',
+    },
+    {
+      id: 'b10-60',
+      type: 'note',
+      label: 'PRICING REALITY',
+      text: '**Lesson:** A price advantage without a **cost advantage** can become a **financial problem**.',
+    },
+    {
+      id: 'b10-61',
+      type: 'heading',
+      level: 3,
+      text: 'B. Differentiation',
+    },
+    {
+      id: 'b10-62',
+      type: 'paragraph',
+      text: 'A company offers something customers perceive as meaningfully different and valuable. Differentiation can come from:',
+    },
+    {
+      id: 'b10-63',
+      type: 'chips',
+      items: [
+        'Product quality',
+        'Design',
+        'Reliability',
+        'Brand identity',
+        'Customer experience',
+        'Technology',
+        'Distribution',
+        'Specialised expertise',
+        'Service quality',
+      ],
+    },
+    {
+      id: 'b10-64',
+      type: 'example',
+      company: 'Dyson',
+      title: 'Example: Dyson',
+      text: 'Dyson built its product identity around engineering, design and product performance. The strategic point is not simply that its products look different. It is that the company attempts to make specific product capabilities central to its customer proposition. A customer may choose a product because of the value of those differences, even when cheaper alternatives exist.',
+    },
+    {
+      id: 'b10-65',
+      type: 'heading',
+      level: 3,
+      text: 'C. Focus Strategy',
+    },
+    {
+      id: 'b10-66',
+      type: 'paragraph',
+      text: 'A company concentrates on a narrower customer segment or market rather than trying to serve everyone. There are two broad approaches: Cost focus and Differentiation focus. Imagine a company selling software exclusively to independent dental clinics. Instead of developing a general business platform for every industry, it specialises in the workflows of dental practices. This narrow focus may help the company understand a specific customer group more deeply.',
+    },
+    {
+      id: 'b10-67',
+      type: 'heading',
+      level: 3,
+      text: 'The Three Strategies Compared',
+    },
+    {
+      id: 'b10-68',
+      type: 'table',
+      headers: ['Strategy', 'Main question'],
+      rows: [
+        ['Cost leadership', 'How can we operate more efficiently?'],
+        ['Differentiation', 'Why should customers prefer our offering?'],
+        ['Focus', 'Which specific market can we serve exceptionally well?'],
+      ],
+    },
+    {
+      id: 'b10-69',
+      type: 'heading',
+      level: 3,
+      text: 'A Warning About Being Everything',
+    },
+    {
+      id: 'b10-70',
+      type: 'paragraph',
+      text: 'A business that promises the lowest price, highest quality, fastest delivery, maximum customisation and premium service may find it difficult to support every promise simultaneously. Strategy requires choices. You must understand what you will prioritise and what you will deliberately not prioritise.',
+    },
+
+    {
+      id: 'b10-71',
+      type: 'heading',
+      level: 2,
+      text: '5. Strategy Is About What You Choose NOT to Do',
+    },
+    {
+      id: 'b10-72',
+      type: 'paragraph',
+      text: "This is one of the most important lessons from Michael Porter's work. Many founders believe strategy means making a long list of things they want to accomplish. But a strategy also defines what the company will not do.",
+    },
+    {
+      id: 'b10-73',
+      type: 'paragraph',
+      text: 'Imagine you operate a small software company. You could offer: Website development, Mobile applications, Graphic design, Video editing, Digital marketing, Accounting software, ERP implementation, IT consulting. Sounds attractive. But if you have a small team, offering everything may reduce your ability to become excellent at anything.',
+    },
+    {
+      id: 'b10-74',
+      type: 'paragraph',
+      text: 'Now imagine you focus on building digital systems for small healthcare businesses. You develop specialised knowledge, reusable components, relevant workflows and a strong understanding of those customers. Your market becomes narrower, but your expertise becomes deeper.',
+    },
+    {
+      id: 'b10-75',
+      type: 'heading',
+      level: 3,
+      text: 'Strategic Trade-Offs',
+    },
+    {
+      id: 'b10-76',
+      type: 'paragraph',
+      text: 'A trade-off means choosing one direction while accepting that you cannot maximise every competing objective.',
+    },
+    {
+      id: 'b10-77',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Premium quality versus lowest possible price.',
+        'High customisation versus standardised delivery.',
+        'Fast expansion versus careful operational control.',
+        'Broad market coverage versus specialised expertise.',
+        'Free services versus paid premium support.',
+      ],
+    },
+    {
+      id: 'b10-78',
+      type: 'paragraph',
+      text: 'A trade-off is not necessarily a weakness. It can protect your competitive position.',
+    },
+    {
+      id: 'b10-79',
+      type: 'note',
+      label: 'FOUNDER QUESTION',
+      text: 'What will your business **deliberately refuse to do** so that it can become **exceptionally good at what matters most**?',
+    },
+
+    {
+      id: 'b10-80',
+      type: 'heading',
+      level: 2,
+      text: "6. Strategic Positioning: Own a Distinct Place in the Customer's Mind",
+    },
+    {
+      id: 'b10-81',
+      type: 'paragraph',
+      text: 'Positioning is about establishing a distinctive and meaningful place for your business relative to available alternatives. Imagine three accounting software companies: Company A positions itself for large enterprises, Company B focuses on freelancers and independent professionals, and Company C specialises in small manufacturing businesses. All three may provide accounting software, but they are positioned differently.',
+    },
+    {
+      id: 'b10-82',
+      type: 'formula',
+      label: 'THE POSITIONING STATEMENT',
+      lines: [
+        {
+          label: 'Structure',
+          expression:
+            '"For [target customer], our company provides [distinctive value] because [reason to believe]."',
+          tone: 'blue',
+        },
+        {
+          label: 'Example',
+          expression:
+            '"For independent retail stores, our platform provides simple inventory visibility because it is designed around everyday stock-management workflows."',
+          tone: 'green',
+        },
+      ],
+    },
+    {
+      id: 'b10-83',
+      type: 'paragraph',
+      text: 'This is not a slogan. It is a strategic statement that should influence product design, pricing, sales, customer support and operations.',
+    },
+    {
+      id: 'b10-84',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        'Who exactly are we serving?',
+        'Which problem or need are we prioritising?',
+        'What makes our approach distinctive?',
+        'Why should customers believe our promise?',
+      ],
+    },
+    {
+      id: 'b10-85',
+      type: 'paragraph',
+      text: 'If you cannot answer these questions clearly, your market position may be too vague.',
+    },
+
+    {
+      id: 'b10-86',
+      type: 'heading',
+      level: 2,
+      text: 'PART III — THINK BEYOND EXISTING COMPETITION',
+    },
+    {
+      id: 'b10-87',
+      type: 'heading',
+      level: 2,
+      text: '7. Blue Ocean Strategy: Stop Fighting in the Same Market',
+    },
+    {
+      id: 'b10-88',
+      type: 'paragraph',
+      text: "Now let's move into a more advanced strategic perspective. Chan Kim and Renée Mauborgne introduced Blue Ocean Strategy. The central idea is that instead of competing directly within established market boundaries, companies can create new demand by changing the value offered to customers.",
+    },
+    {
+      id: 'b10-89',
       type: 'compare',
-      leftTitle: 'Opportunity A — Generic Clothing Store',
+      leftTitle: 'Red Ocean',
+      leftTone: 'rose',
       leftItems: [
-        'Many established competitors.',
-        'Customers can compare prices easily.',
-        'Similar products are widely available.',
-        'Strong competition for customer attention.',
+        'An existing market where companies compete for customers within established industry boundaries.',
       ],
-      rightTitle: 'Opportunity B — Specialised Professional Clothing',
+      rightTitle: 'Blue Ocean',
+      rightTone: 'blue',
       rightItems: [
-        'A more defined customer segment.',
-        'Specific functional requirements.',
-        'Potentially fewer specialised alternatives.',
-        'An opportunity to develop expertise and customer relationships.',
+        'A market space where a company creates new demand and makes traditional competition less relevant.',
       ],
     },
     {
-      id: 'm10-l1-s4-p2',
-      type: 'paragraph',
-      text: "Opportunity B isn't automatically better—you still need to investigate demand, costs, purchasing behaviour, and competitive forces. **Market size tells you how much demand may exist. Competitive analysis helps you understand the conditions under which you might capture that demand.**",
-    },
-
-    // 05. Strategic Groups
-    {
-      id: 'm10-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Strategic Groups — Not Every Competitor Is the Same',
-    },
-    {
-      id: 'm10-l1-s5-p1',
-      type: 'paragraph',
-      text: 'An industry can contain businesses that compete in different ways—called **strategic groups** (collections of businesses following similar competitive approaches). In the automobile industry, **Maruti Suzuki** has a strong mass-market passenger presence, **Mercedes-Benz** holds premium luxury positioning, and **Tesla** focuses on electric vehicles, software-oriented features, and a distinct technology-led brand. They do not compete in exactly the same way.',
-    },
-    {
-      id: 'm10-l1-s5-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Identify which competitors are actually closest to your business.',
-        'Understand different pricing and positioning approaches.',
-        'Discover underserved customer segments.',
-        'Recognise where competitors are concentrated.',
-        'Identify possible market gaps.',
-      ],
-    },
-    {
-      id: 'm10-l1-s5-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: "**You don't always need to compete against the biggest company in an industry.** Sometimes a better opportunity exists in a segment that large companies are not serving effectively.",
-    },
-
-    // 06. Competitor Intelligence
-    {
-      id: 'm10-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Competitor Intelligence — Learn From the Market',
-    },
-    {
-      id: 'm10-l1-s6-p1',
-      type: 'paragraph',
-      text: 'Competitive intelligence means systematically collecting and analysing **publicly available** information about competitors and the industry—not stealing confidential information, accessing private systems, or misleading employees. Study five areas:',
-    },
-    {
-      id: 'm10-l1-s6-list1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Product or Service:** What they offer, which problems they solve, main features, and customer limitations.',
-        '**Pricing:** Pricing structure (subscriptions vs one-time), additional charges, and value received.',
-        '**Customer Experience:** Purchase ease, support responsiveness, public customer reviews, and frustrations.',
-        '**Marketing & Branding:** Target audience, core message, channels used, and brand identity.',
-        '**Business Operations:** Delivery methods, distribution channels, visible partnerships, and operational strengths.',
-      ],
-    },
-    {
-      id: 'm10-l1-s6-p2',
-      type: 'paragraph',
-      text: "Ethical sources include official websites, pricing pages, annual reports, investor presentations, public customer reviews (App Store, Google Play), company announcements, industry reports, public interviews/podcasts, and product demonstrations/free trials. Don't assume every online review is accurate—look for repeated patterns across independent sources.",
-    },
-
-    // 07. Build a Competitive Comparison Matrix
-    {
-      id: 'm10-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Build a Competitive Comparison Matrix',
-    },
-    {
-      id: 'm10-l1-s7-table',
-      type: 'table',
-      headers: ['Evaluation Area (Hypothetical Competitors)', 'Competitor A', 'Competitor B', 'Competitor C'],
-      rows: [
-        ['Main offering', 'Video courses', 'Live classes', 'Learning app'],
-        ['Pricing', 'Subscription', 'Per programme', 'Freemium'],
-        ['Learning format', 'Recorded', 'Instructor-led', 'Reading + activities'],
-        ['Main strength', 'Large library', 'Personal interaction', 'Mobile convenience'],
-        ['Possible limitation', 'Less interaction', 'Fixed schedules', 'Limited personal guidance'],
-      ],
-    },
-    {
-      id: 'm10-l1-s7-p1',
-      type: 'paragraph',
-      text: 'This illustrative table helps spot patterns: one competitor is strong in content quantity, another in instructor interaction, another in convenience. Ask yourself: **Is there a customer need that these businesses are not addressing effectively?** Perhaps learners want practical exercises, structured progression, and affordable access without fixed schedules. Remember: a gap in a comparison table is only a **hypothesis**—you must validate whether customers actually care about it and are willing to pay for it.',
-    },
-
-    // 08. Real-World Strategic Thinking
-    {
-      id: 'm10-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Real-World Strategic Thinking',
-    },
-    {
-      id: 'm10-l1-s8-ex1',
+      id: 'b10-90',
       type: 'example',
-      company: 'Netflix',
-      title: 'Example 1 — Competing for Leisure Time',
-      text: "Netflix operates in entertainment, but its competitive environment extends beyond other subscription streaming platforms to traditional television, YouTube, gaming, cinema, social media, and other leisure activities. Strategic lesson: understand the broader alternatives competing for customer attention.",
+      company: 'Cirque du Soleil',
+      title: 'A Simple Example: Cirque du Soleil',
+      text: 'Traditional circuses often competed through animal performances, star performers, multiple acts, large travelling shows and family entertainment.\n\nCirque du Soleil redesigned the experience. It combined elements of theatre, music, artistic performance and circus entertainment. It did not simply try to become a better traditional circus. It created a different entertainment experience and attracted a different audience. The lesson is that strategic innovation can change the basis of competition.',
     },
     {
-      id: 'm10-l1-s8-ex2',
-      type: 'example',
-      company: 'Amazon',
-      title: 'Example 2 — Different Competitors Across Categories',
-      text: 'Amazon operates across several markets and faces retailers, online marketplaces, specialised sellers, logistics providers, and alternative purchasing channels. Strategic lesson: a large business may face different competitors in different parts of its operations.',
-    },
-    {
-      id: 'm10-l1-s8-ex3',
-      type: 'example',
-      company: 'SpaceX',
-      title: 'Example 3 — Technology, Capital & Entry Barriers',
-      text: 'SpaceX operates in the space launch industry, where competition is shaped by technical expertise, capital requirements, government contracts, infrastructure, reliability, and regulatory conditions. Strategic lesson: competition is not determined by marketing or pricing alone.',
-    },
-
-    // 09. Common Competitive Analysis Mistakes
-    {
-      id: 'm10-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Common Competitive Analysis Mistakes',
-    },
-    {
-      id: 'm10-l1-s9-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Mistake 1 — Studying Only Direct Competitors:** You may overlook substitutes and changing customer behaviour.',
-        '**Mistake 2 — Assuming the Biggest Competitor Is Always the Biggest Threat:** A smaller specialised business may serve your target segment more effectively.',
-        '**Mistake 3 — Copying Competitors Without Understanding Their Strategy:** A pricing model or feature that works for a large company may be financially unsuitable for a small startup.',
-        '**Mistake 4 — Treating Online Reviews as Complete Evidence:** Reviews reveal patterns, but do not represent every customer.',
-        '**Mistake 5 — Analysing Competitors Only Once:** Competitive conditions change as technology, regulations, customer preferences, and new entrants evolve.',
-        '**Mistake 6 — Confusing a Market Gap With a Business Opportunity:** A gap matters only when a meaningful customer problem exists and a viable solution can be delivered.',
-      ],
-    },
-
-    // 10. Competitive Landscape Analysis Framework
-    {
-      id: 'm10-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Your Competitive Landscape Analysis Framework',
-    },
-    {
-      id: 'm10-l1-s10-flow',
-      type: 'flow',
-      title: 'DEFINE → IDENTIFY → ANALYSE → GROUP → INVESTIGATE → COMPARE → DISCOVER → VALIDATE',
-      steps: [
-        { label: '1. Define the Market', detail: 'Clearly identify the industry, customer segment, geographical area, and problem.' },
-        { label: '2. Identify Competitors', detail: 'List direct competitors, indirect competitors, and substitutes.' },
-        { label: '3. Analyse Five Forces', detail: 'Study rivalry, new entrants, supplier power, buyer power, and substitutes.' },
-        { label: '4. Identify Strategic Groups', detail: 'Understand how businesses position themselves and which customers they serve.' },
-        { label: '5. Collect Intelligence', detail: 'Study products, pricing, customer experience, branding, and public data.' },
-        { label: '6. Compare Competitors', detail: 'Prepare a comparison matrix to identify strengths, limitations, and differences.' },
-        { label: '7. Identify Potential Gaps', detail: 'Find possible unmet needs or underserved customer segments.' },
-        { label: '8. Validate Findings', detail: 'Speak with customers and verify whether gaps matter in real purchasing decisions.' },
-      ],
-    },
-
-    // Founder's Fieldwork
-    {
-      id: 'm10-l1-fw-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Fieldwork — Your First Competitive Analysis",
-    },
-    {
-      id: 'm10-l1-fw-p1',
-      type: 'paragraph',
-      text: 'Choose one real business idea (pharmacy delivery, online education, software agency, food delivery, clothing brand, or your own idea) and complete this assignment:',
-    },
-    {
-      id: 'm10-l1-fw-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Part 1 — Identify the Competition:** Identify 3 direct competitors, 2 indirect competitors, and 2 substitute solutions.',
-        "**Part 2 — Study the Industry:** Apply Porter's Five Forces and write a short explanation of how each force affects your idea.",
-        '**Part 3 — Competitor Comparison:** Compare at least 3 competitors on main product/service, target customers, pricing, customer experience, key strengths, and limitations using public info only.',
-        '**Part 4 — Find a Potential Gap:** Answer what existing competitors do well, what frustrations customers repeatedly mention, which needs appear underserved, and what a new business could test.',
-        '**Part 5 — Your Strategic Observation:** Write a short paragraph answering: **If you entered this market tomorrow, what would you need to understand before investing your money?**',
-      ],
-    },
-
-    // Final Word From Satyajit
-    {
-      id: 'm10-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Final Word From Satyajit',
-    },
-    {
-      id: 'm10-l1-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Final Word From Satyajit',
-      text: '**Competition is not always a reason to avoid a market**—it often shows customers already recognise the problem and spend money to solve it. Understand why customers choose a competitor, what alternatives exist, and industry economics. **Your goal is not to know everything about your competitors. Your goal is to understand the market well enough to make better decisions than you would have made without that knowledge.** In Lesson 02, we’ll explore competitive advantage, differentiation, and market positioning. See you there, Founder!',
-    },
-  ],
-  summary: [
-    'A competitive landscape covers every alternative competing for your customer’s time, attention, and budget—not just businesses selling identical products.',
-    'Always map Direct competitors, Indirect competitors, and Substitute solutions (including the customer’s habit of doing nothing).',
-    'Porter’s Five Forces (Rivalry, New Entrants, Supplier Power, Buyer Power, Substitutes) reveal industry profitability and structural pressure.',
-    'A large market size alone does not guarantee attractiveness—competitive intensity and entry barriers determine how much demand you can capture.',
-    'Strategic groups help identify underserved segments where large incumbents are not competing effectively.',
-    'Ethical competitor intelligence uses public sources (pricing, reviews, reports, demos) to spot patterns, never confidential or deceptive tactics.',
-    'A gap in a Competitive Comparison Matrix is only a hypothesis until validated with real customers.',
-  ],
-  references: [],
-};
-
-export const MODULE_10_LESSON_02: Partial<Lesson> = {
-  title: 'Competitive Advantage & Market Positioning',
-  description:
-    'Master Porter’s Generic Strategies (Cost Leadership, Differentiation, Focus), Market Positioning, Value Chain, VRIO, Economic Moats, Blue Ocean ERRC thinking, and Strategic Trade-Offs.',
-  readingTime: 24,
-  contentBlocks: [
-    {
-      id: 'm10-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain competitive advantage and distinguish it from temporary business success.',
-        "Apply Porter's generic competitive strategies.",
-        'Understand differentiation, cost leadership, and focus strategies.',
-        'Develop a clear market positioning strategy.',
-        "Analyse business activities using Porter's Value Chain.",
-        'Evaluate internal strengths using the VRIO framework.',
-        'Understand competitive moats and the limitations of imitation.',
-        'Develop a practical Competitive Advantage & Positioning Strategy.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm10-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm10-l2-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Imagine two companies selling almost the same product to almost the same customers. One struggles to attract customers, constantly reduces prices, and spends heavily on advertising. The other has customers who actively prefer its product, recommend it to others, and sometimes willingly pay a higher price. **So why does one have a stronger position than the other?**",
-    },
-    {
-      id: 'm10-l2-intro-p2',
-      type: 'paragraph',
-      text: "The answer often lies in competitive advantage. A successful business doesn't necessarily need to be the biggest, cheapest, or oldest company in its industry. It needs a meaningful reason for customers to choose it—and the capabilities to deliver that value consistently.",
-    },
-
-    // 01. What Is Competitive Advantage?
-    {
-      id: 'm10-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Competitive Advantage?',
-    },
-    {
-      id: 'm10-l2-s1-p1',
-      type: 'paragraph',
-      text: "**Definition:** Competitive advantage is a business's ability to create greater customer value or operate at a more favourable cost than its competitors, allowing it to achieve stronger performance. It can come from better product quality, lower operating costs, strong brand recognition, superior customer experience, unique technology, faster delivery, strong distribution networks, specialised knowledge, customer relationships, or an efficient business model.",
-    },
-    {
-      id: 'm10-l2-s1-p2',
-      type: 'paragraph',
-      text: 'Having a strength does not automatically mean you have a competitive advantage—if every competitor can build a similar website in a few days, it is not a lasting advantage. Think through three elements: **1. Customer Value** (how valuable is your offering?), **2. Delivery Cost** (how much does it cost to create and deliver?), and **3. Competitive Difference** (what makes your combination of value and cost different from competitors?).',
-    },
-    {
-      id: 'm10-l2-s1-note',
-      type: 'note',
-      label: 'Core Principle',
-      text: '**A strength becomes strategically important** when it helps you deliver customer value better than competitors and is difficult to replace or reproduce.',
-    },
-
-    // 02. Porter's Generic Competitive Strategies
-    {
-      id: 'm10-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: "02. Porter's Generic Competitive Strategies",
-    },
-    {
-      id: 'm10-l2-s2-p1',
-      type: 'paragraph',
-      text: 'Michael E. Porter introduced three broad approaches businesses can use to compete: **Cost Leadership**, **Differentiation**, and **Focus**.',
-    },
-    {
-      id: 'm10-l2-s2-h3-a',
+      id: 'b10-91',
       type: 'heading',
       level: 3,
-      text: 'A. Cost Leadership Strategy',
+      text: 'The Four Actions Framework',
     },
     {
-      id: 'm10-l2-s2-pa',
+      id: 'b10-92',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Eliminate',
+          description:
+            'Which industry factors can be removed because customers no longer value them enough?',
+        },
+        {
+          title: '2. Reduce',
+          description:
+            "Which factors can be reduced below the industry's standard?",
+        },
+        {
+          title: '3. Raise',
+          description:
+            'Which factors should be raised well above the standard?',
+        },
+        {
+          title: '4. Create',
+          description:
+            'Which new factors can be introduced that the industry has not offered?',
+        },
+      ],
+    },
+    {
+      id: 'b10-93',
+      type: 'example',
+      company: 'Local Coaching Centre',
+      title: 'Example: A Local Coaching Centre',
+      text: 'Imagine traditional coaching centres compete through large classrooms, printed notes, long lectures, fixed schedules and large batches. A new education business could rethink the experience:\n• Eliminate: Unnecessary administrative complexity.\n• Reduce: Long, repetitive explanations.\n• Raise: Practical application and personalised feedback.\n• Create: Real business projects, founder simulations and structured progress tracking.\n\nThis does not automatically guarantee a successful business, but it gives the founder a different strategic direction to test.',
+    },
+    {
+      id: 'b10-94',
       type: 'paragraph',
-      text: "Cost leadership aims to achieve a lower operating cost than competitors while maintaining acceptable customer value and quality—through efficient operations, bulk purchasing, automation, economies of scale, strong supply-chain management, standardised processes, reduced wastage, and effective inventory management. **Walmart** built its position around operational efficiency, purchasing scale, supply-chain management, and everyday low prices. **Founder Lesson:** Understand your cost structure first—you cannot sustainably offer lower prices if every sale creates a financial loss.",
+      text: 'Blue Ocean does not mean no competition forever. If your new approach becomes attractive, other companies may copy it. The challenge is to continue improving the value proposition and build capabilities that make the new position difficult to imitate.',
+    },
+
+    {
+      id: 'b10-95',
+      type: 'heading',
+      level: 2,
+      text: '8. The Strategy Canvas: Visualise How You Compete',
     },
     {
-      id: 'm10-l2-s2-h3-b',
+      id: 'b10-96',
+      type: 'paragraph',
+      text: 'A strategy canvas is a tool from Blue Ocean Strategy. It helps compare competing offerings across the factors customers value. Imagine three local fitness centres competing on monthly price, equipment quality, trainer support, flexible timings, personalisation and community experience.',
+    },
+    {
+      id: 'b10-97',
+      type: 'table',
+      headers: ['Competitive factor', 'Gym A', 'Gym B', 'New concept'],
+      rows: [
+        ['Price', 'High', 'Medium', 'Medium'],
+        ['Equipment', 'High', 'Medium', 'Low'],
+        ['Trainer support', 'Medium', 'High', 'High'],
+        ['Flexible timings', 'Low', 'Medium', 'High'],
+        ['Personalisation', 'Low', 'Medium', 'High'],
+        ['Community', 'Low', 'Low', 'High'],
+      ],
+    },
+    {
+      id: 'b10-98',
+      type: 'paragraph',
+      text: 'These ratings are illustrative, not research findings. The new concept is not trying to outperform every competitor on every dimension. It is choosing a different combination of value. A proper strategy canvas visualises these factors as competing value curves, helping identify where an offering is genuinely different.',
+    },
+    {
+      id: 'b10-99',
+      type: 'paragraph',
+      text: '**Founder Exercise:** Choose five factors that matter to your target customer. Compare your business with three alternatives. Then ask: "Are we genuinely different, or are we simply offering the same things with a different logo?"',
+    },
+
+    {
+      id: 'b10-100',
+      type: 'heading',
+      level: 2,
+      text: '9. The Value Chain: Find Advantage Inside Your Operations',
+    },
+    {
+      id: 'b10-101',
+      type: 'paragraph',
+      text: 'Competitive advantage does not come only from advertising, product features or pricing. It can come from how the entire organisation performs its activities. Michael Porter introduced the Value Chain framework to examine how business activities contribute to value and cost.',
+    },
+    {
+      id: 'b10-102',
       type: 'heading',
       level: 3,
-      text: 'B. Differentiation Strategy',
+      text: 'Primary Activities',
     },
     {
-      id: 'm10-l2-s2-pb',
-      type: 'paragraph',
-      text: 'Differentiation offers distinctive value that customers recognise and consider meaningful—via product design, quality, reliability, technology, convenience, brand identity, customer service, customisation, or user experience. **Apple** differentiates through hardware-software integration, product design, ecosystem experiences, retail presence, and brand positioning. **Founder Lesson:** Being different is not enough; customers must care about the difference.',
-    },
-    {
-      id: 'm10-l2-s2-h3-c',
-      type: 'heading',
-      level: 3,
-      text: 'C. Focus Strategy (Cost Focus & Differentiation Focus)',
-    },
-    {
-      id: 'm10-l2-s2-pc',
-      type: 'paragraph',
-      text: 'A focus strategy targets a specific customer segment, geographical area, industry, or specialised need instead of trying to serve everyone—either **Cost Focus** (narrow segment with lower cost) or **Differentiation Focus** (narrow segment with specialised value). **Rolls-Royce Motor Cars** focuses on bespoke ultra-luxury; similarly, a software company can specialise in inventory management for independent pharmacies rather than building generic software for every industry.',
-    },
-    {
-      id: 'm10-l2-s2-table',
-      type: 'table',
-      headers: ['Strategy', 'Main Objective', 'Primary Advantage'],
-      rows: [
-        ['Cost Leadership', 'Operate at lower cost', 'Cost efficiency'],
-        ['Differentiation', 'Deliver distinctive value', 'Customer preference'],
-        ['Cost Focus', 'Serve a narrow segment efficiently', 'Specialised cost advantage'],
-        ['Differentiation Focus', 'Serve a narrow segment distinctively', 'Specialised customer value'],
-      ],
-    },
-
-    // 03. Market Positioning
-    {
-      id: 'm10-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Market Positioning — How Customers See Your Business',
-    },
-    {
-      id: 'm10-l2-s3-p1',
-      type: 'paragraph',
-      text: '**Definition:** Market positioning is establishing a clear and distinctive place for a product or brand in the minds of target customers relative to competing alternatives. Broad associations: **Volvo** (safety), **Rolex** (luxury and prestige), **IKEA** (affordable functional furniture and self-assembly), and **FedEx** (reliable express delivery). Answer three questions:',
-    },
-    {
-      id: 'm10-l2-s3-list',
-      type: 'list',
-      style: 'numbered',
+      id: 'b10-103',
+      type: 'cards',
       items: [
-        '**1. Who are you serving?** You cannot create a meaningful position without understanding your target customer.',
-        '**2. What value are you offering?** Identify the main customer benefit you want to be known for.',
-        '**3. Why should customers believe you?** Back it with evidence—product performance, service quality, technology, expertise, or experience.',
+        {
+          title: '1. Inbound Logistics',
+          description: 'Receiving and storing inputs.',
+        },
+        {
+          title: '2. Operations',
+          description: 'Converting inputs into products or services.',
+        },
+        {
+          title: '3. Outbound Logistics',
+          description: 'Delivering products or services to customers.',
+        },
+        {
+          title: '4. Marketing and Sales',
+          description: 'Communicating value and generating purchases.',
+        },
+        {
+          title: '5. Service',
+          description: 'Supporting customers after purchase.',
+        },
       ],
     },
     {
-      id: 'm10-l2-s3-p2',
-      type: 'paragraph',
-      text: 'Positioning is not just advertising: claiming "We provide the fastest customer support" while customers wait three days for a reply is an unsupported claim, not positioning. Your actual customer experience must match your promise.',
-    },
-
-    // 04. The Positioning Statement Framework
-    {
-      id: 'm10-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. The Positioning Statement Framework',
-    },
-    {
-      id: 'm10-l2-s4-note1',
-      type: 'note',
-      variant: 'amber',
-      label: 'Positioning Statement Template',
-      text: '**For [Target Customer], [Brand/Product] is a [Category] that provides [Main Benefit] because [Reason to Believe].**',
-    },
-    {
-      id: 'm10-l2-s4-ex1',
-      type: 'example',
-      company: 'PharmaTrack (Illustrative)',
-      title: 'Example 1 — Specialised Pharmacy Software',
-      text: 'For independent pharmacy owners, PharmaTrack is an inventory management platform that helps improve stock visibility and reduce manual tracking because it provides pharmacy-focused inventory records, expiry monitoring, and reporting.',
-    },
-    {
-      id: 'm10-l2-s4-ex2',
-      type: 'example',
-      company: 'EPEEX',
-      title: 'Example 2 — Premium Business Education',
-      text: 'For aspiring entrepreneurs, EPEEX is an entrepreneurship learning platform that helps learners understand business building through structured lessons and practical founder-oriented activities.',
-    },
-    {
-      id: 'm10-l2-s4-p1',
-      type: 'paragraph',
-      text: 'Your positioning must be **Clear, Relevant, Distinctive, Credible, and Consistent**—avoid trying to communicate ten different promises at once.',
-    },
-
-    // 05. Porter's Value Chain
-    {
-      id: 'm10-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: "05. Porter's Value Chain — Where Does Your Advantage Come From?",
-    },
-    {
-      id: 'm10-l2-s5-p1',
-      type: 'paragraph',
-      text: 'In *Competitive Advantage: Creating and Sustaining Superior Performance*, Michael Porter explained that a business is a connected system of **Primary** and **Support** activities:',
-    },
-    {
-      id: 'm10-l2-s5-compare',
-      type: 'compare',
-      leftTitle: 'A. Primary Activities',
-      leftItems: [
-        '1. Inbound Logistics — Receiving, storing, and managing materials (e.g., pharma raw materials).',
-        '2. Operations — Transforming inputs into finished products/services.',
-        '3. Outbound Logistics — Storing and delivering finished products to distributors/customers.',
-        '4. Marketing & Sales — Creating awareness, communicating value, and generating purchases.',
-        '5. Service — After-sales support and resolving customer enquiries.',
-      ],
-      rightTitle: 'B. Support Activities',
-      rightItems: [
-        '1. Firm Infrastructure — Management, finance, planning, legal, and admin systems.',
-        '2. Human Resource Management — Recruitment, training, and performance management.',
-        '3. Technology Development — Research, software, automation, and process improvement.',
-        '4. Procurement — Purchasing resources, materials, equipment, and services.',
-      ],
-    },
-    {
-      id: 'm10-l2-s5-note',
-      type: 'note',
-      label: 'Founder Insight',
-      text: 'Competitive advantage comes from the **complete system of activities**, not only the product. Don’t ask only "How can I make my product better?"—ask **"How can I make the entire experience of discovering, purchasing, receiving, and using my product better?"**',
-    },
-
-    // 06. VRIO Framework
-    {
-      id: 'm10-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. VRIO Framework — Are Your Strengths Truly Strategic?',
-    },
-    {
-      id: 'm10-l2-s6-p1',
-      type: 'paragraph',
-      text: 'The **VRIO** framework evaluates whether a resource or capability can become a lasting competitive advantage: **Value** (exploits opportunity/reduces threat), **Rarity** (controlled by few competitors), **Imitability** (hard or costly to copy), and **Organisation** (business is organised with trained staff and processes to use it).',
-    },
-    {
-      id: 'm10-l2-s6-table',
-      type: 'table',
-      headers: ['VRIO Question', 'Illustrative Pharmacy Software Assessment'],
-      rows: [
-        ['Valuable?', 'Reduces inventory errors and manual work'],
-        ['Rare?', 'Specialised pharmacy workflow expertise is uncommon among generic providers'],
-        ['Difficult to imitate?', 'Integrated knowledge, reliable data, and customer relationships take time to develop'],
-        ['Organised?', 'Company has trained employees, support systems, and development processes'],
-      ],
-    },
-    {
-      id: 'm10-l2-s6-p2',
-      type: 'paragraph',
-      text: 'If a resource satisfies all four tests, it may support a sustained competitive advantage—though VRIO is a strategic assessment, not a guarantee as customer needs and markets change.',
-    },
-
-    // 07. Competitive Moats
-    {
-      id: 'm10-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Competitive Moats — Protecting Your Advantage',
-    },
-    {
-      id: 'm10-l2-s7-p1',
-      type: 'paragraph',
-      text: 'Popularised by **Warren Buffett**, an **economic moat** is a protective advantage that makes it difficult for competitors to take away customers or profits:',
-    },
-    {
-      id: 'm10-l2-s7-list',
-      type: 'list',
-      style: 'numbered',
+      id: 'b10-104',
+      type: 'chips',
+      label: 'Support Activities',
       items: [
-        '**Brand Strength:** Customers trust and recognise the brand (e.g., Coca-Cola).',
-        '**Network Effects:** A product becomes more valuable as more people use it (e.g., LinkedIn).',
-        '**Switching Costs:** Time, money, or operational disruption when changing providers (e.g., integrated enterprise software).',
-        '**Economies of Scale:** Large scale lowers average cost in purchasing and logistics.',
-        '**Proprietary Technology & Expertise:** Unique tech, patents, or accumulated capabilities (e.g., advanced semiconductor manufacturing).',
-        '**Distribution Advantages:** Established retail networks, partnerships, or logistics agreements.',
-      ],
-    },
-    {
-      id: 'm10-l2-s7-p2',
-      type: 'paragraph',
-      text: '**Important: A Moat Is Not Permanent.** Technology changes, customer preferences shift, regulations evolve, and new business models emerge—your job is to strengthen and renew your advantage.',
-    },
-
-    // 08. Blue Ocean Thinking
-    {
-      id: 'm10-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Blue Ocean Thinking — Compete Differently',
-    },
-    {
-      id: 'm10-l2-s8-p1',
-      type: 'paragraph',
-      text: 'Developed by **W. Chan Kim and Renée Mauborgne**, Blue Ocean Strategy distinguishes **Red Oceans** (existing markets with established boundaries) from **Blue Oceans** (new or reconstructed market spaces). **Cirque du Soleil**, for example, combined theatre, artistic performance, music, and circus entertainment to appeal to a different audience.',
-    },
-    {
-      id: 'm10-l2-s8-table',
-      type: 'table',
-      headers: ['ERRC Action', 'Core Question'],
-      rows: [
-        ['Eliminate', 'Which industry factors can be removed because customers no longer need them?'],
-        ['Reduce', 'Which factors can be offered at a much lower level than the industry standard?'],
-        ['Raise', 'Which factors should be improved significantly above the existing standard?'],
-        ['Create', 'Which new factors can be introduced that the industry has not meaningfully offered?'],
-      ],
-    },
-
-    // 09. Strategic Trade-Offs
-    {
-      id: 'm10-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Strategic Trade-Offs — Why You Cannot Be Everything to Everyone',
-    },
-    {
-      id: 'm10-l2-s9-p1',
-      type: 'paragraph',
-      text: '**Strategy requires choices.** A business cannot promise the lowest prices, highest quality, unlimited customisation, fastest delivery, and premium support simultaneously without operational conflict. A software company can choose **Approach A — Affordable Standardised Services** OR **Approach B — Premium Custom Solutions**; mixing unlimited customisation with standardised low prices creates operational strain.',
-    },
-    {
-      id: 'm10-l2-s9-p2',
-      type: 'paragraph',
-      text: 'Also distinguish **Operational Effectiveness** (performing similar activities better, e.g., faster website delivery with better tools) from **Strategic Positioning** (choosing a distinctive way to compete, e.g., specialising exclusively in high-conversion websites for healthcare businesses).',
-    },
-
-    // 10. How to Build Your Competitive Advantage
-    {
-      id: 'm10-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. How to Build Your Competitive Advantage',
-    },
-    {
-      id: 'm10-l2-s10-flow',
-      type: 'flow',
-      title: 'CUSTOMER → VALUE → STRATEGY → STRENGTHS → ACTIVITIES → POSITIONING → DEFENSIBILITY → IMPROVEMENT',
-      steps: [
-        { label: '1. Customer', detail: 'Identify the specific segment, expectations, and buying behaviour.' },
-        { label: '2. Value', detail: 'Define meaningful, evidence-backed value (avoid vague claims).' },
-        { label: '3. Strategy', detail: 'Choose Cost Leadership, Differentiation, Cost Focus, or Differentiation Focus.' },
-        { label: '4. Strengths', detail: 'List internal resources and capabilities supporting your strategy.' },
-        { label: '5. Activities', detail: 'Analyse your Value Chain to raise value or lower operating cost.' },
-        { label: '6. Positioning', detail: 'Test whether customers understand, value, and choose your position.' },
-        { label: '7. Defensibility', detail: 'Build relationships, systems, knowledge, or tech hard to reproduce.' },
-        { label: '8. Review', detail: 'Track customer behaviour, competitors, costs, and performance.' },
-      ],
-    },
-
-    // 11. Common Mistakes
-    {
-      id: 'm10-l2-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Common Mistakes Founders Must Avoid',
-    },
-    {
-      id: 'm10-l2-s11-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Mistake 1 — Competing Only on Price:** Lowering prices without a cost advantage damages profitability.',
-        '**Mistake 2 — Differentiating Without Customer Demand:** A feature is not a competitive advantage if customers don’t care about it.',
-        '**Mistake 3 — Trying to Serve Everyone:** An unclear target audience creates an unclear market position.',
-        '**Mistake 4 — Copying Successful Companies:** Their strategy may depend on scale, brand recognition, and capabilities you do not yet possess.',
-        '**Mistake 5 — Confusing Popularity With Defensibility:** Popularity alone does not protect a product from competitors.',
-        '**Mistake 6 — Ignoring Internal Capabilities:** Strategy is realistic only when your people, resources, processes, and finances support it.',
-        '**Mistake 7 — Treating Competitive Advantage as Permanent:** A business must continue learning, adapting, and improving.',
-      ],
-    },
-
-    // Founder's Fieldwork
-    {
-      id: 'm10-l2-fw-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Fieldwork — Build Your Competitive Strategy",
-    },
-    {
-      id: 'm10-l2-fw-p1',
-      type: 'paragraph',
-      text: 'Choose the same business idea you analysed in Lesson 01 and design a strategy for your own business:',
-    },
-    {
-      id: 'm10-l2-fw-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Part 1 — Choose Your Competitive Strategy:** Select Cost Leadership, Differentiation, Cost Focus, or Differentiation Focus and explain why it fits.',
-        '**Part 2 — Create Your Positioning Statement:** "For [Target Customer], [Business Name] is a [Category] that provides [Main Benefit] because [Reason to Believe]."',
-        '**Part 3 — Identify Your Strategic Strengths:** List 5 resources or capabilities your business could develop.',
-        '**Part 4 — Apply the VRIO Framework:** Evaluate your strongest resource honestly against Value, Rarity, Imitability, and Organisation.',
-        '**Part 5 — Analyse Your Value Chain:** Identify at least 3 activities where you can improve customer value, reduce operating costs, or deliver a better experience.',
-        '**Part 6 — Design Your Competitive Moat:** Answer what makes customers keep choosing you, what makes copying hard, and which capability to develop now.',
-        '**Part 7 — The Founder Decision:** Write: **"We will compete by __________ for __________ customers because __________. We will build this advantage through __________."**',
-      ],
-    },
-
-    // Final Word From Satyajit
-    {
-      id: 'm10-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Final Word From Satyajit',
-    },
-    {
-      id: 'm10-l2-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Final Word From Satyajit',
-      text: "**You don't need to build another Apple, Amazon, or Tesla.** Understand what customers value, identify what your business can genuinely do well, and build around those strengths—never underestimate the power of focus. **Don't just ask how to beat your competitors. Ask how to build a business that customers have a genuine reason to choose.** Next up: Module 10 Smart Revision!",
-    },
-  ],
-  summary: [
-    'Competitive advantage comes from creating greater customer value or operating at a more favourable cost in ways competitors struggle to replicate.',
-    'Porter’s Generic Strategies—Cost Leadership, Differentiation, Cost Focus, and Differentiation Focus—must align with operations, pricing, and resources.',
-    'Strong market positioning defines who you serve, what primary benefit you offer, and why customers should believe you—backed by real experience.',
-    'Porter’s Value Chain shows advantage can arise across Primary activities (logistics, operations, marketing, service) and Support activities (HR, tech, procurement).',
-    'The VRIO framework tests whether a resource is Valuable, Rare, Inimitable, and Organised to support sustained advantage.',
-    'Economic moats (brand, network effects, switching costs, scale, proprietary tech, distribution) protect profitability but must be continuously renewed.',
-    'Blue Ocean ERRC thinking (Eliminate, Reduce, Raise, Create) and strategic trade-offs help you compete differently instead of trying to be everything to everyone.',
-  ],
-  references: [],
-};
-
-export const MODULE_10_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision: Competitive Strategy',
-  description:
-    'Synthesise Module 10: competitive landscape, Porter’s Five Forces, generic strategies, positioning, Value Chain, VRIO, economic moats, Blue Ocean ERRC, and strategic trade-offs.',
-  readingTime: 10,
-  contentBlocks: [
-    // Welcome
-    {
-      id: 'm10-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Welcome to Module 10 Smart Revision',
-    },
-    {
-      id: 'm10-sr-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome to your Module 10 Smart Revision.** In this module, we explored an important question: **How can a business compete successfully and give customers a genuine reason to choose it?** Understanding competition is not about copying other companies—it is about understanding the market, recognising your strengths, and developing a clear strategy. Let's revise what you've learned.",
-    },
-
-    // 01. Understanding the Competitive Landscape
-    {
-      id: 'm10-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understanding the Competitive Landscape',
-    },
-    {
-      id: 'm10-sr-s1-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Direct Competitors:** Businesses offering similar products or services to the same customers.',
-        '**Indirect Competitors:** Businesses offering different solutions that satisfy similar customer needs.',
-        '**Substitute Competitors:** Alternative ways customers can achieve the same outcome.',
-      ],
-    },
-    {
-      id: 'm10-sr-s1-note',
-      type: 'note',
-      label: 'Key Learning',
-      text: '**Your biggest competitor may not sell the same product.** It may offer a different solution to the same customer problem.',
-    },
-
-    // 02. Porter's Five Forces
-    {
-      id: 'm10-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: "02. Porter's Five Forces",
-    },
-    {
-      id: 'm10-sr-s2-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Competitive Rivalry:** How intensely existing businesses compete.',
-        '**Threat of New Entrants:** How easily new competitors can enter.',
-        '**Supplier Power:** How much influence suppliers have.',
-        '**Buyer Power:** How much influence customers have.',
-        '**Threat of Substitutes:** How easily customers can choose alternative solutions.',
-      ],
-    },
-    {
-      id: 'm10-sr-s2-p1',
-      type: 'paragraph',
-      text: '**Key Learning:** Before entering an industry, understand the forces that can influence its profitability.',
-    },
-
-    // 03. Competitor Intelligence
-    {
-      id: 'm10-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Competitor Intelligence',
-    },
-    {
-      id: 'm10-sr-s3-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Products and services.',
-        'Pricing strategies.',
-        'Customer experience.',
-        'Marketing and branding.',
-        'Distribution and operations.',
-        'Customer reviews and market reputation.',
-      ],
-    },
-    {
-      id: 'm10-sr-s3-p1',
-      type: 'paragraph',
-      text: '**Key Learning:** Study competitors to understand the market, not simply to copy their decisions.',
-    },
-
-    // 04. Competitive Advantage
-    {
-      id: 'm10-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Competitive Advantage',
-    },
-    {
-      id: 'm10-sr-s4-p1',
-      type: 'paragraph',
-      text: 'Competitive advantage is the ability to create greater customer value or operate at a more favourable cost than competitors—from technology, brand strength, operational efficiency, customer relationships, product quality, distribution, or specialised knowledge. **Key Learning:** A business needs more than a good product; it needs a meaningful reason to be preferred.',
-    },
-
-    // 05. Porter's Generic Competitive Strategies
-    {
-      id: 'm10-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: "05. Porter's Generic Competitive Strategies",
-    },
-    {
-      id: 'm10-sr-s5-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Cost Leadership:** Developing a lower-cost operating structure.',
-        '**Differentiation:** Offering distinctive value customers recognise.',
-        '**Cost Focus:** Serving a specific segment efficiently.',
-        '**Differentiation Focus:** Serving a specific segment with specialised value.',
-      ],
-    },
-    {
-      id: 'm10-sr-s5-p1',
-      type: 'paragraph',
-      text: '**Key Learning:** Choose a competitive direction that matches your customers, resources, and capabilities.',
-    },
-
-    // 06. Market Positioning
-    {
-      id: 'm10-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Market Positioning',
-    },
-    {
-      id: 'm10-sr-s6-p1',
-      type: 'paragraph',
-      text: 'Market positioning is about establishing a clear and distinctive place in customers’ minds—answering who you serve, what value you offer, and why customers should believe your promise. **Positioning Statement:** *"For [Target Customer], [Business Name] is a [Category] that provides [Main Benefit] because [Reason to Believe]."* **Key Learning:** Your market position must be supported by the actual customer experience, not just advertising.',
-    },
-
-    // 07. Porter's Value Chain
-    {
-      id: 'm10-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: "07. Porter's Value Chain",
-    },
-    {
-      id: 'm10-sr-s7-compare',
-      type: 'compare',
-      leftTitle: 'Primary Activities',
-      leftItems: [
-        'Inbound Logistics',
-        'Operations',
-        'Outbound Logistics',
-        'Marketing and Sales',
-        'Service',
-      ],
-      rightTitle: 'Support Activities',
-      rightItems: [
-        'Firm Infrastructure',
-        'Human Resource Management',
-        'Technology Development',
+        'Firm infrastructure',
+        'Human resource management',
+        'Technology development',
         'Procurement',
       ],
     },
     {
-      id: 'm10-sr-s7-p1',
+      id: 'b10-105',
+      type: 'example',
+      company: 'Small Bakery',
+      title: 'Example: A Small Bakery',
+      text: 'Imagine two bakeries sell similar cakes.\n\nBakery A buys ingredients from multiple suppliers without consistent standards, produces without demand planning, experiences high wastage and delivers late.\n\nBakery B standardises recipes, plans production based on order patterns, maintains supplier quality, organises delivery routes and collects customer feedback.\n\nBoth may sell similar cakes, but Bakery B may develop a stronger operating system. Its advantage is not one single feature — it is the fit between its activities.',
+    },
+    {
+      id: 'b10-106',
       type: 'paragraph',
-      text: '**Key Learning:** Competitive advantage can come from improving the entire business system, not just the final product.',
+      text: '**Strategic Lesson:** Look for opportunities to improve the whole chain, not just one department. A better procurement system may improve product cost. A better production process may improve quality. A better delivery system may improve customer retention. A better service process may strengthen trust. Competitive advantage often emerges from how activities reinforce one another.',
     },
 
-    // 08. VRIO Framework
     {
-      id: 'm10-sr-s8-h',
+      id: 'b10-107',
       type: 'heading',
       level: 2,
-      text: '08. VRIO Framework',
+      text: 'PART IV — BUILDING AN ADVANTAGE THAT LASTS',
     },
     {
-      id: 'm10-sr-s8-list',
-      type: 'list',
-      style: 'bullet',
+      id: 'b10-108',
+      type: 'heading',
+      level: 2,
+      text: '10. The Economic Moat: Why Is It Difficult for Competitors to Copy You?',
+    },
+    {
+      id: 'b10-109',
+      type: 'paragraph',
+      text: 'Warren Buffett popularised the idea of an economic moat: a durable advantage that helps protect a business from competitive attacks. Think about a castle. A castle needs protection around it. A business also needs advantages that make it difficult for competitors to take away its customers and profits. But a beautiful logo is not automatically a moat. A discount is not automatically a moat. A temporary trend is not automatically a moat.',
+    },
+    {
+      id: 'b10-110',
+      type: 'heading',
+      level: 3,
+      text: 'Seven Sources of Competitive Moat',
+    },
+    {
+      id: 'b10-111',
+      type: 'cards',
       items: [
-        '**V — Value:** Does it create value or address a business challenge?',
-        '**R — Rarity:** Is it controlled by relatively few competitors?',
-        '**I — Imitability:** Is it difficult or expensive to copy?',
-        '**O — Organisation:** Can the business use it effectively?',
+        {
+          title: '1. Brand',
+          description:
+            'Customers trust and recognise the company. Example: A customer may prefer an established brand because of confidence in quality and reliability.',
+        },
+        {
+          title: '2. Network Effects',
+          description:
+            'The product becomes more valuable as more relevant users participate. Example: A marketplace can become more useful when it has more active buyers and sellers.',
+        },
+        {
+          title: '3. Switching Costs',
+          description:
+            'Customers face meaningful time, money, effort or operational disruption when changing providers. Example: A business using deeply integrated enterprise software may find switching complicated.',
+        },
+        {
+          title: '4. Cost Advantages',
+          description:
+            'A company has a structural cost advantage that competitors struggle to replicate.',
+        },
+        {
+          title: '5. Efficient Scale',
+          description:
+            'A market may support only a limited number of economically viable competitors at a particular scale.',
+        },
+        {
+          title: '6. Intangible Assets',
+          description:
+            'Patents, licences, proprietary technology, trademarks or other protected assets can create advantages.',
+        },
+        {
+          title: '7. Process Power',
+          description:
+            'An organisation develops a complex operating capability that becomes difficult to copy.',
+        },
       ],
     },
     {
-      id: 'm10-sr-s8-p1',
+      id: 'b10-112',
       type: 'paragraph',
-      text: '**Key Learning:** A resource becomes strategically powerful when the business can create value from it and competitors cannot easily reproduce it.',
-    },
-
-    // 09. Competitive Moats
-    {
-      id: 'm10-sr-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Competitive Moats',
+      text: "These categories are informed by Hamilton Helmer's *7 Powers*, alongside broader competitive-strategy literature. They are useful ways to analyse durable advantage, not a guarantee that a company has an invincible moat.",
     },
     {
-      id: 'm10-sr-s9-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Brand strength.',
-        'Network effects.',
-        'Switching costs.',
-        'Economies of scale.',
-        'Proprietary technology.',
-        'Distribution advantages.',
-      ],
-    },
-    {
-      id: 'm10-sr-s9-p1',
-      type: 'paragraph',
-      text: '**Key Learning:** Build capabilities that strengthen your business over time. Remember that no competitive moat is guaranteed to last forever.',
-    },
-
-    // 10. Blue Ocean Strategy
-    {
-      id: 'm10-sr-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Blue Ocean Strategy',
-    },
-    {
-      id: 'm10-sr-s10-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Eliminate:** What can be removed?',
-        '**Reduce:** What can be offered less?',
-        '**Raise:** What should be improved?',
-        '**Create:** What new value can be introduced?',
-      ],
-    },
-    {
-      id: 'm10-sr-s10-p1',
-      type: 'paragraph',
-      text: '**Key Learning:** Instead of competing in exactly the same way as everyone else, explore whether you can create a different customer experience.',
-    },
-
-    // 11. Strategic Trade-Offs
-    {
-      id: 'm10-sr-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Strategic Trade-Offs',
-    },
-    {
-      id: 'm10-sr-s11-p1',
-      type: 'paragraph',
-      text: 'A business cannot always offer the lowest price, highest customisation, fastest delivery, and most premium service simultaneously. Strategy requires choices. Distinguish **Operational Effectiveness** (performing similar activities better) from **Strategic Positioning** (choosing a distinctive way to compete). **Key Learning:** Your business operations, pricing, people, and resources must support the strategy you choose.',
-    },
-
-    // Your Competitive Strategy Framework
-    {
-      id: 'm10-sr-fw-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your Competitive Strategy Framework',
-    },
-    {
-      id: 'm10-sr-fw-flow',
-      type: 'flow',
-      title: 'DEFINE → IDENTIFY → ANALYSE → COMPARE → DIFFERENTIATE → POSITION → BUILD → IMPROVE',
-      steps: [
-        { label: '1. Define', detail: 'Define the market.' },
-        { label: '2. Identify', detail: 'Identify competitors and alternatives.' },
-        { label: '3. Analyse', detail: 'Analyse industry forces.' },
-        { label: '4. Compare', detail: 'Compare competing businesses.' },
-        { label: '5. Differentiate', detail: 'Identify your potential advantage.' },
-        { label: '6. Position', detail: 'Establish market positioning.' },
-        { label: '7. Build', detail: 'Build capabilities that support your advantage.' },
-        { label: '8. Improve', detail: 'Continuously improve your strategy.' },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm10-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm10-sr-ref-list',
+      id: 'b10-113',
       type: 'list',
       style: 'numbered',
       items: [
-        'Who are the direct, indirect, and substitute competitors of your chosen business idea?',
-        "Which of Porter's Five Forces could create the greatest challenge?",
-        'Which competitive strategy would you choose, and why?',
-        'What is one resource or capability that could become your competitive advantage?',
-        'How would you explain to a customer why they should choose your business?',
+        'What makes customers stay?',
+        'What makes competitors struggle?',
+        'Does the advantage become stronger with scale or experience?',
+        'Can another company reproduce it quickly?',
+        'Does the advantage translate into better economics?',
+      ],
+    },
+    {
+      id: 'b10-114',
+      type: 'paragraph',
+      text: 'If the answer to the last two questions is weak, you may have a temporary advantage rather than a durable one.',
+    },
+
+    {
+      id: 'b10-115',
+      type: 'heading',
+      level: 2,
+      text: '11. Network Effects: When Growth Can Strengthen the Product',
+    },
+    {
+      id: 'b10-116',
+      type: 'paragraph',
+      text: "Let's understand network effects in more detail. Imagine you create a marketplace for local tutors. At the beginning: five tutors and ten students — the platform may have limited value. Now imagine it grows to 500 tutors and 5,000 students. Students may have more choices, and tutors may have more opportunities to find students. The platform can become more useful as participation grows.",
+    },
+    {
+      id: 'b10-117',
+      type: 'heading',
+      level: 3,
+      text: 'Types of Network Effects',
+    },
+    {
+      id: 'b10-118',
+      type: 'cards',
+      items: [
+        {
+          title: 'Direct Network Effects',
+          description:
+            'More users of the same type can increase value for other users. Example: Communication platforms where connecting with more relevant people can make the service more useful.',
+        },
+        {
+          title: 'Indirect Network Effects',
+          description:
+            'Growth in one user group benefits another group. Example: More sellers may attract more buyers, and more buyers may attract more sellers.',
+        },
+        {
+          title: 'Data Network Effects',
+          description:
+            'In certain products, additional usage can generate data that improves the service. However, this advantage depends on data quality, privacy, consent, governance and whether the learning genuinely improves the product.',
+        },
+      ],
+    },
+    {
+      id: 'b10-119',
+      type: 'heading',
+      level: 3,
+      text: 'The Cold Start Problem',
+    },
+    {
+      id: 'b10-120',
+      type: 'paragraph',
+      text: 'A new marketplace faces a major challenge: Why will sellers join when there are no buyers? Why will buyers join when there are no sellers? A founder must solve this initial coordination problem.',
+    },
+    {
+      id: 'b10-121',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Start in one small geography.',
+        'Focus on one specific category.',
+        'Recruit supply before demand.',
+        'Manually create the first successful transactions.',
+        'Build a strong initial community.',
+      ],
+    },
+    {
+      id: 'b10-122',
+      type: 'note',
+      label: 'NETWORK RULE',
+      text: '**Important:** More users do not always create more value. **Poor-quality users, spam, fraud and low-quality supply** can damage a network.',
+    },
+
+    {
+      id: 'b10-123',
+      type: 'heading',
+      level: 2,
+      text: '12. Strategic Capabilities: Develop Skills Competitors Cannot Easily Replicate',
+    },
+    {
+      id: 'b10-124',
+      type: 'paragraph',
+      text: "A company's advantage can come from what it knows how to do exceptionally well. Imagine two logistics companies. Both use similar vehicles and software. But one has developed better route planning, stronger local relationships, more reliable delivery processes, better demand forecasting and faster issue resolution. These capabilities can reinforce each other.",
+    },
+    {
+      id: 'b10-125',
+      type: 'heading',
+      level: 3,
+      text: 'The VRIO Framework',
+    },
+    {
+      id: 'b10-126',
+      type: 'paragraph',
+      text: "The VRIO framework is commonly associated with Jay Barney's resource-based view of competitive advantage. It evaluates resources and capabilities through four questions.",
+    },
+    {
+      id: 'b10-127',
+      type: 'cards',
+      items: [
+        {
+          title: 'V — Valuable',
+          description:
+            'Does the capability help exploit an opportunity or reduce a threat?',
+        },
+        {
+          title: 'R — Rare',
+          description: 'Do relatively few competitors possess it?',
+        },
+        {
+          title: 'I — Inimitable',
+          description:
+            'Is it difficult or costly for competitors to copy?',
+        },
+        {
+          title: 'O — Organised',
+          description:
+            'Is the company organised to actually use the capability?',
+        },
+      ],
+    },
+    {
+      id: 'b10-128',
+      type: 'paragraph',
+      text: 'Example: A specialised healthcare software company with deep understanding of clinic workflows, specialised implementation knowledge, strong relationships with healthcare professionals, and reliable software and support processes may be more difficult to reproduce than a basic software interface. But owning a resource is not enough — the organisation must use it effectively.',
+    },
+    {
+      id: 'b10-129',
+      type: 'note',
+      label: 'FOUNDER INSIGHT',
+      text: "Don't only ask what product you are building. Ask **what unique organisational capabilities you are developing while building it**. Your long-term advantage may be hidden inside the way your team learns and operates.",
+    },
+
+    {
+      id: 'b10-130',
+      type: 'heading',
+      level: 2,
+      text: 'PART V — STRATEGY IN THE REAL WORLD',
+    },
+    {
+      id: 'b10-131',
+      type: 'heading',
+      level: 2,
+      text: '13. Indian Business Case Studies: Different Ways to Win',
+    },
+    {
+      id: 'b10-132',
+      type: 'paragraph',
+      text: "Let's study companies that demonstrate different forms of competitive strategy.",
+    },
+    {
+      id: 'b10-133',
+      type: 'example',
+      company: 'D-Mart',
+      title: 'Case Study A — D-Mart: Win Through Operational Discipline',
+      text: "D-Mart's retail strategy is associated with Everyday Low Cost and Everyday Low Price. Its annual reporting explains how procurement and operational efficiency support its value-retailing approach. The important strategic insight is that low prices need an operating system behind them.\n\nConsider the activities: supplier relationships, product assortment, procurement, store operations, cost control and customer value. The company cannot rely on discounts alone.\n\nStrategic takeaway: A competitive position becomes powerful when the organisation's activities support the same promise.",
+    },
+    {
+      id: 'b10-134',
+      type: 'example',
+      company: 'Lijjat Papad',
+      title:
+        'Case Study B — Lijjat Papad: A Small Beginning with a Distinct Organisational Model',
+      text: 'Lijjat began in 1959 with seven women and a borrowed ₹80. Its official history describes its development as a women-led organisation focused on self-employment and quality production. The World Intellectual Property Organization has also documented its cooperative model and development.\n\nIts competitive strength was not based on a large advertising budget or advanced technology. It developed around a recognisable product, quality standards, a member-based organisation, distributed production, centralised quality and procurement practices, and a strong identity.\n\nThis is an extraordinary example because it demonstrates that competitive advantage can come from organisational design.\n\nStrategic takeaway: Your business structure and capabilities can become part of your differentiation.',
+    },
+    {
+      id: 'b10-135',
+      type: 'example',
+      company: 'Southwest Airlines',
+      title:
+        'Case Study C — Southwest Airlines: Choosing a Different Operating System',
+      text: "Southwest Airlines is widely studied for its focused low-cost operating model. Its historical strategy included choices around point-to-point service, operational simplicity, aircraft utilisation and a focused service proposition.\n\nThe lesson is not that every airline should copy Southwest. It is that an organisation's activities must support its chosen position. A company cannot simply announce that it is a low-cost airline while maintaining an operating system that creates high costs.\n\nStrategic takeaway: Strategy is a coordinated system of choices, not a slogan.",
+    },
+    {
+      id: 'b10-136',
+      type: 'example',
+      company: 'Reliance Jio',
+      title: 'Case Study D — Reliance Jio: Competing by Changing Market Economics',
+      text: "Jio's entry into Indian telecommunications significantly changed the competitive environment. Its launch strategy brought aggressive pricing, digital services and large-scale network investment into the market. The strategic lesson is that a new entrant can change how an industry competes by combining infrastructure, pricing, technology and scale.\n\nHowever, aggressive pricing alone does not guarantee durable success. A business must build sustainable economics, service quality and customer value.\n\nStrategic takeaway: Sometimes competition changes not because a company copies existing players, but because it changes the basis on which the market competes.",
+    },
+    {
+      id: 'b10-137',
+      type: 'example',
+      company: 'Local Diagnostic Centre',
+      title: 'Case Study E — A Local Diagnostic Centre',
+      text: 'Imagine two diagnostic centres in a small city. Centre A competes mainly on low prices. Centre B focuses on transparent reports, timely delivery, clear communication, home sample collection and reliable customer support. Centre B may attract customers who value reliability and convenience. It does not necessarily need to become the cheapest provider.\n\nStrategic takeaway: A small business can compete by understanding a particular customer need better than larger competitors.',
+    },
+
+    {
+      id: 'b10-138',
+      type: 'heading',
+      level: 2,
+      text: 'PART VI — THINK LIKE A STRATEGIST',
+    },
+    {
+      id: 'b10-139',
+      type: 'heading',
+      level: 2,
+      text: '14. Richard Rumelt: Good Strategy Is Not a Fancy Presentation',
+    },
+    {
+      id: 'b10-140',
+      type: 'paragraph',
+      text: "Let's study an important idea from *Good Strategy/Bad Strategy* by Richard Rumelt. Many organisations create documents containing big ambitions, revenue targets, expansion plans, market leadership statements and motivational language. But these are not automatically strategies. Rumelt explains a useful three-part structure called the Strategy Kernel.",
+    },
+    {
+      id: 'b10-141',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Diagnosis',
+          description:
+            'What is the actual challenge? A good diagnosis identifies the central obstacle rather than listing every problem. Example: "Our small retail software business is losing customers because store owners find the setup process too complicated."',
+        },
+        {
+          title: '2. Guiding Policy',
+          description:
+            'What overall approach will address the challenge? Example: "Focus on making the product exceptionally simple for independent retailers before expanding into advanced enterprise features."',
+        },
+        {
+          title: '3. Coherent Actions',
+          description:
+            'What connected actions will execute the policy? Example: Simplify registration, reduce setup requirements, improve onboarding, provide guided product demonstrations, remove low-value features, and measure activation and retention.',
+        },
+      ],
+    },
+    {
+      id: 'b10-142',
+      type: 'paragraph',
+      text: 'Notice how the actions support the same policy. That is the difference between a list of activities and a coherent strategy.',
+    },
+    {
+      id: 'b10-143',
+      type: 'table',
+      headers: ['Bad strategy', 'Good strategy'],
+      rows: [
+        ['We want to be number one', 'We will serve a specific segment better'],
+        ['Increase sales', 'Identify the main obstacle to sales'],
+        ['Improve everything', 'Focus on the critical challenge'],
+        ['Expand everywhere', 'Enter markets where our capabilities fit'],
+        [
+          'Become innovative',
+          'Develop a specific capability that creates value',
+        ],
+      ],
+    },
+    {
+      id: 'b10-144',
+      type: 'note',
+      label: 'STRATEGY LESSON',
+      text: '**Founder lesson:** Strategy should explain **what you will do**, **why it matters** and **how your actions work together**.',
+    },
+
+    {
+      id: 'b10-145',
+      type: 'heading',
+      level: 2,
+      text: '15. Playing to Win: Five Strategic Choices',
+    },
+    {
+      id: 'b10-146',
+      type: 'paragraph',
+      text: 'Roger Martin and A.G. Lafley developed the Strategy Choice Cascade in *Playing to Win*. It provides a practical way to turn ambition into strategic decisions.',
+    },
+    {
+      id: 'b10-147',
+      type: 'cards',
+      items: [
+        {
+          title: 'Choice 1 — What Is Our Winning Aspiration?',
+          description:
+            'What does winning mean for your organisation? It should go beyond a generic statement like "become the best company." Example: "Become the most trusted inventory platform for independent pharmacies in our chosen markets."',
+        },
+        {
+          title: 'Choice 2 — Where Will We Play?',
+          description:
+            'Choose customer segments, geography, product categories, distribution channels and market segments. You cannot serve every market equally well.',
+        },
+        {
+          title: 'Choice 3 — How Will We Win?',
+          description:
+            'What is your competitive advantage? Examples: Easier implementation, better local support, specialised industry knowledge, lower total cost, more reliable service.',
+        },
+        {
+          title: 'Choice 4 — What Capabilities Must We Have?',
+          description:
+            'Identify the capabilities necessary to deliver your strategy. Examples: Product development, customer onboarding, data management, sales execution, industry expertise.',
+        },
+        {
+          title: 'Choice 5 — What Management Systems Are Required?',
+          description:
+            'How will you monitor whether the strategy is working? Examples: Customer retention, product adoption, service quality, cost performance, sales conversion, strategic review meetings.',
+        },
+      ],
+    },
+    {
+      id: 'b10-148',
+      type: 'paragraph',
+      text: 'Understand the Cascade: The five choices are connected. If you change where you play, you may need to change how you win, which capabilities you need and how you measure performance. Strategy is a system of interdependent decisions.',
+    },
+
+    {
+      id: 'b10-149',
+      type: 'heading',
+      level: 2,
+      text: "PART VII — THE COMPETITOR'S MIND",
+    },
+    {
+      id: 'b10-150',
+      type: 'heading',
+      level: 2,
+      text: '16. Game Theory: Your Competitors Also Make Decisions',
+    },
+    {
+      id: 'b10-151',
+      type: 'paragraph',
+      text: "Now we are entering a more advanced area. Game theory studies situations where the outcome of one participant's decision depends partly on the decisions of others. In business, your competitor does not simply sit still while you execute your plan. They may reduce prices, launch a new product, improve distribution, increase advertising, enter your target segment or form partnerships. Your strategy must consider how others may respond.",
+    },
+    {
+      id: 'b10-152',
+      type: 'compare',
+      leftTitle: 'The Price War (Escalation)',
+      leftTone: 'rose',
+      leftItems: [
+        'Provider A reduces its monthly price.',
+        'Provider B responds by reducing its price further.',
+        'Provider A reduces again.',
+        'Both companies may attract customers temporarily but damage their profitability.',
+      ],
+      rightTitle: 'A Better Strategic Response',
+      rightTone: 'green',
+      rightItems: [
+        'Improve service reliability.',
+        'Offer faster complaint resolution.',
+        'Target customers who value consistent service.',
+        'Introduce transparent service packages and build long-term customer relationships.',
+      ],
+    },
+    {
+      id: 'b10-153',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        'What will competitors do if we reduce prices?',
+        'How might customers respond?',
+        'What happens if the competitor copies our feature?',
+        'Could our action trigger a price war?',
+        'Is there a response that strengthens our position instead of simply reacting?',
+      ],
+    },
+    {
+      id: 'b10-154',
+      type: 'note',
+      label: 'COMPETITOR INSIGHT',
+      text: "**Founder insight:** A competitor's move is **not automatically an instruction for you to copy it**.",
+    },
+
+    {
+      id: 'b10-155',
+      type: 'heading',
+      level: 2,
+      text: '17. Competitor Analysis: Study Them Like a Consultant',
+    },
+    {
+      id: 'b10-156',
+      type: 'paragraph',
+      text: 'A founder should understand competitors without becoming obsessed with them. Create a competitor intelligence sheet. For each major competitor, investigate:',
+    },
+    {
+      id: 'b10-157',
+      type: 'cards',
+      items: [
+        {
+          title: 'Customer & Positioning',
+          description:
+            'Who do they serve and which customers do they ignore? What do they promise and why do customers choose them?',
+        },
+        {
+          title: 'Product & Pricing',
+          description:
+            'What do they offer, what are their strongest features, and where do customers experience difficulty? How do they charge (discounts, premium pricing, bundles)?',
+        },
+        {
+          title: 'Distribution & Capabilities',
+          description:
+            'How do they reach customers (direct sales, retail partners, digital channels)? What do they appear to do particularly well?',
+        },
+        {
+          title: 'Weaknesses',
+          description:
+            'Where are there unmet customer needs? What complaints appear repeatedly? What does their operating model make difficult?',
+        },
+      ],
+    },
+    {
+      id: 'b10-158',
+      type: 'paragraph',
+      text: 'Never confuse a weakness with an opportunity: A competitor may have poor customer service, but improving customer service alone may not create a profitable business. You must ask whether enough customers care about that problem and whether you can solve it economically.',
+    },
+    {
+      id: 'b10-159',
+      type: 'compare',
+      leftTitle: 'Ethical Intelligence (Use)',
+      leftTone: 'green',
+      leftItems: [
+        'Public product information',
+        'Official websites and annual reports',
+        'Public pricing and customer reviews',
+        'Published interviews and publicly available market information',
+      ],
+      rightTitle: 'Unethical Boundaries (Do Not Use)',
+      rightTone: 'rose',
+      rightItems: [
+        'Stolen confidential documents',
+        'Deceptive impersonation',
+        'Unauthorised access',
+        'Misappropriated trade secrets',
       ],
     },
 
-    // Closing Milestone Message
     {
-      id: 'm10-sr-msg-h',
+      id: 'b10-160',
       type: 'heading',
       level: 2,
-      text: 'A Personal Message From Satyajit',
+      text: '18. The Strategic Attack: How a Small Business Can Challenge a Large One',
     },
     {
-      id: 'm10-sr-msg-p1',
+      id: 'b10-161',
       type: 'paragraph',
-      text: "Founder, look at how far you've come. You started by understanding the entrepreneurial mindset, then business fundamentals, opportunity discovery, innovation, market intelligence, customer discovery, business models, lean design, and product development. Now you've learned how businesses analyse competition and build a strategic position. Remember: a framework cannot replace customer conversations, a positioning statement cannot replace product quality, and a competitive advantage cannot survive without continuous improvement.",
+      text: 'Imagine a large company dominates the market. Should you attack its strongest area? Usually, that is a dangerous starting point. A small company may have limited resources, so it must choose its competitive battles carefully.',
     },
     {
-      id: 'm10-sr-msg-note',
-      type: 'note',
-      label: 'Congratulations · Module 10 Complete',
-      text: '**Think strategically. Build deliberately. Execute consistently.** Congratulations on completing Module 10, Founder. See you in the next module!',
+      id: 'b10-162',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Serve an Underserved Segment',
+          description:
+            'Large companies may prioritise major customer groups. You can investigate smaller or specialised groups that are not receiving sufficient attention.',
+        },
+        {
+          title: '2. Simplify the Experience',
+          description:
+            'Established businesses may have complicated processes. A smaller company can focus on a smoother experience.',
+        },
+        {
+          title: '3. Build Local Expertise',
+          description:
+            'You may understand one city, industry or customer segment better than a national competitor.',
+        },
+        {
+          title: '4. Use a Different Distribution Channel',
+          description:
+            'A competitor may depend heavily on physical stores, while you may reach customers through a direct digital channel.',
+        },
+        {
+          title: '5. Build a Focused Capability',
+          description:
+            'You can become exceptionally good at one specific activity before expanding.',
+        },
+      ],
     },
+    {
+      id: 'b10-163',
+      type: 'paragraph',
+      text: 'The Asymmetric Strategy Principle: You do not need to match a larger competitor in every area. You need to find a battlefield where your capabilities matter more than their size. For example, a small company may not compete with a large enterprise software provider across every feature, but it could build a highly specialised tool for one underserved industry. The goal is to create a position where the larger competitor’s broad approach is not necessarily the best response.',
+    },
+
+    {
+      id: 'b10-164',
+      type: 'heading',
+      level: 2,
+      text: 'PART VIII — BUILD YOUR OWN STRATEGY',
+    },
+    {
+      id: 'b10-165',
+      type: 'heading',
+      level: 2,
+      text: '19. The EPEEX Original Framework — A.D.V.A.N.T.A.G.E.',
+    },
+    {
+      id: 'b10-166',
+      type: 'paragraph',
+      text: 'This is an original EPEEX learning framework created to help founders translate competitive analysis into a practical strategic position. It is not a recognised external academic framework.',
+    },
+    {
+      id: 'b10-167',
+      type: 'cards',
+      items: [
+        {
+          title: 'A — Analyse the Battlefield',
+          description:
+            'Understand competitors, customers, substitutes and industry forces.',
+        },
+        {
+          title: 'D — Define Your Position',
+          description:
+            'Decide which customers you will serve and what distinctive value you will offer.',
+        },
+        {
+          title: 'V — Value the Difference',
+          description:
+            'Identify what customers genuinely value and what makes your offering different.',
+        },
+        {
+          title: 'A — Assess Your Capabilities',
+          description:
+            'Understand what your organisation can do better or more efficiently.',
+        },
+        {
+          title: 'N — Name Your Trade-Offs',
+          description:
+            'Decide what you will not do so that your strategy remains focused.',
+        },
+        {
+          title: 'T — Think About Competitor Responses',
+          description:
+            'Anticipate how competitors may react to your decisions.',
+        },
+        {
+          title: 'A — Accumulate Advantages',
+          description:
+            'Develop capabilities, relationships, trust and processes that strengthen your position.',
+        },
+        {
+          title: 'G — Generate Coherent Actions',
+          description:
+            'Convert your strategy into coordinated decisions and execution.',
+        },
+        {
+          title: 'E — Evaluate and Evolve',
+          description:
+            'Measure performance and adapt when the competitive environment changes.',
+        },
+      ],
+    },
+    {
+      id: 'b10-168',
+      type: 'paragraph',
+      text: 'Use this framework to analyse both small businesses and large companies.',
+    },
+
+    {
+      id: 'b10-169',
+      type: 'heading',
+      level: 2,
+      text: "PART IX — THE FOUNDER'S STRATEGY WAR ROOM",
+    },
+    {
+      id: 'b10-170',
+      type: 'heading',
+      level: 2,
+      text: '20. Founder Challenge — Build a Competitive Strategy',
+    },
+    {
+      id: 'b10-171',
+      type: 'callout',
+      variant: 'application',
+      title: 'Founder Challenge — Build a Competitive Strategy',
+      text: 'Now we move from learning to strategic decision-making. Choose one real business idea (a software startup, pharmacy technology company, local retail business, education platform, food brand, digital agency, or manufacturing business) and develop a complete Competitive Strategy Report.\n\n• Mission 1 — Define Your Battlefield: Write 1. What industry are you entering? 2. Which specific customers will you serve? 3. What problem are you solving? 4. What alternatives already exist?\n• Mission 2 — Analyse Five Forces: Evaluate competitive rivalry, threat of new entrants, buyer power, supplier power, and threat of substitutes, with evidence for each.\n• Mission 3 — Identify Your Strategic Position: Choose Cost leadership, Differentiation, Cost focus, or Differentiation focus, and explain why it fits your resources and target customers.\n• Mission 4 — Build a Blue Ocean Opportunity: Use Eliminate, Reduce, Raise, and Create to identify at least one meaningful opportunity in each category.\n• Mission 5 — Identify Your Moat: Choose the advantage you want to develop (brand trust, distribution, network effects, switching costs, cost advantage, specialised capability, or intellectual property) and explain how you will build it over time.\n• Mission 6 — Anticipate Competitor Responses: If your strongest competitor reduces prices, copies your offering, increases advertising, enters your segment, or forms partnerships, prepare a response that does not blindly copy them.\n• Mission 7 — Write Your Strategy Kernel: Use Richard Rumelt\'s structure — Diagnosis (central challenge), Guiding Policy (overall approach), and Coherent Actions (five connected actions).\n• Mission 8 — Define Your Winning Aspiration: Complete "We choose to compete in...", "We will win by...", "We will deliberately not compete on...", "Our long-term advantage will come from...", and "Our customers should choose us because...".\n• Final Strategic Challenge: Imagine a large competitor copies your product, reduces its price and spends ten times more on advertising. What remains that makes your business worth choosing? Identify a real advantage — not simply "better quality" or "better customer service".',
+    },
+
+    {
+      id: 'b10-172',
+      type: 'heading',
+      level: 2,
+      text: 'A Final Message from Me',
+    },
+    {
+      id: 'b10-173',
+      type: 'paragraph',
+      text: 'Founder, I want you to understand something. The world does not reward a company simply because it works hard. Many companies work hard and still disappear. Many founders have good products and still lose customers. Many businesses generate impressive revenue but fail to establish a durable competitive position. Why? Because effort alone is not strategy.',
+    },
+    {
+      id: 'b10-174',
+      type: 'paragraph',
+      text: "You must understand where to compete, whom to serve, what value to create, which capabilities to develop and which battles are not worth fighting. Don't spend your entire entrepreneurial journey trying to become a copy of an established company. Find something meaningful that customers value. Build a system around it. Develop an advantage. Protect that advantage through continuous improvement.",
+    },
+    {
+      id: 'b10-175',
+      type: 'note',
+      label: 'STRATEGIST TRUTH',
+      text: 'And remember: **A strong competitor tries to beat others at their game. A great strategist understands how to choose a game in which their own strengths matter most.**',
+    },
+    {
+      id: 'b10-176',
+      type: 'paragraph',
+      text: "I'll see you in the next module, Founder!",
+    },
+  ],
+  summary: [
+    'Competition includes direct rivals, indirect alternatives, new entrants, suppliers and customers.',
+    'Competitive advantage comes from creating distinctive value or achieving superior economics.',
+    "Porter's Five Forces helps explain the structure of industry competition.",
+    'Cost leadership, differentiation and focus are different strategic positions.',
+    'Strategy requires trade-offs and clarity about what not to do.',
+    'Blue Ocean Strategy encourages companies to rethink established market boundaries.',
+    'The Value Chain reveals how internal activities can reinforce competitive advantage.',
+    'An economic moat is a durable advantage, not merely a temporary marketing success.',
+    'VRIO helps evaluate whether resources and capabilities can support competitive advantage.',
+    'Network effects can strengthen a platform, but they must create real value.',
+    'Game theory helps founders anticipate competitor reactions.',
+    'Good strategy requires diagnosis, a guiding policy and coherent actions.',
+    'Strategy is a connected system of choices, not a collection of ambitious statements.',
   ],
   references: [],
 };

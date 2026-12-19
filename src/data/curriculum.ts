@@ -1,55 +1,15 @@
 import type { AppSettings, Chapter, Lesson, Module } from '@/types';
 import { slugify } from '@/lib/utils';
-import {
-  MODULE_01_LESSON_01,
-  MODULE_01_LESSON_02,
-  MODULE_01_SMART_REVISION,
-} from './lessons/module01';
-import {
-  MODULE_02_LESSON_01,
-  MODULE_02_LESSON_02,
-  MODULE_02_SMART_REVISION,
-} from './lessons/module02';
-import {
-  MODULE_03_LESSON_01,
-  MODULE_03_LESSON_02,
-  MODULE_03_SMART_REVISION,
-} from './lessons/module03';
-import {
-  MODULE_04_LESSON_01,
-  MODULE_04_LESSON_02,
-  MODULE_04_SMART_REVISION,
-} from './lessons/module04';
-import {
-  MODULE_05_LESSON_01,
-  MODULE_05_LESSON_02,
-  MODULE_05_SMART_REVISION,
-} from './lessons/module05';
-import {
-  MODULE_06_LESSON_01,
-  MODULE_06_LESSON_02,
-  MODULE_06_SMART_REVISION,
-} from './lessons/module06';
-import {
-  MODULE_07_LESSON_01,
-  MODULE_07_LESSON_02,
-  MODULE_07_SMART_REVISION,
-} from './lessons/module07';
-import {
-  MODULE_08_LESSON_01,
-  MODULE_08_LESSON_02,
-  MODULE_08_SMART_REVISION,
-} from './lessons/module08';
-import {
-  MODULE_09_LESSON_01,
-  MODULE_09_LESSON_02,
-  MODULE_09_SMART_REVISION,
-} from './lessons/module09';
-import {
-  MODULE_10_LESSON_01,
-  MODULE_10_LESSON_02,
-  MODULE_10_SMART_REVISION,
-} from './lessons/module10';
+import { MODULE_01_CONTENT } from './lessons/module01';
+import { MODULE_02_CONTENT } from './lessons/module02';
+import { MODULE_03_CONTENT } from './lessons/module03';
+import { MODULE_04_CONTENT } from './lessons/module04';
+import { MODULE_05_CONTENT } from './lessons/module05';
+import { MODULE_06_CONTENT } from './lessons/module06';
+import { MODULE_07_CONTENT } from './lessons/module07';
+import { MODULE_08_CONTENT } from './lessons/module08';
+import { MODULE_09_CONTENT } from './lessons/module09';
+import { MODULE_10_CONTENT } from './lessons/module10';
 import {
   MODULE_11_LESSON_01,
   MODULE_11_LESSON_02,
@@ -75,40 +35,25 @@ import {
   MODULE_15_LESSON_02,
   MODULE_15_SMART_REVISION,
 } from './lessons/module15';
-import { MODULE_16_LESSON_01 } from './lessons/module16';
+import {
+  MODULE_16_LESSON_01,
+  MODULE_16_LESSON_02,
+  MODULE_16_SMART_REVISION,
+} from './lessons/module16';
+import { MODULE_17_LESSON_01 } from './lessons/module17';
 import { MODULES_24 } from './modules24';
 
 const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
-  'les-01-01': MODULE_01_LESSON_01,
-  'les-01-02': MODULE_01_LESSON_02,
-  'les-01-03': MODULE_01_SMART_REVISION,
-  'les-02-01': MODULE_02_LESSON_01,
-  'les-02-02': MODULE_02_LESSON_02,
-  'les-02-03': MODULE_02_SMART_REVISION,
-  'les-03-01': MODULE_03_LESSON_01,
-  'les-03-02': MODULE_03_LESSON_02,
-  'les-03-03': MODULE_03_SMART_REVISION,
-  'les-04-01': MODULE_04_LESSON_01,
-  'les-04-02': MODULE_04_LESSON_02,
-  'les-04-03': MODULE_04_SMART_REVISION,
-  'les-05-01': MODULE_05_LESSON_01,
-  'les-05-02': MODULE_05_LESSON_02,
-  'les-05-03': MODULE_05_SMART_REVISION,
-  'les-06-01': MODULE_06_LESSON_01,
-  'les-06-02': MODULE_06_LESSON_02,
-  'les-06-03': MODULE_06_SMART_REVISION,
-  'les-07-01': MODULE_07_LESSON_01,
-  'les-07-02': MODULE_07_LESSON_02,
-  'les-07-03': MODULE_07_SMART_REVISION,
-  'les-08-01': MODULE_08_LESSON_01,
-  'les-08-02': MODULE_08_LESSON_02,
-  'les-08-03': MODULE_08_SMART_REVISION,
-  'les-09-01': MODULE_09_LESSON_01,
-  'les-09-02': MODULE_09_LESSON_02,
-  'les-09-03': MODULE_09_SMART_REVISION,
-  'les-10-01': MODULE_10_LESSON_01,
-  'les-10-02': MODULE_10_LESSON_02,
-  'les-10-03': MODULE_10_SMART_REVISION,
+  'les-01-01': MODULE_01_CONTENT,
+  'les-02-01': MODULE_02_CONTENT,
+  'les-03-01': MODULE_03_CONTENT,
+  'les-04-01': MODULE_04_CONTENT,
+  'les-05-01': MODULE_05_CONTENT,
+  'les-06-01': MODULE_06_CONTENT,
+  'les-07-01': MODULE_07_CONTENT,
+  'les-08-01': MODULE_08_CONTENT,
+  'les-09-01': MODULE_09_CONTENT,
+  'les-10-01': MODULE_10_CONTENT,
   'les-11-01': MODULE_11_LESSON_01,
   'les-11-02': MODULE_11_LESSON_02,
   'les-11-03': MODULE_11_SMART_REVISION,
@@ -125,14 +70,15 @@ const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
   'les-15-02': MODULE_15_LESSON_02,
   'les-15-03': MODULE_15_SMART_REVISION,
   'les-16-01': MODULE_16_LESSON_01,
+  'les-16-02': MODULE_16_LESSON_02,
+  'les-16-03': MODULE_16_SMART_REVISION,
+  'les-17-01': MODULE_17_LESSON_01,
 };
 
 const NOW = '2026-01-15T00:00:00.000Z';
 
-const SECTION_TEMPLATES: Array<{ order: 1 | 2 | 3; suffix: string; title: string }> = [
-  { order: 1, suffix: '01', title: 'Lesson 01' },
-  { order: 2, suffix: '02', title: 'Lesson 02' },
-  { order: 3, suffix: '03', title: 'Smart Revision' },
+const SECTION_TEMPLATES: Array<{ order: 1; suffix: string }> = [
+  { order: 1, suffix: '01' },
 ];
 
 export const INITIAL_MODULES: Module[] = [...MODULES_24].sort((a, b) => a.order - b.order);
@@ -157,8 +103,8 @@ export const INITIAL_LESSONS: Lesson[] = INITIAL_MODULES.flatMap((mod) => {
       lessonId,
       moduleId: mod.moduleId,
       chapterId,
-      title: override?.title ?? sec.title,
-      slug: slugify(`${mod.moduleId}-${override?.title ?? sec.title}`),
+      title: override?.title ?? mod.title,
+      slug: slugify(`${mod.moduleId}-${override?.title ?? mod.title}`),
       description: override?.description ?? '',
       readingTime: override?.readingTime ?? 0,
       order: sec.order,
