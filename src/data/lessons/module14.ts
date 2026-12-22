@@ -1,1044 +1,1104 @@
-import type { Lesson } from '@/types';
+import { Lesson } from '../../types';
 
-export const MODULE_14_LESSON_01: Partial<Lesson> = {
-  title: 'Understanding Finance, Accounting & The Language of Business',
-  description:
-    'Learn the difference between bookkeeping, accounting, and finance; master the 5 accounting elements, the Accounting Equation, double-entry debits & credits (DEALER), cash vs accrual accounting, and revenue vs profit vs cash.',
-  readingTime: 25,
+export const MODULE_14_CONTENT: Partial<Lesson> = {
+  title:
+    'Financial Literacy & Accounting: Learn to Read the Financial Language of Business',
   contentBlocks: [
     {
-      id: 'm14-l1-obj',
+      id: 'b14-0',
       type: 'objectives',
       items: [
-        'Explain the difference between finance, accounting and bookkeeping.',
-        'Understand the five major elements of financial accounting.',
-        'Apply the fundamental accounting equation.',
-        'Distinguish assets, liabilities, equity, revenue and expenses.',
-        'Understand how business transactions affect financial records.',
-        'Explain double-entry accounting, debits and credits at a foundational level.',
-        'Differentiate cash-basis and accrual-basis accounting.',
-        'Recognise the importance of accurate financial records in business decisions.',
+        'Explain accounting and why businesses need a structured financial recording system.',
+        'Understand the five fundamental elements: Assets, Liabilities, Equity, Revenue, and Expenses.',
+        'Apply the Accounting Equation (Assets = Liabilities + Equity) and double-entry debit/credit logic.',
+        'Read and connect the three core financial statements: Profit & Loss, Balance Sheet, and Cash Flow Statement.',
+        'Distinguish profit from cash flow and manage working capital, inventory, receivables, payables, and depreciation.',
+        'Calculate introductory financial ratios and understand the Indian financial reporting environment (FY, GST, Ind AS, Audit).',
+        'Apply the EPEEX F.I.N.A.N.C.E. framework to read annual reports and build your first financial report.',
       ],
     },
-
-    // Introduction
     {
-      id: 'm14-l1-intro-h',
+      id: 'b14-1',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Hello Founder!',
     },
     {
-      id: 'm14-l1-intro-p1',
+      id: 'b14-2',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Imagine that tomorrow you launch your own business. You have a product, a website, a few customers and some money in your bank account. People are appreciating your work, you are receiving orders, and your business appears to be growing. But can you answer how much money your business actually earned, how much it spends every month, how much is still owed by customers, how much your business owes others, how much cash you can safely spend, and whether your business is profitable or simply receiving money?",
+      text: 'Welcome to Module 14 of EPEEX. Let me start with a question:',
     },
     {
-      id: 'm14-l1-intro-p2',
-      type: 'paragraph',
-      text: 'If you cannot answer these questions, you are running a business without understanding its financial condition—and that is dangerous. I don’t expect you to become a Chartered Accountant after completing EPEEX. I want you to become a founder who understands financial information, asks the right questions and makes better business decisions. Think about this lesson as learning a new language so financial reports no longer look like random numbers.',
-    },
-
-    // 01. First, Understand What Finance Actually Means
-    {
-      id: 'm14-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. First, Understand What Finance Actually Means',
-    },
-    {
-      id: 'm14-l1-s1-p1',
-      type: 'paragraph',
-      text: '**Finance** is the discipline of managing money, funding, investments, financial risks and resources to achieve personal or organisational objectives. Suppose you run a small website development company and receive ₹50,000 this month—should you immediately spend ₹30,000 on a new laptop? Not necessarily. First understand operating expenses, upcoming supplier payments, employee/freelancer payments, taxes, available cash and future business requirements.',
-    },
-    {
-      id: 'm14-l1-s1-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Financial Accounting:** Records and reports the financial activities of a business for people who need to understand its financial performance and position.',
-        '**2. Managerial Accounting:** Provides internal financial information to managers and founders to help with planning, budgeting, cost control and decision-making.',
-        '**3. Corporate Finance:** Focuses on major financial decisions—raising capital, investing money, managing financial risks and determining how a company finances growth.',
-      ],
-    },
-
-    // 02. Accounting Is the Language of Business
-    {
-      id: 'm14-l1-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Accounting Is the Language of Business',
-    },
-    {
-      id: 'm14-l1-s2-p1',
-      type: 'paragraph',
-      text: 'Founder A says: *"My business is doing really well. We are getting lots of orders."* Founder B says: *"Our revenue increased by 18% this quarter, but our operating expenses increased by 25%. Our margins have declined, and we need to investigate the reason."* Founder B examines financial information. **Accounting** is the process of identifying, recording, classifying, summarising and communicating financial transactions and information.',
-    },
-    {
-      id: 'm14-l1-s2-compare',
-      type: 'compare',
-      leftTitle: 'Bookkeeping vs Accounting vs Finance',
-      leftItems: [
-        'Bookkeeping — Recording daily financial transactions (sales, purchases, payments, receipts).',
-        'Accounting — Organising, classifying, analysing and reporting financial information.',
-        'Finance — Using financial information to decide funding, spending, investment and management.',
-      ],
-      rightTitle: 'Practical Example (MERO receives ₹20,000)',
-      rightItems: [
-        'Bookkeeping records the customer payment and related transactions.',
-        'Accounting classifies the revenue and expenses and prepares financial reports.',
-        'Finance decides how much to retain, spend on operations or invest in growth.',
-      ],
-    },
-
-    // 03. The Five Elements of Financial Accounting
-    {
-      id: 'm14-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. The Five Elements of Financial Accounting',
-    },
-    {
-      id: 'm14-l1-s3-p1',
-      type: 'paragraph',
-      text: 'Central to IFRS and Indian accounting education, almost every basic business transaction can be understood through five elements:',
-    },
-    {
-      id: 'm14-l1-s3-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**A. Assets — What the Business Controls:** Present economic resources controlled by a business as a result of past events with potential future economic benefits (e.g., a pharmacy with ₹1,00,000 inventory, ₹40,000 bank cash, ₹60,000 shelving/equipment). **Current Assets** (cash, inventory, trade receivables, short-term deposits) vs **Non-Current Assets** (buildings, machinery, long-term equipment, recognised intangible assets like software rights, patents, trademarks).',
-        '**B. Liabilities — What the Business Owes:** Present obligations arising from past events (e.g., MERO buying a ₹60,000 laptop on 30-day credit). **Current Liabilities** (trade payables, short-term borrowings, outstanding expenses) vs **Non-Current Liabilities** (long-term borrowings).',
-        "**C. Equity — The Owners' Residual Interest:** Residual interest in assets after deducting liabilities (`Equity = Assets − Liabilities`; e.g., ₹10,00,000 − ₹4,00,000 = ₹6,00,000). Equity changes with owner capital, profits, losses and distributions—and is not the same as cash in the bank.",
-        '**D. Income — What the Business Earns:** Increases in economic benefits that increase equity (other than owner contributions), including revenue from ordinary activities (e.g., website fees, SaaS subscriptions). Revenue does not automatically equal profit or cash received.',
-        '**E. Expenses — The Costs of Running a Business:** Decreases in economic benefits that reduce equity (e.g., salaries, rent, internet, hosting ₹2,000 + marketing ₹3,000 + other ₹1,000 = ₹6,000).',
-      ],
-    },
-    {
-      id: 'm14-l1-s3-table',
-      type: 'table',
-      headers: ['Element', 'Simple Meaning', 'Example'],
-      rows: [
-        ['Asset', 'Resource controlled', 'Laptop'],
-        ['Liability', 'Obligation owed', 'Bank loan'],
-        ['Equity', "Owners' residual interest", "Owner's capital"],
-        ['Income', 'Increase in economic benefits', 'Website revenue'],
-        ['Expense', 'Decrease in economic benefits', 'Marketing cost'],
-      ],
-    },
-    {
-      id: 'm14-l1-s3-note',
+      id: 'b14-3',
       type: 'note',
-      label: 'Founder Insight',
-      text: 'Whenever you see a financial transaction, first ask: **Which of these five elements does it affect?**',
+      label: 'FINANCIAL QUESTION',
+      text: "**If someone showed you a company's financial statements today, would you know whether that company was actually making money, running out of cash, or quietly building financial strength?**",
+    },
+    {
+      id: 'b14-4',
+      type: 'paragraph',
+      text: 'A founder cannot make every financial decision by looking at the bank balance. A business may generate impressive sales and still lose money. It may report a profit and still struggle to pay salaries. It may own valuable assets but carry too much debt. That is why financial literacy matters.',
+    },
+    {
+      id: 'b14-5',
+      type: 'paragraph',
+      text: 'You do not need to become a Chartered Accountant to become a capable founder. But you must understand the numbers well enough to ask the right questions, identify financial problems and make responsible decisions. In this module, we will learn how accounting works, how financial statements connect, and how to interpret the financial health of a business.',
     },
 
-    // 04. The Accounting Equation
     {
-      id: 'm14-l1-s4-h',
+      id: 'b14-6',
       type: 'heading',
       level: 2,
-      text: '04. The Most Important Formula in Basic Accounting',
+      text: '1. Finance Is the Language; Accounting Is the Recording System',
     },
     {
-      id: 'm14-l1-s4-f1',
+      id: 'b14-7',
+      type: 'paragraph',
+      text: 'Think of a business as a living system. Marketing brings attention. Sales convert demand into revenue. Operations deliver the product or service. Finance tracks whether the entire system is economically sustainable. Accounting gives that system a structured financial record.',
+    },
+    {
+      id: 'b14-8',
+      type: 'paragraph',
+      text: '**Accounting** is the process of identifying, measuring, recording, classifying, summarising and communicating financial transactions. It answers questions such as:',
+    },
+    {
+      id: 'b14-9',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'How much did the business earn?',
+        'What did it spend?',
+        'What does it own?',
+        'What does it owe?',
+        'How much cash is available?',
+        'Is the business financially stronger or weaker than before?',
+      ],
+    },
+    {
+      id: 'b14-10',
+      type: 'example',
+      company: 'Small Clothing Brand',
+      title: 'Example: A Small Clothing Brand',
+      text: 'Imagine you own a small clothing brand. During one month:\n• You purchase inventory worth ₹1,00,000.\n• You sell products worth ₹1,60,000.\n• You pay ₹15,000 in rent.\n• You pay ₹20,000 in salaries.\n• You still have unsold inventory.\n\nWithout accounting, you only see money moving. With accounting, you can understand sales, cost of goods sold, expenses, profit, inventory and cash position. That is the difference between simply running a business and understanding its financial performance.',
+    },
+
+    {
+      id: 'b14-11',
+      type: 'heading',
+      level: 2,
+      text: '2. The Five Fundamental Elements of Accounting',
+    },
+    {
+      id: 'b14-12',
+      type: 'paragraph',
+      text: 'Almost every financial statement is built around five fundamental elements.',
+    },
+    {
+      id: 'b14-13',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Assets',
+          description:
+            'Economic resources controlled by a business that have the potential to provide future economic benefits (cash & bank balance, inventory, computers & machinery, furniture, buildings, customer receivables, recognised intangible assets). Question: What resources does my business control?',
+        },
+        {
+          title: 'B. Liabilities',
+          description:
+            'Present obligations that the business must settle (bank loans, outstanding supplier payments, unpaid salaries, taxes payable, amounts owed to third parties). A carefully managed loan can help grow; risk comes when obligations cannot be met.',
+        },
+        {
+          title: 'C. Equity',
+          description:
+            "Owners' residual interest in the business after deducting liabilities from assets (owner's capital, share capital, retained earnings, equity reserves). Example: ₹10 lakh assets − ₹4 lakh liabilities = ₹6 lakh equity.",
+        },
+        {
+          title: 'D. Revenue or Income',
+          description:
+            "Income earned from ordinary activities (product sales, consulting fees, subscription revenue, service charges). Revenue is not the same as cash received — credit sales may be recognised before cash arrives.",
+        },
+        {
+          title: 'E. Expenses',
+          description:
+            'Costs incurred in earning revenue or operating the business (salaries, rent, electricity, advertising, software subscriptions, delivery charges, depreciation).',
+        },
+      ],
+    },
+    {
+      id: 'b14-14',
+      type: 'note',
+      label: 'ACCOUNTING RULE',
+      text: '**Remember:** Buying an asset is not always the same as recording an expense. Purchasing a machine, for example, normally creates an asset. Its cost is generally allocated over its useful life through depreciation, rather than being treated as an immediate operating expense in full.',
+    },
+
+    {
+      id: 'b14-15',
+      type: 'heading',
+      level: 2,
+      text: '3. The Accounting Equation — The Foundation of Every Business',
+    },
+    {
+      id: 'b14-16',
       type: 'formula',
-      label: 'The Accounting Equation (Foundation of Double-Entry Accounting)',
+      label: 'THE FUNDAMENTAL ACCOUNTING EQUATION',
       lines: [
         {
-          label: 'Always remains balanced across every transaction',
+          label: 'Equation',
           expression: 'Assets = Liabilities + Equity',
           tone: 'blue',
         },
         {
-          label: 'Step-by-step: ₹2,00,000 capital + ₹1,00,000 loan − ₹60,000 cash for equipment + ₹30,000 cash revenue',
-          expression: '₹3,30,000 = ₹1,00,000 + ₹2,30,000',
+          label: 'Example',
+          expression: '₹7,00,000 = ₹2,00,000 + ₹5,00,000',
           tone: 'green',
         },
       ],
     },
-
-    // 05. Understanding Double-Entry Accounting
     {
-      id: 'm14-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understanding Double-Entry Accounting',
-    },
-    {
-      id: 'm14-l1-s5-p1',
+      id: 'b14-17',
       type: 'paragraph',
-      text: 'Every financial transaction has at least two accounting effects, so **Total Debits = Total Credits**. Debits and credits are the left and right sides of an entry—use **DEALER** as a starting memory aid (**D**ividends/drawings, **E**xpenses, **A**ssets normally debit; **L**iabilities, **E**quity, **R**evenue normally credit).',
+      text: 'This equation must remain balanced. Let\'s understand it with a simple example: You start a business with ₹5,00,000 of your own capital and receive a business loan of ₹2,00,000. Your business now has ₹7,00,000 in cash.',
     },
     {
-      id: 'm14-l1-s5-table',
+      id: 'b14-18',
       type: 'table',
-      headers: ['Account Type', 'Increase', 'Decrease'],
+      headers: ['Particulars', 'Amount'],
       rows: [
-        ['Assets', 'Debit', 'Credit'],
-        ['Expenses', 'Debit', 'Credit'],
-        ['Liabilities', 'Credit', 'Debit'],
-        ['Equity', 'Credit', 'Debit'],
-        ['Income', 'Credit', 'Debit'],
+        ['Assets (cash)', '₹7,00,000'],
+        ['Liabilities (loan)', '₹2,00,000'],
+        ["Equity (owner's capital)", '₹5,00,000'],
       ],
     },
     {
-      id: 'm14-l1-s5-p2',
+      id: 'b14-19',
       type: 'paragraph',
-      text: "Examples: Depositing ₹1,00,000 into the business bank account debits **Bank ₹1,00,000** and credits **Owner's Capital ₹1,00,000**. Paying ₹5,000 for a software subscription debits **Software Expense ₹5,000** and credits **Bank ₹5,000**.",
+      text: 'Now purchase equipment for ₹1,00,000 in cash. Cash decreases to ₹6,00,000, while equipment worth ₹1,00,000 becomes an asset. Total assets remain ₹7,00,000. The equation still balances. This is the logic behind accounting: every transaction has a financial effect, and the accounting system records that effect systematically.',
     },
 
-    // 06. Cash Accounting vs Accrual Accounting
     {
-      id: 'm14-l1-s6-h',
+      id: 'b14-20',
       type: 'heading',
       level: 2,
-      text: '06. Cash Accounting vs Accrual Accounting',
+      text: '4. Double-Entry Accounting: Why Every Transaction Has Two Sides',
     },
     {
-      id: 'm14-l1-s6-compare',
-      type: 'compare',
-      leftTitle: 'Cash-Basis Accounting',
-      leftItems: [
-        'Transactions are recorded when cash is actually received or paid.',
-        'Example: Complete a ₹30,000 project in December, receive payment in January → recorded in January.',
-      ],
-      rightTitle: 'Accrual-Basis Accounting',
-      rightItems: [
-        'Transactions are recorded when income is earned or expenses incurred (under applicable standards).',
-        'Example: Performance obligation satisfied in December, payment arrives in January → revenue may be recognised in December.',
-      ],
+      id: 'b14-21',
+      type: 'paragraph',
+      text: "In double-entry accounting, a transaction is recorded through corresponding debit and credit entries. The total debit amount must equal the total credit amount. Do not confuse debit with bad and credit with good. These are accounting terms, not everyday descriptions. A useful beginner's reference:",
     },
     {
-      id: 'm14-l1-s6-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Remember',
-      text: '**Revenue is not the same as cash received.** If your company completes ₹2,00,000 of work in a month and collects ₹50,000 in cash, ₹1,50,000 remains outstanding from customers.',
-    },
-
-    // 07. Revenue, Profit and Cash
-    {
-      id: 'm14-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Revenue, Profit and Cash: Three Different Things',
-    },
-    {
-      id: 'm14-l1-s7-table',
+      id: 'b14-22',
       type: 'table',
-      headers: ['Illustrative EPEEX Teaching Example (1,000 subscribers × ₹89)', 'Amount'],
+      headers: ['Account type', 'Increase generally recorded as'],
       rows: [
-        ['Monthly Revenue', '₹89,000'],
-        ['Hosting and software', '₹5,000'],
-        ['Marketing', '₹15,000'],
-        ['Design and content operations', '₹10,000'],
-        ['Other expenses', '₹5,000'],
-        ['Total Expenses', '₹35,000'],
-        ['Simplified Profit (₹89,000 − ₹35,000)', '₹54,000'],
+        ['Assets', 'Debit'],
+        ['Expenses', 'Debit'],
+        ['Drawings', 'Debit'],
+        ['Liabilities', 'Credit'],
+        ['Equity', 'Credit'],
+        ['Income', 'Credit'],
       ],
     },
     {
-      id: 'm14-l1-s7-p1',
+      id: 'b14-23',
+      type: 'cards',
+      items: [
+        {
+          title: 'Example 1: Owner invests ₹1,00,000 cash',
+          description: "Debit: Cash ₹1,00,000  |  Credit: Owner's Capital ₹1,00,000",
+        },
+        {
+          title: 'Example 2: Business pays ₹10,000 rent',
+          description: 'Debit: Rent Expense ₹10,000  |  Credit: Cash ₹10,000',
+        },
+        {
+          title: 'Example 3: Purchases ₹20,000 inventory in cash',
+          description:
+            'Debit: Inventory/Purchases ₹20,000  |  Credit: Cash ₹20,000',
+        },
+      ],
+    },
+    {
+      id: 'b14-24',
       type: 'paragraph',
-      text: 'Even with ₹54,000 simplified profit (fictional teaching example), ₹54,000 is not necessarily available in the bank—due to advance payments, pending payments, unpaid expenses, taxes, payment fees, refunds, or accounting adjustments. **Revenue** is income from ordinary activities; **Profit** is surplus after expenses; **Cash Flow** is actual cash moving in and out. A profitable company can still experience cash shortages.',
-    },
-
-    // 08. The Three Financial Statements
-    {
-      id: 'm14-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. The Three Financial Statements: Your First Introduction',
+      text: 'The exact account treatment depends on the accounting system and applicable accounting policy, but the double-entry logic remains.',
     },
     {
-      id: 'm14-l1-s8-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Balance Sheet (Financial Position):** Snapshot at a specific date reporting Assets, Liabilities and Equity.',
-        '**2. Income Statement / Profit & Loss (Financial Performance):** Performance over a period reporting Income, Expenses and Profit or Loss.',
-        '**3. Cash Flow Statement (Cash Movement):** Cash inflows and outflows across Operating, Investing and Financing activities.',
-      ],
-    },
-
-    // 09. Financial Discipline
-    {
-      id: 'm14-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Financial Discipline: The Habits Every Founder Needs',
-    },
-    {
-      id: 'm14-l1-s9-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Separate Personal and Business Money:** Use proper business banking and record-keeping.',
-        '**2. Record Every Transaction:** Never depend on memory for sales, purchases, payments, receipts or loans.',
-        '**3. Keep Supporting Documents:** Maintain invoices, receipts, contracts and confirmations.',
-        '**4. Review Your Numbers Regularly:** Track revenue, expenses, outstanding payments and available cash.',
-        '**5. Track Money Customers Owe You:** A credit sale is not the same as cash collected.',
-        '**6. Understand Your Financial Commitments:** Know supplier dues, salaries, loans and subscriptions.',
-        '**7. Do Not Confuse Business Money with Personal Wealth:** A business bank balance is not personal income—and follow applicable Indian accounting and tax compliance.',
-      ],
-    },
-
-    // 10. Real Founder Perspective
-    {
-      id: 'm14-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. A Real Founder Perspective: Why Financial Literacy Changes Decisions',
-    },
-    {
-      id: 'm14-l1-s10-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Case A — A Growing Pharmacy:** Sales rise alongside slow-moving stock, tying up cash in inventory. *Lesson: More inventory does not automatically mean a healthier business.*',
-        '**Case B — A Software Startup:** Annual subscriptions look strong while heavy hiring and infra spend burn cash. *Lesson: Growth must be supported by financial capacity.*',
-        '**Case C — A Digital Agency:** After recording freelancer, software and ad costs on a ₹1,00,000 project, actual contribution is much lower. *Lesson: Never treat selling price as personal earnings.*',
-      ],
-    },
-
-    // 11. EPEEX F.I.N.A.N.C.E. Check
-    {
-      id: 'm14-l1-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Your EPEEX Financial Thinking Framework (F.I.N.A.N.C.E. Check)',
-    },
-    {
-      id: 'm14-l1-s11-flow',
+      id: 'b14-25',
       type: 'flow',
-      title: 'The EPEEX F.I.N.A.N.C.E. Check',
+      title: 'The accounting cycle',
       steps: [
-        { label: 'F — Find', detail: 'What happened (sale, purchase, payment, loan, investment)?' },
-        { label: 'I — Identify', detail: 'Which financial elements/accounts are affected?' },
-        { label: 'N — Note', detail: 'What is the amount and supporting document?' },
-        { label: 'A — Apply', detail: 'How should the transaction be classified and recorded?' },
-        { label: 'N — Notice Cash', detail: 'Did cash actually move? If not, when is it expected?' },
-        { label: 'C — Check Impact', detail: 'Does it affect profit, assets, liabilities, equity or cash?' },
-        { label: 'E — Evaluate', detail: 'What should the founder do with this information?' },
+        {
+          label: '1. Source documents',
+          detail: 'Collect invoices, receipts, bank statements and other evidence.',
+        },
+        {
+          label: '2. Identify transactions',
+          detail: 'Determine which events have financial effects.',
+        },
+        {
+          label: '3. Journal entries',
+          detail: 'Record transactions in chronological order.',
+        },
+        {
+          label: '4. Ledger',
+          detail: 'Classify entries account by account.',
+        },
+        {
+          label: '5. Trial balance',
+          detail:
+            'Check whether total debit balances equal total credit balances.',
+        },
+        {
+          label: '6. Adjustments',
+          detail:
+            'Record outstanding expenses, accrued income and depreciation.',
+        },
+        {
+          label: '7. Financial statements',
+          detail: 'Prepare the required statements.',
+        },
+        {
+          label: '8. Review and reporting',
+          detail: 'Analyse the results and maintain supporting records.',
+        },
       ],
     },
-
-    // 12. EPEEX Founder Challenge
     {
-      id: 'm14-l1-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. The EPEEX Founder Challenge — Build Your First Business Accounts',
-    },
-    {
-      id: 'm14-l1-s12-p1',
+      id: 'b14-26',
       type: 'paragraph',
-      text: 'Start a digital business with ₹2,00,000 owner capital. Month 1: (1) ₹50,000 bank loan; (2) ₹60,000 laptop in cash; (3) ₹10,000 software/operating expenses; (4) ₹40,000 customer projects in cash; (5) ₹20,000 project on credit; (6) ₹5,000 paid towards supplier bill. Create **MY FIRST BUSINESS FINANCIAL RECORD** (Excel, Google Sheets or notebook):',
-    },
-    {
-      id: 'm14-l1-s12-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Part A — Classify Transactions:** Identify which affect Assets, Liabilities, Equity, Income and Expenses.',
-        '**Part B — Apply Accounting Equation:** Calculate final Assets, Liabilities and Equity (including income & expense effects).',
-        '**Part C — Cash vs Revenue:** Calculate total revenue earned, cash collected, customer receivables and total expenses.',
-        '**Part D — Explain Your Business:** Answer whether the business is profitable, has enough cash for next commitments, why the ₹20,000 credit sale differs from cash, and what to monitor next month.',
-      ],
+      text: 'A balanced trial balance is useful, but it does not prove that every transaction is correct. Errors can still exist even when debits and credits match.',
     },
 
-    // Final Thought
     {
-      id: 'm14-l1-final-h',
+      id: 'b14-27',
       type: 'heading',
       level: 2,
-      text: 'A Final Thought Before You Move Forward',
+      text: '5. The Three Financial Statements Every Founder Must Understand',
     },
     {
-      id: 'm14-l1-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Takeaway',
-      text: '**A founder does not need to personally perform every accounting task. But a founder must understand what the numbers are saying.** In Lesson 02, we will read and interpret the three major financial statements and identify what they reveal about a company’s financial health.',
-    },
-  ],
-  summary: [
-    'Bookkeeping records daily transactions; Accounting classifies and reports them; Finance uses financial information to make funding, spending, and investment decisions.',
-    'Every basic transaction affects one or more of the five accounting elements: Assets, Liabilities, Equity, Income, and Expenses.',
-    'The Accounting Equation (Assets = Liabilities + Equity) must always remain balanced, supported by double-entry accounting (Total Debits = Total Credits; DEALER memory aid).',
-    'Cash-basis accounting records transactions when cash moves, while accrual-basis accounting records income when earned and expenses when incurred.',
-    'Revenue, Profit, and Cash Flow are three different things—a profitable company can still suffer cash shortages if collections lag or inventory ties up cash.',
-    'The Balance Sheet (position), Income Statement (performance), and Cash Flow Statement (cash movement) work together to show financial health.',
-    'Disciplined founders separate personal and business money, document every transaction, track receivables, and apply the EPEEX F.I.N.A.N.C.E. Check.',
-  ],
-  references: [],
-};
-
-export const MODULE_14_LESSON_02: Partial<Lesson> = {
-  title: 'Reading Financial Statements: Understanding the True Health of a Business',
-  description:
-    'Read and connect the Income Statement, Balance Sheet, and Cash Flow Statement; calculate Working Capital, 6 key ratios, EBITDA, and Free Cash Flow; spot 5 financial warning signs; and apply the EPEEX S.I.G.N.A.L. Framework.',
-  readingTime: 28,
-  contentBlocks: [
-    {
-      id: 'm14-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain the purpose and structure of the three major financial statements.',
-        "Analyse a company's income statement and calculate important profit margins.",
-        'Interpret a balance sheet and understand working capital.',
-        'Read operating, investing and financing cash flows.',
-        'Explain how the three financial statements connect.',
-        'Calculate and interpret selected financial ratios.',
-        'Recognise financial warning signs and understand the importance of accounting notes.',
-        'Prepare a basic financial health assessment of a business.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm14-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm14-l2-intro-p1',
+      id: 'b14-28',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Today, think like a business analyst. Suppose you consider buying a small software company whose founder says: *\"Our company generates ₹50 lakh in annual revenue, has excellent growth potential and is already profitable.\"* Before trusting that claim, investigate: how much revenue becomes profit, how much cash it generates, how much debt it carries, whether customers pay on time, whether growth is sustainable, and whether expenses are growing faster than revenue.",
-    },
-
-    // 01. The Financial Story of a Business
-    {
-      id: 'm14-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. The Financial Story of a Business (Part 01 — The Three Statements)',
+      text: 'A founder should become comfortable with three core financial statements: 1. Profit & Loss Statement, 2. Balance Sheet, 3. Cash Flow Statement. They answer three different questions.',
     },
     {
-      id: 'm14-l2-s1-table',
+      id: 'b14-29',
       type: 'table',
-      headers: ['Financial Statement', 'Main Question'],
+      headers: ['Statement', 'Main question'],
       rows: [
-        ['Income Statement', 'Is the business profitable?'],
-        ['Balance Sheet', 'What is its financial position?'],
-        ['Cash Flow Statement', 'Is it generating and managing cash?'],
+        ['Profit & Loss', 'Did the business make a profit during the period?'],
+        [
+          'Balance Sheet',
+          'What does the business own and owe at a particular date?',
+        ],
+        ['Cash Flow', 'Where did cash come from and where did it go?'],
       ],
     },
     {
-      id: 'm14-l2-s1-p1',
+      id: 'b14-30',
       type: 'paragraph',
-      text: "These statements are connected. You should never judge a company's health using only one of them.",
+      text: 'They are connected, but they are not interchangeable.',
     },
 
-    // 02. The Income Statement
     {
-      id: 'm14-l2-s2-h',
+      id: 'b14-31',
       type: 'heading',
       level: 2,
-      text: '02. The Income Statement — Measuring Business Performance',
+      text: '6. Profit & Loss Statement — Is Your Business Earning?',
     },
     {
-      id: 'm14-l2-s2-p1',
+      id: 'b14-32',
       type: 'paragraph',
-      text: 'The Income Statement (Statement of Profit and Loss) reports performance over a period (month, quarter, half-year or financial year). Using a fictional EPEEX monthly illustration (1,000 subscribers × ₹89 = ₹89,000):',
+      text: 'The Profit & Loss Statement, also called the Income Statement or Statement of Profit and Loss, reports financial performance over a period. After applicable finance costs, taxes and other items, the business arrives at its profit or loss for the period.',
     },
     {
-      id: 'm14-l2-s2-table',
-      type: 'table',
-      headers: ['Illustrative Income Statement — Monthly (Fictional Teaching Figures)', 'Amount'],
-      rows: [
-        ['Subscription revenue', '₹89,000'],
-        ['Direct costs (Hosting ₹8,000 + Other direct ₹7,000)', '(₹15,000)'],
-        ['Gross Profit (Margin = ₹74,000 ÷ ₹89,000 ≈ 83.15%)', '₹74,000'],
-        ['Operating expenses (Marketing ₹15,000 + Admin ₹10,000 + Depreciation ₹2,000)', '(₹27,000)'],
-        ['Operating Profit', '₹47,000'],
-        ['Interest expense', '(₹1,000)'],
-        ['Profit Before Tax', '₹46,000'],
-        ['Tax expense', '(₹5,000)'],
-        ['Net Profit', '₹41,000'],
-      ],
-    },
-    {
-      id: 'm14-l2-s2-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Gross Profit:** Profit after deducting direct costs.',
-        '**Operating Profit:** Profit after deducting operating expenses, before financing costs and tax.',
-        '**Net Profit:** The final profit after relevant expenses, finance costs and taxes.',
-      ],
-    },
-    {
-      id: 'm14-l2-s2-p2',
-      type: 'paragraph',
-      text: 'A company may have excellent gross margins (₹83.15 per ₹100) yet poor net profitability because of high marketing, administrative, financing or other expenses. Always look beyond revenue.',
-    },
-
-    // 03. The Balance Sheet & Working Capital
-    {
-      id: 'm14-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. The Balance Sheet — Understanding What the Business Owns and Owes',
-    },
-    {
-      id: 'm14-l2-s3-p1',
-      type: 'paragraph',
-      text: 'The Balance Sheet shows assets, liabilities and equity at a specific date—a financial photograph where **Assets = Liabilities + Equity** (₹5,50,000 = ₹2,00,000 + ₹3,50,000):',
-    },
-    {
-      id: 'm14-l2-s3-table1',
-      type: 'table',
-      headers: ['Illustrative Balance Sheet — Assets (31 March)', 'Amount'],
-      rows: [
-        ['Cash and bank balance', '₹2,00,000'],
-        ['Customer receivables (earned, not yet cash)', '₹1,00,000'],
-        ['Equipment', '₹2,00,000'],
-        ['Other assets', '₹50,000'],
-        ['Total Assets', '₹5,50,000'],
-      ],
-    },
-    {
-      id: 'm14-l2-s3-table2',
-      type: 'table',
-      headers: ['Illustrative Balance Sheet — Liabilities & Equity (31 March)', 'Amount'],
-      rows: [
-        ['Supplier payables', '₹50,000'],
-        ['Bank loan', '₹1,50,000'],
-        ["Owner's equity", '₹3,50,000'],
-        ['Total Liabilities and Equity', '₹5,50,000'],
-      ],
-    },
-    {
-      id: 'm14-l2-s3-f1',
+      id: 'b14-33',
       type: 'formula',
-      label: 'Working Capital',
+      label: 'PROFIT & LOSS STRUCTURE',
       lines: [
         {
-          label: 'Example: ₹3,00,000 Current Assets − ₹1,50,000 Current Liabilities',
-          expression: 'Working Capital = Current Assets − Current Liabilities = ₹1,50,000',
+          label: 'Gross Profit',
+          expression: 'Revenue − Cost of Goods Sold = Gross Profit',
+          tone: 'blue',
+        },
+        {
+          label: 'Operating Profit',
+          expression: 'Gross Profit − Operating Expenses = Operating Profit',
           tone: 'green',
         },
       ],
     },
     {
-      id: 'm14-l2-s3-p2',
-      type: 'paragraph',
-      text: 'Positive working capital indicates a short-term asset buffer over short-term obligations, but context matters: slow inventory or overdue receivables can make the position less comfortable. Ask: **Can the business convert its current assets into cash when payments become due?**',
-    },
-
-    // 04. The Cash Flow Statement
-    {
-      id: 'm14-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. The Cash Flow Statement — Following the Actual Money',
-    },
-    {
-      id: 'm14-l2-s4-p1',
-      type: 'paragraph',
-      text: 'A business can report ₹5 lakh net profit yet have very little cash in the bank due to credit sales, paying suppliers early, buying equipment, repaying loans, receiving advances, or non-cash depreciation:',
-    },
-    {
-      id: 'm14-l2-s4-list',
+      id: 'b14-34',
       type: 'list',
       style: 'bullet',
       items: [
-        '**A. Operating Activities:** Cash generated or used by principal business activities (customer receipts, supplier/employee payments). Healthy core cash flow funds operations.',
-        '**B. Investing Activities:** Acquiring or disposing of long-term assets/investments (e.g., spending ₹2 lakh on computers is an investing outflow capitalised and depreciated—not an immediate ₹2 lakh loss).',
-        '**C. Financing Activities:** Raising and returning capital (bank loans, principal repayments, share issues, owner capital, dividends). Receiving a ₹5 lakh bank loan raises cash alongside a liability.',
+        '**Revenue:** Income earned from ordinary business activities.',
+        '**Cost of Goods Sold (COGS):** Cost attributable to the goods sold.',
+        '**Gross Profit:** Revenue minus COGS.',
+        '**Operating Expenses:** Costs such as rent, salaries, advertising and administration.',
+        '**Operating Profit:** Profit from operations before applicable finance costs and taxes.',
+        '**Net Profit:** The final profit after relevant expenses, finance costs, taxes and other applicable items.',
       ],
     },
     {
-      id: 'm14-l2-s4-table',
+      id: 'b14-35',
+      type: 'heading',
+      level: 3,
+      text: 'Example: A small footwear business',
+    },
+    {
+      id: 'b14-36',
       type: 'table',
-      headers: ['Simple Cash Flow Example (Opening Cash ₹1,20,000)', 'Amount'],
+      headers: ['Particulars', 'Amount'],
       rows: [
-        ['Operating cash inflow', '₹1,00,000'],
-        ['Investing cash outflow', '(₹40,000)'],
-        ['Financing cash inflow', '₹20,000'],
-        ['Net increase in cash', '₹80,000'],
-        ['Closing cash balance', '₹2,00,000'],
-      ],
-    },
-
-    // 05. Connecting the Three Statements
-    {
-      id: 'm14-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. How the Three Financial Statements Work Together (Part 02)',
-    },
-    {
-      id: 'm14-l2-s5-compare',
-      type: 'compare',
-      leftTitle: 'Example 1 — ₹50,000 Project on Credit',
-      leftItems: [
-        'Income Statement: Revenue +₹50,000 (when recognition requirements are met).',
-        'Balance Sheet: Customer receivables +₹50,000; net profit contributes to retained earnings in equity.',
-        'Cash Flow: No immediate cash receipt until customer pays (then cash rises, receivables fall).',
-      ],
-      rightTitle: 'Example 2 — ₹1,00,000 Equipment in Cash',
-      rightItems: [
-        'Balance Sheet: Cash decreases, equipment increases.',
-        'Cash Flow: Shown as an investing cash outflow.',
-        'Income Statement: Not necessarily an immediate full expense; capitalised and depreciated over useful life.',
+        ['Sales Revenue', '₹5,00,000'],
+        ['Cost of Goods Sold', '₹3,00,000'],
+        ['Gross Profit', '₹2,00,000'],
+        ['Rent', '₹25,000'],
+        ['Salaries', '₹50,000'],
+        ['Marketing', '₹20,000'],
+        ['Electricity and other expenses', '₹10,000'],
+        ['Operating Profit', '₹95,000'],
       ],
     },
     {
-      id: 'm14-l2-s5-note',
-      type: 'note',
-      label: 'Key Connection',
-      text: '**No single statement tells the complete story.** Net profit feeds equity on the Balance Sheet, while depreciation, receivables and payables reconcile profit with operating cash flow.',
-    },
-
-    // 06. Financial Ratios
-    {
-      id: 'm14-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Financial Ratios: Turning Numbers into Decisions (Part 03)',
-    },
-    {
-      id: 'm14-l2-s6-p1',
+      id: 'b14-37',
       type: 'paragraph',
-      text: 'Ratios compare relationships between numbers to spot trends and ask better questions—always interpret them alongside industry, business model, accounting policies and historical trends:',
+      text: 'For simplicity, assume there are no finance costs, taxes or other adjustments in this illustration. The resulting profit before those items is ₹95,000.',
     },
     {
-      id: 'm14-l2-s6-f1',
+      id: 'b14-38',
       type: 'formula',
-      label: 'Six Essential Financial Ratios',
+      label: 'PROFIT MARGINS',
       lines: [
         {
-          label: '1. Current Ratio (₹4L ÷ ₹2L = 2:1 — watch idle cash or slow stock)',
+          label: 'Gross Profit Margin',
+          expression: 'Gross Profit Margin = (Gross Profit ÷ Revenue) × 100',
+          tone: 'blue',
+        },
+        {
+          label: 'Footwear Example',
+          expression: '₹2,00,000 ÷ ₹5,00,000 × 100 = 40%',
+          tone: 'green',
+        },
+        {
+          label: 'Net Profit Margin',
+          expression: 'Net Profit Margin = (Net Profit ÷ Revenue) × 100',
+          tone: 'white',
+        },
+      ],
+    },
+    {
+      id: 'b14-39',
+      type: 'paragraph',
+      text: 'This means the business retains ₹40 as gross profit for every ₹100 of sales before operating expenses and other applicable costs. For Net Profit Margin, use net profit after the relevant expenses and taxes for the period. A business with high sales but a very low net profit margin may have a cost problem, pricing problem or inefficient operating structure.',
+    },
+    {
+      id: 'b14-40',
+      type: 'note',
+      label: 'FOUNDER INSIGHT',
+      text: '**Founder insight:** Revenue tells you how much business you generated. Profit tells you what remained after the relevant costs. **Neither number alone tells you whether the business has enough cash.**',
+    },
+
+    {
+      id: 'b14-41',
+      type: 'heading',
+      level: 2,
+      text: '7. Balance Sheet — What Is the Financial Position of Your Business?',
+    },
+    {
+      id: 'b14-42',
+      type: 'paragraph',
+      text: "The Balance Sheet shows the financial position of a business at a specific date. It is a snapshot, not a record of performance over the entire month. It organises the business's assets, liabilities and equity.",
+    },
+    {
+      id: 'b14-43',
+      type: 'table',
+      headers: ['Assets', 'Amount'],
+      rows: [
+        ['Cash', '₹2,00,000'],
+        ['Inventory', '₹1,50,000'],
+        ['Equipment', '₹1,00,000'],
+        ['Customer receivables', '₹50,000'],
+        ['Total Assets', '₹5,00,000'],
+      ],
+    },
+    {
+      id: 'b14-44',
+      type: 'table',
+      headers: ['Liabilities and Equity', 'Amount'],
+      rows: [
+        ['Bank Loan', '₹1,50,000'],
+        ['Supplier Payables', '₹50,000'],
+        ["Owner's Equity", '₹3,00,000'],
+        ['Total Liabilities + Equity', '₹5,00,000'],
+      ],
+    },
+    {
+      id: 'b14-45',
+      type: 'paragraph',
+      text: 'The equation balances: **₹5,00,000 = ₹2,00,000 + ₹3,00,000**.',
+    },
+    {
+      id: 'b14-46',
+      type: 'compare',
+      leftTitle: 'Current vs Non-Current Assets',
+      leftTone: 'blue',
+      leftItems: [
+        'Current assets: Expected to be realised, sold or consumed in the normal operating cycle or within the applicable current classification period (cash, receivables, inventory).',
+        'Non-current assets: Resources held for longer-term use (machinery, buildings, certain intangible assets).',
+      ],
+      rightTitle: 'Current vs Non-Current Liabilities',
+      rightTone: 'rose',
+      rightItems: [
+        'Current liabilities: Obligations expected to be settled within the normal operating cycle or applicable current classification period.',
+        'Non-current liabilities: Longer-term obligations, such as certain long-term borrowings.',
+        'The exact classification follows the accounting standards applicable to the entity.',
+      ],
+    },
+    {
+      id: 'b14-47',
+      type: 'paragraph',
+      text: "Why should a founder care? A business may have ₹10 lakh worth of assets but also owe ₹9 lakh. The asset figure looks impressive, but the obligations are also substantial. A founder must examine: How much cash is available? How much money is tied up in inventory? How much do customers owe? How much does the business owe suppliers and lenders? Is the business relying excessively on debt? A Balance Sheet helps you understand the structure behind the business's financial position.",
+    },
+
+    {
+      id: 'b14-48',
+      type: 'heading',
+      level: 2,
+      text: '8. Cash Flow Statement — Profit Does Not Mean Cash',
+    },
+    {
+      id: 'b14-49',
+      type: 'paragraph',
+      text: 'This is one of the most important lessons in financial literacy. **Profit and cash are different.** A company can report a profit but still experience a cash shortage. Why? Because customers may buy on credit, inventory may consume cash before it is sold, loan principal repayments use cash without being recorded as P&L expenses, equipment purchases consume cash as assets first, and suppliers may need to be paid before customers pay the business.',
+    },
+    {
+      id: 'b14-50',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Operating Activities',
+          description:
+            'Cash generated or used by the main business operations: cash received from customers, payments to suppliers, salary payments, rent and other operating payments.',
+        },
+        {
+          title: 'B. Investing Activities',
+          description:
+            'Cash used for or received from long-term investments and assets: purchasing machinery, purchasing equipment, selling business assets, acquiring certain long-term investments.',
+        },
+        {
+          title: 'C. Financing Activities',
+          description:
+            'Cash movements involving owners and lenders: receiving a bank loan, receiving capital from owners or investors, repaying loan principal, paying dividends.',
+        },
+      ],
+    },
+    {
+      id: 'b14-51',
+      type: 'paragraph',
+      text: "A founder's example: Suppose a business has earned ₹2,00,000 in sales, but ₹1,00,000 of those sales are still unpaid by customers. The business has recognised revenue for the credit sales if the relevant revenue-recognition requirements are met, but has not received that ₹1,00,000 in cash. Now imagine it must pay ₹60,000 to suppliers, ₹30,000 in salaries, and ₹20,000 in rent. The business may show a profit in its accounts and still face pressure when those payments become due. This is why cash flow management is essential.",
+    },
+    {
+      id: 'b14-52',
+      type: 'note',
+      label: 'CASH FLOW TRUTH',
+      text: '**A profitable business can fail if it cannot pay its obligations when they fall due.**',
+    },
+
+    {
+      id: 'b14-53',
+      type: 'heading',
+      level: 2,
+      text: '9. The Most Important Accounting Concepts',
+    },
+    {
+      id: 'b14-54',
+      type: 'paragraph',
+      text: 'To read financial statements properly, you must understand the principles behind the numbers.',
+    },
+    {
+      id: 'b14-55',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Accrual Basis of Accounting',
+          description:
+            'Transactions are generally recorded when the relevant economic activity occurs, rather than only when cash is received or paid (e.g., service in March paid in April belongs to March).',
+        },
+        {
+          title: '2. Cash Basis',
+          description:
+            'Transactions are recorded when money is received or paid. Useful for basic cash tracking, but does not show outstanding receivables, payables and other accruals.',
+        },
+        {
+          title: '3. Matching Concept',
+          description:
+            'Expenses related to generating revenue should be recognised in the appropriate accounting period (e.g., cost of sold goods recognised as COGS in that period).',
+        },
+        {
+          title: '4. Going Concern',
+          description:
+            'Financial statements are normally prepared on the assumption that the business will continue operating for the foreseeable future, unless circumstances indicate otherwise.',
+        },
+        {
+          title: '5. Consistency',
+          description:
+            'Using consistent accounting policies over time helps users compare financial performance across periods. A change in policy may require appropriate disclosure.',
+        },
+        {
+          title: '6. Prudence',
+          description:
+            'Exercising caution when making judgements under uncertainty. It does not mean deliberately understating assets or profits.',
+        },
+        {
+          title: '7. Materiality',
+          description:
+            "Information is material if omitting, misstating or obscuring it could reasonably influence users' decisions.",
+        },
+      ],
+    },
+    {
+      id: 'b14-56',
+      type: 'paragraph',
+      text: 'These concepts help make financial information more useful, comparable and understandable.',
+    },
+
+    {
+      id: 'b14-57',
+      type: 'heading',
+      level: 2,
+      text: '10. Working Capital — The Money Needed to Keep Operations Moving',
+    },
+    {
+      id: 'b14-58',
+      type: 'paragraph',
+      text: 'A business can have a good product, strong sales and positive profits, but still struggle because too much money is locked in daily operations. This is where working capital becomes important.',
+    },
+    {
+      id: 'b14-59',
+      type: 'formula',
+      label: 'WORKING CAPITAL FORMULA',
+      lines: [
+        {
+          label: 'Formula',
+          expression: 'Working Capital = Current Assets − Current Liabilities',
+          tone: 'blue',
+        },
+        {
+          label: 'Example',
+          expression: '₹3,00,000 − ₹1,20,000 = ₹1,80,000',
+          tone: 'green',
+        },
+      ],
+    },
+    {
+      id: 'b14-60',
+      type: 'table',
+      headers: ['Particulars', 'Amount'],
+      rows: [
+        ['Cash', '₹1,00,000'],
+        ['Inventory', '₹1,50,000'],
+        ['Receivables', '₹50,000'],
+        ['Current Assets', '₹3,00,000'],
+        ['Supplier Payables', '₹80,000'],
+        ['Short-term Loan', '₹40,000'],
+        ['Current Liabilities', '₹1,20,000'],
+      ],
+    },
+    {
+      id: 'b14-61',
+      type: 'paragraph',
+      text: 'Positive working capital can indicate a short-term financial cushion, but it does not automatically mean the business is healthy. Inventory may be difficult to sell, or receivables may be difficult to collect.',
+    },
+    {
+      id: 'b14-62',
+      type: 'flow',
+      title: 'Understand the operating cycle',
+      steps: [
+        { label: '1. Business purchases inventory' },
+        { label: '2. Inventory is stored or processed' },
+        { label: '3. Products are sold' },
+        { label: '4. Customers pay immediately or later' },
+        {
+          label: '5. Pay obligations & purchase more inventory',
+        },
+      ],
+    },
+    {
+      id: 'b14-63',
+      type: 'paragraph',
+      text: 'The longer cash remains tied up in this cycle, the more working capital pressure the business may face. A founder should monitor: Inventory movement, Customer payment delays, Supplier payment terms, and Cash available for daily operations.',
+    },
+
+    {
+      id: 'b14-64',
+      type: 'heading',
+      level: 2,
+      text: '11. Inventory, Receivables and Payables',
+    },
+    {
+      id: 'b14-65',
+      type: 'paragraph',
+      text: 'These three areas can quietly create serious financial pressure.',
+    },
+    {
+      id: 'b14-66',
+      type: 'cards',
+      items: [
+        {
+          title: 'Inventory',
+          description:
+            'Goods held for sale, materials used in production or work in progress. Example: 100 products at ₹500 = ₹50,000; 60 sold = ₹30,000 COGS; 40 remaining = ₹20,000 inventory. Cost is recognised as expense when sold/consumed.',
+        },
+        {
+          title: 'Accounts Receivable',
+          description:
+            'Money customers owe the business for goods or services already supplied on credit. Example: ₹40,000 credit sale is recorded as a receivable until the customer pays.',
+        },
+        {
+          title: 'Accounts Payable',
+          description:
+            'Money the business owes suppliers for goods or services received. Example: ₹25,000 materials purchased on credit is recorded as a supplier payable until payment is made.',
+        },
+      ],
+    },
+    {
+      id: 'b14-67',
+      type: 'note',
+      label: 'WORKING CAPITAL INSIGHT',
+      text: '**Founder insight:** High sales do not guarantee strong cash flow. **If customers pay slowly while suppliers demand quick payment, the business can experience a cash shortage.**',
+    },
+
+    {
+      id: 'b14-68',
+      type: 'heading',
+      level: 2,
+      text: '12. Depreciation — Why Assets Lose Accounting Value Over Time',
+    },
+    {
+      id: 'b14-69',
+      type: 'paragraph',
+      text: 'Imagine you purchase a computer for ₹60,000 for business use and expect to use it for three years. It would often be inappropriate to treat the entire purchase price as an ordinary operating expense in the month of purchase. Instead, the asset may be recognised and its depreciable amount allocated over its useful life.',
+    },
+    {
+      id: 'b14-70',
+      type: 'formula',
+      label: 'SIMPLIFIED STRAIGHT-LINE ILLUSTRATION',
+      lines: [
+        {
+          label: 'Asset Details',
+          expression:
+            'Cost: ₹60,000  |  Residual value: ₹6,000  |  Useful life: 3 years',
+          tone: 'blue',
+        },
+        {
+          label: 'Annual Depreciation',
+          expression: '(₹60,000 − ₹6,000) ÷ 3 = ₹18,000 per year',
+          tone: 'green',
+        },
+        {
+          label: 'Monthly Depreciation',
+          expression: '₹18,000 ÷ 12 = ₹1,500 per month',
+          tone: 'white',
+        },
+      ],
+    },
+    {
+      id: 'b14-71',
+      type: 'paragraph',
+      text: "Depreciation is an accounting allocation of an asset's depreciable amount over its useful life. It is not necessarily the same as the asset's market value falling by that amount. Why should a founder understand it? Because depreciation affects reported profit, the carrying amount of assets and certain financial ratios, even though depreciation itself is not a cash payment in the period it is recorded.",
+    },
+
+    {
+      id: 'b14-72',
+      type: 'heading',
+      level: 2,
+      text: '13. Financial Ratios — Turning Numbers into Business Insights',
+    },
+    {
+      id: 'b14-73',
+      type: 'paragraph',
+      text: 'Financial statements contain a lot of numbers. Ratios help you interpret relationships between those numbers. Here are some useful introductory ratios.',
+    },
+    {
+      id: 'b14-74',
+      type: 'formula',
+      label: 'SIX INTRODUCTORY FINANCIAL RATIOS',
+      lines: [
+        {
+          label: 'A. Current Ratio (e.g. ₹3,00,000 ÷ ₹1,50,000 = 2:1)',
           expression: 'Current Ratio = Current Assets ÷ Current Liabilities',
           tone: 'blue',
         },
         {
-          label: '2. Debt-to-Equity (₹3L ÷ ₹6L = 0.5 — check debt & lease definitions)',
-          expression: "Debt-to-Equity = Total Debt ÷ Shareholders' Equity",
-          tone: 'white',
-        },
-        {
-          label: '3. Gross Profit Margin (₹6L ÷ ₹10L = 60%)',
-          expression: 'Gross Profit Margin = (Gross Profit ÷ Revenue) × 100',
-          tone: 'green',
-        },
-        {
-          label: '4. Net Profit Margin (₹1L ÷ ₹10L = 10%)',
-          expression: 'Net Profit Margin = (Net Profit ÷ Revenue) × 100',
+          label: 'B. Gross Profit Margin',
+          expression: 'Gross Profit Margin = Gross Profit ÷ Revenue × 100',
           tone: 'blue',
         },
         {
-          label: '5. Return on Equity (₹1.2L ÷ ₹6L = 20% — high debt can inflate ROE)',
-          expression: "ROE = (Net Profit ÷ Average Shareholders' Equity) × 100",
+          label: 'C. Net Profit Margin',
+          expression: 'Net Profit Margin = Net Profit ÷ Revenue × 100',
+          tone: 'green',
+        },
+        {
+          label: 'D. Debt-to-Equity Ratio',
+          expression: "Debt-to-Equity = Total Debt ÷ Shareholders' Equity",
+          tone: 'green',
+        },
+        {
+          label: 'E. Inventory Turnover',
+          expression:
+            'Inventory Turnover = Cost of Goods Sold ÷ Average Inventory',
           tone: 'white',
         },
         {
-          label: '6. Receivables Turnover (Net Credit Sales ÷ Avg Receivables) & DSO',
-          expression: 'DSO ≈ (Average Trade Receivables ÷ Net Credit Sales) × Days',
-          tone: 'green',
+          label: 'F. Return on Assets (ROA)',
+          expression: 'ROA = Net Profit ÷ Average Total Assets × 100',
+          tone: 'white',
         },
       ],
     },
-
-    // 07 & 08. EBITDA & Free Cash Flow
     {
-      id: 'm14-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07 & 08. EBITDA and Free Cash Flow',
-    },
-    {
-      id: 'm14-l2-s7-p1',
+      id: 'b14-75',
       type: 'paragraph',
-      text: '**EBITDA** (**Earnings Before Interest, Taxes, Depreciation and Amortisation**) examines operating performance before financing, tax and non-cash effects. **Warning: EBITDA is not the same as cash flow**—a company with positive EBITDA can still struggle with late customer payments, high capital expenditure, loan repayments, working capital and taxes. Always check how EBITDA is adjusted.',
+      text: 'Do not treat 2:1 Current Ratio as a universal target — appropriate levels depend on the industry, business model and quality of current assets. Always check what a company includes in debt and equity before comparing Debt-to-Equity ratios.',
     },
     {
-      id: 'm14-l2-s7-f1',
-      type: 'formula',
-      label: 'Free Cash Flow (Cash Available After Capital Investment)',
-      lines: [
-        {
-          label: 'Example: ₹5,00,000 Operating Cash Flow − ₹2,00,000 Capital Expenditure',
-          expression: 'Free Cash Flow = Operating Cash Flow − Capital Expenditure = ₹3,00,000',
-          tone: 'green',
-        },
-      ],
-    },
-
-    // 09. Five Warning Signs
-    {
-      id: 'm14-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Five Warning Signs You Should Never Ignore (Part 04)',
-    },
-    {
-      id: 'm14-l2-s9-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Warning 1 — Revenue grows, but receivables grow much faster:** Customers take longer to pay; check overdue balances and bad debts.',
-        '**Warning 2 — Profit grows, but operating cash flow is weak:** Profit relies on credit sales or accounting items that don’t immediately produce cash.',
-        '**Warning 3 — Debt increases rapidly:** Check interest costs, repayment schedules and operating cash coverage.',
-        '**Warning 4 — Inventory increases without matching sales growth:** Slow-moving stock ties up cash and creates expiry/obsolescence risk (especially in pharmacies).',
-        '**Warning 5 — Profits depend on unusual or one-time gains:** Separate recurring operations from asset sales or exceptional events.',
-      ],
-    },
-
-    // 10 & 11. Notes & Reading an Annual Report
-    {
-      id: 'm14-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10 & 11. Notes to Accounts & Reading a Real Annual Report',
-    },
-    {
-      id: 'm14-l2-s10-p1',
-      type: 'paragraph',
-      text: 'Reading only the headline pages of an annual report is not enough. **Notes to Accounts** disclose revenue recognition policies, debt terms, impairments, **Related-Party Transactions** (deals with directors or connected entities) and **Contingent Liabilities** (possible obligations like pending legal claims). Examine **Management Commentary** alongside the financial statements, not as independent proof.',
-    },
-    {
-      id: 'm14-l2-s10-flow',
-      type: 'flow',
-      title: '6-Step Reading Sequence for Real Annual Reports (Infosys, Tata Motors, Reliance, Zomato)',
-      steps: [
-        { label: '1. Business', detail: 'What does it sell, who are customers, how does it earn revenue?' },
-        { label: '2. Income Statement', detail: 'Check revenue growth, margins, operating expenses, finance costs & net profit.' },
-        { label: '3. Balance Sheet', detail: 'Check cash, receivables, inventory, borrowings, payables & equity.' },
-        { label: '4. Cash Flow', detail: 'Compare operating, investing, financing flows & CapEx.' },
-        { label: '5. Notes', detail: 'Read policies, debt details, related-party & contingent items.' },
-        { label: '6. Multi-Year Trend', detail: 'Compare at least 3 years to spot real patterns.' },
-      ],
-    },
-
-    // 12. EPEEX S.I.G.N.A.L. Framework
-    {
-      id: 'm14-l2-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. The EPEEX S.I.G.N.A.L. Framework (Part 05)',
-    },
-    {
-      id: 'm14-l2-s12-flow',
-      type: 'flow',
-      title: 'S → I → G → N → A → L',
-      steps: [
-        { label: 'S — SALES', detail: 'Understand revenue sources, growth and customer concentration.' },
-        { label: 'I — INCOME', detail: 'Examine gross, operating and net profit margins.' },
-        { label: 'G — GEARING', detail: 'Understand debt, interest obligations and equity structure.' },
-        { label: 'N — NET WORKING CAPITAL', detail: 'Study current assets, liabilities, receivables, inventory & payables.' },
-        { label: 'A — ACTUAL CASH', detail: 'Compare operating cash flow with reported profit and CapEx.' },
-        { label: 'L — LONG-TERM RISKS', detail: 'Read notes, commitments, contingent liabilities & commentary.' },
-      ],
-    },
-
-    // 13. EPEEX Founder Challenge — NovaTech
-    {
-      id: 'm14-l2-s13-h',
-      type: 'heading',
-      level: 2,
-      text: '13. The EPEEX Founder Challenge — Become a Financial Analyst (NovaTech)',
-    },
-    {
-      id: 'm14-l2-s13-p1',
-      type: 'paragraph',
-      text: 'Evaluate fictional SaaS company **NovaTech Solutions Pvt. Ltd.** using these simplified annual figures and prepare a 1-page report titled **NOVATECH — FINANCIAL HEALTH ANALYSIS**:',
-    },
-    {
-      id: 'm14-l2-s13-table1',
-      type: 'table',
-      headers: ['NovaTech Income Statement & Cash Flow', 'Amount'],
-      rows: [
-        ['Revenue', '₹20,00,000'],
-        ['Direct service costs', '₹6,00,000'],
-        ['Operating expenses (excl. depreciation)', '₹8,00,000'],
-        ['Depreciation', '₹1,00,000'],
-        ['Interest expense', '₹50,000'],
-        ['Tax expense', '₹1,00,000'],
-        ['Operating cash flow', '₹2,50,000'],
-        ['Capital expenditure', '₹1,00,000'],
-        ['Loan principal repayment', '₹50,000'],
-      ],
-    },
-    {
-      id: 'm14-l2-s13-table2',
-      type: 'table',
-      headers: ['NovaTech Balance Sheet', 'Amount'],
-      rows: [
-        ['Cash and bank', '₹2,00,000'],
-        ['Trade receivables', '₹3,00,000'],
-        ['Other current assets', '₹1,00,000'],
-        ['Equipment & other non-current assets', '₹8,00,000'],
-        ['Total Assets', '₹14,00,000'],
-        ['Current liabilities', '₹3,00,000'],
-        ['Long-term borrowings', '₹4,00,000'],
-        ['Equity', '₹7,00,000'],
-        ['Total Liabilities and Equity', '₹14,00,000'],
-      ],
-    },
-    {
-      id: 'm14-l2-s13-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Part A — Profitability:** Calculate Gross Profit, Gross Profit Margin, Operating Profit, Net Profit, and Net Profit Margin.',
-        '**Part B — Financial Position:** Calculate Total Current Assets, Current Ratio, Total Debt, and Debt-to-Equity Ratio.',
-        '**Part C — Cash Generation:** Calculate Free Cash Flow, compare Operating Cash Flow vs Net Profit, and explain what the difference indicates.',
-        '**Part D — Analyst Questions:** Assess profitability, short-term liquidity, debt level, OCF vs Net Profit gap, and additional info needed.',
-        '**Part E — Conclusion:** Include 3 positive observations, 3 risks/questions, overall assessment, and additional information required—reasoned with numbers.',
-      ],
-    },
-
-    // Final Founder's Reflection
-    {
-      id: 'm14-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: "Final Founder's Reflection",
-    },
-    {
-      id: 'm14-l2-final-note',
+      id: 'b14-76',
       type: 'note',
-      variant: 'amber',
-      label: 'Module 14 Lessons Complete · Next: Module 15',
-      text: 'A company can have impressive revenue and poor cash management, or report profit while struggling to pay suppliers. You should never be completely dependent on someone else to understand your own business’s financial condition. **Next Module: Module 15 — Financial Management** (budgeting, cash flow planning, cost control, break-even analysis & forecasting). Understanding the numbers is important; knowing what to do with them is even more important!',
+      label: 'RATIO RULE',
+      text: '**Never analyse a ratio in isolation.** Compare it with previous periods, competitors with similar business models and relevant industry benchmarks.',
+    },
+
+    {
+      id: 'b14-77',
+      type: 'heading',
+      level: 2,
+      text: '14. Accounting in the Indian Business Environment',
+    },
+    {
+      id: 'b14-78',
+      type: 'paragraph',
+      text: 'If you want to build a business in India, you should understand the basic financial and compliance environment.',
+    },
+    {
+      id: 'b14-79',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Financial Year',
+          description:
+            'In India, the standard financial year generally runs from 1 April to 31 March (e.g., FY 2026–27 runs from 1 April 2026 to 31 March 2027).',
+        },
+        {
+          title: 'B. GST and Business Accounting',
+          description:
+            'GST is an indirect tax system. Maintain tax invoices (GSTIN, invoice number/date, recipient details, HSN/SAC, taxable value, tax details) and outward/input tax credit records. GST collected is not automatically business revenue, and eligible ITC is not simply an ordinary expense. Use current official guidance and qualified professional support.',
+        },
+        {
+          title: 'C. Accounting Standards in India',
+          description:
+            'AS (Accounting Standards), Ind AS (Indian Accounting Standards), ICAI (Institute of Chartered Accountants of India), MCA (Ministry of Corporate Affairs). Applicable framework depends on entity type, size and legal status.',
+        },
+        {
+          title: 'D. Audit',
+          description:
+            'Independent examination of financial information and records within applicable audit requirements. Reliable records and controls build stakeholder confidence and improve accountability.',
+        },
+      ],
+    },
+
+    {
+      id: 'b14-80',
+      type: 'heading',
+      level: 2,
+      text: "15. How to Read a Company's Annual Report Like a Founder",
+    },
+    {
+      id: 'b14-81',
+      type: 'paragraph',
+      text: 'An annual report is more than a collection of pages. It can help you understand how a company performs, what it owns, what it owes and what risks it faces. When reviewing an annual report, use this sequence:',
+    },
+    {
+      id: 'b14-82',
+      type: 'flow',
+      title: 'Annual Report Reading Sequence',
+      steps: [
+        {
+          label: 'Step 1 — Business overview',
+          detail:
+            'Understand what the company sells, customers and how it earns revenue.',
+        },
+        {
+          label: 'Step 2 — Profit & Loss Statement',
+          detail:
+            'Look at revenue, expenses, operating profit and net profit vs previous periods.',
+        },
+        {
+          label: 'Step 3 — Balance Sheet',
+          detail:
+            'Examine cash, inventory, receivables, borrowings, assets and equity.',
+        },
+        {
+          label: 'Step 4 — Cash Flow Statement',
+          detail:
+            'Check whether operations generate cash or depend heavily on external funding.',
+        },
+        {
+          label: 'Step 5 — Notes to accounts',
+          detail:
+            'Explain accounting policies, important balances, commitments and risks.',
+        },
+        {
+          label: 'Step 6 — Compare multiple years',
+          detail:
+            'Look for patterns in revenue, margins, debt, cash flow and working capital.',
+        },
+      ],
+    },
+    {
+      id: 'b14-83',
+      type: 'paragraph',
+      text: 'Your annual-report exercise: Choose a listed Indian company you recognise. Download its latest annual report from its official investor-relations website or the stock exchange. Try to answer: Is revenue growing? Is profit growing at the same pace? Does operating cash flow support the reported profit? Is debt increasing or decreasing? Are receivables or inventory growing unusually fast? What risks does management discuss? Do not judge a company only by its share price or headline revenue.',
+    },
+
+    {
+      id: 'b14-84',
+      type: 'heading',
+      level: 2,
+      text: '16. A Practical Financial Case Study — The Business That Looked Profitable',
+    },
+    {
+      id: 'b14-85',
+      type: 'paragraph',
+      text: "Let's analyse a fictional business called **UrbanCraft**, which sells home décor products. During one month:",
+    },
+    {
+      id: 'b14-86',
+      type: 'table',
+      headers: ['Particulars', 'Amount'],
+      rows: [
+        ['Sales Revenue', '₹2,00,000'],
+        ['Cost of Goods Sold', '₹1,20,000'],
+        ['Gross Profit', '₹80,000'],
+        ['Rent', '₹15,000'],
+        ['Salaries', '₹25,000'],
+        ['Marketing', '₹10,000'],
+        ['Other operating expenses', '₹5,000'],
+        ['Operating Profit', '₹25,000'],
+      ],
+    },
+    {
+      id: 'b14-87',
+      type: 'example',
+      company: 'UrbanCraft',
+      title: 'UrbanCraft: Operating Profit vs Cash Reality',
+      text: 'Assume there are no additional finance costs, taxes or adjustments in this simplified example. At first glance, UrbanCraft looks profitable.\n\nBut now consider:\n• ₹70,000 of sales remain unpaid by customers.\n• ₹40,000 is tied up in unsold inventory.\n• A supplier payment of ₹35,000 is due soon.\n• The business has only ₹20,000 available in its bank account.\n\nWhat is happening? The business has reported an operating profit, but its cash position is tight. The founder must investigate:\n• 1. Why are customers taking so long to pay?\n• 2. Is inventory moving slowly?\n• 3. Can supplier payment terms be managed responsibly?\n• 4. Is the business generating enough operating cash?\n• 5. Does the business need a better working-capital plan?',
+    },
+    {
+      id: 'b14-88',
+      type: 'note',
+      label: 'CASE INSIGHT',
+      text: 'This is the difference between reading a profit figure and understanding the business. **A founder must understand both performance and financial position.**',
+    },
+
+    {
+      id: 'b14-89',
+      type: 'heading',
+      level: 2,
+      text: '17. Common Financial Mistakes Founders Must Avoid',
+    },
+    {
+      id: 'b14-90',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Confusing revenue with profit',
+          description: 'High sales do not automatically mean a healthy business.',
+        },
+        {
+          title: '2. Confusing profit with cash',
+          description: 'Credit sales and unpaid bills can create cash pressure.',
+        },
+        {
+          title: '3. Ignoring personal and business finances',
+          description: 'Mixing accounts makes financial tracking unreliable.',
+        },
+        {
+          title: '4. Ignoring small expenses',
+          description: 'Many small costs can significantly reduce margins.',
+        },
+        {
+          title: '5. Buying inventory without demand analysis',
+          description: 'Unsold stock can lock up working capital.',
+        },
+        {
+          title: '6. Not following up on receivables',
+          description: 'Delayed customer payments can weaken liquidity.',
+        },
+        {
+          title: '7. Treating every purchase as an expense',
+          description: 'Some purchases create assets.',
+        },
+        {
+          title: '8. Ignoring debt obligations',
+          description:
+            'Borrowing must be understood in relation to repayment capacity.',
+        },
+        {
+          title: '9. Keeping incomplete records',
+          description: 'Missing invoices and receipts make reporting unreliable.',
+        },
+        {
+          title: '10. Looking at only one financial statement',
+          description:
+            'The P&L, Balance Sheet and Cash Flow Statement must be read together.',
+        },
+      ],
+    },
+
+    {
+      id: 'b14-91',
+      type: 'heading',
+      level: 2,
+      text: '18. The EPEEX F.I.N.A.N.C.E. Framework',
+    },
+    {
+      id: 'b14-92',
+      type: 'paragraph',
+      text: 'To help you remember the financial thinking process, I want to introduce an original EPEEX learning framework. This is an EPEEX teaching tool, not a formal accounting standard.',
+    },
+    {
+      id: 'b14-93',
+      type: 'cards',
+      items: [
+        {
+          title: 'F — Follow the Money',
+          description: 'Track where money enters and leaves the business.',
+        },
+        {
+          title: 'I — Identify the Financial Position',
+          description: 'Understand assets, liabilities and equity.',
+        },
+        {
+          title: 'N — Notice Profitability',
+          description: 'Analyse revenue, costs, margins and profit.',
+        },
+        {
+          title: 'A — Analyse Cash Flow',
+          description:
+            'Check whether the business can meet its cash obligations.',
+        },
+        {
+          title: 'N — Never Ignore Records',
+          description:
+            'Maintain complete, accurate and organised financial documentation.',
+        },
+        {
+          title: 'C — Compare Performance',
+          description:
+            'Review financial results across periods and against relevant benchmarks.',
+        },
+        {
+          title: 'E — Evaluate Financial Health',
+          description:
+            'Use financial statements and ratios to identify strengths, weaknesses and risks.',
+        },
+      ],
+    },
+    {
+      id: 'b14-94',
+      type: 'paragraph',
+      text: 'The purpose is simple: never make important business decisions without understanding their financial impact.',
+    },
+
+    {
+      id: 'b14-95',
+      type: 'heading',
+      level: 2,
+      text: '19. Your Role as a Founder: What You Must Review Every Month',
+    },
+    {
+      id: 'b14-96',
+      type: 'paragraph',
+      text: 'You do not have to personally enter every accounting transaction. You may work with an accountant or finance professional. But you should know what to review.',
+    },
+    {
+      id: 'b14-97',
+      type: 'table',
+      headers: ['Area', 'Questions to ask'],
+      rows: [
+        ['Revenue', 'How much did we earn?'],
+        ['Profitability', 'How much profit remained?'],
+        ['Expenses', 'Which costs increased?'],
+        ['Cash', 'How much cash is available?'],
+        ['Receivables', 'How much do customers owe us?'],
+        ['Payables', 'How much do we owe suppliers?'],
+        ['Inventory', 'How much stock is unsold?'],
+        ['Debt', 'What repayments are approaching?'],
+        ['Performance', 'Are we improving compared with previous months?'],
+      ],
+    },
+    {
+      id: 'b14-98',
+      type: 'paragraph',
+      text: 'A good founder does not wait until a financial crisis to look at the numbers. Build a habit of reviewing them regularly.',
+    },
+
+    {
+      id: 'b14-99',
+      type: 'heading',
+      level: 2,
+      text: '20. FOUNDER CHALLENGE — Build Your First Financial Report',
+    },
+    {
+      id: 'b14-100',
+      type: 'callout',
+      variant: 'application',
+      title: 'Founder Challenge — Build Your First Financial Report',
+      text: 'For this challenge, imagine you are launching a small business called Founder Essentials, an online store selling notebooks and productivity products. Assume there are no taxes, interest, depreciation or other transactions (ignore GST).\n\nTransactions:\n• 1. Invest ₹2,00,000 as owner capital.\n• 2. Receive a business loan of ₹50,000.\n• 3. Purchase equipment for ₹30,000 in cash.\n• 4. Purchase inventory worth ₹80,000 in cash.\n• 5. Sell products for ₹60,000 in cash (COGS: ₹35,000).\n• 6. Sell products worth ₹20,000 on credit (COGS: ₹12,000).\n• 7. Pay ₹8,000 in rent.\n• 8. Pay ₹10,000 in salaries.\n• 9. Receive ₹10,000 from credit customers.\n• 10. Pay ₹5,000 towards the loan principal.\n\nYour Tasks:\n• Task 1 — Identify the transaction types: Classify each as affecting assets, liabilities, equity, income, expenses or a combination.\n• Task 2 — Prepare a simplified Profit & Loss Statement: Total revenue, COGS, Gross profit, Operating expenses, Profit before tax.\n• Task 3 — Prepare a simplified Balance Sheet: Cash, Inventory remaining, Equipment, Customer receivables, Outstanding loan, Owner\'s equity (including profit) — and check Assets = Liabilities + Equity.\n• Task 4 — Prepare a simplified Cash Flow Summary: Separate cash movements into Operating, Investing, and Financing activities.\n• Task 5 — Write a Founder Insight Report: Answer 1. Is it profitable? 2. Ending cash? 3. Why is cash different from profit? 4. Remaining inventory? 5. What should the founder monitor next month?\n\nSubmission format: Business name, Profit & Loss Statement, Balance Sheet, Cash Flow Summary, and five founder observations. Understand why every transaction changes the financial position of the business.',
+    },
+
+    {
+      id: 'b14-101',
+      type: 'heading',
+      level: 2,
+      text: 'A Final Message from Satyajit Das',
+    },
+    {
+      id: 'b14-102',
+      type: 'note',
+      label: "SATYAJIT DAS'S MESSAGE",
+      text: 'Founder, I want you to remember one thing: **You cannot manage what you do not understand.**',
+    },
+    {
+      id: 'b14-103',
+      type: 'paragraph',
+      text: 'You may have a brilliant idea, a powerful marketing strategy, a talented team and thousands of customers. But if you do not understand your financial position, you are operating without a complete picture of your business. You do not need to become an accountant. You need to become a founder who understands accounting.',
+    },
+    {
+      id: 'b14-104',
+      type: 'paragraph',
+      text: "Learn to read the numbers. Question the numbers. Understand what is happening behind the numbers. Because a business is not built only by generating revenue. It must also manage costs, protect cash, fulfil obligations and create sustainable financial value. Complete your Founder Challenge carefully. In the next module, we will move from understanding financial information to making financial decisions. **I'll see you in the next module, Founder!**",
     },
   ],
   summary: [
-    'Never judge a business from one statement alone: the Income Statement shows profitability, the Balance Sheet shows financial position, and the Cash Flow Statement tracks real cash movement.',
-    'Track three profit levels on the Income Statement—Gross Profit, Operating Profit, and Net Profit—because strong gross margins can still be wiped out by overhead, interest, or taxes.',
-    'Working Capital (Current Assets − Current Liabilities) shows short-term liquidity buffer, provided receivables and inventory can actually convert into cash.',
-    'Operating, Investing, and Financing cash flows explain why cash balances change even when reported Net Profit looks healthy.',
-    'Core ratios (Current Ratio, Debt-to-Equity, Gross/Net Margin, ROE, Receivables Turnover/DSO), EBITDA, and Free Cash Flow turn raw numbers into comparable decisions.',
-    'Watch for 5 warning signs (receivables outpacing sales, weak operating cash flow, rising debt, bloating inventory, one-time gains) and always read Notes to Accounts.',
-    'Use the EPEEX S.I.G.N.A.L. Framework (Sales, Income, Gearing, Net Working Capital, Actual Cash, Long-term Risks) across at least 3 years of data.',
-  ],
-  references: [],
-};
-
-export const MODULE_14_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision: Financial Literacy & Accounting',
-  description:
-    'Connect Module 14: Bookkeeping/Accounting/Finance, 5 Elements & Accounting Equation, Revenue vs Profit vs Cash, Income Statement, Balance Sheet, Cash Flow Statement, 6 Ratios, EBITDA/FCF, 5 Warning Signs, and F.I.N.A.N.C.E. & S.I.G.N.A.L.',
-  readingTime: 10,
-  contentBlocks: [
-    // Welcome
-    {
-      id: 'm14-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Welcome to Module 14 Smart Revision',
-    },
-    {
-      id: 'm14-sr-intro-p1',
-      type: 'paragraph',
-      text: "Hi Founder! Welcome to your Module 14 Smart Revision. Over the last two lessons, we explored something every entrepreneur must understand: **the financial language of a business.** You don't need to become an accountant to build a successful company—but you must understand where your money comes from, where it goes, how much your business earns, and whether it is financially healthy. Let's connect everything.",
-    },
-
-    // 01. Understand the Financial Foundation
-    {
-      id: 'm14-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understand the Financial Foundation',
-    },
-    {
-      id: 'm14-sr-s1-compare',
-      type: 'compare',
-      leftTitle: 'Three Connected Concepts',
-      leftItems: [
-        'Bookkeeping — Recording financial transactions.',
-        'Accounting — Organising, classifying and interpreting financial information.',
-        'Finance — Planning, managing and making decisions about money.',
-      ],
-      rightTitle: 'Five Basic Elements of Accounting',
-      rightItems: [
-        '1. Assets — What the business owns or controls.',
-        '2. Liabilities — What the business owes.',
-        "3. Equity — The owner's residual interest in the business.",
-        '4. Revenue — Income earned through business activities.',
-        '5. Expenses — Costs incurred to operate the business.',
-      ],
-    },
-    {
-      id: 'm14-sr-s1-f1',
-      type: 'formula',
-      label: 'Foundation of Accounting',
-      lines: [
-        {
-          label: 'Every business transaction affects this financial equation',
-          expression: 'Assets = Liabilities + Equity',
-          tone: 'blue',
-        },
-      ],
-    },
-
-    // 02. Revenue, Profit & Cash Are Different
-    {
-      id: 'm14-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Revenue, Profit & Cash Are Different',
-    },
-    {
-      id: 'm14-sr-s2-p1',
-      type: 'paragraph',
-      text: 'Imagine EPEEX has 1,000 subscribers paying ₹89 per month (Monthly revenue = ₹89,000). Is ₹89,000 profit? Absolutely not—subtract expenses for profit, and even reported profit may not yet be in your bank account:',
-    },
-    {
-      id: 'm14-sr-s2-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Revenue:** How much the business earns.',
-        '**Profit:** What remains after expenses.',
-        '**Cash flow:** The actual movement of money into and out of the business.',
-      ],
-    },
-    {
-      id: 'm14-sr-s2-p2',
-      type: 'paragraph',
-      text: "A business can be profitable on paper and still struggle to pay its bills because customers haven't paid yet.",
-    },
-
-    // 03. The Three Financial Statements
-    {
-      id: 'm14-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. The Three Financial Statements',
-    },
-    {
-      id: 'm14-sr-s3-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**A. Income Statement — Is the business profitable?** Shows revenue, expenses and profit over a period (Gross Profit = Revenue − Cost of Goods Sold; Operating Profit = Gross Profit − Operating Expenses; Net Profit = remaining after expenses and taxes).',
-        "**B. Balance Sheet — What is the financial position?** Shows assets, liabilities and equity at a particular date, helping you see what the company owns, owes and its supporting capital.",
-        '**C. Cash Flow Statement — Where is the money moving?** Three sections: Operating Activities (normal operations), Investing Activities (long-term assets & investments), and Financing Activities (lenders & owners).',
-      ],
-    },
-    {
-      id: 'm14-sr-s3-note',
-      type: 'note',
-      label: 'Remember',
-      text: '**Profit tells one story. Cash flow tells another.** You need both.',
-    },
-
-    // 04. Financial Ratios
-    {
-      id: 'm14-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Financial Ratios Every Founder Should Know',
-    },
-    {
-      id: 'm14-sr-s4-table',
-      type: 'table',
-      headers: ['Financial Metric', 'What It Tells You'],
-      rows: [
-        ['Current Ratio', 'Ability to meet short-term obligations'],
-        ['Debt-to-Equity', "Relationship between debt and owners' capital"],
-        ['Gross Profit Margin', 'Profitability after direct costs'],
-        ['Net Profit Margin', 'Profit remaining from revenue'],
-        ['Return on Equity', "Return generated on shareholders' equity"],
-        ['Days Sales Outstanding (DSO)', 'Average time taken to collect customer payments'],
-      ],
-    },
-    {
-      id: 'm14-sr-s4-p1',
-      type: 'paragraph',
-      text: 'Two additional concepts: **EBITDA** (operating performance before interest, taxes, depreciation and amortisation—not the same as cash flow) and **Free Cash Flow** (Operating Cash Flow − Capital Expenditure). Never judge a business using only one ratio; compare over time and against industry benchmarks.',
-    },
-
-    // 05. Financial Warning Signs
-    {
-      id: 'm14-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Financial Warning Signs',
-    },
-    {
-      id: 'm14-sr-s5-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Receivables are growing faster than revenue.',
-        'The company reports profit but consistently generates weak operating cash flow.',
-        'Debt keeps increasing without a clear improvement in business performance.',
-        'Inventory grows while sales remain stagnant.',
-        'Reported profit depends heavily on one-time gains.',
-      ],
-    },
-
-    // 06. Two EPEEX Financial Frameworks
-    {
-      id: 'm14-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Two EPEEX Financial Frameworks',
-    },
-    {
-      id: 'm14-sr-s6-compare',
-      type: 'compare',
-      leftTitle: 'F.I.N.A.N.C.E. — Financial Discipline',
-      leftItems: [
-        'F — Find financial information.',
-        'I — Identify the important numbers.',
-        'N — Note every transaction.',
-        'A — Apply accounting principles.',
-        'N — Notice financial changes.',
-        'C — Check accuracy.',
-        'E — Evaluate performance.',
-      ],
-      rightTitle: 'S.I.G.N.A.L. — Financial Health Analysis',
-      rightItems: [
-        'S — Sales performance.',
-        'I — Income and profitability.',
-        'G — Gearing (debt position).',
-        'N — Net Working Capital.',
-        'A — Actual Cash Flow.',
-        'L — Long-term financial risks.',
-      ],
-    },
-
-    // 07. Founder Reflection
-    {
-      id: 'm14-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Founder Reflection',
-    },
-    {
-      id: 'm14-sr-s7-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Can a business report profit and still run out of cash? Why?',
-        'Why should a founder examine all three financial statements?',
-        'What might happen if customer receivables keep increasing?',
-        'Would you invest in a profitable company with consistently negative operating cash flow? What additional information would you need?',
-      ],
-    },
-
-    // Your Progress — Module 14 Complete
-    {
-      id: 'm14-sr-msg-h',
-      type: 'heading',
-      level: 2,
-      text: 'Your Progress — Module 14 Complete',
-    },
-    {
-      id: 'm14-sr-msg-note',
-      type: 'note',
-      label: 'Milestone · 14 of 24 Modules Completed',
-      text: 'Earlier, you might have looked at a company and asked, *"How much money does it make?"* Now ask: **"How much does it actually keep? Where is its cash going? How much debt does it carry? And can this business remain financially healthy in the long run?"** Congratulations on completing 14 out of 24 modules—more than halfway through EPEEX! **Next stop: Module 15 — Financial Management.**',
-    },
+    'Explain accounting and why businesses need it.',
+    'Understand assets, liabilities, equity, revenue and expenses.',
+    'Apply the basic accounting equation.',
+    'Understand the purpose of double-entry accounting.',
+    'Explain the accounting cycle from journal to financial statements.',
+    'Read a basic Profit & Loss Statement.',
+    'Understand the purpose of a Balance Sheet.',
+    'Distinguish profit from cash flow.',
+    'Understand operating, investing and financing cash flows.',
+    'Explain accrual accounting and other basic accounting concepts.',
+    'Understand inventory, receivables, payables and depreciation.',
+    'Calculate introductory financial ratios.',
+    'Understand the basics of the Indian financial reporting environment.',
+    'Review an annual report and ask meaningful financial questions.',
   ],
   references: [],
 };

@@ -10,37 +10,20 @@ import { MODULE_07_CONTENT } from './lessons/module07';
 import { MODULE_08_CONTENT } from './lessons/module08';
 import { MODULE_09_CONTENT } from './lessons/module09';
 import { MODULE_10_CONTENT } from './lessons/module10';
-import {
-  MODULE_11_LESSON_01,
-  MODULE_11_LESSON_02,
-  MODULE_11_SMART_REVISION,
-} from './lessons/module11';
-import {
-  MODULE_12_LESSON_01,
-  MODULE_12_LESSON_02,
-  MODULE_12_SMART_REVISION,
-} from './lessons/module12';
-import {
-  MODULE_13_LESSON_01,
-  MODULE_13_LESSON_02,
-  MODULE_13_SMART_REVISION,
-} from './lessons/module13';
-import {
-  MODULE_14_LESSON_01,
-  MODULE_14_LESSON_02,
-  MODULE_14_SMART_REVISION,
-} from './lessons/module14';
-import {
-  MODULE_15_LESSON_01,
-  MODULE_15_LESSON_02,
-  MODULE_15_SMART_REVISION,
-} from './lessons/module15';
-import {
-  MODULE_16_LESSON_01,
-  MODULE_16_LESSON_02,
-  MODULE_16_SMART_REVISION,
-} from './lessons/module16';
-import { MODULE_17_LESSON_01 } from './lessons/module17';
+import { MODULE_11_CONTENT } from './lessons/module11';
+import { MODULE_12_CONTENT } from './lessons/module12';
+import { MODULE_13_CONTENT } from './lessons/module13';
+import { MODULE_14_CONTENT } from './lessons/module14';
+import { MODULE_15_CONTENT } from './lessons/module15';
+import { MODULE_16_CONTENT } from './lessons/module16';
+import { MODULE_17_CONTENT } from './lessons/module17';
+import { MODULE_18_CONTENT } from './lessons/module18';
+import { MODULE_19_CONTENT } from './lessons/module19';
+import { MODULE_20_CONTENT } from './lessons/module20';
+import { MODULE_21_CONTENT } from './lessons/module21';
+import { MODULE_22_CONTENT } from './lessons/module22';
+import { MODULE_23_CONTENT } from './lessons/module23';
+import { MODULE_24_CONTENT } from './lessons/module24';
 import { MODULES_24 } from './modules24';
 
 const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
@@ -54,25 +37,20 @@ const LESSON_OVERRIDES: Record<string, Partial<Lesson>> = {
   'les-08-01': MODULE_08_CONTENT,
   'les-09-01': MODULE_09_CONTENT,
   'les-10-01': MODULE_10_CONTENT,
-  'les-11-01': MODULE_11_LESSON_01,
-  'les-11-02': MODULE_11_LESSON_02,
-  'les-11-03': MODULE_11_SMART_REVISION,
-  'les-12-01': MODULE_12_LESSON_01,
-  'les-12-02': MODULE_12_LESSON_02,
-  'les-12-03': MODULE_12_SMART_REVISION,
-  'les-13-01': MODULE_13_LESSON_01,
-  'les-13-02': MODULE_13_LESSON_02,
-  'les-13-03': MODULE_13_SMART_REVISION,
-  'les-14-01': MODULE_14_LESSON_01,
-  'les-14-02': MODULE_14_LESSON_02,
-  'les-14-03': MODULE_14_SMART_REVISION,
-  'les-15-01': MODULE_15_LESSON_01,
-  'les-15-02': MODULE_15_LESSON_02,
-  'les-15-03': MODULE_15_SMART_REVISION,
-  'les-16-01': MODULE_16_LESSON_01,
-  'les-16-02': MODULE_16_LESSON_02,
-  'les-16-03': MODULE_16_SMART_REVISION,
-  'les-17-01': MODULE_17_LESSON_01,
+  'les-11-01': MODULE_11_CONTENT,
+  'les-12-01': MODULE_12_CONTENT,
+  'les-13-01': MODULE_13_CONTENT,
+  'les-14-01': MODULE_14_CONTENT,
+  'les-15-01': MODULE_15_CONTENT,
+  'les-16-01': MODULE_16_CONTENT,
+  'les-17-01': MODULE_17_CONTENT,
+  'les-18-01': MODULE_18_CONTENT,
+  'les-19-01': MODULE_19_CONTENT,
+  'les-20-01': MODULE_20_CONTENT,
+  'les-21-01': MODULE_21_CONTENT,
+  'les-22-01': MODULE_22_CONTENT,
+  'les-23-01': MODULE_23_CONTENT,
+  'les-24-01': MODULE_24_CONTENT,
 };
 
 const NOW = '2026-01-15T00:00:00.000Z';

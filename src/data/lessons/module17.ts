@@ -1,488 +1,1127 @@
-import type { Lesson } from '@/types';
+import { Lesson } from '../../types';
 
-export const MODULE_17_LESSON_01: Partial<Lesson> = {
-  title: 'Understanding Business Law, Legal Structures & Regulatory Compliance',
-  description:
-    'Navigate Indian business structures (Sole Proprietorship, Partnership, LLP, OPC, Pvt Ltd, Public Ltd), MCA SPICe+ incorporation, industry licences (Drugs & Cosmetics, FSSAI), GST & TDS, contracts & NDAs, IPR, Labour Codes & POSH, Consumer Protection, DPDP Act/Rules, and the EPEEX L.E.G.A.L. Framework.',
-  readingTime: 28,
+export const MODULE_17_CONTENT: Partial<Lesson> = {
+  title:
+    'Business Law & Compliance: Protect Your Business. Understand the Law. Build With Confidence.',
   contentBlocks: [
     {
-      id: 'm17-l1-obj',
+      id: 'b17-0',
       type: 'objectives',
       items: [
-        'Explain the importance of business law and regulatory compliance.',
-        'Differentiate major business structures available in India.',
-        'Understand business registration and licensing requirements.',
-        'Identify the legal foundations of commercial contracts.',
-        'Recognise important taxation and GST responsibilities.',
-        'Understand employment, intellectual property and consumer protection laws.',
-        'Identify privacy and data protection responsibilities.',
-        'Prepare a basic legal compliance checklist for a new business.',
+        'Adopt a preventive legal mindset and compare common Indian business structures (Sole Proprietorship, Partnership, LLP, OPC, Private Limited, Public Limited).',
+        'Understand business registration and incorporation in India (MCA, MoA, AoA, Certificate of Incorporation, PAN/TAN, GST, Udyam).',
+        'Apply the Indian Contract Act, 1872, essential elements of a valid contract, key clauses, and Co-Founder Agreements with vesting.',
+        'Protect Intellectual Property Rights (Trademark, Copyright, Patent, Industrial Design, Trade Secrets) and clarify IP ownership.',
+        'Manage employment & workplace responsibilities (EPF, ESI, POSH Act 2013), taxation (GST vs Income Tax), Consumer Protection, and DPDP Act 2023 privacy.',
+        'Understand industry-specific licences, Competition Act 2002, truthful advertising, corporate governance, ADR dispute resolution, environmental compliance, and legal due diligence.',
+        'Build a practical compliance calendar and apply the EPEEX L.E.G.A.L. framework.',
       ],
     },
-
-    // Introduction
     {
-      id: 'm17-l1-intro-h',
+      id: 'b17-1',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Welcome Back, Founder!',
     },
     {
-      id: 'm17-l1-intro-p1',
+      id: 'b17-2',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Imagine you've developed a great business idea, found customers, created your product, hired a small team and started generating revenue. Everything looks promising—until one day your business name conflicts with another registered brand, a customer disputes your refund policy, an employee complains about unpaid wages, and tax records are missing. Suddenly, your biggest problem isn't marketing, sales or competition—it's legal compliance.",
+      text: "Hello Founder! I'm Satyajit Das, and welcome back to EPEEX. Let me ask you something. Imagine you have spent two years building a technology startup. You have developed a product, attracted customers, hired a team and finally started generating revenue. Then one day, you discover:",
     },
     {
-      id: 'm17-l1-intro-note',
-      type: 'note',
-      label: 'Core Principle',
-      text: '**A business is not legally strong simply because it makes money. It becomes stronger when it operates responsibly, protects its rights and fulfils its obligations.** Let’s understand how this works in India.',
-    },
-
-    // 1. What Is Business Law?
-    {
-      id: 'm17-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Business Law?',
-    },
-    {
-      id: 'm17-l1-s1-p1',
-      type: 'paragraph',
-      text: 'Business law refers to the legal rules and regulations governing how businesses are established, operated, managed and closed—influencing starting a company, hiring employees, purchasing materials, signing agreements, selling products/services, collecting customer data, protecting IP, paying taxes, and resolving disputes. Even a simple ₹20,000/month social-media agency contract immediately raises legal questions: deliverables, payment timing, ownership of designs/videos, revision limits, cancellation terms, and confidentiality.',
-    },
-    {
-      id: 'm17-l1-s1-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Legal identity:** Establishes the recognised form under which your business operates.',
-        '**Protection:** Protects business assets, brand, intellectual property and contractual rights.',
-        '**Trust:** Builds confidence among customers, suppliers, employees and investors.',
-        '**Risk reduction:** Reduces penalties, disputes and operational interruptions.',
-        '**Accountability:** Establishes responsibilities between the business, owners, employees and stakeholders.',
-      ],
-    },
-
-    // 2. Choosing the Right Business Structure in India
-    {
-      id: 'm17-l1-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Choosing the Right Business Structure in India',
-    },
-    {
-      id: 'm17-l1-s2-list',
+      id: 'b17-3',
       type: 'list',
       style: 'bullet',
       items: [
-        "**A. Sole Proprietorship:** One owner, simple setup, full control, profits belong to proprietor, but **generally unlimited personal liability**—personal assets may be exposed if debts go unpaid. Suitable for small shops, consultants, freelancers.",
-        '**B. Partnership Firm:** Two or more partners sharing ownership and profits under a written **partnership deed** (capital, profit share, roles, decision-making, exit). Traditional partnerships generally carry personal liability.',
-        '**C. Limited Liability Partnership (LLP):** Governed by the **Limited Liability Partnership Act, 2008**. Separate legal entity, limited liability (subject to law), flexible internal management, prescribed filing requirements.',
-        '**D. One Person Company (OPC):** Governed by the **Companies Act, 2013**. One member, separate legal entity, limited liability (subject to law), formal corporate compliance.',
-        '**E. Private Limited Company:** Separate legal entity owned by shareholders and managed by directors. Limited liability, able to issue shares and raise equity investment legally, more formal compliance and reporting—ideal for growing startups.',
-        '**F. Public Limited Company:** Can raise capital from the public (and list on stock exchanges), involving extensive governance, disclosure and regulatory obligations.',
+        'Another company is using a brand name confusingly similar to yours.',
+        'Your co-founder claims ownership of the software.',
+        'A former employee has taken confidential business information.',
+        'A customer is demanding a refund because your terms were unclear.',
+        "An investor's legal team discovers missing company documents.",
+        'Your business has failed to complete an important regulatory requirement.',
       ],
     },
     {
-      id: 'm17-l1-s2-table',
-      type: 'table',
-      headers: ['Structure', 'Ownership', 'Liability', 'General Suitability'],
-      rows: [
-        ['Sole Proprietorship', 'One individual', 'Generally unlimited', 'Small individual business'],
-        ['Partnership', 'Two or more partners', 'Generally unlimited for traditional partners', 'Shared small business'],
-        ['LLP', 'Two or more partners', 'Limited, subject to law', 'Professional or partner-led business'],
-        ['OPC', 'One member', 'Limited, subject to law', 'Individual entrepreneur'],
-        ['Private Limited', 'Shareholders', 'Limited, subject to law', 'Growing startup'],
-        ['Public Limited', 'Public shareholders may participate', 'Limited, subject to law', 'Larger businesses'],
-      ],
+      id: 'b17-4',
+      type: 'paragraph',
+      text: 'Your product may be excellent. Your marketing may be working. Your revenue may be growing. But these problems can threaten everything you have built. This is why business law and compliance are not optional subjects for serious founders.',
     },
     {
-      id: 'm17-l1-s2-note',
+      id: 'b17-5',
       type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: 'Never choose a business structure simply because someone says it sounds the most professional. Think about **ownership, personal risk, fundraising, management, future expansion and compliance costs.**',
+      label: 'CORE DEFINITIONS',
+      text: '**Business Law** refers to the legal rules governing how businesses are formed, operated, financed, managed and closed. **Compliance** means following the laws, regulations, licences, reporting requirements and contractual obligations applicable to your business.',
+    },
+    {
+      id: 'b17-6',
+      type: 'paragraph',
+      text: 'A founder does not need to become a lawyer. However, a founder must understand where legal responsibilities begin, what risks exist and when professional legal advice is necessary. In this module, we will study the legal foundations of building a business in India.',
     },
 
-    // 3. Business Registration
     {
-      id: 'm17-l1-s3-h',
+      id: 'b17-7',
       type: 'heading',
       level: 2,
-      text: '03. Business Registration: From Idea to Legal Existence',
+      text: '1. The Legal Mindset: Build a Business That Can Survive Scrutiny',
     },
     {
-      id: 'm17-l1-s3-p1',
+      id: 'b17-8',
       type: 'paragraph',
-      text: "For companies incorporated in India, the **Ministry of Corporate Affairs (MCA)** provides the electronic **SPICe+** system supporting company incorporation, DIN applications, PAN/TAN allocation, and linked registrations:",
+      text: 'Many new entrepreneurs believe legal work should begin after the business becomes successful. This is a dangerous assumption. Legal planning should begin before important business decisions are made.',
     },
     {
-      id: 'm17-l1-s3-flow',
-      type: 'flow',
-      title: 'Simplified Company Incorporation Journey (MCA SPICe+)',
-      steps: [
-        { label: '1. Select Name', detail: 'Choose a distinctive name; check existing company names and trademarks.' },
-        { label: '2. Prepare Docs', detail: 'Prepare Memorandum of Association (MOA) and Articles of Association (AOA).' },
-        { label: '3. Digital Formalities', detail: 'Obtain Digital Signature Certificates (DSCs) and complete electronic forms.' },
-        { label: '4. Submit Application', detail: 'File the relevant documents through the MCA system.' },
-        { label: '5. Receive Certificate', detail: 'Get Certificate of Incorporation and Corporate Identification Number (CIN).' },
-        { label: '6. Post-Incorporation', detail: 'Open bank account, keep statutory registers, accounts, tax registrations & filings.' },
-      ],
-    },
-    {
-      id: 'm17-l1-s3-p2',
-      type: 'paragraph',
-      text: '**Remember: Incorporation is the beginning of compliance, not the end of it.**',
-    },
-
-    // 4. Registrations, Licences and Permissions
-    {
-      id: 'm17-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Registrations, Licences and Permissions',
-    },
-    {
-      id: 'm17-l1-s4-p1',
-      type: 'paragraph',
-      text: 'Company registration alone does not authorise every business activity. Different industries require specific licences or approvals:',
-    },
-    {
-      id: 'm17-l1-s4-table',
-      type: 'table',
-      headers: ['Business Activity', 'Possible Requirement'],
-      rows: [
-        ['General company operations', 'MCA incorporation, where applicable'],
-        ['Taxable goods or services', 'GST registration, when legally required'],
-        ['Food manufacturing or selling', 'FSSAI licence or registration, as applicable'],
-        ['Pharmaceutical manufacturing or sale', 'Applicable drug licences and regulatory permissions'],
-        ['Import and export', 'Importer Exporter Code (IEC), where required'],
-        ['Shops and commercial establishments', 'Applicable state-level registration or compliance'],
-        ['Certain factories or industrial operations', 'Applicable industrial, safety and environmental approvals'],
-      ],
-    },
-    {
-      id: 'm17-l1-s4-p2',
-      type: 'paragraph',
-      text: '**Example — Starting a Pharmaceutical Business:** Registration alone does not authorise selling medicines. You must comply with the **Drugs and Cosmetics Act, 1940** and **Drugs Rules, 1945**, covering appropriate drug sale licence, qualified/registered pharmacist requirements, proper storage conditions, purchase/sale records, prescription/restricted-drug handling, and labelling standards. **Founder lesson:** Before entering a regulated industry, understand its regulatory environment before investing heavily.',
-    },
-
-    // 5. Taxation and GST
-    {
-      id: 'm17-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understanding Taxation and GST',
-    },
-    {
-      id: 'm17-l1-s5-compare',
+      id: 'b17-9',
       type: 'compare',
-      leftTitle: 'A. Direct Taxes',
+      leftTitle: 'Founder A (Unprepared)',
+      leftTone: 'rose',
       leftItems: [
-        'Imposed directly on income or profits of the person or entity.',
-        'Examples: Income tax and corporate income tax, based on legal structure.',
+        'Starts selling without checking the business name.',
+        'Works with a co-founder based on verbal promises.',
+        'Hires employees without clear agreements.',
+        'Uses images and software without checking usage rights.',
+        'Collects customer information without considering privacy.',
+        'Maintains incomplete business records.',
       ],
-      rightTitle: 'B. Indirect Taxes (GST)',
+      rightTitle: 'Founder B (Legally Prepared)',
+      rightTone: 'green',
       rightItems: [
-        'Goods and Services Tax — destination-based consumption tax on taxable supplies.',
-        'Components: CGST (Central), SGST (State), IGST (Integrated).',
+        'Selects an appropriate legal structure.',
+        'Documents ownership and responsibilities.',
+        'Uses clear customer and supplier agreements.',
+        'Protects intellectual property.',
+        'Identifies applicable registrations and licences.',
+        'Maintains records and a compliance calendar.',
       ],
     },
     {
-      id: 'm17-l1-s5-f1',
-      type: 'formula',
-      label: 'Illustrative GST Calculation (Assumed 18% Rate — Check Current CBIC Rules)',
-      lines: [
+      id: 'b17-10',
+      type: 'cards',
+      items: [
         {
-          label: 'Service value ₹10,000 + 18% GST ₹1,800',
-          expression: 'Total Invoice Value = ₹10,000 + ₹1,800 = ₹11,800',
-          tone: 'blue',
+          title: '1. Prevention is better than dispute resolution',
+          description:
+            'It is usually better to clarify ownership, payment terms and responsibilities before a disagreement occurs.',
+        },
+        {
+          title: '2. Documentation matters',
+          description:
+            'A verbal understanding may create expectations, but properly prepared written agreements provide much greater clarity.',
+        },
+        {
+          title: '3. Responsibility cannot simply be ignored',
+          description:
+            "Delegating accounting, HR or legal work does not automatically remove the founder's or company's legal responsibilities.",
+        },
+        {
+          title: '4. Compliance depends on the business',
+          description:
+            'A restaurant, pharmaceutical company, software platform and financial services business face different obligations depending on activities, entity structure, location, workforce and regulations.',
+        },
+      ],
+    },
+
+    {
+      id: 'b17-11',
+      type: 'heading',
+      level: 2,
+      text: '2. Understanding the Legal Structure of a Business',
+    },
+    {
+      id: 'b17-12',
+      type: 'paragraph',
+      text: 'Before operating a business, founders should understand how the business will legally exist. In India, common business structures include:',
+    },
+    {
+      id: 'b17-13',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Sole Proprietorship',
+          description:
+            'Owned and operated by one individual. Simple setup, owner controls decisions, owner and business are generally not separate legal persons, proprietor generally carries personal liability (e.g., local stationery shop).',
+        },
+        {
+          title: 'B. Partnership Firm',
+          description:
+            'Two or more persons sharing profits via partnership agreement (capital, profit ratio, roles, decisions, admission/retirement, dissolution). Partners generally face personal liability under applicable partnership law.',
+        },
+        {
+          title: 'C. Limited Liability Partnership (LLP)',
+          description:
+            'Combines partnership flexibility with a separate legal entity and limited liability for partners, governed by an LLP agreement and statutory filings. Suits professional services and growing businesses.',
+        },
+        {
+          title: 'D. One Person Company (OPC)',
+          description:
+            'Allows a single person to establish a company under the Companies Act with a separate legal entity structure without multiple members.',
+        },
+        {
+          title: 'E. Private Limited Company',
+          description:
+            'Separate legal entity under Companies Act, 2013 with shareholder ownership, limited liability (subject to legal exceptions), formal governance, and recognised structure for venture-backed startups.',
+        },
+        {
+          title: 'F. Public Limited Company',
+          description:
+            'Subject to company law with broader ownership structure and more extensive regulatory and disclosure requirements, especially when listed.',
         },
       ],
     },
     {
-      id: 'm17-l1-s5-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Obtain GST registration when legally required (depends on turnover, supply type, location & compulsory rules—not every small business has the same threshold).',
-        'Issue compliant tax invoices.',
-        'Maintain sales and purchase records.',
-        'Report taxable supplies and file applicable GST returns.',
-        'Pay tax within prescribed deadlines.',
-        'Maintain documentation for input tax credit claims, where eligible.',
-        '**C. TDS (Tax Deducted at Source):** Deduct tax at applicable rates on specified payments (salaries, professional fees, rent, contractors), deposit with government, report and issue certificates.',
-      ],
-    },
-    {
-      id: 'm17-l1-s5-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Remember',
-      text: '**Tax collected is not automatically business income.** Money collected or deducted on behalf of the government must be handled according to applicable tax rules.',
-    },
-
-    // 6. Contracts
-    {
-      id: 'm17-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Contracts: The Foundation of Business Agreements',
-    },
-    {
-      id: 'm17-l1-s6-p1',
-      type: 'paragraph',
-      text: 'In India, the **Indian Contract Act, 1872** governs contracts—customer, supplier, employment, partnership, service, NDA, and distribution agreements. Seven essential elements of a valid contract: **(1) Offer**, **(2) Acceptance**, **(3) Lawful consideration**, **(4) Capacity**, **(5) Free consent** (no coercion, undue influence, fraud, misrepresentation, or relevant mistake), **(6) Lawful object**, and **(7) Legal enforceability**.',
-    },
-    {
-      id: 'm17-l1-s6-p2',
-      type: 'paragraph',
-      text: '**Example — Website Development Contract (MERO, ₹25,000):** Clearly specify project scope, pages & features, payment schedule, delivery timeline, revision limits, client responsibilities, ownership of code & design, third-party licence costs, maintenance/support, confidentiality, termination, and dispute resolution. Written agreements prevent scope-creep disputes.',
-    },
-    {
-      id: 'm17-l1-s6-p3',
-      type: 'paragraph',
-      text: '**What is an NDA?** A **Non-Disclosure Agreement** protects confidential information shared with external developers or partners—though its wording and scope matter. **Founder principle:** Do not rely on verbal promises when meaningful money, IP or confidential info is involved.',
-    },
-
-    // 7. Intellectual Property Rights (IPR)
-    {
-      id: 'm17-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Intellectual Property Rights: Protect What You Create',
-    },
-    {
-      id: 'm17-l1-s7-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**A. Trademark:** Distinguishes goods/services—brand names, logos, words, symbols, distinctive visual/sound elements (e.g., Nike name and Swoosh). Search before choosing a name.',
-        '**B. Copyright:** Protects qualifying original creative expression (writing, photos, videos, music, illustrations, software code)—**protects expression, not the general idea itself.**',
-        '**C. Patent:** Protects qualifying inventions meeting novelty, inventive step, and industrial applicability (not every business idea or ordinary software concept is patentable).',
-        '**D. Industrial Design:** Protects visual features of an article (shape, configuration, pattern, ornamentation) where legal conditions are met.',
-      ],
-    },
-    {
-      id: 'm17-l1-s7-note',
-      type: 'note',
-      label: 'Important Ownership Rule',
-      text: '**Paying someone to create a logo, software or website does not always settle every question of ownership.** Your written agreement should clearly address intellectual property rights.',
-    },
-
-    // 8. Employment Law & Labour Codes
-    {
-      id: 'm17-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Employment Law and Responsibilities Towards Workers',
-    },
-    {
-      id: 'm17-l1-s8-p1',
-      type: 'paragraph',
-      text: "Hiring creates obligations around wages, employment terms, working conditions, safety, social security, leave/hours, harassment prevention, and termination. **India's four Labour Codes** were brought into effect from **21 November 2025** (Central Rules notified in May 2026; check applicable state rules):",
-    },
-    {
-      id: 'm17-l1-s8-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Code on Wages, 2019:** Minimum wages, payment of wages and bonus provisions.',
-        '**Industrial Relations Code, 2020:** Industrial relations, trade unions, standing orders and industrial disputes.',
-        '**Code on Social Security, 2020:** Framework for social security protections and schemes.',
-        '**Occupational Safety, Health and Working Conditions Code, 2020:** Workplace safety, health and working conditions.',
-      ],
-    },
-    {
-      id: 'm17-l1-s8-p2',
-      type: 'paragraph',
-      text: 'When hiring your first developers, establish written terms, roles, salary arrangements, confidentiality, IP ownership, workplace policies, and statutory registrations. Also comply with the **POSH Act, 2013** (*Prevention of Sexual Harassment of Women at Workplace*) covering workplace policies, complaint procedures, and Internal Committee requirements.',
-    },
-
-    // 9. Consumer Protection
-    {
-      id: 'm17-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Consumer Protection and Fair Business Practices',
-    },
-    {
-      id: 'm17-l1-s9-p1',
-      type: 'paragraph',
-      text: "India's **Consumer Protection Act, 2019** covers consumer rights, unfair trade practices, misleading ads (e.g., claiming *\"Complete this course and become a guaranteed millionaire in 6 months\"* creates legal risk), product liability, and dispute redressal. The **Consumer Protection (E-Commerce) Rules, 2020** cover seller info, descriptions, pricing transparency, refund/return policies, grievance redressal, and fair trade practices. **Founder insight: A strong brand does not need false promises.**",
-    },
-
-    // 10. Data Protection & Privacy
-    {
-      id: 'm17-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Data Protection and Customer Privacy (DPDP Framework)',
-    },
-    {
-      id: 'm17-l1-s10-p1',
-      type: 'paragraph',
-      text: "India's **Digital Personal Data Protection Act, 2023** and **DPDP Rules, 2025** govern digital personal data—defining the **Data Principal** (the individual), **Data Fiduciary** (the entity deciding purpose/means of processing), and **Consent** (a legally recognised basis subject to the Act). Note that the Act and Rules have phased commencement dates—check the current schedule.",
-    },
-    {
-      id: 'm17-l1-s10-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Consent and transparency:** People should understand how their data is used.',
-        '**Purpose limitation:** Collect and use data only for legitimate specified purposes.',
-        '**Data minimisation:** Do not collect unnecessary information.',
-        '**Accuracy:** Take appropriate steps to keep data accurate.',
-        '**Storage limitation:** Do not retain personal data indefinitely without a valid basis.',
-        '**Security safeguards:** Protect information against unauthorised access and misuse.',
-        '**Accountability:** Take responsibility for compliance.',
-      ],
-    },
-
-    // 11. Consequences of Non-Compliance
-    {
-      id: 'm17-l1-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. What Happens When a Business Breaks the Law?',
-    },
-    {
-      id: 'm17-l1-s11-p1',
-      type: 'paragraph',
-      text: 'Consequences may include monetary penalties, interest and extra tax liabilities, licence suspension/cancellation, civil disputes, contractual claims, regulatory investigations, criminal liability where provided by law, and lasting reputation damage. Compliance is not mere paperwork—it protects your long-term ability to operate.',
-    },
-
-    // 12. Building a Business Compliance System
-    {
-      id: 'm17-l1-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. Building a Business Compliance System (EPEEX L.E.G.A.L.)',
-    },
-    {
-      id: 'm17-l1-s12-flow',
-      type: 'flow',
-      title: 'The EPEEX L.E.G.A.L. Framework',
-      steps: [
-        { label: 'L — Legal Structure', detail: 'Choose the right business form; understand ownership & liability.' },
-        { label: 'E — Establishment', detail: 'Complete applicable registration, licences & permissions.' },
-        { label: 'G — Governance', detail: 'Define responsibilities, records & decision-making processes.' },
-        { label: 'A — Agreements', detail: 'Use clear written contracts with customers, staff, suppliers & partners.' },
-        { label: 'L — Laws & Liabilities', detail: 'Monitor tax, labour, IP, consumer, privacy & sector obligations.' },
-      ],
-    },
-    {
-      id: 'm17-l1-s12-table',
+      id: 'b17-14',
       type: 'table',
-      headers: ['Compliance Area', 'What to Review'],
+      headers: ['Factor', 'Questions to consider'],
       rows: [
-        ['Business structure', 'Proprietorship, partnership, LLP or company'],
-        ['Registration', 'Applicable registration and incorporation'],
-        ['Licences', 'Industry-specific permissions'],
-        ['Taxation', 'Income tax, GST, TDS, as applicable'],
-        ['Contracts', 'Customer, supplier and employee agreements'],
-        ['Employment', 'Wages, workplace policies and statutory obligations'],
-        ['Intellectual property', 'Trademark, copyright, patent or design rights'],
-        ['Consumer protection', 'Fair advertising and grievance handling'],
-        ['Data protection', 'Privacy, security and applicable DPDP obligations'],
-        ['Records', 'Accounts, invoices, statutory registers and filings'],
+        ['Ownership', 'Are you the only owner or are there co-founders?'],
+        ['Liability', 'How much personal liability exposure exists?'],
+        ['Funding', 'Will you seek external equity investment?'],
+        ['Compliance', 'Can you manage the required reporting and filings?'],
+        ['Tax', 'What tax treatment applies?'],
+        ['Growth', 'Will the business expand significantly?'],
+        ['Governance', 'What decision-making structure do you need?'],
       ],
     },
     {
-      id: 'm17-l1-s12-p1',
-      type: 'paragraph',
-      text: 'Maintain a **compliance calendar** tracking what must be filed/renewed, deadline, owner, required documents, and whether professional review is needed.',
+      id: 'b17-15',
+      type: 'note',
+      label: 'LEGAL STRUCTURE LESSON',
+      text: '**Important lesson:** Do not select a legal structure merely because another successful company uses it. Select it according to your **business needs, risk profile, ownership plans and professional advice**.',
     },
 
-    // 13. Real-World Founder Scenario
     {
-      id: 'm17-l1-s13-h',
+      id: 'b17-16',
       type: 'heading',
       level: 2,
-      text: '13. A Real-World Founder Scenario',
+      text: '3. Business Registration and Incorporation in India',
     },
     {
-      id: 'm17-l1-s13-list',
-      type: 'list',
-      style: 'bullet',
+      id: 'b17-17',
+      type: 'paragraph',
+      text: 'Registration is the formal process of establishing or recording a business with the relevant authority. The Ministry of Corporate Affairs (MCA) administers the Companies Act, 2013 and related company-law requirements.',
+    },
+    {
+      id: 'b17-18',
+      type: 'flow',
+      title: 'Company Incorporation Process',
+      steps: [
+        { label: '1. Select & check proposed name' },
+        { label: '2. Identify directors & subscribers' },
+        { label: '3. Prepare incorporation documents' },
+        { label: '4. Prepare MoA' },
+        { label: '5. Prepare AoA' },
+        { label: '6. File prescribed forms' },
+        { label: '7. Receive Certificate of Incorporation' },
+        { label: '8. Complete post-incorporation steps' },
+      ],
+    },
+    {
+      id: 'b17-19',
+      type: 'compare',
+      leftTitle: 'Memorandum of Association (MoA)',
+      leftTone: 'blue',
+      leftItems: [
+        'Contains important constitutional information about the company: name, registered office state, objects and other prescribed matters.',
+        'The important constitutional framework of the company.',
+      ],
+      rightTitle: 'Articles of Association (AoA)',
+      rightTone: 'green',
+      rightItems: [
+        "Contains the company's internal regulations for management and governance, subject to the Companies Act.",
+        'Rules governing how the company is internally managed.',
+      ],
+    },
+    {
+      id: 'b17-20',
+      type: 'paragraph',
+      text: "The Certificate of Incorporation is the official document issued by the Registrar of Companies establishing the company's incorporation under the applicable company-law framework.",
+    },
+    {
+      id: 'b17-21',
+      type: 'chips',
+      label: 'Other possible registrations:',
       items: [
-        '**Ownership:** Three founders contributing unequal money/time—choose structure and document ownership, voting and exits.',
-        '**Brand:** Check name conflicts and trademarks before spending on logos, website and ads.',
-        '**Customers:** App collects names, emails and learning activity—evaluate privacy and DPDP responsibilities.',
-        '**Revenue:** Monthly subscriptions—check income tax, GST and TDS applicability.',
-        '**Employees:** Hire developers/marketers—establish written terms, workplace obligations and IP ownership.',
+        'PAN and TAN',
+        'GST registration',
+        'Udyam registration (MSMEs)',
+        'Shops and Establishments registration',
+        'Professional tax registration',
+        'Importer Exporter Code (IEC)',
+        'Industry-specific registrations & licences',
+        'Local trade & establishment permissions',
       ],
     },
-
-    // 14. Your Founder Challenge
     {
-      id: 'm17-l1-ch-h',
+      id: 'b17-22',
+      type: 'note',
+      label: 'FOUNDER INSIGHT',
+      text: '**Founder insight:** Incorporating a company does not automatically give you permission to conduct every type of business. **Industry-specific approvals may still be required.**',
+    },
+
+    {
+      id: 'b17-23',
       type: 'heading',
       level: 2,
-      text: '14. Your Founder Challenge — Build a Legal Foundation',
+      text: '4. The Indian Contract Act: Understand Business Agreements',
     },
     {
-      id: 'm17-l1-ch-p1',
+      id: 'b17-24',
       type: 'paragraph',
-      text: 'Imagine starting an Indian subscription-based digital learning platform with two co-founders. Prepare a **Business Legal Foundation Plan**:',
+      text: "Imagine you hire a software developer verbally (₹1 lakh, 45 days, source code belongs to your company), and after completion the developer claims the source code belongs to them. The problem is contractual. A contract is an agreement enforceable by law; in India, the **Indian Contract Act, 1872** provides the general legal framework for contracts.",
     },
     {
-      id: 'm17-l1-ch-list',
+      id: 'b17-25',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Offer and Acceptance',
+          description:
+            'One party makes a proposal, and the other accepts it according to legal requirements.',
+        },
+        {
+          title: '2. Intention to Create Legal Relations',
+          description:
+            'The arrangement must be intended to create legal obligations, assessed in its context.',
+        },
+        {
+          title: '3. Lawful Consideration',
+          description:
+            'There must generally be something of legal value exchanged, subject to recognised exceptions.',
+        },
+        {
+          title: '4. Competent Parties',
+          description: 'The parties must be legally competent to contract.',
+        },
+        {
+          title: '5. Free Consent',
+          description:
+            'Consent must not be obtained through coercion, undue influence, fraud, misrepresentation or mistake.',
+        },
+        {
+          title: '6. Lawful Object',
+          description: 'The purpose of the agreement must be lawful.',
+        },
+        {
+          title: '7. Certainty and Enforceability',
+          description:
+            'The agreement must satisfy legal requirements and not fall within categories declared void.',
+        },
+      ],
+    },
+    {
+      id: 'b17-26',
+      type: 'table',
+      headers: ['Contract', 'Business purpose'],
+      rows: [
+        [
+          "Founders' Agreement",
+          'Defines relationships and responsibilities between founders',
+        ],
+        [
+          "Shareholders' Agreement",
+          'Regulates rights and obligations among shareholders',
+        ],
+        ['Employment Agreement', 'Defines employment terms'],
+        ['Vendor Agreement', 'Establishes supplier obligations'],
+        ['Service Agreement', 'Defines services, fees and responsibilities'],
+        ['Non-Disclosure Agreement', 'Protects confidential information'],
+        [
+          'Licensing Agreement',
+          'Defines permitted use of intellectual property',
+        ],
+        [
+          'Distribution Agreement',
+          'Establishes distribution rights and obligations',
+        ],
+        ['Lease Agreement', 'Defines rental and property-use terms'],
+        [
+          'Consultancy Agreement',
+          'Defines independent professional services',
+        ],
+      ],
+    },
+    {
+      id: 'b17-27',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Scope of Work',
+          description: 'What exactly must each party deliver?',
+        },
+        {
+          title: '2. Payment Terms',
+          description:
+            'How much must be paid, when and through what method?',
+        },
+        {
+          title: '3. Timeline and Deliverables',
+          description: 'When must the work be completed?',
+        },
+        {
+          title: '4. Intellectual Property Ownership',
+          description:
+            'Who owns the software, designs, content, brand assets or other deliverables?',
+        },
+        {
+          title: '5. Confidentiality',
+          description: 'What information must remain confidential?',
+        },
+        {
+          title: '6. Termination',
+          description: 'Under what conditions can the agreement end?',
+        },
+        {
+          title: '7. Dispute Resolution and Liability',
+          description:
+            'How will disputes be handled, and what responsibilities or limitations apply? (Also consider warranties, indemnities, force majeure, governing law and jurisdiction.)',
+        },
+      ],
+    },
+    {
+      id: 'b17-28',
+      type: 'note',
+      label: 'CONTRACT GOLDEN RULE',
+      text: "Never sign an important agreement without understanding its obligations. **A long contract is not necessarily a good contract. A good contract clearly defines the parties, responsibilities, risks and outcomes.**",
+    },
+
+    {
+      id: 'b17-29',
+      type: 'heading',
+      level: 2,
+      text: '5. Co-Founder Agreements: Protect the Relationship Before the Conflict',
+    },
+    {
+      id: 'b17-30',
+      type: 'paragraph',
+      text: 'Many startups begin with friends, classmates or professional colleagues. Without a proper agreement, questions about a founder stopping work, leaving, disagreeing on strategy, selling shares, or bringing in investors can become serious disputes.',
+    },
+    {
+      id: 'b17-31',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Task 1 — Choose the structure:** Partnership, LLP, or Private Limited Company—justify via ownership, liability, investment & compliance.',
-        '**Task 2 — Identify registrations:** List registrations and permissions to check before launching.',
-        '**Task 3 — Prepare agreements:** Identify at least 5 agreements/legal documents needed.',
-        '**Task 4 — Protect your brand:** Explain how to check & protect name, logo, software, and content.',
-        '**Task 5 — Protect customer information:** List personal data collected and responsible management steps.',
-        '**Task 6 — Create a compliance calendar:** Table with compliance area, owner, deadline, and required docs.',
-        '**Final Question:** Would you rather invest time/money building a proper legal foundation today, or risk paying far more fixing preventable legal problems later?',
+        'Founder names and responsibilities.',
+        'Initial capital contributions.',
+        'Shareholding or profit-sharing arrangements.',
+        'Roles and decision-making authority.',
+        'Intellectual property ownership.',
+        'Confidentiality.',
+        'Founder compensation.',
+        'Vesting arrangements, where appropriate.',
+        'Founder departure and share transfer.',
+        'Deadlock resolution.',
+        'Dispute resolution.',
+        'Business continuity and exit arrangements.',
       ],
     },
-
-    // 15. Recommended Books & Official Resources
     {
-      id: 'm17-l1-ref-h',
+      id: 'b17-32',
+      type: 'paragraph',
+      text: 'Understand vesting: Vesting is a mechanism through which a founder or employee earns the right to retain equity over an agreed period or according to specified conditions (e.g., over four years). If two founders each hold 50% immediately and one leaves after three months, the remaining founder still builds the business while half remains with a non-contributor. Properly designed vesting and departure provisions help address this risk, documented in compliance with company and securities laws. **Remember:** Friendship can start a business, but clear agreements help protect the business relationship.',
+    },
+
+    {
+      id: 'b17-33',
       type: 'heading',
       level: 2,
-      text: '15. Recommended Books & Official Indian Resources',
+      text: '6. Intellectual Property Rights: Protect What You Create',
     },
     {
-      id: 'm17-l1-ref-list',
-      type: 'list',
-      style: 'bullet',
+      id: 'b17-34',
+      type: 'paragraph',
+      text: 'Intellectual Property Rights (IPR) are legal rights that protect certain creations, innovations, brands and designs. India’s major IP laws include the Trade Marks Act, 1999; Copyright Act, 1957; Patents Act, 1970; and Designs Act, 2000.',
+    },
+    {
+      id: 'b17-35',
+      type: 'cards',
       items: [
-        '**Books:** *Business Law Today* (Roger LeRoy Miller), *Business Law* (Robert W. Emerson), *The Legal Environment of Business* (Frank B. Cross & Roger LeRoy Miller).',
-        '**Official Indian Resources:** Ministry of Corporate Affairs (MCA), CBIC (GST), IP India (trademarks/IP), Ministry of Labour & Employment (Labour Codes), MeitY (DPDP), Department of Consumer Affairs.',
+        {
+          title: 'A. Trademark',
+          description:
+            'Identifies and distinguishes goods or services (brand names, logos, certain slogans, distinctive signs). Search conflicting marks, select classes, file, monitor and maintain. Company name, domain name and trademark are different.',
+        },
+        {
+          title: 'B. Copyright',
+          description:
+            'Protects original expression in qualifying creative works (books, course material, software code, videos, photos, music, artwork, website content). Protects expression, not the underlying idea or method.',
+        },
+        {
+          title: 'C. Patent',
+          description:
+            'Protects an invention meeting novelty, inventive step and industrial applicability (technical process, machine, product). Not every business idea or software concept is patentable.',
+        },
+        {
+          title: 'D. Industrial Design',
+          description:
+            'Applies to the visual appearance or aesthetic features of an article, subject to statutory requirements.',
+        },
+        {
+          title: 'E. Trade Secrets',
+          description:
+            'Valuable confidential business information (formulas, pricing methods, supplier terms, confidential customer info, proprietary processes) protected through secrecy and reasonable protective steps.',
+        },
+      ],
+    },
+    {
+      id: 'b17-36',
+      type: 'table',
+      headers: ['Type', 'What it protects'],
+      rows: [
+        ['Trademark', 'Brand identifiers'],
+        ['Copyright', 'Original creative expression'],
+        ['Patent', 'Qualifying inventions'],
+        ['Industrial Design', 'Qualifying visual design'],
+        ['Trade Secret', 'Valuable confidential information'],
+      ],
+    },
+    {
+      id: 'b17-37',
+      type: 'note',
+      label: 'IP OWNERSHIP LESSON',
+      text: '**The IP ownership problem in startups:** Paying a freelancer, developer, designer, editor or agency alone does not always mean every IP right automatically transferred. The contract should clearly address ownership, assignment, licensing and deliverables. **Protect not only what your business creates, but also establish who legally owns what is created for the business.**',
+    },
+
+    {
+      id: 'b17-38',
+      type: 'heading',
+      level: 2,
+      text: '7. Employment Law and Workplace Responsibilities',
+    },
+    {
+      id: 'b17-39',
+      type: 'paragraph',
+      text: 'When a business hires people, it takes on legal and ethical responsibilities. Important employment areas include:',
+    },
+    {
+      id: 'b17-40',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Employment Terms',
+          description:
+            'Define job role, compensation, working arrangements, leave, notice periods and other conditions.',
+        },
+        {
+          title: '2. Wages and Payment',
+          description:
+            'Pay employees according to applicable wage laws and contractual obligations.',
+        },
+        {
+          title: '3. Working Hours and Leave',
+          description:
+            'Follow applicable rules for working hours, weekly rest, holidays and leave.',
+        },
+        {
+          title: '4. Social Security',
+          description:
+            'Assess whether provident fund (EPF), employee insurance (ESI), gratuity and other statutory benefits apply.',
+        },
+        {
+          title: '5. Workplace Safety',
+          description:
+            'Maintain appropriate safety measures according to the nature of the workplace.',
+        },
+        {
+          title: '6. Equal & Fair Treatment / 7. Termination',
+          description:
+            'Avoid unlawful discrimination, harassment and unfair practices; follow law and contract when employment ends.',
+        },
+      ],
+    },
+    {
+      id: 'b17-41',
+      type: 'paragraph',
+      text: "Important Indian employment frameworks include EPF & MP Act 1952, ESI Act 1948, Payment of Gratuity Act 1972, Maternity Benefit Act 1961, minimum wage/wage-payment laws, Shops & Establishments legislation, industrial relations & occupational safety laws, and India's four Labour Codes (assess applicability using commencement notifications, rules and current government guidance). EPF (Employees' Provident Fund) and ESI (Employees' State Insurance) applicability depends on law, establishment type, employee strength, wage limits and conditions — do not decide using a random online threshold alone.",
+    },
+
+    {
+      id: 'b17-42',
+      type: 'heading',
+      level: 2,
+      text: '8. POSH: Prevent Sexual Harassment at the Workplace',
+    },
+    {
+      id: 'b17-43',
+      type: 'paragraph',
+      text: "India's Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act) creates a legal framework for preventing and addressing sexual harassment of women at the workplace. For establishments with ten or more employees, the law generally requires an Internal Committee; otherwise the Local Committee mechanism may apply.",
+    },
+    {
+      id: 'b17-44',
+      type: 'list',
+      style: 'numbered',
+      items: [
+        'Establish a clear anti-harassment policy.',
+        'Provide awareness and training.',
+        'Set up the legally required complaint mechanism.',
+        'Treat complaints seriously.',
+        'Maintain confidentiality.',
+        'Follow the prescribed procedure.',
+        'Avoid retaliation against complainants or witnesses.',
+      ],
+    },
+    {
+      id: 'b17-45',
+      type: 'paragraph',
+      text: 'POSH compliance is not merely a formality. It is part of responsible leadership.',
+    },
+
+    {
+      id: 'b17-46',
+      type: 'heading',
+      level: 2,
+      text: '9. Taxation and Regulatory Compliance',
+    },
+    {
+      id: 'b17-47',
+      type: 'paragraph',
+      text: 'Every business must understand its applicable tax responsibilities — GST (registration, rates, tax invoices, ITC eligibility, returns, e-invoicing, e-way bill where applicable), Income Tax (proprietorship vs company vs LLP/partnership, plus TDS obligations), and maintaining accurate tax records (sales/purchase invoices, bank statements, expense records, payroll, tax returns, supporting documents, contracts).',
+    },
+    {
+      id: 'b17-48',
+      type: 'table',
+      headers: ['GST', 'Income Tax'],
+      rows: [
+        ['Indirect tax framework', 'Direct tax framework'],
+        ['Connected to taxable supplies', 'Connected to taxable income'],
+        [
+          'Collected and paid according to GST rules',
+          'Paid according to income-tax provisions',
+        ],
+        [
+          'Includes input tax credit mechanisms subject to conditions',
+          'Includes applicable deductions and tax adjustments',
+        ],
+      ],
+    },
+    {
+      id: 'b17-49',
+      type: 'paragraph',
+      text: '**Founder lesson:** Revenue, profit, taxable income and cash received are not interchangeable concepts. Understand the difference and maintain accurate records.',
+    },
+
+    {
+      id: 'b17-50',
+      type: 'heading',
+      level: 2,
+      text: '10. Consumer Protection: Your Customers Have Legal Rights',
+    },
+    {
+      id: 'b17-51',
+      type: 'paragraph',
+      text: 'The Consumer Protection Act, 2019 addresses consumer rights, unfair trade practices, misleading advertisements, product liability and consumer dispute redressal. Online sellers and platforms must also examine the Consumer Protection (E-Commerce) Rules, 2020.',
+    },
+    {
+      id: 'b17-52',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Accurate Information',
+          description:
+            'Do not make false or misleading claims about products or services.',
+        },
+        {
+          title: '2. Product Quality',
+          description:
+            'Supply products that meet applicable legal and contractual requirements.',
+        },
+        {
+          title: '3. Fair Pricing',
+          description:
+            'Communicate prices and applicable charges transparently.',
+        },
+        {
+          title: '4. Clear Refund and Return Terms',
+          description:
+            'Explain relevant policies accurately and comply with applicable consumer law.',
+        },
+        {
+          title: '5. Grievance Redressal',
+          description: 'Provide appropriate channels for customer complaints.',
+        },
+        {
+          title: '6. Product Liability',
+          description:
+            'Understand legal responsibilities when defective products or deficient services cause harm.',
+        },
       ],
     },
 
-    // Final Thought
     {
-      id: 'm17-l1-final-h',
+      id: 'b17-53',
       type: 'heading',
       level: 2,
-      text: 'Final Thought',
+      text: '11. Data Protection and Privacy: Treat Customer Information Responsibly',
     },
     {
-      id: 'm17-l1-final-note',
+      id: 'b17-54',
+      type: 'paragraph',
+      text: "Modern businesses collect names, phone numbers, email addresses, addresses, account information and purchase history. India's **Digital Personal Data Protection Act, 2023** establishes a legal framework for processing digital personal data (Data Principal, Data Fiduciary, consent, legitimate uses, notice, security safeguards, data breach responsibilities, individual rights and duties of data fiduciaries — check latest commencement notifications and rules).",
+    },
+    {
+      id: 'b17-55',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Collect only what you need',
+          description: 'Do not collect unnecessary customer information.',
+        },
+        {
+          title: '2. Explain why information is collected',
+          description: 'Provide appropriate notices and information.',
+        },
+        {
+          title: '3. Control access',
+          description:
+            'Only authorised people should access sensitive business and customer information.',
+        },
+        {
+          title: '4. Protect information',
+          description:
+            'Use suitable technical and organisational safeguards.',
+        },
+        {
+          title: '5. Define retention practices',
+          description:
+            'Do not retain personal information indefinitely without an appropriate legal basis.',
+        },
+        {
+          title: '6. Handle incidents responsibly',
+          description:
+            'Prepare procedures for security incidents and applicable breach obligations.',
+        },
+        {
+          title: '7. Respect applicable individual rights',
+          description:
+            'Provide mechanisms required by the applicable legal framework.',
+        },
+      ],
+    },
+    {
+      id: 'b17-56',
       type: 'note',
-      variant: 'amber',
-      label: 'Founder Takeaway · Satyajit Das',
-      text: 'Starting requires courage; building requires discipline; surviving and earning trust requires responsibility. You do not need to memorise every legal provision—just recognise when a decision has legal consequences and involve a qualified professional. **A smart entrepreneur does not wait for a legal problem to learn the law. A smart entrepreneur prepares before the problem arrives.**',
+      label: 'DATA PRIVACY INSIGHT',
+      text: '**Founder insight:** Customer data is not simply a marketing asset. **It is information that must be handled responsibly and lawfully.**',
+    },
+
+    {
+      id: 'b17-57',
+      type: 'heading',
+      level: 2,
+      text: '12. Industry-Specific Licences: Different Businesses, Different Rules',
+    },
+    {
+      id: 'b17-58',
+      type: 'cards',
+      items: [
+        {
+          title: 'Food Business',
+          description:
+            'May need to comply with FSSAI requirements, including appropriate registration or licence.',
+        },
+        {
+          title: 'Pharmaceutical Business',
+          description:
+            'May require drug licences and compliance with the Drugs and Cosmetics Act and applicable rules.',
+        },
+        {
+          title: 'Import and Export Business',
+          description:
+            'May need an Importer Exporter Code (IEC), customs compliance and applicable approvals.',
+        },
+        {
+          title: 'Manufacturing Business',
+          description:
+            'Factory/workplace requirements, pollution-control permissions, fire/safety, product standards, local permissions, labour & environmental obligations.',
+        },
+        {
+          title: 'Financial Services Business',
+          description:
+            'May need to assess RBI, SEBI, IRDAI or other regulatory requirements depending on exact activities.',
+        },
+        {
+          title: 'Education and Digital Learning',
+          description:
+            'Consumer protection, advertising claims, content ownership, privacy/data protection, payment & refund terms, sector rules.',
+        },
+      ],
+    },
+    {
+      id: 'b17-59',
+      type: 'paragraph',
+      text: 'Important lesson: A business registration certificate is not a universal operating licence. Before entering a regulated industry, identify the regulator, applicable laws, licences and ongoing obligations.',
+    },
+
+    {
+      id: 'b17-60',
+      type: 'heading',
+      level: 2,
+      text: '13. Competition Law: Compete Fairly',
+    },
+    {
+      id: 'b17-61',
+      type: 'paragraph',
+      text: "India's Competition Act, 2002 protects competition and prevents practices having an appreciable adverse effect on competition: Anti-Competitive Agreements (price-fixing, market allocation, bid-rigging), Abuse of Dominant Position (dominance is not illegal; abuse is), and Combinations (mergers/acquisitions requiring assessment or approval).",
+    },
+    {
+      id: 'b17-62',
+      type: 'note',
+      label: 'COMPETITION LESSON',
+      text: '**Founder lesson:** Build your competitive advantage through **value creation, not unlawful market coordination**.',
+    },
+
+    {
+      id: 'b17-63',
+      type: 'heading',
+      level: 2,
+      text: '14. Advertising, Branding and Business Claims',
+    },
+    {
+      id: 'b17-64',
+      type: 'paragraph',
+      text: 'Marketing creates legal exposure when it misleads customers ("India\'s number one product", "Guaranteed to double your income", "100% scientifically proven", "Certified by an international university" without support). Use truthful product descriptions, substantiate objective claims, disclose important conditions, avoid misleading comparisons, respect copyright and image rights, follow influencer/endorsement rules, and avoid deceptive pricing and fake reviews. **A strong brand should build trust through accurate communication.**',
+    },
+
+    {
+      id: 'b17-65',
+      type: 'heading',
+      level: 2,
+      text: '15. Corporate Governance: How a Business Should Be Managed',
+    },
+    {
+      id: 'b17-66',
+      type: 'paragraph',
+      text: 'Corporate governance refers to the systems and processes through which a company is directed, controlled and held accountable.',
+    },
+    {
+      id: 'b17-67',
+      type: 'cards',
+      items: [
+        {
+          title: 'Shareholders',
+          description:
+            'Own shares in the company and exercise rights under applicable law and company documents.',
+        },
+        {
+          title: 'Board of Directors',
+          description:
+            'Provides oversight, participates in important corporate decisions and performs duties under applicable law.',
+        },
+        {
+          title: 'Management',
+          description:
+            "Runs the company's daily operations and executes business plans.",
+        },
+        {
+          title: 'Auditors',
+          description:
+            'Perform their role under applicable legal and professional standards.',
+        },
+      ],
+    },
+    {
+      id: 'b17-68',
+      type: 'chips',
+      label: 'Good governance practices:',
+      items: [
+        'Maintain accurate company records',
+        'Document important decisions',
+        'Separate personal and business finances',
+        'Follow approval processes',
+        'Disclose conflicts of interest',
+        'Proper accounting & audit arrangements',
+        'Follow statutory filing requirements',
+        'Respect shareholder & stakeholder rights',
+      ],
+    },
+
+    {
+      id: 'b17-69',
+      type: 'heading',
+      level: 2,
+      text: '16. Business Disputes and Legal Risk Management',
+    },
+    {
+      id: 'b17-70',
+      type: 'paragraph',
+      text: 'Disagreements may arise with customers, employees, co-founders, investors, suppliers, landlords or competitors (Contract, Payment, Employment, Intellectual Property, Consumer, and Shareholder disputes).',
+    },
+    {
+      id: 'b17-71',
+      type: 'cards',
+      items: [
+        {
+          title: 'Negotiation',
+          description: 'Direct discussions to reach an agreement.',
+        },
+        {
+          title: 'Mediation',
+          description:
+            'A neutral mediator assists the parties in reaching a voluntary settlement.',
+        },
+        {
+          title: 'Conciliation',
+          description:
+            'A neutral third party assists in resolving the dispute under the applicable legal framework.',
+        },
+        {
+          title: 'Arbitration',
+          description:
+            'A neutral arbitrator or tribunal decides the dispute according to the arbitration agreement and applicable law.',
+        },
+      ],
+    },
+    {
+      id: 'b17-72',
+      type: 'paragraph',
+      text: 'Business agreements can specify how disputes are notified, whether negotiation/mediation is required first, whether arbitration applies, seat and venue, governing law, and court jurisdiction — carefully drafted to avoid uncertainty.',
+    },
+
+    {
+      id: 'b17-73',
+      type: 'heading',
+      level: 2,
+      text: '17. Environmental and Social Compliance',
+    },
+    {
+      id: 'b17-74',
+      type: 'paragraph',
+      text: 'India has environmental laws such as the Environment (Protection) Act, 1986, the Water (Prevention and Control of Pollution) Act, 1974 and the Air (Prevention and Control of Pollution) Act, 1981. Responsible founders understand environmental impact, obtain applicable permissions before starting regulated activities, dispose of waste responsibly, maintain required records, avoid false sustainability claims, review supplier practices, and treat employee safety and community impact seriously.',
+    },
+
+    {
+      id: 'b17-75',
+      type: 'heading',
+      level: 2,
+      text: '18. Legal Due Diligence: Would an Investor Trust Your Documents?',
+    },
+    {
+      id: 'b17-76',
+      type: 'paragraph',
+      text: "**Legal due diligence** is the examination of a business's legal position, documents, obligations, risks and compliance history before fundraising, acquisition or expansion.",
+    },
+    {
+      id: 'b17-77',
+      type: 'table',
+      headers: ['Area', 'Example documents'],
+      rows: [
+        ['Incorporation', 'Certificate, MoA, AoA'],
+        ['Ownership', 'Shareholding records, shareholder agreements'],
+        ['Governance', 'Board minutes, resolutions, statutory registers'],
+        ['Finance', 'Audited financial statements, relevant tax records'],
+        [
+          'Contracts',
+          'Customer, supplier, employment and lease agreements',
+        ],
+        [
+          'Intellectual Property',
+          'Trademark, patent and copyright records; IP assignments',
+        ],
+        [
+          'Employment',
+          'Employment terms and applicable statutory records',
+        ],
+        ['Compliance', 'Licences, registrations, filings and returns'],
+        ['Disputes', 'Legal notices, claims and litigation records'],
+        ['Data', 'Privacy policies, relevant contracts and security practices'],
+      ],
+    },
+    {
+      id: 'b17-78',
+      type: 'paragraph',
+      text: '**Founder insight:** Investors do not evaluate only your product and revenue. They also examine whether the business is legally and operationally prepared for investment.',
+    },
+
+    {
+      id: 'b17-79',
+      type: 'heading',
+      level: 2,
+      text: '19. The Founder’s Legal Compliance System',
+    },
+    {
+      id: 'b17-80',
+      type: 'flow',
+      title: 'Seven-Step Legal Compliance System',
+      steps: [
+        { label: '1. Identify Applicable Laws' },
+        { label: '2. Identify Required Registrations' },
+        { label: '3. Assign Responsibility' },
+        { label: '4. Set Deadlines' },
+        { label: '5. Maintain Evidence' },
+        { label: '6. Review Changes' },
+        { label: '7. Seek Professional Advice' },
+      ],
+    },
+    {
+      id: 'b17-81',
+      type: 'table',
+      headers: ['Compliance area', 'Responsible person', 'Review frequency'],
+      rows: [
+        [
+          'Corporate filings',
+          'Company Secretary / authorised professional',
+          'As prescribed',
+        ],
+        ['GST obligations', 'Finance team / CA', 'As applicable'],
+        [
+          'Employment compliance',
+          'HR / authorised professional',
+          'Regularly',
+        ],
+        ['Licence renewals', 'Operations manager', 'Before expiry'],
+        [
+          'Contracts',
+          'Management / legal counsel',
+          'Before signing and when changed',
+        ],
+        [
+          'IP protection',
+          'Founder / IP professional',
+          'At creation and periodically',
+        ],
+        ['Data protection', 'Designated responsible team', 'Ongoing'],
+      ],
+    },
+    {
+      id: 'b17-82',
+      type: 'paragraph',
+      text: 'The frequencies shown are planning categories, not statutory filing deadlines. Actual due dates must be verified for the particular business.',
+    },
+
+    {
+      id: 'b17-83',
+      type: 'heading',
+      level: 2,
+      text: '20. Learn From Real Business Situations',
+    },
+    {
+      id: 'b17-84',
+      type: 'example',
+      company: 'Coca-Cola',
+      title: 'Case A — Coca-Cola: Protecting Brand Identity',
+      text: 'A recognisable brand is a major business asset. Trademark protection helps businesses distinguish their products and services and take action against certain unauthorised uses. Lesson: Brand building should go together with brand protection — do not invest years in a brand without checking whether you can legally use and protect its identity.',
+    },
+    {
+      id: 'b17-85',
+      type: 'example',
+      company: 'Microsoft',
+      title: 'Case B — Microsoft: Intellectual Property as a Business Asset',
+      text: 'Technology companies rely on intellectual property such as software, patents, trademarks and confidential know-how. Lesson: Your code, designs, product documentation and proprietary technology should have clear ownership and protection arrangements — do not assume paying a contractor automatically resolves every IP ownership question.',
+    },
+    {
+      id: 'b17-86',
+      type: 'example',
+      company: 'Infosys',
+      title: 'Case C — Infosys: Governance and Corporate Discipline',
+      text: 'Large publicly listed companies operate under extensive governance, disclosure and accountability requirements. Lesson: Smaller businesses may not need the same governance structure as a listed company, but accurate records, clear authority, responsible decisions and accountability should begin early.',
+    },
+    {
+      id: 'b17-87',
+      type: 'example',
+      company: 'E-commerce Startup',
+      title: 'Case D — A Small E-commerce Startup',
+      text: 'An online business selling electronic accessories uses an unchecked brand name, has no clear refund policy, lacks a proper privacy approach, makes unsupported ad claims, and has undocumented supplier agreements. As it grows, each weakness creates a different legal risk. Lesson: Legal readiness should grow alongside the business.',
+    },
+
+    {
+      id: 'b17-88',
+      type: 'heading',
+      level: 2,
+      text: '21. The EPEEX L.E.G.A.L. Framework',
+    },
+    {
+      id: 'b17-89',
+      type: 'cards',
+      items: [
+        {
+          title: 'L — Legal Structure',
+          description:
+            'Select and maintain the appropriate business entity and ownership structure.',
+        },
+        {
+          title: 'E — Agreements',
+          description:
+            'Document relationships with co-founders, customers, employees, suppliers and partners.',
+        },
+        {
+          title: 'G — Governance',
+          description:
+            'Maintain accountability, records, approvals and responsible decision-making.',
+        },
+        {
+          title: 'A — Applicable Compliance',
+          description:
+            'Identify registrations, licences, tax obligations and industry-specific requirements.',
+        },
+        {
+          title: 'L — Legal Protection',
+          description:
+            'Protect intellectual property, customer information, confidential material and contractual rights.',
+        },
+      ],
+    },
+
+    {
+      id: 'b17-90',
+      type: 'heading',
+      level: 2,
+      text: 'FOUNDER CHALLENGE — The Legal Readiness Audit',
+    },
+    {
+      id: 'b17-91',
+      type: 'callout',
+      variant: 'application',
+      title: 'Founder Challenge — Nexora Technologies Legal Readiness Audit',
+      text: 'Imagine you are building Nexora Technologies Private Limited, an Indian cloud-based software startup with two co-founders, five employees, one freelance software developer, 500 registered customers, a monthly subscription model, a website/mobile app, and plans to raise external investment — without organised legal documentation.\n\n• Task 1 — Entity and Ownership: Why Private Limited suits Nexora, incorporation & ownership documents to verify, and why a co-founder agreement is needed.\n• Task 2 — Contract Management: List at least five agreements (parties, coverage, and business risk addressed).\n• Task 3 — Intellectual Property Audit: Audit brand name, logo, software code, website content, product design, and confidential business info.\n• Task 4 — Employee and Workplace Compliance: Employment terms, wages, social security, workplace safety, and POSH (identify what must be checked).\n• Task 5 — Customer and Data Protection: Checklist for customer terms, privacy info, data access controls, security, complaints, and refund/cancellation terms.\n• Task 6 — Compliance Calendar: Tracker with obligation, authority, responsible person, deadline/frequency, required evidence, and status.\n• Task 7 — Investor Due Diligence: List of documents Nexora should organise before investment discussions.\n\nFinal deliverable: "Nexora Technologies — Legal & Compliance Readiness Report" (covering all 7 tasks + five major legal risks and recommended actions). Note: This is an educational exercise; verify actual legal, tax, and regulatory decisions with qualified professionals.',
+    },
+
+    {
+      id: 'b17-92',
+      type: 'heading',
+      level: 2,
+      text: 'A FINAL MESSAGE FROM SATYAJIT DAS',
+    },
+    {
+      id: 'b17-93',
+      type: 'paragraph',
+      text: 'Founder, there is one thing I want you to understand. Building a business is not only about creating something valuable. It is also about protecting what you create. Your brand deserves protection. Your customers deserve transparency. Your employees deserve fair treatment. Your partners deserve clear agreements. Your investors deserve accurate information. And your business deserves a legal foundation that supports its growth.',
+    },
+    {
+      id: 'b17-94',
+      type: 'paragraph',
+      text: 'Do not treat legal compliance as paperwork that slows you down. Treat it as part of professional business management. A founder who understands legal responsibilities can make better decisions, avoid preventable mistakes and build stronger relationships with customers, employees, partners and investors. You do not have to know every section of every Act. But you must know when a legal issue exists, why it matters and which qualified professional can help you address it.',
+    },
+    {
+      id: 'b17-95',
+      type: 'note',
+      label: "SATYAJIT DAS'S MESSAGE",
+      text: '**Build boldly, but build responsibly. Protect your business before a problem becomes a crisis.**',
+    },
+    {
+      id: 'b17-96',
+      type: 'paragraph',
+      text: "I'll see you in the next module, Founder!",
     },
   ],
   summary: [
-    'Business law establishes legal identity, protects assets and IP, builds stakeholder trust, reduces penalty risk, and enforces accountability.',
-    'Choose Indian business structures (Sole Proprietorship, Partnership, LLP, OPC, Private Limited, Public Limited) by liability, ownership, fundraising, and compliance—not prestige.',
-    'Company incorporation via MCA SPICe+ is the beginning of compliance, not the end; regulated sectors (food, pharma, import/export) require separate licences such as FSSAI or Drugs & Cosmetics approvals.',
-    'Understand direct taxes, GST (CGST/SGST/IGST—collected tax is not business income), and TDS obligations using current CBIC rules.',
-    'Put meaningful business deals, scope, payment schedules, confidentiality (NDAs), and IP ownership into clear written contracts under the Indian Contract Act, 1872.',
-    'Protect brand and creations via Trademark, Copyright (expression, not ideas), Patent, and Design rights, and comply with India’s four Labour Codes (effective 21 Nov 2025), POSH, Consumer Protection Act 2019, and DPDP Act/Rules.',
-    'Use the EPEEX L.E.G.A.L. Framework and a maintained compliance calendar to stay proactive before problems arise.',
+    'Why legal awareness is important for every founder.',
+    'How different business structures work in India.',
+    'How business incorporation and registration take place.',
+    'Why the Indian Contract Act matters.',
+    'What makes an agreement legally enforceable.',
+    'Why co-founder agreements and ownership clarity matter.',
+    'How trademarks, copyrights, patents, designs and trade secrets differ.',
+    'Why employee agreements and workplace compliance are important.',
+    'How POSH supports a safer workplace.',
+    'Why GST, income tax and business records require attention.',
+    'How consumer protection laws influence customer-facing businesses.',
+    'Why privacy and data protection matter in digital businesses.',
+    'Why industry-specific licences cannot be ignored.',
+    'How competition law supports fair markets.',
+    'Why advertising claims must be accurate.',
+    'How corporate governance creates accountability.',
+    'How businesses can prepare for legal disputes.',
+    'Why environmental and social responsibilities matter.',
+    'How legal due diligence affects investment readiness.',
+    'How to build a practical compliance management system.',
   ],
   references: [],
 };

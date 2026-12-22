@@ -1,1044 +1,1212 @@
-import type { Lesson } from '@/types';
+import { Lesson } from '../../types';
 
-export const MODULE_11_LESSON_01: Partial<Lesson> = {
-  title: 'Business Strategy & Strategic Planning',
-  description:
-    'Distinguish daily management from strategic management, define Purpose, Vision, Mission & Values, align Corporate, Business & Functional strategies, apply SWOT & PESTLE, and build SMART strategic plans.',
-  readingTime: 24,
+export const MODULE_11_CONTENT: Partial<Lesson> = {
+  title:
+    'Strategic Management: Turning Business Strategy into Organisational Success',
   contentBlocks: [
     {
-      id: 'm11-l1-obj',
+      id: 'b11-0',
       type: 'objectives',
       items: [
-        'Explain strategic management and distinguish it from daily management.',
-        'Understand the relationship between vision, mission, purpose, and core values.',
-        'Identify the major levels of business strategy.',
-        'Understand strategic intent and long-term business direction.',
-        'Apply SWOT and PESTLE as strategic planning inputs.',
-        'Convert a business vision into measurable strategic objectives.',
-        'Understand the role of resource allocation and strategic priorities.',
-        'Develop a practical Strategic Planning Blueprint for a business.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm11-l1-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm11-l1-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Imagine you start a business today. During the first year, you acquire customers, generate revenue, hire a few employees, and launch new products. Everything looks positive. But after three years, you realise that your business has no clear direction—different teams are working towards different priorities, you're investing money in activities that don't support your long-term goals, and every new opportunity distracts you from the previous one.",
-    },
-    {
-      id: 'm11-l1-intro-note',
-      type: 'note',
-      label: 'Core Principle',
-      text: '**Running a business and strategically managing a business are two different things.** Running a business focuses on daily activities. Strategic management focuses on the direction, priorities, and long-term success of the entire organisation.',
-    },
-
-    // 01. What Is Strategic Management?
-    {
-      id: 'm11-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Strategic Management?',
-    },
-    {
-      id: 'm11-l1-s1-p1',
-      type: 'paragraph',
-      text: "**Definition:** Strategic management is the continuous process of defining an organisation's long-term direction, analysing its environment and capabilities, selecting appropriate strategies, implementing decisions, and evaluating performance. It decides where we want the business to go, what we want to achieve, which opportunities to pursue, what resources we need, what to prioritise, and how we will know we are progressing.",
-    },
-    {
-      id: 'm11-l1-s1-table',
-      type: 'table',
-      headers: ['Daily Management', 'Strategic Management'],
-      rows: [
-        ['Focuses on current activities', 'Focuses on long-term direction'],
-        ['Handles operational problems', 'Addresses major business challenges'],
-        ['Manages daily performance', 'Establishes strategic priorities'],
-        ['Focuses on immediate targets', 'Focuses on long-term objectives'],
-        ['Coordinates routine work', 'Guides major organisational decisions'],
+        'Distinguish between strategic planning and continuous strategic management.',
+        'Connect Vision, Mission, Values, and Strategic Objectives to everyday execution.',
+        'Apply the 6-step Strategic Management Process and SWOT analysis.',
+        "Make connected strategic choices using Playing to Win and align organisations with McKinsey's 7-S Framework.",
+        'Measure progress with KPIs, OKRs, the Balanced Scorecard, and Strategy Maps.',
+        'Manage resource allocation, operating rhythms, strategic change, scenario planning, and the EPEEX S.T.R.A.T.E.G.Y. framework.',
       ],
     },
     {
-      id: 'm11-l1-s1-p2',
-      type: 'paragraph',
-      text: "For example, a restaurant manager decides how to manage today's staff schedule and customer orders, while a strategic manager decides whether the restaurant should expand into another city, introduce a delivery-focused business model, or target a new customer segment. Both responsibilities are important, but they operate at different levels.",
-    },
-    {
-      id: 'm11-l1-s1-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: "**Don't become so occupied with managing today's business** that you forget to decide what tomorrow's business should look like.",
-    },
-
-    // 02. The Foundation of Strategic Direction
-    {
-      id: 'm11-l1-s2-h',
+      id: 'b11-1',
       type: 'heading',
       level: 2,
-      text: '02. The Foundation of Strategic Direction',
+      text: 'Hello Founder!',
     },
     {
-      id: 'm11-l1-s2-p1',
+      id: 'b11-2',
       type: 'paragraph',
-      text: 'Before selecting a strategy, a business needs to understand its identity and desired future through four connected concepts:',
+      text: 'Welcome back to EPEEX.',
     },
     {
-      id: 'm11-l1-s2-list',
+      id: 'b11-3',
+      type: 'paragraph',
+      text: 'Before we begin, I want you to imagine something.',
+    },
+    {
+      id: 'b11-4',
+      type: 'paragraph',
+      text: 'You have started a company. You have a good product, customers are buying, your marketing is working, and your business is generating revenue.',
+    },
+    {
+      id: 'b11-5',
+      type: 'paragraph',
+      text: 'Now imagine that, within one year:',
+    },
+    {
+      id: 'b11-6',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Your sales team is working towards one target, but your operations team has a different priority.',
+        'Your employees are busy, but nobody knows whether the business is actually progressing.',
+        'You are spending money on activities that do not contribute to your long-term direction.',
+        'Every important decision still depends on you.',
+        'Your business has opportunities, but you cannot decide which one deserves your attention first.',
+      ],
+    },
+    {
+      id: 'b11-7',
+      type: 'paragraph',
+      text: 'Tell me something, Founder.',
+    },
+    {
+      id: 'b11-8',
+      type: 'note',
+      label: 'STRATEGIC QUESTION',
+      text: '**Do you really have a strategy if your entire organisation cannot work together to execute it?**',
+    },
+    {
+      id: 'b11-9',
+      type: 'paragraph',
+      text: 'This is where Strategic Management becomes important.',
+    },
+    {
+      id: 'b11-10',
+      type: 'paragraph',
+      text: 'In our previous module, Competitive Strategy, we discussed how a business can build an advantage and compete effectively. Now we are going one level deeper.',
+    },
+    {
+      id: 'b11-11',
+      type: 'paragraph',
+      text: 'We will learn how to direct the organisation, allocate resources, establish priorities, manage people, measure performance and continuously improve execution.',
+    },
+    {
+      id: 'b11-12',
+      type: 'note',
+      label: 'CORE PRINCIPLE',
+      text: "I want you to understand one thing from the beginning: **A strategy that exists only in the founder's mind is not an organisational strategy. It must become a shared direction that influences everyday decisions.**",
+    },
+
+    {
+      id: 'b11-13',
+      type: 'heading',
+      level: 2,
+      text: '1. What Is Strategic Management?',
+    },
+    {
+      id: 'b11-14',
+      type: 'paragraph',
+      text: "Let's start with a simple distinction.",
+    },
+    {
+      id: 'b11-15',
+      type: 'paragraph',
+      text: 'Strategic planning is the process of deciding where a business wants to go and how it intends to get there.',
+    },
+    {
+      id: 'b11-16',
+      type: 'paragraph',
+      text: 'Strategic management is broader. It is the continuous process of:',
+    },
+    {
+      id: 'b11-17',
       type: 'list',
       style: 'numbered',
       items: [
-        '**A. Business Purpose — Why Do We Exist?** The fundamental reason a business exists beyond simply earning revenue (e.g., a healthcare technology company existing to improve access to reliable healthcare services through technology).',
-        "**B. Vision — Where Do We Want to Go?** Describes the future position or impact an organisation wants to achieve over the long term (ambitious, future-oriented, clear, meaningful, inspiring). Example: **Microsoft's** corporate vision around empowering every person and organisation on the planet to achieve more.",
-        "**C. Mission — What Do We Do and Whom Do We Serve?** Explains the organisation's fundamental business activities, customers served, and how it fulfils its purpose (e.g., a digital education business providing accessible, structured, and practical learning for aspiring entrepreneurs).",
-        "**D. Core Values — How Do We Behave?** Fundamental principles guiding behaviour and real decisions (integrity, customer commitment, innovation, accountability, transparency, continuous learning)—if you claim customer trust, communicate honestly about pricing, limitations, and commitments.",
+        'Analysing the business environment.',
+        'Establishing long-term direction.',
+        'Choosing strategic priorities.',
+        'Allocating resources.',
+        'Aligning people and operations.',
+        'Executing strategic decisions.',
+        'Measuring results.',
+        'Adapting when conditions change.',
       ],
     },
     {
-      id: 'm11-l1-s2-table',
-      type: 'table',
-      headers: ['Concept', 'Main Question'],
-      rows: [
-        ['Purpose', 'Why do we exist?'],
-        ['Vision', 'Where do we want to go?'],
-        ['Mission', 'What do we do and whom do we serve?'],
-        ['Values', 'How should we behave?'],
-      ],
-    },
-
-    // 03. Strategic Intent
-    {
-      id: 'm11-l1-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Strategic Intent — Turning Ambition Into Direction',
-    },
-    {
-      id: 'm11-l1-s3-p1',
+      id: 'b11-18',
       type: 'paragraph',
-      text: "**Definition:** Strategic intent is the organisation's clearly defined long-term ambition and the priorities that guide its major decisions and resource commitments—connecting what the organisation wants to achieve with the capabilities it must develop, markets that matter, where to invest, and what to avoid.",
+      text: "Think of strategic management as the system that connects the organisation's future ambition with its present-day activities.",
     },
     {
-      id: 'm11-l1-s3-ex',
+      id: 'b11-19',
       type: 'example',
-      company: 'SpaceX',
-      title: 'Ambition Backed by Capability Building',
-      text: 'SpaceX was founded with an ambitious long-term direction connected to making life multiplanetary—far larger than launching an individual rocket. It required developing capabilities in rocket engineering, reusable launch systems, manufacturing, launch operations, advanced propulsion, and space transportation.',
-    },
-
-    // 04. The Three Levels of Business Strategy
-    {
-      id: 'm11-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. The Three Levels of Business Strategy',
+      company: 'Educational Technology Company',
+      title: 'A simple example',
+      text: 'Imagine you operate an educational technology company.\n\nYour vision is to become a trusted learning platform for students across India. That vision sounds good. But what does it mean operationally?\n\n• Your product team must improve the learning experience.\n• Your marketing team must reach the right students.\n• Your customer support team must resolve learner problems.\n• Your finance team must manage spending and revenue.\n• Your leadership team must decide which opportunities deserve investment.\n\nAll these functions must work towards the same organisational direction. That is strategic management.',
     },
     {
-      id: 'm11-l1-s4-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        "**A. Corporate-Level Strategy:** Determines overall direction and scope—which industries to operate in, markets to enter, acquisitions, international expansion, investment priorities, and diversification (e.g., **Alphabet** managing its portfolio across Google and other specialised initiatives).",
-        "**B. Business-Level Strategy:** Determines how a particular business unit competes in its chosen market—target customers, value proposition, positioning, and product priorities (e.g., Google Search vs YouTube operate in different competitive environments).",
-        '**C. Functional-Level Strategy:** Translates business priorities into departmental decisions across **Marketing** (positioning, acquisition, channels), **Financial** (budgets, investment priorities), **Human Resource** (recruitment, training, retention), **Technology** (infrastructure, automation, security), and **Operations** (process improvement, supply chain, quality).',
-      ],
-    },
-    {
-      id: 'm11-l1-s4-p1',
-      type: 'paragraph',
-      text: 'For example, when expanding into five new Indian cities: **Corporate** approves geographical expansion, **Business** chooses customer segments and services, and **Functional** teams plan local campaigns, budgets, hiring, and delivery systems. **Founder Insight:** A strategy is weak when departments work hard but move towards different goals.',
-    },
-
-    // 05. Strategic Analysis — SWOT & PESTLE
-    {
-      id: 'm11-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Strategic Analysis — Understand Before You Decide',
-    },
-    {
-      id: 'm11-l1-s5-h3-a',
-      type: 'heading',
-      level: 3,
-      text: 'A. SWOT Analysis (Internal vs External)',
-    },
-    {
-      id: 'm11-l1-s5-table',
-      type: 'table',
-      headers: ['SWOT Dimension', 'Type', 'Healthcare Software Company Example'],
-      rows: [
-        ['Strengths', 'Internal', 'Strong understanding of pharmacy workflows'],
-        ['Weaknesses', 'Internal', 'Limited financial resources'],
-        ['Opportunities', 'External', 'Growing demand for digital inventory management'],
-        ['Threats', 'External', 'Established software providers and changing regulations'],
-      ],
-    },
-    {
-      id: 'm11-l1-s5-p1',
-      type: 'paragraph',
-      text: 'A SWOT analysis should lead to decisions, not remain a four-box document—for example, using pharmacy expertise to build a specialised product rather than competing head-on with broad enterprise software providers.',
-    },
-    {
-      id: 'm11-l1-s5-h3-b',
-      type: 'heading',
-      level: 3,
-      text: 'B. PESTLE Analysis (External Macro-Environment)',
-    },
-    {
-      id: 'm11-l1-s5-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**P — Political:** Government policies, political stability, public spending, and trade policies (e.g., Indian policies supporting electric mobility).',
-        '**E — Economic:** Inflation, interest rates, purchasing power, employment, and economic growth (e.g., EV battery costs and financing).',
-        '**S — Social:** Demographics, cultural changes, lifestyle, education, and consumer attitudes (e.g., consumer acceptance and charging concerns).',
-        '**T — Technological:** AI, automation, digital infrastructure, and technological innovation (e.g., battery performance and charging infrastructure).',
-        '**L — Legal:** Employment laws, consumer protection, IP, taxation, and industry regulations (e.g., vehicle safety standards).',
-        '**E — Environmental:** Climate change, sustainability requirements, resource availability, and environmental regulations (e.g., emissions and battery recycling).',
-      ],
-    },
-    {
-      id: 'm11-l1-s5-p2',
-      type: 'paragraph',
-      text: '**Important:** SWOT and PESTLE are analysis tools—they do not automatically tell you which strategy to choose. Management must interpret the evidence and make decisions.',
-    },
-
-    // 06. Setting Strategic Objectives
-    {
-      id: 'm11-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Setting Strategic Objectives (SMART)',
-    },
-    {
-      id: 'm11-l1-s6-p1',
-      type: 'paragraph',
-      text: '**Strategic objectives** are significant, measurable outcomes an organisation aims to achieve to advance its vision using **SMART**: **S**pecific, **M**easurable, **A**chievable, **R**elevant, and **T**ime-Bound. Remember: SMART objectives must be based on realistic assumptions—a measurable target is not automatically a good target.',
-    },
-    {
-      id: 'm11-l1-s6-compare',
-      type: 'compare',
-      leftTitle: 'Weak Objective',
-      leftItems: ['"We want more customers." — Lacks outcome clarity, measurement, and deadline.'],
-      rightTitle: 'SMART Objective',
-      rightItems: [
-        '"Acquire 500 paying customers within the next six months while maintaining a customer acquisition cost within the approved budget."',
-      ],
-    },
-
-    // 07. Strategic Planning
-    {
-      id: 'm11-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Strategic Planning — Converting Direction Into a Plan',
-    },
-    {
-      id: 'm11-l1-s7-p1',
-      type: 'paragraph',
-      text: 'A strategic plan clarifies where we are now, where we want to go, what must change, which priorities move us forward, what resources are needed, and how we will measure progress:',
-    },
-    {
-      id: 'm11-l1-s7-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        "**Step 1 — Define the Vision and Mission:** Establish future ambition and the organisation's purpose.",
-        '**Step 2 — Analyse the Current Position:** Evaluate internal capabilities and external conditions.',
-        '**Step 3 — Identify Strategic Priorities:** Decide which major areas deserve attention.',
-        '**Step 4 — Set Strategic Objectives:** Convert priorities into measurable outcomes.',
-        '**Step 5 — Select Strategic Initiatives:** Identify major programmes or projects required.',
-        '**Step 6 — Allocate Resources:** Decide how money, people, technology, and management attention will be distributed.',
-        '**Step 7 — Establish Measures of Success:** Define indicators showing whether the organisation is progressing.',
-      ],
-    },
-
-    // 08. Resource Allocation & Opportunity Cost
-    {
-      id: 'm11-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Resource Allocation — Strategy Requires Choices',
-    },
-    {
-      id: 'm11-l1-s8-p1',
-      type: 'paragraph',
-      text: 'Resources include financial capital, human talent, technology, time, infrastructure, knowledge, and management attention. If you have ₹10 lakh available for business development and want to launch a new product, expand geographically, and improve operations simultaneously, your resources may force choices. **Opportunity cost** is the value of the next-best alternative you give up when making a decision—investing ₹5 lakh in a new product means it is no longer available for marketing or operations.',
-    },
-    {
-      id: 'm11-l1-s8-note',
+      id: 'b11-20',
       type: 'note',
-      label: 'Founder Insight',
-      text: '**A strong strategy is not a list of everything you want to do.** It is a deliberate choice about what matters most with the resources you actually have.',
+      label: 'STRATEGIC REMINDER',
+      text: '**Remember:** Strategy determines the direction. **Strategic management makes the organisation move in that direction.**',
     },
 
-    // 09. Long-Term, Mid-Term and Short-Term Planning
     {
-      id: 'm11-l1-s9-h',
+      id: 'b11-21',
       type: 'heading',
       level: 2,
-      text: '09. Long-Term, Mid-Term and Short-Term Planning',
+      text: '2. Vision, Mission, Values and Strategic Objectives',
     },
     {
-      id: 'm11-l1-s9-table',
-      type: 'table',
-      headers: ['Horizon', 'Focus', 'Software Company Example'],
-      rows: [
-        ['Long-Term', 'Future direction & market position', 'Become a recognised provider of healthcare technology solutions'],
-        ['Mid-Term', 'Major development priorities', 'Develop specialised products for pharmacies and clinics'],
-        ['Short-Term', 'Immediate measurable activities', 'Complete product testing and onboard first pilot customers'],
-      ],
-    },
-
-    // 10. Intended vs Emergent Strategy
-    {
-      id: 'm11-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Strategy Is Not a Fixed Document — Intended vs Emergent Strategy',
-    },
-    {
-      id: 'm11-l1-s10-p1',
+      id: 'b11-22',
       type: 'paragraph',
-      text: "Markets, customers, technology, and regulations change. Strategy scholar **Henry Mintzberg** distinguished **Intended Strategy** (the direction and actions originally planned) from **Emergent Strategy** (a strategic pattern that develops through experience, learning, and unexpected circumstances—such as discovering small businesses have a stronger unmet need than large enterprises). **Founder Insight:** Have a clear direction, but remain willing to change your route when evidence tells you something important.",
-    },
-
-    // 11. Your Strategic Planning Blueprint
-    {
-      id: 'm11-l1-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. Your Strategic Planning Blueprint',
+      text: 'Founder, I want you to understand four terms that are frequently confused. They are connected, but they serve different purposes.',
     },
     {
-      id: 'm11-l1-s11-flow',
-      type: 'flow',
-      title: 'PURPOSE → DIRECTION → ANALYSIS → PRIORITIES → OBJECTIVES → INITIATIVES → RESOURCES → MEASUREMENT → ADAPTATION',
-      steps: [
-        { label: '1. Identity', detail: 'Write purpose, vision, mission, and core values.' },
-        { label: '2. Position', detail: 'Evaluate internal SWOT and external PESTLE.' },
-        { label: '3. Strategic Intent', detail: 'Define the future position you want to achieve.' },
-        { label: '4. Priorities', detail: 'Identify the few major areas deserving attention.' },
-        { label: '5. SMART Objectives', detail: 'Convert each priority into measurable outcomes.' },
-        { label: '6. Initiatives', detail: 'Identify projects and programmes required.' },
-        { label: '7. Resources', detail: 'Assign financial, human, technological, and operational resources.' },
-        { label: '8. Success Measures', detail: 'Decide how you will evaluate progress.' },
-        { label: '9. Review & Adapt', detail: 'Revisit assumptions and adjust as the environment changes.' },
-      ],
-    },
-
-    // Founder's Fieldwork
-    {
-      id: 'm11-l1-fw-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Fieldwork — Create Your First Strategic Plan",
-    },
-    {
-      id: 'm11-l1-fw-p1',
-      type: 'paragraph',
-      text: 'Apply this lesson to your own business idea or an existing company you understand—make it logical rather than merely impressive:',
-    },
-    {
-      id: 'm11-l1-fw-list',
-      type: 'list',
-      style: 'numbered',
+      id: 'b11-23',
+      type: 'cards',
       items: [
-        '**Part 1 — Define the Business:** Business name, industry, main product/service, target customers, and problem being solved.',
-        '**Part 2 — Define Strategic Identity:** Write one statement each for Purpose, Vision, Mission, and Core Values.',
-        '**Part 3 — Conduct Strategic Analysis:** Prepare a SWOT (at least 2 points per category) and PESTLE explaining why each factor matters.',
-        '**Part 4 — Set Three Strategic Objectives:** Create 3 SMART objectives (what, how measured, by when, why important).',
-        '**Part 5 — Establish Strategic Priorities:** Choose the 3 most important initiatives and explain why.',
-        '**Part 6 — Allocate Resources:** Identify money, people, technology, and time required for each initiative.',
-        '**Part 7 — Write Your Strategic Direction:** Complete: *"Our business exists to __________. Our long-term vision is __________. Over the next __________, our three strategic priorities are __________. We will achieve them through __________."*',
-      ],
-    },
-
-    // Final Word From Satyajit
-    {
-      id: 'm11-l1-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'Final Word From Satyajit',
-    },
-    {
-      id: 'm11-l1-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Final Word From Satyajit',
-      text: "**A business should not depend entirely on the founder remembering what to do next.** It needs a clear direction people can understand and work towards. **Don't just build a business that works today. Build a business that knows where it is going tomorrow.** In Lesson 02, we'll explore strategy implementation, organisational alignment, performance measurement, and strategic control!",
-    },
-  ],
-  summary: [
-    'Daily management runs today’s operations; strategic management defines long-term direction, priorities, and resource commitments.',
-    'Purpose (why we exist), Vision (where we are going), Mission (what we do and whom we serve), Core Values (how we behave), and Strategic Intent form the foundation of direction.',
-    'Corporate-level, Business-level, and Functional-level strategies must work together towards the same organisational goals.',
-    'SWOT (internal strengths/weaknesses vs external opportunities/threats) and PESTLE (macro-environment) inform decisions rather than replacing judgement.',
-    'SMART objectives convert broad visions into Specific, Measurable, Achievable, Relevant, and Time-bound targets.',
-    'Resource allocation involves opportunity cost—choosing one priority means saying no to or delaying another.',
-    'Effective founders combine Intended Strategy (deliberate planning) with Emergent Strategy (adapting as real-world evidence appears).',
-  ],
-  references: [],
-};
-
-export const MODULE_11_LESSON_02: Partial<Lesson> = {
-  title: 'Strategy Execution, Implementation & Performance Control',
-  description:
-    'Bridge strategy formulation and execution using the McKinsey 7-S Framework, Bain’s results delivery and McKinsey’s analytical discipline, KPIs, the Balanced Scorecard, and Strategic Control.',
-  readingTime: 22,
-  contentBlocks: [
-    {
-      id: 'm11-l2-obj',
-      type: 'objectives',
-      items: [
-        'Explain strategy implementation and distinguish it from strategy formulation.',
-        'Understand how organisational structure, people, and systems support execution.',
-        'Apply the McKinsey 7-S Framework to organisational alignment.',
-        "Understand Bain's results-oriented consulting approach.",
-        'Learn how McKinsey and Bain developed their consulting businesses.',
-        'Use KPIs and the Balanced Scorecard to monitor strategic performance.',
-        'Understand strategic control, corrective action, and continuous improvement.',
-        'Prepare a practical Strategy Execution Plan.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm11-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm11-l2-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** Suppose you create an excellent business strategy—a clear vision, talented team, sufficient resources, and ambitious targets. Yet employees don't understand priorities, departments don't coordinate, money is spent on the wrong activities, and nobody measures whether the business is progressing. Will your strategy succeed? Probably not.",
-    },
-    {
-      id: 'm11-l2-intro-note',
-      type: 'note',
-      label: 'Core Principle',
-      text: '**A strategy creates direction. Execution turns that direction into results.** Today we understand how organisations implement strategies, coordinate teams, measure performance, and adapt—and learn from Bain & Company and McKinsey & Company.',
-    },
-
-    // 01. Strategy Formulation vs Strategy Implementation
-    {
-      id: 'm11-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Strategy Formulation vs Strategy Implementation',
-    },
-    {
-      id: 'm11-l2-s1-compare',
-      type: 'compare',
-      leftTitle: 'Strategy Formulation',
-      leftItems: [
-        'Deciding what the organisation wants to achieve and choosing the approach to achieve it.',
-        'Example: A software company decides to target hospitals and pharmacies.',
-      ],
-      rightTitle: 'Strategy Implementation',
-      rightItems: [
-        'Converting decisions into actual activities through people, resources, processes, and systems.',
-        'Example: Recruit healthcare specialists, develop software, form partnerships, allocate budgets, and acquire customers.',
-      ],
-    },
-    {
-      id: 'm11-l2-s1-p1',
-      type: 'paragraph',
-      text: 'A strategy is incomplete until people can act on it. The Strategic Management Cycle is continuous: **ANALYSE → FORMULATE → IMPLEMENT → MEASURE → ADAPT**.',
-    },
-
-    // 02. McKinsey 7-S Framework
-    {
-      id: 'm11-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. McKinsey 7-S Framework — Align Your Entire Organisation',
-    },
-    {
-      id: 'm11-l2-s2-p1',
-      type: 'paragraph',
-      text: 'Emerging from work involving McKinsey consultants and management thinkers in the late 1970s, the **7-S Framework** explains that organisational success requires alignment between seven connected elements:',
-    },
-    {
-      id: 'm11-l2-s2-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        "**1. Strategy:** The organisation's plan for achieving its objectives and competing successfully (e.g., specialising in healthcare technology).",
-        '**2. Structure:** How the organisation is organised—departments, responsibilities, and reporting relationships (product, sales, technology, support).',
-        '**3. Systems:** Processes and procedures through which daily work gets done (CRM software, financial reporting, recruitment, customer support).',
-        '**4. Shared Values:** Central beliefs and principles influencing organisational behaviour (customer trust, transparency, quality, accountability).',
-        '**5. Skills:** Capabilities and expertise available within the organisation (software development, healthcare knowledge, financial analysis, leadership).',
-        '**6. Staff:** The people employed and how their roles and capabilities support objectives.',
-        '**7. Style:** Leadership and management approach (e.g., collaborative culture where employees communicate problems and suggest improvements).',
-      ],
-    },
-    {
-      id: 'm11-l2-s2-table',
-      type: 'table',
-      headers: ['Hard Elements', 'Soft Elements'],
-      rows: [
-        ['Strategy', 'Shared Values'],
-        ['Structure', 'Skills'],
-        ['Systems', 'Style'],
-        ['', 'Staff'],
-      ],
-    },
-    {
-      id: 'm11-l2-s2-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: 'If a company invests heavily in AI healthcare software without hiring healthcare experts, developers miss medical workflows and sales cannot explain value. **Changing your strategy may require changing your people, systems, skills, and leadership approach as well.**',
-    },
-
-    // 03. Bain & Company
-    {
-      id: 'm11-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Bain & Company — The Strategy of Delivering Results',
-    },
-    {
-      id: 'm11-l2-s3-p1',
-      type: 'paragraph',
-      text: '**Bain & Company** was founded in **1973** in Boston by Bill Bain and colleagues who had previously worked at Boston Consulting Group (BCG). Bill Bain believed consulting should not stop after delivering an impressive report—**consulting should be judged by the results it helps clients achieve.**',
-    },
-    {
-      id: 'm11-l2-s3-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Long-Term Client Relationships:** Close, continuing relationships with senior business leaders rather than isolated projects.',
-        '**2. Results-Oriented Consulting:** Focus on measurable improvements in client performance, not simply producing recommendations.',
-        '**3. Implementation Focus:** Working alongside clients to turn recommendations into practical action.',
-        '**4. Economic Performance:** Connecting strategic decisions with financial outcomes and business value.',
-        '**5. Shared Responsibility:** Historically using performance-linked fees and equity-based arrangements in some engagements.',
-      ],
-    },
-    {
-      id: 'm11-l2-s3-p2',
-      type: 'paragraph',
-      text: "Bain's Results Delivery philosophy asks: **How will these recommendations be implemented, and how will the company know whether they worked?** That is the difference between giving advice and helping create business impact.",
-    },
-
-    // 04. McKinsey & Company
-    {
-      id: 'm11-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. McKinsey & Company — Building a Firm Around Management Thinking',
-    },
-    {
-      id: 'm11-l2-s4-p1',
-      type: 'paragraph',
-      text: '**McKinsey & Company** was founded in **1926** in Chicago by University of Chicago professor James O. McKinsey. After his death in 1937, Marvin Bower shaped its culture around professional standards, independence of advice, rigorous research, long-term client trust, and the responsibility to disagree when client assumptions were wrong.',
-    },
-    {
-      id: 'm11-l2-s4-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. CEO-Level Advisory:** Working with senior executives on important organisational decisions.',
-        '**2. Analytical Problem-Solving:** Emphasising research, evidence, structured analysis, and understanding root causes before proposing solutions.',
-        '**3. Knowledge Development:** Sharing management insights through research platforms, including the *McKinsey Quarterly* (1964).',
-        '**4. One-Firm Model:** Offices and partners operating as one integrated organisation.',
-        '**5. Organisational Transformation:** Helping organisations develop capabilities, improve performance, and manage change.',
-      ],
-    },
-    {
-      id: 'm11-l2-s4-p2',
-      type: 'paragraph',
-      text: "**McKinsey's strategic lesson:** Strong decisions require independent thinking, rigorous analysis, and organisational alignment.",
-    },
-
-    // 05. Bain vs McKinsey
-    {
-      id: 'm11-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Bain vs McKinsey — Understanding Their Approaches',
-    },
-    {
-      id: 'm11-l2-s5-table',
-      type: 'table',
-      headers: ['Area', 'Bain & Company', 'McKinsey & Company'],
-      rows: [
-        ['Founded', '1973', '1926'],
-        ['Founder', 'Bill Bain and colleagues', 'James O. McKinsey'],
-        ['Historical emphasis', 'Results-oriented consulting', 'Professional management advice and rigorous analysis'],
-        ['Client approach', 'Long-term relationships and implementation focus', 'Senior leadership advice and organisational transformation'],
-        ['Strategic philosophy', 'Turn recommendations into measurable outcomes', 'Solve complex problems through evidence and capabilities'],
-        ['Key learning', 'Measure results', 'Think independently and analyse deeply'],
-      ],
-    },
-    {
-      id: 'm11-l2-s5-note',
-      type: 'note',
-      label: 'Founder Takeaway',
-      text: "**Combine Bain's results-oriented mindset with McKinsey's analytical discipline.** You need both to build a strong business.",
-    },
-
-    // 06. 7-S in Action
-    {
-      id: 'm11-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. The McKinsey 7-S Framework in Action — A Simple Business Example',
-    },
-    {
-      id: 'm11-l2-s6-table',
-      type: 'table',
-      headers: ['7-S Element', 'Hypothetical Pharmacy Software Business Decision'],
-      rows: [
-        ['Strategy', 'Specialise in pharmacy management software'],
-        ['Structure', 'Product, technology, sales, and support teams'],
-        ['Systems', 'Customer onboarding, inventory records, and reporting'],
-        ['Shared Values', 'Reliability, trust, and customer focus'],
-        ['Skills', 'Pharmacy workflow knowledge and software development'],
-        ['Staff', 'Developers, pharmacy experts, and sales professionals'],
-        ['Style', 'Collaborative, evidence-led leadership'],
-      ],
-    },
-    {
-      id: 'm11-l2-s6-p1',
-      type: 'paragraph',
-      text: 'If your company hires talented developers but fails to establish customer support, the technology may work while customers struggle to use it. Organisational elements must support each other.',
-    },
-
-    // 07. Performance Measurement — KPIs
-    {
-      id: 'm11-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Performance Measurement — How Do You Know Your Strategy Is Working?',
-    },
-    {
-      id: 'm11-l2-s7-p1',
-      type: 'paragraph',
-      text: 'A **KPI (Key Performance Indicator)** is a measurable value used to evaluate progress towards a specific business objective across four areas: **Financial** (revenue growth, gross margin, operating profit, cash flow), **Customer** (retention, satisfaction, CAC, complaints), **Operational** (delivery time, production efficiency, error rate, inventory turnover), and **People** (employee retention, productivity, training completion, engagement).',
-    },
-    {
-      id: 'm11-l2-s7-f1',
-      type: 'formula',
-      label: 'Example KPI — Customer Retention Rate',
-      lines: [
         {
-          label: 'Formula',
-          expression: 'Retention Rate = ((Customers at End − New Customers) ÷ Customers at Start) × 100',
-          tone: 'blue',
+          title: 'A. Vision — Where do we want to go?',
+          description:
+            'A vision describes the future a business wants to create. Example: A company wants to make quality education accessible to learners regardless of their geographical location. This is its desired future.',
         },
         {
-          label: 'Example: 1,000 start → 900 end with 200 new customers acquired',
-          expression: '((900 − 200) ÷ 1,000) × 100 = 70%',
-          tone: 'green',
+          title: 'B. Mission — Why do we exist?',
+          description:
+            "A mission explains the organisation's purpose and the value it intends to provide. Example: To help learners develop practical skills through accessible and affordable digital education.",
+        },
+        {
+          title: 'C. Values — How will we behave?',
+          description:
+            'Values establish the principles that guide organisational decisions. Examples: Customer responsibility, Integrity, Continuous improvement, Accountability, Innovation. But remember, writing values on a website is easy. Building a culture where employees actually follow them is difficult.',
+        },
+        {
+          title: 'D. Strategic Objectives — What must we achieve?',
+          description:
+            'Objectives translate direction into specific results. For example: Improve learner retention, Increase the number of active customers, Reduce service delivery time, Improve product reliability, Develop a stronger leadership team.',
         },
       ],
     },
-
-    // 08. Balanced Scorecard
     {
-      id: 'm11-l2-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Balanced Scorecard — Measure More Than Money',
-    },
-    {
-      id: 'm11-l2-s8-p1',
-      type: 'paragraph',
-      text: 'Developed by **Robert S. Kaplan and David P. Norton**, the **Balanced Scorecard** evaluates performance through four perspectives so rising revenue does not hide unhappy customers, departing staff, or rising errors:',
-    },
-    {
-      id: 'm11-l2-s8-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Financial Perspective:** Are we creating financial value? (Revenue growth, profitability, ROI.)',
-        '**2. Customer Perspective:** How do customers experience our business? (Customer satisfaction, retention, complaints.)',
-        '**3. Internal Process Perspective:** Which internal activities must perform well? (Delivery efficiency, product quality, order-processing time.)',
-        '**4. Learning and Growth Perspective:** Are we developing capabilities needed for future performance? (Employee skills, technology development, training, innovation.)',
-      ],
-    },
-    {
-      id: 'm11-l2-s8-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: '**Revenue tells you something about business performance.** It does not tell you everything about organisational health.',
-    },
-
-    // 09. Strategic Control
-    {
-      id: 'm11-l2-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Strategic Control — Correcting the Direction',
-    },
-    {
-      id: 'm11-l2-s9-p1',
-      type: 'paragraph',
-      text: 'Suppose your 6-month target is 500 paying customers and at month three you have acquired only 120. A weak founder tells sales to work harder; a strategic founder investigates root causes (broad market, unsuitable pricing, weak urgency, ineffective sales or marketing):',
-    },
-    {
-      id: 'm11-l2-s9-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Set Standards:** Define expected outcomes and performance targets.',
-        '**2. Measure Actual Performance:** Collect reliable information about what is happening.',
-        '**3. Identify Variances:** Compare actual performance with the expected target.',
-        '**4. Take Corrective Action:** Improve the process, change priorities, reallocate resources, or reconsider the strategy.',
-      ],
-    },
-
-    // 10. Strategy Execution Framework
-    {
-      id: 'm11-l2-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Your Strategy Execution Framework',
-    },
-    {
-      id: 'm11-l2-s10-flow',
+      id: 'b11-24',
       type: 'flow',
-      title: 'COMMUNICATE → ALIGN → ASSIGN → RESOURCE → MEASURE → MONITOR → CORRECT → IMPROVE',
+      title: "Let's understand the relationship:",
       steps: [
-        { label: '1. Communicate', detail: 'Ensure employees understand business direction and priorities.' },
-        { label: '2. Align', detail: 'Ensure structure, systems, skills, people, leadership, and shared values support strategy.' },
-        { label: '3. Assign', detail: 'Define who owns each objective and initiative.' },
-        { label: '4. Resource', detail: 'Provide required budget, people, technology, and time.' },
-        { label: '5. Measure', detail: 'Choose measurable KPIs reflecting strategic objectives.' },
-        { label: '6. Monitor', detail: 'Review progress regularly and identify problems early.' },
-        { label: '7. Correct', detail: 'Resolve execution gaps and adjust resources or processes.' },
-        { label: '8. Adapt', detail: 'Use new information to improve the strategy.' },
+        { label: 'Vision' },
+        { label: 'Mission' },
+        { label: 'Values' },
+        { label: 'Strategic Objectives' },
+        { label: 'Execution' },
       ],
     },
-
-    // Founder's Fieldwork
     {
-      id: 'm11-l2-fw-h',
+      id: 'b11-25',
+      type: 'paragraph',
+      text: 'One important point: A vision is not a substitute for a strategy. Saying that you want to become a market leader does not explain how you will achieve it.',
+    },
+
+    {
+      id: 'b11-26',
       type: 'heading',
       level: 2,
-      text: "Founder's Fieldwork — Turn Your Strategy Into Action",
+      text: '3. The Strategic Management Process',
     },
     {
-      id: 'm11-l2-fw-p1',
+      id: 'b11-27',
       type: 'paragraph',
-      text: 'Take the strategic plan you created in Lesson 01 and prepare an execution plan:',
+      text: "Now let's move from definitions to the actual management process. Most organisations need a repeatable method to develop, execute and review strategy. Here is a practical sequence.",
     },
     {
-      id: 'm11-l2-fw-list',
+      id: 'b11-28',
+      type: 'heading',
+      level: 3,
+      text: 'Step 1: Analyse the current position',
+    },
+    {
+      id: 'b11-29',
+      type: 'paragraph',
+      text: 'Before deciding where to go, understand where you currently stand. Ask:',
+    },
+    {
+      id: 'b11-30',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'What is working?',
+        'What is failing?',
+        'Which capabilities do we have?',
+        'Where are we losing money or time?',
+        'What changes are happening in the market?',
+        'What do customers expect from us?',
+      ],
+    },
+    {
+      id: 'b11-31',
+      type: 'paragraph',
+      text: 'You can use SWOT analysis as a starting point.',
+    },
+    {
+      id: 'b11-32',
+      type: 'table',
+      headers: ['Internal factors', 'External factors'],
+      rows: [
+        ['Strengths', 'Opportunities'],
+        ['Weaknesses', 'Threats'],
+      ],
+    },
+    {
+      id: 'b11-33',
+      type: 'paragraph',
+      text: 'However, do not treat SWOT as the strategy itself. It is an analysis tool. You still need to make choices based on the findings.',
+    },
+    {
+      id: 'b11-34',
+      type: 'heading',
+      level: 3,
+      text: 'Step 2: Establish strategic priorities',
+    },
+    {
+      id: 'b11-35',
+      type: 'paragraph',
+      text: 'You cannot pursue every opportunity simultaneously. Imagine your business has five possible projects:',
+    },
+    {
+      id: 'b11-36',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Launch a new product.',
+        'Enter a new city.',
+        'Improve customer support.',
+        'Hire more salespeople.',
+        'Develop a mobile application.',
+      ],
+    },
+    {
+      id: 'b11-37',
+      type: 'paragraph',
+      text: 'You have limited money and a limited team. Which one should receive priority? Strategic management requires you to choose what matters most, what can wait and what should not be pursued.',
+    },
+    {
+      id: 'b11-38',
+      type: 'heading',
+      level: 3,
+      text: 'Step 3: Set measurable objectives',
+    },
+    {
+      id: 'b11-39',
+      type: 'paragraph',
+      text: 'An objective should describe a meaningful result. For example:',
+    },
+    {
+      id: 'b11-40',
+      type: 'compare',
+      leftTitle: 'Weak objective',
+      leftTone: 'rose',
+      leftItems: ['Improve customer satisfaction.'],
+      rightTitle: 'Better objective',
+      rightTone: 'green',
+      rightItems: [
+        'Improve customer satisfaction by reducing unresolved support requests and measuring customer feedback every month.',
+        'The second version provides a clearer direction for action.',
+      ],
+    },
+    {
+      id: 'b11-41',
+      type: 'heading',
+      level: 3,
+      text: 'Step 4: Allocate resources',
+    },
+    {
+      id: 'b11-42',
+      type: 'paragraph',
+      text: 'Every strategy requires resources. These include:',
+    },
+    {
+      id: 'b11-43',
+      type: 'chips',
+      items: [
+        'Money',
+        'People',
+        'Time',
+        'Technology',
+        'Knowledge',
+        'Management attention',
+      ],
+    },
+    {
+      id: 'b11-44',
+      type: 'paragraph',
+      text: 'A company may have an ambitious expansion plan, but if it does not have enough cash, capable managers or operational capacity, the plan may fail.',
+    },
+    {
+      id: 'b11-45',
+      type: 'heading',
+      level: 3,
+      text: 'Step 5: Execute and coordinate',
+    },
+    {
+      id: 'b11-46',
+      type: 'paragraph',
+      text: 'Each team must understand its responsibilities. A strategy should not remain a presentation that only senior management understands. It must influence the decisions made by people throughout the organisation.',
+    },
+    {
+      id: 'b11-47',
+      type: 'heading',
+      level: 3,
+      text: 'Step 6: Measure and review',
+    },
+    {
+      id: 'b11-48',
+      type: 'paragraph',
+      text: 'You must continuously examine whether your actions are producing the expected results. If results are different from expectations, investigate why. Sometimes execution is weak. Sometimes the original assumption was wrong. Sometimes the market has changed. Strategic management requires learning, not just monitoring.',
+    },
+
+    {
+      id: 'b11-49',
+      type: 'heading',
+      level: 2,
+      text: '4. Strategy Is a Choice, Not a Collection of Ambitions',
+    },
+    {
+      id: 'b11-50',
+      type: 'paragraph',
+      text: 'I want to introduce you to an important idea from the book *Playing to Win* by A.G. Lafley and Roger L. Martin. The authors explain strategy through five connected choices.',
+    },
+    {
+      id: 'b11-51',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Winning aspiration',
+          description: 'What does winning mean for the organisation?',
+        },
+        {
+          title: '2. Where to play',
+          description:
+            'Which customers, markets, products and channels will we focus on?',
+        },
+        {
+          title: '3. How to win',
+          description: 'What will make customers choose us?',
+        },
+        {
+          title: '4. Capabilities',
+          description: 'What must the organisation become good at?',
+        },
+        {
+          title: '5. Management systems',
+          description: 'What systems will support the strategy?',
+        },
+      ],
+    },
+    {
+      id: 'b11-52',
+      type: 'paragraph',
+      text: "Let's apply this to a hypothetical online education company. Its choices might look like this:",
+    },
+    {
+      id: 'b11-53',
+      type: 'table',
+      headers: ['Strategic question', 'Business decision'],
+      rows: [
+        ['What is winning?', 'Become a trusted practical learning platform'],
+        ['Where to play?', 'Students and early-career professionals'],
+        ['How to win?', 'Practical learning at accessible prices'],
+        [
+          'What capabilities?',
+          'Content development, technology and learner support',
+        ],
+        [
+          'What management systems?',
+          'Learning analytics, quality reviews and financial controls',
+        ],
+      ],
+    },
+    {
+      id: 'b11-54',
+      type: 'paragraph',
+      text: 'Notice something? The company is not trying to serve everybody with every possible product. It is making connected choices. A strategic decision becomes powerful when the organisation’s capabilities and systems support it.',
+    },
+
+    {
+      id: 'b11-55',
+      type: 'heading',
+      level: 2,
+      text: '5. The Strategy Execution Problem',
+    },
+    {
+      id: 'b11-56',
+      type: 'paragraph',
+      text: 'Now I want to discuss one of the biggest challenges in business. **Why do organisations fail to execute strategies even when their plans look excellent?** Because deciding something and making it happen are two different activities.',
+    },
+    {
+      id: 'b11-57',
+      type: 'paragraph',
+      text: 'Consider a company that announces: "Our goal is to become the most customer-focused business in our industry." But:',
+    },
+    {
+      id: 'b11-58',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Employees do not have the authority to resolve customer issues.',
+        'Customer complaints are not analysed.',
+        'Departments do not share information.',
+        'Managers are rewarded only for sales volume.',
+        'The company does not measure customer retention.',
+      ],
+    },
+    {
+      id: 'b11-59',
+      type: 'paragraph',
+      text: "The organisation's behaviour contradicts its stated strategy. This is an execution problem. Harvard Business Review's work on strategy execution highlights four important organisational levers:",
+    },
+    {
+      id: 'b11-60',
+      type: 'cards',
+      items: [
+        {
+          title: 'Decision rights',
+          description:
+            'Clarifying decision rights — Who is allowed to make which decisions?',
+        },
+        {
+          title: 'Information flows',
+          description:
+            'Improving information flows — Does the right information reach the right people?',
+        },
+        {
+          title: 'Motivators',
+          description:
+            'Aligning motivators — Do employees receive incentives for behaviours that support the strategy?',
+        },
+        {
+          title: 'Structure',
+          description:
+            'Adjusting organisational structure — Is the organisation designed to coordinate the work effectively?',
+        },
+      ],
+    },
+    {
+      id: 'b11-61',
+      type: 'note',
+      label: 'EXECUTION RULE',
+      text: 'A founder must understand that **strategy execution is not simply telling employees to work harder**. It is **designing an organisation where the right decisions and actions can happen**.',
+    },
+
+    {
+      id: 'b11-62',
+      type: 'heading',
+      level: 2,
+      text: '6. McKinsey 7-S Framework: Align the Organisation',
+    },
+    {
+      id: 'b11-63',
+      type: 'paragraph',
+      text: 'Here is another important management framework. The McKinsey 7-S Framework examines seven interconnected organisational elements. It is useful when an organisation is growing, changing its structure or struggling with execution. The seven elements are:',
+    },
+    {
+      id: 'b11-64',
+      type: 'table',
+      headers: ['Element', 'What it means'],
+      rows: [
+        ['Strategy', 'The direction and choices of the business'],
+        [
+          'Structure',
+          'How responsibilities and reporting relationships are organised',
+        ],
+        ['Systems', 'The processes used to run the business'],
+        [
+          'Shared Values',
+          'The principles and beliefs that guide the organisation',
+        ],
+        ['Style', 'The leadership and management approach'],
+        ['Staff', 'The people in the organisation'],
+        ['Skills', 'The capabilities the organisation possesses'],
+      ],
+    },
+    {
+      id: 'b11-65',
+      type: 'heading',
+      level: 3,
+      text: "Let's understand through a real situation.",
+    },
+    {
+      id: 'b11-66',
+      type: 'paragraph',
+      text: 'Imagine a software company wants to move from selling individual software licences to providing a subscription-based cloud platform. Changing the pricing model alone is not enough. The company may also need:',
+    },
+    {
+      id: 'b11-67',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'New technical skills.',
+        'Cloud infrastructure.',
+        'Customer success teams.',
+        'Subscription billing systems.',
+        'Different sales incentives.',
+        'A leadership culture focused on long-term customer relationships.',
+      ],
+    },
+    {
+      id: 'b11-68',
+      type: 'paragraph',
+      text: 'This is organisational alignment. The seven elements influence one another. If you change one major element without considering the others, execution may become difficult.',
+    },
+    {
+      id: 'b11-69',
+      type: 'note',
+      label: 'FOUNDER INSIGHT',
+      text: '**Founder insight:** Do not ask only, "What strategy should we follow?" Also ask, **"Is our organisation capable of following it?"**',
+    },
+
+    {
+      id: 'b11-70',
+      type: 'heading',
+      level: 2,
+      text: '7. Strategic Objectives, KPIs and OKRs',
+    },
+    {
+      id: 'b11-71',
+      type: 'paragraph',
+      text: 'Now let\'s talk about measurement. Suppose I ask you: "How will you know whether your business is progressing?" You might answer, "By looking at revenue." Revenue matters, but it does not explain everything. A business can increase revenue while losing customers, increasing operating costs or damaging product quality. This is why strategic management needs multiple performance measures.',
+    },
+    {
+      id: 'b11-72',
+      type: 'heading',
+      level: 3,
+      text: 'Understand three important terms',
+    },
+    {
+      id: 'b11-73',
+      type: 'cards',
+      items: [
+        {
+          title: 'Objective',
+          description: 'What do we want to achieve?',
+        },
+        {
+          title: 'KPI (Key Performance Indicator)',
+          description: 'What measure helps us monitor performance?',
+        },
+        {
+          title: 'Target',
+          description: 'What level of performance are we aiming for?',
+        },
+      ],
+    },
+    {
+      id: 'b11-74',
+      type: 'table',
+      headers: ['Element', 'Example'],
+      rows: [
+        ['Objective', 'Improve customer retention'],
+        ['KPI', 'Customer retention rate'],
+        ['Target', 'Increase retention from 70% to 80%'],
+        ['Initiative', 'Improve onboarding and customer support'],
+      ],
+    },
+    {
+      id: 'b11-75',
+      type: 'paragraph',
+      text: 'The numbers here are illustrative, not industry benchmarks.',
+    },
+    {
+      id: 'b11-76',
+      type: 'heading',
+      level: 3,
+      text: 'What are OKRs?',
+    },
+    {
+      id: 'b11-77',
+      type: 'paragraph',
+      text: 'OKR stands for Objectives and Key Results. It is a goal-setting approach that connects an ambitious objective with measurable outcomes.',
+    },
+    {
+      id: 'b11-78',
+      type: 'example',
+      company: 'Learning Platform',
+      title: 'Example: Objective & Key Results',
+      text: 'Objective: Make our learning platform more valuable to active learners.\n\nKey Results:\n• Increase monthly active learners from 1,000 to 1,500.\n• Increase course completion from 35% to 50%.\n• Reduce average support response time from 12 hours to 4 hours.\n\nThese are hypothetical targets.\n\nNotice the difference: The objective describes the desired direction. Key Results describe the evidence that progress is happening.',
+    },
+    {
+      id: 'b11-79',
+      type: 'compare',
+      leftTitle: 'Activity (Not a Result)',
+      leftTone: 'rose',
+      leftItems: ['"Publish 20 social media posts" is an activity.'],
+      rightTitle: 'Result (Measurable Outcome)',
+      rightTone: 'green',
+      rightItems: [
+        '"Increase qualified registrations by 25%" is a result.',
+        'Both may matter, but they measure different things.',
+      ],
+    },
+    {
+      id: 'b11-80',
+      type: 'heading',
+      level: 3,
+      text: 'The Balanced Scorecard',
+    },
+    {
+      id: 'b11-81',
+      type: 'paragraph',
+      text: 'Robert Kaplan and David Norton developed the Balanced Scorecard to help organisations view performance beyond financial results. It uses four perspectives:',
+    },
+    {
+      id: 'b11-82',
+      type: 'table',
+      headers: ['Perspective', 'Key question', 'Example measure'],
+      rows: [
+        [
+          'Financial',
+          'Are we creating economic value?',
+          'Operating profit',
+        ],
+        ['Customer', 'Are customers receiving value?', 'Retention rate'],
+        [
+          'Internal Process',
+          'Are our operations effective?',
+          'Delivery time',
+        ],
+        [
+          'Learning & Growth',
+          'Are we building future capabilities?',
+          'Employee skill development',
+        ],
+      ],
+    },
+    {
+      id: 'b11-83',
+      type: 'paragraph',
+      text: 'Why is this important? Because financial results often tell you what has already happened. Customer experience, process quality and employee capabilities can help you understand the factors influencing future results.',
+    },
+    {
+      id: 'b11-84',
+      type: 'note',
+      label: 'MEASUREMENT ADVICE',
+      text: '**My advice:** A small startup does not need a complicated dashboard with 100 metrics. Start with **a few meaningful measures that connect directly to your strategic objectives**.',
+    },
+
+    {
+      id: 'b11-85',
+      type: 'heading',
+      level: 2,
+      text: '8. Resource Allocation: Where Should the Money Go?',
+    },
+    {
+      id: 'b11-86',
+      type: 'paragraph',
+      text: 'Founder, this is where strategic management becomes a serious leadership responsibility. You may have ₹10 lakh available for business development. You could spend it on:',
+    },
+    {
+      id: 'b11-87',
+      type: 'chips',
+      items: [
+        'Marketing',
+        'Hiring',
+        'Product development',
+        'Technology',
+        'New locations',
+        'Customer service',
+      ],
+    },
+    {
+      id: 'b11-88',
+      type: 'paragraph',
+      text: 'But you cannot invest the entire amount everywhere. Resource allocation is the process of deciding where limited resources should be invested to support the strategy.',
+    },
+    {
+      id: 'b11-89',
+      type: 'heading',
+      level: 3,
+      text: 'A practical decision model',
+    },
+    {
+      id: 'b11-90',
+      type: 'paragraph',
+      text: 'Before approving a major investment, ask:',
+    },
+    {
+      id: 'b11-91',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Part 1 — Select Three Strategic Objectives:** Choose 3 objectives from your previous strategic plan.',
-        '**Part 2 — Assign Responsibilities:** Identify who is responsible, supporting departments/roles, and required resources.',
-        '**Part 3 — Select KPIs:** Choose at least 2 meaningful KPIs for each objective.',
-        '**Part 4 — Apply the 7-S Framework:** Identify one possible gap in each of the 7 organisational elements.',
-        '**Part 5 — Create a Review Process:** Decide review frequency, participants, issue recording, and corrective action approval.',
-        '**Part 6 — Your Final Decision:** Answer: **If your business fails to achieve its strategic target, how will you identify whether the problem is the strategy itself or the way it was implemented?**',
+        'Does this investment support our strategic priorities?',
+        'What business problem will it solve?',
+        'What resources will it consume?',
+        'What results do we expect?',
+        'What risks are involved?',
+        'What alternative use of these resources are we sacrificing?',
+      ],
+    },
+    {
+      id: 'b11-92',
+      type: 'paragraph',
+      text: 'This last question is especially important. Every investment has an opportunity cost. For example, if a startup spends most of its available capital opening a second office, it may have less money available to improve its product or retain existing customers. The question is not whether the second office is attractive. The question is whether it is the best use of limited resources right now.',
+    },
+    {
+      id: 'b11-93',
+      type: 'heading',
+      level: 3,
+      text: 'Portfolio thinking',
+    },
+    {
+      id: 'b11-94',
+      type: 'paragraph',
+      text: 'Large organisations often manage multiple projects and investments as a portfolio. A founder can use a simpler version:',
+    },
+    {
+      id: 'b11-95',
+      type: 'cards',
+      items: [
+        {
+          title: 'Essential investments',
+          description: 'Keep the business functioning.',
+        },
+        {
+          title: 'Strategic investments',
+          description: 'Build future capabilities.',
+        },
+        {
+          title: 'Experimental investments',
+          description: 'Test uncertain opportunities.',
+        },
+        {
+          title: 'Low-priority investments',
+          description: 'Delay or reject.',
+        },
+      ],
+    },
+    {
+      id: 'b11-96',
+      type: 'paragraph',
+      text: 'This helps prevent every department from treating its own project as the most important project.',
+    },
+
+    {
+      id: 'b11-97',
+      type: 'heading',
+      level: 2,
+      text: '9. Strategy Maps: Connect Actions to Results',
+    },
+    {
+      id: 'b11-98',
+      type: 'paragraph',
+      text: "Let's go one step further. Suppose your strategic objective is to improve profitability. Simply telling the finance team to increase profit will not solve the problem. You must understand what drives profitability. For example:",
+    },
+    {
+      id: 'b11-99',
+      type: 'flow',
+      title: 'Simplified Strategy Map',
+      steps: [
+        { label: 'Better employee training' },
+        { label: 'Fewer operational errors' },
+        { label: 'Faster service delivery' },
+        { label: 'Better customer experience' },
+        { label: 'Higher customer retention' },
+        { label: 'Improved revenue and profitability' },
+      ],
+    },
+    {
+      id: 'b11-100',
+      type: 'paragraph',
+      text: 'This is a simplified strategy map. It connects organisational capabilities, internal processes, customer outcomes and financial performance. The important lesson is that financial results often depend on several activities working together. A good manager understands those relationships instead of looking at each department separately.',
+    },
+
+    {
+      id: 'b11-101',
+      type: 'heading',
+      level: 2,
+      text: '10. The Management Operating Rhythm',
+    },
+    {
+      id: 'b11-102',
+      type: 'paragraph',
+      text: 'Here is a practical question. If your company creates a strategy in January, when should you review it again? Waiting until the end of the year is usually not enough. Strategic management needs a regular operating rhythm. A useful starting model is:',
+    },
+    {
+      id: 'b11-103',
+      type: 'table',
+      headers: ['Frequency', 'Management activity'],
+      rows: [
+        ['Daily', 'Operational priorities and urgent issues'],
+        ['Weekly', 'Team progress and execution blockers'],
+        ['Monthly', 'KPI and financial performance review'],
+        ['Quarterly', 'Strategic priorities and resource allocation'],
+        ['Annually', 'Major strategic direction and planning'],
+      ],
+    },
+    {
+      id: 'b11-104',
+      type: 'paragraph',
+      text: 'These frequencies are a suggested operating model, not a universal rule.',
+    },
+    {
+      id: 'b11-105',
+      type: 'heading',
+      level: 3,
+      text: 'What should happen in a weekly review?',
+    },
+    {
+      id: 'b11-106',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'What did we commit to?',
+        'What was completed?',
+        'What is delayed?',
+        'What is blocking progress?',
+        'What decision is needed?',
+        'What should happen next?',
+      ],
+    },
+    {
+      id: 'b11-107',
+      type: 'paragraph',
+      text: 'A review should create decisions and accountability, not just presentations.',
+    },
+    {
+      id: 'b11-108',
+      type: 'heading',
+      level: 3,
+      text: 'What should happen in a quarterly strategic review?',
+    },
+    {
+      id: 'b11-109',
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Are our assumptions still valid?',
+        'Are our strategic objectives progressing?',
+        'Has customer behaviour changed?',
+        'Are our resources being used effectively?',
+        'Should we continue, modify or stop any initiative?',
+      ],
+    },
+    {
+      id: 'b11-110',
+      type: 'paragraph',
+      text: 'This is how an organisation learns while executing.',
+    },
+
+    {
+      id: 'b11-111',
+      type: 'heading',
+      level: 2,
+      text: '11. Strategic Change Management',
+    },
+    {
+      id: 'b11-112',
+      type: 'paragraph',
+      text: 'Now imagine something unexpected happens. A major technology change affects your industry. Your existing business model is becoming less effective. Your employees are comfortable with the old system, but your future strategy requires a new one. What will you do? You cannot simply announce a change and expect everyone to accept it immediately. Strategic change management involves preparing people and systems for a new direction. A practical approach:',
+    },
+    {
+      id: 'b11-113',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Explain why change is necessary.',
+          description:
+            'People need to understand the problem, not just receive instructions.',
+        },
+        {
+          title: '2. Communicate the future direction.',
+          description: 'Show what the organisation is trying to achieve.',
+        },
+        {
+          title: '3. Identify the capability gap.',
+          description: 'Which skills, systems and resources are missing?',
+        },
+        {
+          title: '4. Involve the people affected.',
+          description:
+            'Employees often understand operational difficulties that leadership may not see.',
+        },
+        {
+          title: '5. Implement in stages.',
+          description:
+            'Pilot changes where possible, learn from feedback and improve.',
+        },
+        {
+          title: '6. Reinforce the new behaviour.',
+          description:
+            'Update processes, responsibilities, training and performance measures.',
+        },
+      ],
+    },
+    {
+      id: 'b11-114',
+      type: 'paragraph',
+      text: 'A strategy may be logically correct but still fail if the organisation cannot adopt the changes required.',
+    },
+
+    {
+      id: 'b11-115',
+      type: 'heading',
+      level: 2,
+      text: '12. Scenario Planning: Prepare for More Than One Future',
+    },
+    {
+      id: 'b11-116',
+      type: 'paragraph',
+      text: 'One of the most dangerous assumptions in business is believing that the future will look exactly like the present. It will not. Markets change. Technology changes. Regulations change. Customer expectations change. Scenario planning helps businesses think through different possible futures. Let\'s take a hypothetical electric vehicle company. It might consider three scenarios:',
+    },
+    {
+      id: 'b11-117',
+      type: 'table',
+      headers: ['Scenario', 'Possible condition', 'Strategic response'],
+      rows: [
+        [
+          'Optimistic',
+          'Strong customer demand',
+          'Increase production capacity carefully',
+        ],
+        [
+          'Base case',
+          'Moderate demand growth',
+          'Improve efficiency and distribution',
+        ],
+        [
+          'Adverse',
+          'Demand slows and costs rise',
+          'Protect cash and control investment',
+        ],
+      ],
+    },
+    {
+      id: 'b11-118',
+      type: 'paragraph',
+      text: 'These are scenarios, not predictions. The purpose is not to guess exactly what will happen. The purpose is to prepare the organisation to respond intelligently under different conditions. A good founder asks: "What would we do if our main assumption turned out to be wrong?"',
+    },
+
+    {
+      id: 'b11-119',
+      type: 'heading',
+      level: 2,
+      text: '13. A Real Strategic Management Case: Procter & Gamble',
+    },
+    {
+      id: 'b11-120',
+      type: 'example',
+      company: 'Procter & Gamble',
+      title: 'Procter & Gamble: Connected Strategic Choices',
+      text: 'Procter & Gamble (P&G) is a global consumer goods company. Its brands operate across different product categories, and managing such a large organisation requires clear strategic choices and organisational coordination.\n\nThe book *Playing to Win*, by A.G. Lafley and Roger L. Martin, discusses how strategic choices were connected to organisational capabilities and management systems during Lafley\'s leadership.\n\nThe key lesson is not simply that P&G had famous brands. It is that strategy requires choices about:\n• Where the company will compete.\n• How it intends to win.\n• Which capabilities it must develop.\n• Which management systems support those choices.\n\nThink about this carefully. A company with multiple brands cannot manage every product, customer segment and opportunity in exactly the same way. Leadership must decide where to focus resources and how to coordinate the organisation around those decisions.\n\nWhat should you learn from P&G? Do not copy the size or structure of a large corporation. Learn the discipline of making connected choices and aligning the organisation behind them.',
+    },
+
+    {
+      id: 'b11-121',
+      type: 'heading',
+      level: 2,
+      text: '14. Another Important Book: Good Strategy / Bad Strategy',
+    },
+    {
+      id: 'b11-122',
+      type: 'paragraph',
+      text: "I want you to understand an important idea from Richard Rumelt's *Good Strategy/Bad Strategy*. Rumelt explains that good strategy has a core structure called the Strategy Kernel. It contains three elements:",
+    },
+    {
+      id: 'b11-123',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Diagnosis',
+          description: 'What is the real challenge?',
+        },
+        {
+          title: '2. Guiding Policy',
+          description: 'What overall approach will help overcome that challenge?',
+        },
+        {
+          title: '3. Coherent Actions',
+          description: 'What coordinated actions will implement that approach?',
+        },
+      ],
+    },
+    {
+      id: 'b11-124',
+      type: 'example',
+      company: 'Local Food Delivery Company',
+      title: "Let's use a small business example.",
+      text: 'Imagine a local food delivery company is losing customers.\n\n• Diagnosis: Customers are leaving because delivery is unreliable, not because the company lacks advertising.\n• Guiding Policy: Prioritise delivery reliability in the areas where the business already has demand.\n• Coherent Actions:\n  - Reduce the delivery area temporarily.\n  - Improve order assignment.\n  - Train delivery staff.\n  - Monitor delivery times.\n  - Contact customers after service failures.\n\nSee the difference? A weak strategy might say, "We will become the number one food delivery brand." A useful strategy identifies the real challenge and directs action towards solving it. That is strategic thinking.',
+    },
+
+    {
+      id: 'b11-125',
+      type: 'heading',
+      level: 2,
+      text: '15. Common Strategic Management Mistakes',
+    },
+    {
+      id: 'b11-126',
+      type: 'paragraph',
+      text: 'Before you move forward, I want you to recognise these mistakes.',
+    },
+    {
+      id: 'b11-127',
+      type: 'cards',
+      items: [
+        {
+          title: 'Mistake 1: Too many priorities',
+          description:
+            'If everything is important, nothing receives enough attention.',
+        },
+        {
+          title: 'Mistake 2: Confusing targets with strategy',
+          description:
+            'A revenue target is a desired result. It does not explain how the business will achieve it.',
+        },
+        {
+          title: 'Mistake 3: No clear ownership',
+          description:
+            'If everybody is responsible, nobody may feel accountable.',
+        },
+        {
+          title: 'Mistake 4: Measuring only financial results',
+          description:
+            'Revenue and profit matter, but customer experience, process quality and organisational capabilities matter too.',
+        },
+        {
+          title: 'Mistake 5: Ignoring organisational culture',
+          description:
+            "People's everyday behaviour can support or undermine the strategy.",
+        },
+        {
+          title: 'Mistake 6: Refusing to adapt',
+          description:
+            'A strategy should provide direction, not prevent learning.',
+        },
+        {
+          title: 'Mistake 7: Starting too many initiatives',
+          description:
+            'Too many simultaneous projects can spread resources too thinly.',
+        },
+        {
+          title: 'Mistake 8: Treating strategic management as an annual event',
+          description:
+            'Strategic management is continuous. It requires regular review and adjustment.',
+        },
       ],
     },
 
-    // Final Word From Satyajit
     {
-      id: 'm11-l2-final-h',
+      id: 'b11-128',
       type: 'heading',
       level: 2,
-      text: 'Final Word From Satyajit',
+      text: '16. The EPEEX S.T.R.A.T.E.G.Y. Framework',
     },
     {
-      id: 'm11-l2-final-note',
+      id: 'b11-129',
+      type: 'paragraph',
+      text: 'Now I want to introduce an original learning framework for EPEEX. This is our own practical framework, inspired by established strategic management principles. It is not a published academic model. Use it when developing or reviewing a business strategy.',
+    },
+    {
+      id: 'b11-130',
+      type: 'cards',
+      items: [
+        {
+          title: 'S — Situation',
+          description:
+            'Understand the current business position and its challenges.',
+        },
+        {
+          title: 'T — Target',
+          description: 'Define the future outcomes you want to achieve.',
+        },
+        {
+          title: 'R — Resources',
+          description:
+            'Identify the money, people, time and capabilities required.',
+        },
+        {
+          title: 'A — Alignment',
+          description:
+            'Make sure teams, systems and responsibilities support the same direction.',
+        },
+        {
+          title: 'T — Translation',
+          description:
+            'Convert strategic objectives into measurable actions and ownership.',
+        },
+        {
+          title: 'E — Execution',
+          description: 'Implement the agreed priorities.',
+        },
+        {
+          title: 'G — Governance',
+          description:
+            'Establish accountability, decision rights and review systems.',
+        },
+        {
+          title: 'Y — Year-round Learning',
+          description:
+            'Monitor results, challenge assumptions and adapt when necessary.',
+        },
+      ],
+    },
+    {
+      id: 'b11-131',
+      type: 'flow',
+      title: 'Remember this sequence:',
+      steps: [
+        { label: 'Understand' },
+        { label: 'Decide' },
+        { label: 'Align' },
+        { label: 'Execute' },
+        { label: 'Review' },
+        { label: 'Adapt' },
+      ],
+    },
+
+    {
+      id: 'b11-132',
+      type: 'heading',
+      level: 2,
+      text: '17. Founder Challenge — Build Your Strategic Management Plan',
+    },
+    {
+      id: 'b11-133',
+      type: 'callout',
+      variant: 'application',
+      title: 'Founder Challenge — Build Your Strategic Management Plan',
+      text: 'Now, Founder, I want you to stop reading for a moment. You have learned several frameworks. But I do not want you to remember them only for an examination. I want you to use them.\n\nYour mission: Imagine that you are the founder of a startup. You have a business idea, a small team, limited financial resources and an ambition to build a sustainable company. Develop a Strategic Management Plan for your business.\n\n• Part A — Direction: 1. Write your business vision. 2. Explain your mission. 3. Define three organisational values. 4. Identify three strategic objectives for the next 12 months.\n• Part B — Strategic Choices: 5. Identify your target market. 6. Explain how your business intends to win. 7. Identify three capabilities you need to develop.\n• Part C — Execution: 8. Choose three major initiatives. 9. Assign an owner to each initiative. 10. Identify the resources required. 11. Establish one KPI and a target for each strategic objective.\n• Part D — Organisational Alignment: 12. Describe your team structure. 13. Identify the systems required to support your strategy. 14. Explain how you will communicate priorities to your team.\n• Part E — Review and Adaptation: 15. Design a weekly and monthly review process. 16. Identify two possible business risks. 17. Explain what you would change if your main strategic assumption failed.\n\nFinal submission: Create a document titled "My First Strategic Management Plan". Your document should clearly explain the direction of your business, its priorities, the resources required, how the organisation will execute the plan and how progress will be measured. Do not worry about having a perfect strategy. A founder\'s job is not to predict every future event. It is to make informed decisions, coordinate action and learn from results.',
+    },
+
+    {
+      id: 'b11-134',
+      type: 'heading',
+      level: 2,
+      text: 'One final conversation, Founder.',
+    },
+    {
+      id: 'b11-135',
+      type: 'paragraph',
+      text: 'I want you to remember this. A founder can create a vision. A leader can communicate a strategy. But an organisation succeeds when people understand the direction, have the capabilities to act and take responsibility for meaningful results.',
+    },
+    {
+      id: 'b11-136',
+      type: 'paragraph',
+      text: 'Do not build a business that depends on your personal energy for every decision. Build an organisation that can think, coordinate, execute and improve. That is the difference between simply running a business and managing it strategically.',
+    },
+    {
+      id: 'b11-137',
       type: 'note',
-      variant: 'amber',
-      label: 'Module 11 Lessons Complete',
-      text: 'Look at Bain and McKinsey—they built organisations around distinct professional philosophies, talented people, client trust, and scalable systems. **A good strategy gives your business direction. A well-aligned organisation gives that strategy the ability to work. And continuous measurement helps you understand whether it is actually delivering results.** You have now completed both lessons of Module 11!',
+      label: 'LEADERSHIP TRUTH',
+      text: '**Your next step is not to create another strategy presentation. It is to make your strategy visible in the decisions your business makes every day.**',
+    },
+    {
+      id: 'b11-138',
+      type: 'paragraph',
+      text: "I'll see you in the next module, Founder!",
     },
   ],
   summary: [
-    'Strategy formulation decides what to achieve; strategy implementation converts those decisions into coordinated action across people, systems, and budgets.',
-    'The McKinsey 7-S Framework aligns Hard elements (Strategy, Structure, Systems) with Soft elements (Shared Values, Skills, Staff, Style).',
-    'Bain & Company’s philosophy teaches results-oriented execution and measurable client impact, while McKinsey & Company emphasises independent, evidence-led analysis.',
-    'Track meaningful KPIs across Financial, Customer, Operational, and People dimensions rather than relying on vanity numbers.',
-    'The Balanced Scorecard (Financial, Customer, Internal Processes, Learning & Growth) prevents short-term revenue from hiding deeper organisational issues.',
-    'Strategic control—set standards, measure performance, identify variances, and take corrective action—keeps execution on track.',
-  ],
-  references: [],
-};
-
-export const MODULE_11_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision: Strategic Management',
-  description:
-    'Connect Module 11: Strategic Analysis, Formulation & Execution, Purpose/Vision/Mission/Values, 3 Strategy Levels, SWOT & PESTLE, SMART Objectives, McKinsey 7-S, Bain & McKinsey, KPIs, Balanced Scorecard, and Strategic Control.',
-  readingTime: 10,
-  contentBlocks: [
-    // 01. Understanding Strategic Management
-    {
-      id: 'm11-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understanding Strategic Management',
-    },
-    {
-      id: 'm11-sr-s1-p1',
-      type: 'paragraph',
-      text: "Strategic Management is the process of defining an organisation's long-term direction, making important decisions, allocating resources, and ensuring that the business achieves its objectives. It connects three important activities:",
-    },
-    {
-      id: 'm11-sr-s1-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Strategic Analysis:** Understanding the business and its environment.',
-        '**Strategy Formulation:** Deciding where the business wants to go and how to get there.',
-        '**Strategy Execution:** Converting decisions into practical actions and measurable outcomes.',
-      ],
-    },
-
-    // 02. Building Strategic Direction
-    {
-      id: 'm11-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Building Strategic Direction',
-    },
-    {
-      id: 'm11-sr-s2-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Purpose:** Why the organisation exists.',
-        '**Vision:** What it wants to become.',
-        '**Mission:** What it does and whom it serves.',
-        '**Core Values:** Principles that guide decisions and behaviour.',
-        '**Strategic Intent:** The long-term ambition that guides the organisation.',
-      ],
-    },
-    {
-      id: 'm11-sr-s2-note',
-      type: 'note',
-      label: 'Remember',
-      text: '**A vision describes the destination;** strategy defines the path.',
-    },
-
-    // 03. Three Levels of Strategy
-    {
-      id: 'm11-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Three Levels of Strategy',
-    },
-    {
-      id: 'm11-sr-s3-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Corporate Strategy:** Which industries, markets or businesses should the organisation operate in?',
-        '**Business Strategy:** How will it compete and create an advantage in a particular market?',
-        '**Functional Strategy:** How will departments such as marketing, finance, HR and operations support the business strategy?',
-      ],
-    },
-
-    // 04. Strategic Analysis
-    {
-      id: 'm11-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Strategic Analysis',
-    },
-    {
-      id: 'm11-sr-s4-compare',
-      type: 'compare',
-      leftTitle: 'SWOT Analysis',
-      leftItems: ['Strengths', 'Weaknesses', 'Opportunities', 'Threats'],
-      rightTitle: 'PESTLE Analysis',
-      rightItems: ['Political', 'Economic', 'Social', 'Technological', 'Legal', 'Environmental'],
-    },
-    {
-      id: 'm11-sr-s4-p1',
-      type: 'paragraph',
-      text: 'These frameworks help founders identify their current position and understand the factors that may influence future decisions.',
-    },
-
-    // 05. Strategic Objectives & Resource Allocation
-    {
-      id: 'm11-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Strategic Objectives & Resource Allocation',
-    },
-    {
-      id: 'm11-sr-s5-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**SMART Objectives:** Specific, Measurable, Achievable, Relevant, Time-bound.',
-        '**Resource Allocation:** Money, people, technology and time must be assigned according to business priorities.',
-      ],
-    },
-    {
-      id: 'm11-sr-s5-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Remember',
-      text: '**Every opportunity has a cost.** Choosing one direction often means postponing another.',
-    },
-
-    // 06. Strategy Execution & Organisational Alignment
-    {
-      id: 'm11-sr-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Strategy Execution & Organisational Alignment (McKinsey 7-S)',
-    },
-    {
-      id: 'm11-sr-s6-list',
-      type: 'list',
-      style: 'numbered',
-      items: ['Strategy', 'Structure', 'Systems', 'Shared Values', 'Skills', 'Staff', 'Style'],
-    },
-    {
-      id: 'm11-sr-s6-p1',
-      type: 'paragraph',
-      text: 'A company may have an excellent strategy, but if its employees lack the required skills or its systems do not support the plan, execution can fail.',
-    },
-
-    // 07. Lessons from Bain & Company and McKinsey
-    {
-      id: 'm11-sr-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Lessons from Bain & Company and McKinsey',
-    },
-    {
-      id: 'm11-sr-s7-compare',
-      type: 'compare',
-      leftTitle: 'McKinsey & Company (Founded 1926)',
-      leftItems: [
-        'Founded by James O. McKinsey; Marvin Bower later shaped its culture and professional standards.',
-        'Reputation for structured management advice, analytical thinking and professional consulting.',
-        'Key lesson: Build trust through rigorous analysis, professional standards and independent thinking.',
-      ],
-      rightTitle: 'Bain & Company (Founded 1973)',
-      rightItems: [
-        'Founded by Bill Bain and colleagues.',
-        'Distinctive emphasis on measurable client results, long-term relationships and implementation-focused consulting.',
-        'Key lesson: Do not measure success only by recommendations—measure whether they create results.',
-      ],
-    },
-
-    // 08. Measuring Strategic Performance
-    {
-      id: 'm11-sr-s8-h',
-      type: 'heading',
-      level: 2,
-      text: '08. Measuring Strategic Performance',
-    },
-    {
-      id: 'm11-sr-s8-p1',
-      type: 'paragraph',
-      text: '**Key Performance Indicators (KPIs)**—such as Revenue Growth, Customer Retention, CAC, Profit Margin, and Employee Productivity—evaluate progress towards objectives. The **Balanced Scorecard** (Robert Kaplan and David Norton) evaluates performance through four perspectives:',
-    },
-    {
-      id: 'm11-sr-s8-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Financial:** Are we creating financial value?',
-        '**Customer:** Are customers satisfied?',
-        '**Internal Processes:** Are our operations effective?',
-        '**Learning & Growth:** Are our people and capabilities improving?',
-      ],
-    },
-
-    // 09. Strategic Control
-    {
-      id: 'm11-sr-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Strategic Control',
-    },
-    {
-      id: 'm11-sr-s9-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        'Set performance standards.',
-        'Measure actual results.',
-        'Compare results with targets.',
-        'Identify performance gaps.',
-        'Take corrective action.',
-        'Review and improve the strategy.',
-      ],
-    },
-    {
-      id: 'm11-sr-s9-p1',
-      type: 'paragraph',
-      text: 'A founder must be willing to adjust a strategy when evidence shows that the current approach is not working.',
-    },
-
-    // The Founder's Strategic Framework
-    {
-      id: 'm11-sr-fw-h',
-      type: 'heading',
-      level: 2,
-      text: "The Founder's Strategic Framework",
-    },
-    {
-      id: 'm11-sr-fw-flow',
-      type: 'flow',
-      title: 'ANALYSE → DEFINE → PLAN → ALIGN → EXECUTE → MEASURE → IMPROVE',
-      steps: [
-        { label: 'Analyse', detail: 'Study internal SWOT and external PESTLE.' },
-        { label: 'Define', detail: 'Clarify Purpose, Vision, Mission & Values.' },
-        { label: 'Plan', detail: 'Set SMART objectives and allocate resources.' },
-        { label: 'Align', detail: 'Align 7-S (Structure, Systems, Skills, Staff, Style).' },
-        { label: 'Execute', detail: 'Turn strategic priorities into daily action.' },
-        { label: 'Measure', detail: 'Track KPIs and the Balanced Scorecard.' },
-        { label: 'Improve', detail: 'Apply strategic control and adapt.' },
-      ],
-    },
-
-    // Founder Reflection
-    {
-      id: 'm11-sr-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Founder Reflection',
-    },
-    {
-      id: 'm11-sr-ref-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'Does your business have a clear long-term direction?',
-        'Can you explain its strategy in simple words?',
-        'Are your people and resources aligned with that strategy?',
-        'Which KPIs would tell you whether the business is succeeding?',
-        'What would you change if your results were consistently below expectations?',
-      ],
-    },
-
-    // A Message From Satyajit Das
-    {
-      id: 'm11-sr-msg-h',
-      type: 'heading',
-      level: 2,
-      text: 'A Message From Satyajit Das',
-    },
-    {
-      id: 'm11-sr-msg-note',
-      type: 'note',
-      label: 'Milestone · Module 11 Complete',
-      text: 'Founder, completing 11 modules is a meaningful milestone. **Knowing how to build a business and actually building one are two different journeys.** Turn what you learn into decisions, experiments and action. Keep learning. Keep questioning. Most importantly, keep executing. **Congratulations on completing Module 11!** See you in **Module 12 — Marketing & Branding**!',
-    },
+    'Strategic management connects long-term direction with everyday organisational action.',
+    "Vision describes the desired future; mission explains the organisation's purpose.",
+    'Strategic objectives translate direction into measurable outcomes.',
+    'Strategy execution requires clear responsibilities, information flows, incentives and organisational alignment.',
+    'McKinsey 7-S helps examine the relationship between organisational elements.',
+    'KPIs and OKRs help monitor progress and results.',
+    'The Balanced Scorecard examines financial, customer, internal process and learning perspectives.',
+    'Resource allocation determines where limited resources should be invested.',
+    'Strategy maps connect capabilities and processes to customer and financial outcomes.',
+    'Regular management reviews help organisations learn and adapt.',
+    'Scenario planning prepares businesses for different possible futures.',
+    'Good strategy requires diagnosis, a guiding policy and coherent actions.',
   ],
   references: [],
 };

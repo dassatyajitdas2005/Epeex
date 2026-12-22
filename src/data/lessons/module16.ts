@@ -1,1450 +1,1077 @@
-import type { Lesson } from '@/types';
+import { Lesson } from '../../types';
 
-export const MODULE_16_LESSON_01: Partial<Lesson> = {
-  title: 'Operations Strategy, Process Design & Productivity',
-  description:
-    'Design scalable operating systems using Input–Transformation–Output, 5 Operational Objectives, Process Mapping & SOPs, Job/Batch/Mass/Continuous processes, Productivity, Bottlenecks & TOC, Little’s Law, Lean 7 Wastes, ERP/CRM tech, and EPEEX O.P.E.R.A.T.E.',
-  readingTime: 26,
+export const MODULE_16_CONTENT: Partial<Lesson> = {
+  title:
+    'Operations Management: Build Systems. Improve Processes. Deliver Excellence.',
   contentBlocks: [
     {
-      id: 'm16-l1-obj',
+      id: 'b16-0',
       type: 'objectives',
       items: [
-        'Understand operations management and its role in business success.',
-        'Explain the Input–Transformation–Output model.',
-        'Distinguish operations strategy from business strategy.',
-        'Design and analyse an effective business process.',
-        'Understand different process types and operating models.',
-        'Evaluate business productivity and operational efficiency.',
-        'Understand capacity planning, bottlenecks, and workflow management.',
-        'Create a practical operations plan for a business.',
+        'Shift from founder-dependent work to repeatable, scalable operational systems balancing efficiency and effectiveness.',
+        'Apply the Input–Process–Output model and map business processes to eliminate delays and rework.',
+        'Identify and elevate operational bottlenecks using Eliyahu Goldratt’s Theory of Constraints.',
+        'Eliminate the seven wastes using Lean Management (Just-in-Time & Jidoka) and improve quality via TQM, Kaizen, Six Sigma (DMAIC), and PDCA.',
+        'Plan operational capacity, calculate Capacity Utilisation, and manage inventory using ROP, Safety Stock, EOQ, ABC Analysis, and FIFO/FEFO.',
+        'Coordinate procurement, supply chains, S&OP, logistics, SOPs, facility layout, 5S, service operations, KPIs/OEE, technology, and operational risk.',
+        'Apply the EPEEX O.P.E.R.A.T.I.O.N.S. framework to diagnose and redesign an operating system.',
       ],
     },
-
-    // Introduction
     {
-      id: 'm16-l1-intro-h',
+      id: 'b16-1',
       type: 'heading',
       level: 2,
-      text: 'Introduction',
+      text: 'Welcome Back, Founder!',
     },
     {
-      id: 'm16-l1-intro-p1',
+      id: 'b16-2',
       type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** A great business needs a great operating system. Imagine two companies selling the exact same product at similar prices to the same customers: Company A delivers in 2 days with consistent quality, fast complaint handling and rare stockouts; Company B takes 7 days, makes frequent mistakes and struggles with orders. Company A may not have a better product or bigger marketing budget—it may simply have a better **operations system**.",
+      text: "Hello Founder! I'm Satyajit Das, and welcome back to EPEEX. Let me start with a simple question. Imagine you own a restaurant. Your marketing campaign is successful. Customers are arriving, orders are increasing and revenue is growing. But there is a problem:",
     },
     {
-      id: 'm16-l1-intro-p2',
-      type: 'paragraph',
-      text: 'Marketing brings customers through the door and sales convinces them to purchase—but **operations determine whether the business can actually deliver what it promised.** Start thinking about the systems that make a business work every single day.',
-    },
-
-    // 01. What Is Operations Management?
-    {
-      id: 'm16-l1-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Operations Management?',
-    },
-    {
-      id: 'm16-l1-s1-p1',
-      type: 'paragraph',
-      text: '**Operations management** is the process of designing, organising, managing, and improving the activities that transform resources into products and services—making sure a business delivers what it promises at the right quality, cost, and time. It exists in every industry, not just factories:',
-    },
-    {
-      id: 'm16-l1-s1-list',
+      id: 'b16-3',
       type: 'list',
       style: 'bullet',
       items: [
-        '**Example 1 — Amazon:** Behind a single online purchase, inventory availability, order processing, warehouse management, picking/packing, transportation, delivery, and returns must work together.',
-        "**Example 2 — McDonald's:** Coordinates ingredient availability, food preparation, employee roles, kitchen equipment, order accuracy, hygiene, and service time for consistent branch experiences.",
-        '**Example 3 — Website Development Agency:** Coordinates client enquiry, requirement discovery, project planning, UI/UX design, development, testing, client feedback, deployment, and support.',
+        'Customers wait 40 minutes for their food.',
+        "Employees don't know their responsibilities.",
+        'Ingredients frequently run out.',
+        'Orders are delivered incorrectly.',
+        'Some customers receive excellent service, while others receive poor service.',
       ],
     },
-
-    // 02. Input–Transformation–Output Model
     {
-      id: 'm16-l1-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. The Input–Transformation–Output Model',
-    },
-    {
-      id: 'm16-l1-s2-p1',
+      id: 'b16-4',
       type: 'paragraph',
-      text: 'Every operating system follows **INPUT → TRANSFORMATION PROCESS → OUTPUT**: **Inputs** (human resources, materials, capital, information, technology, time) go through a **Transformation Process** (factory manufacturing, hospital care, software engineering, meal prep) to create **Outputs** (smartphone, delivered food, completed website, consultation, online learning).',
+      text: 'Is this a marketing problem? No. It is an operations problem. A business can attract thousands of customers, but if it cannot serve them consistently, growth can become a serious challenge. This is why operations management matters.',
     },
     {
-      id: 'm16-l1-s2-table',
-      type: 'table',
-      headers: ['Stage', 'EPEEX Example'],
-      rows: [
-        ['Inputs', 'Content, technology, developers, research, capital'],
-        ['Transformation', 'Course development, platform management, testing, customer support'],
-        ['Outputs', 'Learning experience, completed lessons, learner progress'],
-      ],
-    },
-    {
-      id: 'm16-l1-s2-note',
+      id: 'b16-5',
       type: 'note',
-      label: 'Founder Insight',
-      text: '**Never look at your business only through the product it sells.** Understand every activity required to create and deliver that product.',
+      label: 'CORE DEFINITION',
+      text: '**Operations Management is the process of designing, planning, organising and controlling the activities that transform business resources into products and services that customers value.** In simple language: **Marketing brings customers. Sales converts demand into revenue. Operations makes sure the business delivers what it promised.**',
+    },
+    {
+      id: 'b16-6',
+      type: 'paragraph',
+      text: 'In this module, we will move beyond basic definitions and understand how successful businesses build systems that work consistently.',
     },
 
-    // 03. Operations Strategy
     {
-      id: 'm16-l1-s3-h',
+      id: 'b16-7',
       type: 'heading',
       level: 2,
-      text: '03. Operations Strategy: Build the System Around Your Business Promise',
+      text: '1. The Operations Mindset: From Doing Work to Building Systems',
     },
     {
-      id: 'm16-l1-s3-p1',
+      id: 'b16-8',
       type: 'paragraph',
-      text: 'Business strategy decides where to compete and how to win; **operations strategy** designs operational capabilities to deliver that promise. Promising fast online grocery delivery while locating warehouses far away is strategic misalignment. Operations performance is evaluated across five objectives (with real trade-offs—you cannot maximise all five simultaneously):',
+      text: 'Many small businesses depend heavily on their owners: handling customer complaints, purchasing inventory, checking product quality, managing employees, tracking orders, and solving every operational problem. This may work when the business is small. But imagine the business grows from 10 customers per day to 500 customers per day — can the owner personally manage every order? Obviously not. This is where the founder must change their mindset.',
     },
     {
-      id: 'm16-l1-s3-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Quality:** Meeting required standards (e.g., pharmaceutical manufacturing compliance).',
-        '**2. Speed:** How quickly the product or service is delivered (e.g., faster food delivery).',
-        '**3. Dependability:** Delivering what was promised, when promised (e.g., reliable B2B SaaS uptime).',
-        '**4. Flexibility:** Adapting to changes in demand, design, volume, or customer needs.',
-        '**5. Cost:** Delivering required value while controlling operational costs (e.g., warehouse efficiency).',
-      ],
-    },
-
-    // 04. Process Design, Mapping & SOPs
-    {
-      id: 'm16-l1-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Process Design, Process Mapping & SOPs',
-    },
-    {
-      id: 'm16-l1-s4-flow',
-      type: 'flow',
-      title: 'Website Development Process Map (8 Stages)',
-      steps: [
-        { label: '1. Enquiry & Discovery', detail: 'Receive client enquiry; understand objectives, audience, pages, features & budget.' },
-        { label: '2. Proposal & Design', detail: 'Agree scope, price & timeline; design interface and get client feedback.' },
-        { label: '3. Development & Testing', detail: 'Build working website; test responsiveness, functionality, performance & errors.' },
-        { label: '4. Deployment & Support', detail: 'Publish, hand over per agreed scope, and deliver ongoing support.' },
-      ],
-    },
-    {
-      id: 'm16-l1-s4-p1',
-      type: 'paragraph',
-      text: 'Process mapping spots unnecessary steps, rework, delays, missing approvals, unclear ownership, and automation opportunities. **Standard Operating Procedures (SOPs)** document step-by-step instructions (e.g., a 5-step customer support complaint SOP) so consistency survives staff turnover—while staying open to process improvements.',
-    },
-
-    // 05. Four Types of Operating Processes
-    {
-      id: 'm16-l1-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Different Types of Operating Processes',
-    },
-    {
-      id: 'm16-l1-s5-table',
-      type: 'table',
-      headers: ['Process Type', 'Volume', 'Customisation', 'Examples'],
-      rows: [
-        ['Job Production', 'Low', 'High', 'Custom furniture, consulting, bespoke software, interior design'],
-        ['Batch Production', 'Medium', 'Moderate', 'Bakery, pharmaceutical tablet batches, garments, printed packaging'],
-        ['Mass Production', 'High', 'Low', 'Automobile assembly, consumer electronics, household products'],
-        ['Continuous Production', 'Very high', 'Usually low', 'Oil refining, chemical processing, cement, power generation'],
-      ],
-    },
-
-    // 06. Productivity
-    {
-      id: 'm16-l1-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Productivity: Get More Value from Your Resources',
-    },
-    {
-      id: 'm16-l1-s6-f1',
-      type: 'formula',
-      label: 'Productivity Formulas (Output ÷ Input)',
-      lines: [
-        {
-          label: 'Labour Productivity: 1,000 units / 200 hrs = 5 → 1,200 units / 200 hrs = 6 (+20% improvement)',
-          expression: 'Labour Productivity = Output ÷ Labour Hours',
-          tone: 'blue',
-        },
-        {
-          label: 'Machine & Multifactor Productivity (labour + materials + capital)',
-          expression: 'Machine Productivity = Output ÷ Machine Hours',
-          tone: 'green',
-        },
-      ],
-    },
-    {
-      id: 'm16-l1-s6-p1',
-      type: 'paragraph',
-      text: 'Distinguish **Productivity** (output per resource), **Efficiency** (minimum waste), and **Effectiveness** (achieving the intended result). Shipping 10 websites a month with errors and unhappy clients is productive in quantity, not effective.',
-    },
-
-    // 07. Capacity Planning, Bottlenecks & TOC
-    {
-      id: 'm16-l1-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Capacity Planning, Bottlenecks & Theory of Constraints (TOC)',
-    },
-    {
-      id: 'm16-l1-s7-table',
-      type: 'table',
-      headers: ['Website Agency Process', 'Monthly Capacity'],
-      rows: [
-        ['Requirement collection', '20 projects'],
-        ['UI/UX design', '15 projects'],
-        ['Development (Bottleneck!)', '10 projects'],
-        ['Testing', '18 projects'],
-        ['Deployment', '20 projects'],
-      ],
-    },
-    {
-      id: 'm16-l1-s7-p1',
-      type: 'paragraph',
-      text: 'A **bottleneck** limits overall system output (just like a kitchen preparing 20 orders/hr limits a 50-seat restaurant). **Eliyahu M. Goldratt’s Theory of Constraints (TOC)** teaches a 5-step cycle: (1) Identify the constraint, (2) Make the best use of it, (3) Align other activities with it, (4) Increase its capacity if needed (training, workflows, tech, outsourcing), and (5) Repeat when a new constraint emerges. **Founder Insight: Do not improve every department equally—fix the limiting constraint first.**',
-    },
-
-    // 08. Workflow Management & Little's Law
-    {
-      id: 'm16-l1-s8-h',
-      type: 'heading',
-      level: 2,
-      text: "08. Workflow Management: Cycle Time, Throughput, Lead Time & Little's Law",
-    },
-    {
-      id: 'm16-l1-s8-p1',
-      type: 'paragraph',
-      text: 'A website requiring 2 days of work can still take 7 days (**Lead Time**) due to waiting for approvals, busy designers, delayed client content, or unscheduled testing. Track **Cycle Time** (one unit/cycle), **Throughput** (completion rate), and **Lead Time** (request to delivery).',
-    },
-    {
-      id: 'm16-l1-s8-f1',
-      type: 'formula',
-      label: "Little's Law (Work in Progress)",
-      lines: [
-        {
-          label: 'Example: 4 projects/week × 2 weeks average flow time = 8 projects WIP',
-          expression: 'WIP = Throughput × Flow Time',
-          tone: 'blue',
-        },
-      ],
-    },
-    {
-      id: 'm16-l1-s8-p2',
-      type: 'paragraph',
-      text: '**Starting more work does not always mean completing more work**—too much WIP overloads teams and lengthens delivery.',
-    },
-
-    // 09. Lean Operations & Seven Wastes
-    {
-      id: 'm16-l1-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Lean Operations: Remove Activities That Do Not Create Value',
-    },
-    {
-      id: 'm16-l1-s9-p1',
-      type: 'paragraph',
-      text: "Inspired by **Toyota's Production System**—**Just-in-Time** (produce/deliver what is needed, when needed, in the required quantity), **Jidoka** (built-in quality, stopping at defects), and **Kaizen** (continuous improvement)—Lean eliminates seven common wastes without cutting people blindly:",
-    },
-    {
-      id: 'm16-l1-s9-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**1. Overproduction:** Producing more than customers need.',
-        '**2. Waiting:** Employees, machines, or customers waiting for approvals or handoffs.',
-        '**3. Transportation:** Unnecessary movement of materials or inventory.',
-        '**4. Overprocessing:** Doing more work than required (e.g., complex unused reports or 5 approval meetings).',
-        '**5. Inventory:** Holding excess slow-moving stock.',
-        '**6. Motion:** Unnecessary employee/equipment movement across a workspace.',
-        '**7. Defects:** Errors requiring rework or replacement (e.g., broken links on a delivered website).',
-      ],
-    },
-
-    // 10 & 11. Technology & Real-World Lessons
-    {
-      id: 'm16-l1-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10 & 11. Technology That Scales & Real-World Operations Lessons',
-    },
-    {
-      id: 'm16-l1-s10-p1',
-      type: 'paragraph',
-      text: 'Fix broken processes before automating—otherwise you just automate inefficiency. Key systems include **ERP** (Odoo, SAP), **CRM** (Salesforce, HubSpot), **Inventory Management Systems** (for pharma distributors: POs, goods received, batch numbers, expiry dates, billing & compliance), **Project Management** (Asana, Jira, Trello), and **Business Process Automation**.',
-    },
-    {
-      id: 'm16-l1-s10-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Toyota:** Consistency through process design, JIT, built-in quality, and Kaizen.',
-        '**Amazon:** Customer delivery promises depend on inventory, warehouse, fulfilment, and transport coordination.',
-        "**McDonald's:** Standardisation, training, and SOPs preserve consistency across locations.",
-        '**SpaceX:** Design, testing, manufacturing, and feedback iterate together to learn from failures.',
-      ],
-    },
-
-    // 12. EPEEX O.P.E.R.A.T.E. Framework
-    {
-      id: 'm16-l1-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. The EPEEX O.P.E.R.A.T.E. Framework',
-    },
-    {
-      id: 'm16-l1-s12-flow',
-      type: 'flow',
-      title: 'Observe → Pinpoint → Establish → Resource → Align → Track → Enhance',
-      steps: [
-        { label: 'O — Observe', detail: 'Understand how work is currently performed (don’t assume it’s right).' },
-        { label: 'P — Pinpoint', detail: 'Identify delays, errors, bottlenecks, and unnecessary activities.' },
-        { label: 'E — Establish', detail: 'Define the required process, quality expectations, and responsibilities.' },
-        { label: 'R — Resource', detail: 'Provide the right people, technology, materials, and capacity.' },
-        { label: 'A — Align', detail: 'Ensure connected activities flow together without delays.' },
-        { label: 'T — Track', detail: 'Monitor productivity, quality, cost, speed, and dependability.' },
-        { label: 'E — Enhance', detail: 'Review performance and continuously improve the operating system.' },
-      ],
-    },
-
-    // Founder's Practical Challenge
-    {
-      id: 'm16-l1-ch-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Practical Challenge — Build the Operations System",
-    },
-    {
-      id: 'm16-l1-ch-p1',
-      type: 'paragraph',
-      text: 'Your website agency receives 15 new projects/month while capacities are: Requirement collection (20), UI/UX design (18), Development (10), Testing (15), Deployment (20):',
-    },
-    {
-      id: 'm16-l1-ch-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Task 1 — Identify the Bottleneck:** Which stage limits overall delivery capacity, and why?',
-        '**Task 2 — Design the Process:** Create a clear workflow from initial client enquiry to final delivery.',
-        '**Task 3 — Improve Productivity:** Suggest 3 improvements to raise output without immediately hiring a large team.',
-        '**Task 4 — Reduce Waste:** Identify 3 activities creating unnecessary delays or rework.',
-        '**Task 5 — Operational KPIs:** Choose 5 monthly metrics (projects completed, avg delivery time, rework %, on-time rate, complaints, productivity, backlog).',
-        '**Final Founder Question:** If you receive 30 projects next month while development can complete only 10, would you accept all 30 immediately or improve capacity, manage expectations, and build a reliable delivery plan first?',
-      ],
-    },
-
-    // Recommended Reading & Closing
-    {
-      id: 'm16-l1-ref-h',
-      type: 'heading',
-      level: 2,
-      text: 'Recommended Reading & Closing Message',
-    },
-    {
-      id: 'm16-l1-ref-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Operations Management** — Nigel Slack, Alistair Brandon-Jones & Nicola Burgess.',
-        '**Operations Management: Sustainability and Supply Chain Management** — Jay Heizer, Barry Render & Chuck Munson.',
-        '**Operations Management** — William J. Stevenson.',
-        '**The Goal** — Eliyahu M. Goldratt & Jeff Cox (Theory of Constraints).',
-        '**The Toyota Way** — Jeffrey K. Liker & **Lean Thinking** — James P. Womack & Daniel T. Jones.',
-      ],
-    },
-    {
-      id: 'm16-l1-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Takeaway · Satyajit Das',
-      text: 'When a business has 100 employees and 1,000 customers, the founder cannot manage every task personally. **A business should not depend on the founder being present for every task. It should depend on well-designed systems, capable people, and continuous improvement.**',
-    },
-  ],
-  summary: [
-    'Operations management ensures a business delivers what it promises at the right quality, cost, and time using the Input–Transformation–Output model.',
-    'Align operations strategy with your market promise across five objectives—Quality, Speed, Dependability, Flexibility, and Cost—understanding their trade-offs.',
-    'Clear process maps, SOPs, and choosing the right process type (Job, Batch, Mass, Continuous) prevent errors and inconsistent delivery.',
-    'Measure Productivity (Output ÷ Input), Efficiency, and Effectiveness together—high output with poor quality is not effective.',
-    'Use Theory of Constraints (TOC) to fix system bottlenecks first, manage WIP via Little’s Law (WIP = Throughput × Flow Time), and eliminate Lean’s 7 wastes.',
-    'Improve processes before automating with ERP, CRM, Inventory, or Project Management tools, and apply EPEEX O.P.E.R.A.T.E. continuously.',
-  ],
-  references: [],
-};
-
-export const MODULE_16_LESSON_02: Partial<Lesson> = {
-  title: 'Supply Chain Management, Procurement, Logistics & Quality Management',
-  description:
-    'Master end-to-end supply chain management (Plan, Source, Make, Deliver, Return), strategic procurement, supplier evaluation & TCO, logistics, warehouse management (FIFO/FEFO), QA vs QC, TQM, Six Sigma (DMAIC), ISO 9001, supply chain resilience, and the EPEEX S.U.P.P.L.Y. Framework.',
-  readingTime: 28,
-  contentBlocks: [
-    {
-      id: 'm16-l2-obj',
-      type: 'objectives',
-      items: [
-        'Understand supply chain management and its strategic importance.',
-        'Distinguish supply chain management, procurement, purchasing, and logistics.',
-        'Understand supplier selection, sourcing, and purchasing decisions.',
-        'Design a basic procurement and supplier management process.',
-        'Understand warehousing, transportation, distribution, and reverse logistics.',
-        'Apply supply chain performance measurements.',
-        'Understand quality assurance, quality control, TQM, and Six Sigma.',
-        'Identify supply chain disruptions and develop resilience strategies.',
-        'Create a practical supply chain management plan.',
-      ],
-    },
-
-    // Introduction
-    {
-      id: 'm16-l2-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Introduction',
-    },
-    {
-      id: 'm16-l2-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome back to EPEEX.** A business is only as strong as the system that delivers its promise.",
-    },
-    {
-      id: 'm16-l2-intro-p2',
-      type: 'paragraph',
-      text: 'In Lesson 01, we learned how to design business processes, improve productivity, manage capacity, and remove operational bottlenecks. Now I want you to look beyond your own organisation.',
-    },
-    {
-      id: 'm16-l2-intro-p3',
-      type: 'paragraph',
-      text: 'Imagine you manufacture a pharmaceutical product. You have a modern factory, trained employees, excellent machinery, and a strong marketing team. Your product is ready, but one important raw material has not arrived. Production stops. Or perhaps your product is manufactured successfully, but the warehouse stores it incorrectly. A delivery partner delays the shipment, and the distributor receives it later than promised.',
-    },
-    {
-      id: 'm16-l2-intro-p4',
-      type: 'paragraph',
-      text: 'Your marketing team has created demand, your sales team has secured orders, and your factory has produced the goods. Yet the customer is still waiting. Where did the business fail? The problem may be in the supply chain. A business does not operate in isolation. It depends on suppliers, manufacturers, warehouses, distributors, transport partners, retailers, and customers. Today, we will understand how these interconnected activities work together.',
-    },
-
-    // 01. What Is Supply Chain Management?
-    {
-      id: 'm16-l2-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. What Is Supply Chain Management?',
-    },
-    {
-      id: 'm16-l2-s1-p1',
-      type: 'paragraph',
-      text: 'Supply Chain Management (SCM) is the coordination of activities, resources, information, and relationships involved in sourcing materials, producing goods or services, and delivering value to customers.',
-    },
-    {
-      id: 'm16-l2-s1-note1',
-      type: 'note',
-      label: 'In Simple Language',
-      text: '**Supply chain management ensures that the right product reaches the right customer, in the right quantity, at the right time, in the right condition, and at an appropriate cost.**',
-    },
-    {
-      id: 'm16-l2-s1-p2',
-      type: 'paragraph',
-      text: "Let's understand this through a simple example. You purchase a smartphone from a retail store. Have you ever thought about how many organisations may have contributed to that one purchase?",
-    },
-    {
-      id: 'm16-l2-s1-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        'A company supplies the display.',
-        'Another manufactures semiconductor components.',
-        'Another supplies the battery.',
-        'A manufacturer assembles the phone.',
-        'Logistics companies transport it.',
-        'Warehouses store it.',
-        'Distributors supply retailers.',
-        'The retailer sells it to you.',
-      ],
-    },
-    {
-      id: 'm16-l2-s1-p3',
-      type: 'paragraph',
-      text: 'All these activities form a supply chain. The basic supply chain structure is: **RAW MATERIAL SUPPLIERS → MANUFACTURERS → DISTRIBUTORS → RETAILERS → CUSTOMERS**. However, modern supply chains are much more complex—involving multiple suppliers, contract manufacturers, warehouses, technology platforms, transport providers, and international partners.',
-    },
-    {
-      id: 'm16-l2-s1-h3',
-      type: 'heading',
-      level: 3,
-      text: 'Supply Chain vs Operations Management',
-    },
-    {
-      id: 'm16-l2-s1-table',
-      type: 'table',
-      headers: ['Operations Management', 'Supply Chain Management'],
-      rows: [
-        ['Focuses on managing processes within an organisation', 'Coordinates activities across organisations'],
-        ['Manages production and service delivery', 'Manages sourcing, production, distribution, and returns'],
-        ['Focuses on internal capacity and productivity', 'Focuses on the entire supply network'],
-        ['Improves internal operational performance', 'Improves end-to-end supply chain performance'],
-      ],
-    },
-    {
-      id: 'm16-l2-s1-p4',
-      type: 'paragraph',
-      text: 'Think of operations management as managing how your business works. Think of supply chain management as managing how your business connects with the wider network that makes delivery possible.',
-    },
-
-    // 02. The Five Major Stages of a Supply Chain
-    {
-      id: 'm16-l2-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. The Five Major Stages of a Supply Chain',
-    },
-    {
-      id: 'm16-l2-s2-p1',
-      type: 'paragraph',
-      text: "Let's break the supply chain into five important stages:",
-    },
-    {
-      id: 'm16-l2-s2-h3-a',
-      type: 'heading',
-      level: 3,
-      text: 'A. Plan',
-    },
-    {
-      id: 'm16-l2-s2-pa',
-      type: 'paragraph',
-      text: 'Planning determines what the business expects to sell, produce, purchase, and distribute. It includes demand forecasting, production planning, inventory requirements, capacity planning, and supply planning. Example: A pharmaceutical distributor estimates that demand for a particular medicine may increase during a seasonal period, so it must plan its purchases before demand arrives.',
-    },
-    {
-      id: 'm16-l2-s2-h3-b',
-      type: 'heading',
-      level: 3,
-      text: 'B. Source',
-    },
-    {
-      id: 'm16-l2-s2-pb',
-      type: 'paragraph',
-      text: 'Sourcing means identifying and managing suppliers that can provide the required materials, products, or services. It includes supplier identification, supplier evaluation, price negotiation, contract management, and supplier performance monitoring. Example: A manufacturer identifies suppliers for packaging materials and active pharmaceutical ingredients.',
-    },
-    {
-      id: 'm16-l2-s2-h3-c',
-      type: 'heading',
-      level: 3,
-      text: 'C. Make',
-    },
-    {
-      id: 'm16-l2-s2-pc',
-      type: 'paragraph',
-      text: 'This stage transforms materials and resources into finished products or services. It includes production scheduling, manufacturing, assembly, quality checks, and packaging. Example: A pharmaceutical manufacturer converts approved raw materials into finished dosage forms through controlled manufacturing processes.',
-    },
-    {
-      id: 'm16-l2-s2-h3-d',
-      type: 'heading',
-      level: 3,
-      text: 'D. Deliver',
-    },
-    {
-      id: 'm16-l2-s2-pd',
-      type: 'paragraph',
-      text: 'This stage ensures that products reach the intended customers. It includes order processing, warehousing, picking and packing, transportation, distribution, and delivery confirmation. Example: A distributor transports finished products from a warehouse to pharmacies.',
-    },
-    {
-      id: 'm16-l2-s2-h3-e',
-      type: 'heading',
-      level: 3,
-      text: 'E. Return',
-    },
-    {
-      id: 'm16-l2-s2-pe',
-      type: 'paragraph',
-      text: 'Products may sometimes need to move backwards through the supply chain due to damaged products, incorrect deliveries, product recalls, customer returns, or expired/unsaleable inventory. The business must establish procedures for receiving, inspecting, documenting, and handling returned products.',
-    },
-    {
-      id: 'm16-l2-s2-flow',
-      type: 'flow',
-      title: 'The Complete Supply Chain (SCOR-Aligned)',
-      steps: [
-        { label: 'Plan', detail: 'Forecast demand, plan inventory, capacity & supply.' },
-        { label: 'Source', detail: 'Identify, evaluate, negotiate & manage suppliers.' },
-        { label: 'Make', detail: 'Schedule, manufacture, assemble, check quality & pack.' },
-        { label: 'Deliver', detail: 'Process orders, warehouse, pick/pack, transport & confirm.' },
-        { label: 'Return', detail: 'Inspect, document & handle returns, recalls or expired stock.' },
-      ],
-    },
-    {
-      id: 'm16-l2-s2-p2',
-      type: 'paragraph',
-      text: 'This simplified structure is closely related to the process-oriented thinking used in supply chain frameworks such as SCOR (Supply Chain Operations Reference). Modern SCOR also considers enabling activities and performance management.',
-    },
-
-    // 03. Procurement
-    {
-      id: 'm16-l2-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Procurement: How Businesses Acquire What They Need',
-    },
-    {
-      id: 'm16-l2-s3-p1',
-      type: 'paragraph',
-      text: 'Imagine your company needs ₹10 lakh worth of raw materials. You have three suppliers: Supplier A offers the lowest price; Supplier B offers better quality and reliable delivery; Supplier C offers flexible payment terms but has a history of late deliveries. A beginner may select Supplier A because the price is lowest. An experienced procurement manager evaluates the total business impact. This is the difference between simply purchasing something and managing procurement strategically.',
-    },
-    {
-      id: 'm16-l2-s3-compare',
+      id: 'b16-9',
       type: 'compare',
-      leftTitle: 'Purchasing',
-      leftItems: ['Mainly refers to the transactional activity of buying goods and services.'],
-      rightTitle: 'Procurement',
-      rightItems: [
-        'Broader strategic function: identifying needs, sourcing suppliers, evaluating proposals, negotiating terms, purchasing, managing contracts, and reviewing supplier performance.',
-      ],
-    },
-    {
-      id: 'm16-l2-s3-h3',
-      type: 'heading',
-      level: 3,
-      text: 'The 10-Step Procurement Process',
-    },
-    {
-      id: 'm16-l2-s3-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Identify the Requirement:** Understand exactly what the business needs (e.g., 5,000 units of approved packaging material).',
-        '**Prepare Specifications:** Define required quality, quantity, technical characteristics, delivery requirements, and conditions.',
-        '**Identify Potential Suppliers:** Search for suppliers who can meet the requirement.',
-        '**Request Quotations:** Request prices and commercial details via RFQ (Request for Quotation) or RFP (Request for Proposal) for complex requirements.',
-        '**Evaluate Suppliers:** Compare price, quality, delivery reliability, capacity, compliance, and service.',
-        '**Negotiate and Approve:** Negotiate commercial terms and obtain required internal approvals.',
-        '**Issue Purchase Order:** A Purchase Order (PO) formally records goods/services ordered and agreed conditions.',
-        '**Receive and Inspect:** Verify that supplied goods match the order and meet required specifications.',
-        '**Verify Invoice and Make Payment:** Match relevant documents, investigate differences, and process payment per approved terms.',
-        '**Evaluate Supplier Performance:** Review quality, delivery, pricing, responsiveness, and reliability.',
-      ],
-    },
-    {
-      id: 'm16-l2-s3-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Remember',
-      text: '**Procurement is not just about buying cheaply.** A cheaper supplier may create higher total costs through defective materials, production delays, repeated inspections, or customer complaints. The real objective is to obtain the required value at an acceptable total cost and risk.',
-    },
-
-    // 04. Supplier Selection
-    {
-      id: 'm16-l2-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Supplier Selection: Choose Partners, Not Just Vendors',
-    },
-    {
-      id: 'm16-l2-s4-p1',
-      type: 'paragraph',
-      text: 'A supplier can directly influence your product quality, delivery commitments, reputation, and profitability. Evaluate suppliers on six important factors:',
-    },
-    {
-      id: 'm16-l2-s4-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Quality:** Can the supplier consistently meet your specifications?',
-        '**Price:** Is the commercial offer competitive?',
-        '**Delivery Reliability:** Can the supplier deliver the required quantity within the agreed time?',
-        '**Production Capacity:** Can the supplier support your current and future requirements?',
-        '**Financial Stability:** Is the supplier financially capable of maintaining operations and fulfilling commitments?',
-        '**Compliance and Reputation:** Does the supplier meet relevant legal, regulatory, ethical, and contractual requirements?',
-      ],
-    },
-    {
-      id: 'm16-l2-s4-table',
-      type: 'table',
-      headers: ['Evaluation Factor (Illustrative Weight)', 'Supplier A', 'Supplier B', 'Supplier C'],
-      rows: [
-        ['Quality score (30%)', '9/10', '8/10', '7/10'],
-        ['Price score (20%)', '7/10', '9/10', '10/10'],
-        ['Delivery score (20%)', '9/10', '8/10', '5/10'],
-        ['Capacity score (15%)', '8/10', '9/10', '7/10'],
-        ['Compliance score (15%)', '9/10', '9/10', '7/10'],
-      ],
-    },
-    {
-      id: 'm16-l2-s4-f1',
-      type: 'formula',
-      label: 'Weighted Supplier Score',
-      lines: [
-        {
-          label: 'Multiply each score by its priority weight and sum them up (scores above are illustrative)',
-          expression: 'Supplier Score = Σ (Factor Score × Factor Weight)',
-          tone: 'blue',
-        },
-      ],
-    },
-    {
-      id: 'm16-l2-s4-compare',
-      type: 'compare',
-      leftTitle: 'Single Sourcing (One Supplier)',
+      leftTitle: 'Business A (Owner-Dependent)',
+      leftTone: 'rose',
       leftItems: [
-        'Advantages: Stronger supplier relationship, easier coordination, potential volume discounts, consistent specifications.',
-        'Risks: Dependence on one supplier, greater disruption exposure, limited alternatives during shortages.',
+        'The founder personally checks every order, speaks to every customer and solves every problem.',
       ],
-      rightTitle: 'Multiple Sourcing (Several Suppliers)',
+      rightTitle: 'Business B (System-Driven)',
+      rightTone: 'green',
       rightItems: [
-        'Advantages: Reduced dependence, more flexibility, alternative supply during disruption, greater negotiating options.',
-        'Risks: More coordination, different quality levels, potentially lower purchasing volumes per supplier.',
+        'Clear responsibilities and documented procedures.',
+        'Defined quality standards and inventory controls.',
+        'Performance measurements and a process for handling complaints.',
+        "Stronger foundation for scaling because operations are less dependent on one person's constant involvement.",
       ],
     },
     {
-      id: 'm16-l2-s4-note',
-      type: 'note',
-      label: 'Founder Insight',
-      text: 'Do not automatically choose one supplier or several suppliers. Choose the sourcing strategy according to the importance of the material, supply risk, cost, quality requirements, and availability of alternatives.',
-    },
-
-    // 05. Total Cost of Ownership (TCO)
-    {
-      id: 'm16-l2-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Total Cost of Ownership: The Price Tag Is Not the Full Cost',
-    },
-    {
-      id: 'm16-l2-s5-p1',
-      type: 'paragraph',
-      text: 'Imagine two suppliers offer the same machine. Supplier A looks cheaper initially, so let us compare total costs over three years:',
-    },
-    {
-      id: 'm16-l2-s5-table',
-      type: 'table',
-      headers: ['Particulars', 'Supplier A', 'Supplier B'],
-      rows: [
-        ['Purchase price', '₹5,00,000', '₹5,50,000'],
-        ['Installation', '₹40,000', '₹20,000'],
-        ['Annual maintenance', '₹80,000 (3 yrs: ₹2,40,000)', '₹30,000 (3 yrs: ₹90,000)'],
-        ['Expected annual downtime cost', '₹60,000 (3 yrs: ₹1,80,000)', '₹20,000 (3 yrs: ₹60,000)'],
-        ['3-Year Total Cost of Ownership', '₹9,60,000', '₹7,20,000'],
-      ],
-    },
-    {
-      id: 'm16-l2-s5-p2',
-      type: 'paragraph',
-      text: 'Supplier B costs more initially but has a lower estimated three-year total cost. **Total Cost of Ownership (TCO)** considers the full cost of acquiring, operating, maintaining, and eventually disposing of an asset or product—including training, energy, financing, risk, and disposal costs where relevant. **Never judge a purchase only by its initial price. Understand what it will cost the business over its useful life.**',
-    },
-
-    // 06. Logistics
-    {
-      id: 'm16-l2-s6-h',
-      type: 'heading',
-      level: 2,
-      text: '06. Logistics: Move Products Efficiently',
-    },
-    {
-      id: 'm16-l2-s6-p1',
-      type: 'paragraph',
-      text: 'Logistics management involves planning, implementing, and controlling the movement and storage of goods and related information across five key areas:',
-    },
-    {
-      id: 'm16-l2-s6-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**A. Transportation:** Moving goods by road, rail, air, sea, or multimodal transport—chosen by distance, cost, speed, product characteristics, and delivery requirements (e.g., road for regional, sea for large international shipments).',
-        '**B. Warehousing:** Storing goods safely until needed—supporting accurate stock records, faster fulfilment, reduced damage, efficient picking/packing, and inventory visibility.',
-        '**C. Order Fulfilment:** Complete process: (1) Order receipt, (2) Inventory confirmation, (3) Picking, (4) Packing, (5) Dispatch, (6) Transportation, (7) Delivery confirmation.',
-        '**D. Distribution Management:** Moving products through appropriate channels (e.g., **Manufacturer → Carrying & Forwarding Agent → Distributor → Retailer → Customer** in certain Indian markets).',
-        '**E. Reverse Logistics:** Moving products backwards for returns, repair/refurbishment, recycling, packaging recovery, and recall management—vital for electronics, pharmaceuticals, and e-commerce.',
-      ],
-    },
-
-    // 07. Warehouse Management
-    {
-      id: 'm16-l2-s7-h',
-      type: 'heading',
-      level: 2,
-      text: '07. Warehouse Management: Control What Happens Inside the Warehouse',
-    },
-    {
-      id: 'm16-l2-s7-p1',
-      type: 'paragraph',
-      text: 'A warehouse is an operational facility managing movement, identification, protection, and dispatch of inventory. If a pharmaceutical distributor holding 5,000 product batches cannot identify the right batch or expiry date, sending the wrong product is a process and control failure.',
-    },
-    {
-      id: 'm16-l2-s7-list1',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Receiving:** Accept goods from suppliers and verify quantities and documentation.',
-        '**Inspection:** Check goods for damage, specification differences, and quality requirements.',
-        '**Put-away:** Move accepted goods into designated storage locations.',
-        '**Storage:** Maintain products under required storage conditions.',
-        '**Picking:** Select the correct products for customer orders.',
-        '**Packing:** Pack appropriately to protect products during transportation.',
-        '**Dispatch:** Release orders for delivery and maintain dispatch records.',
-      ],
-    },
-    {
-      id: 'm16-l2-s7-p2',
-      type: 'paragraph',
-      text: '**Warehouse Layout:** Common zones—receiving, inspection, storage, picking, packing, dispatch, and returns/quarantine—should reduce unnecessary movement and support efficient operations.',
-    },
-    {
-      id: 'm16-l2-s7-compare',
+      id: 'b16-10',
       type: 'compare',
-      leftTitle: 'FIFO — First In, First Out',
-      leftItems: ['Goods received first are issued first.'],
-      rightTitle: 'FEFO — First Expiry, First Out',
+      leftTitle: 'Efficiency',
+      leftTone: 'blue',
+      leftItems: [
+        'Using resources wisely and reducing unnecessary time, effort and cost.',
+      ],
+      rightTitle: 'Effectiveness',
+      rightTone: 'green',
       rightItems: [
-        'Goods with the earliest expiry date are issued first—essential for medicines and perishable foods. In pharma, storage, traceability, batch control, and expiry management must follow applicable regulatory requirements.',
+        'Achieving the intended result.',
+        'Example: Completing 100 deliveries in 1 hour with 15 wrong deliveries is high speed, but poor effectiveness. A strong operation focuses on both.',
       ],
     },
 
-    // 08. Quality Management
     {
-      id: 'm16-l2-s8-h',
+      id: 'b16-11',
       type: 'heading',
       level: 2,
-      text: '08. Quality Management: Quality Must Be Built into the System',
+      text: '2. The Input–Process–Output Model',
     },
     {
-      id: 'm16-l2-s8-p1',
-      type: 'paragraph',
-      text: 'If a company delivers 10,000 products in a month and 800 are defective, it faces complaints, returns, replacement costs, warranty expenses, reputation damage, and regulatory consequences. **Quality management** ensures products and services consistently meet defined requirements through four concepts: **Quality Planning** (defining specifications, testing & limits), **Quality Assurance (QA)** (processes to prevent defects), **Quality Control (QC)** (inspecting/testing outputs to detect defects), and **Quality Improvement** (finding root causes and preventing recurrence).',
+      id: 'b16-12',
+      type: 'flow',
+      title: 'Every business operation can be understood through a simple model:',
+      steps: [
+        {
+          label: 'INPUT',
+          detail:
+            'People, raw materials, equipment, technology, information, capital, time.',
+        },
+        {
+          label: 'PROCESS',
+          detail:
+            'Manufacturing, packaging, quality inspection, order processing, customer support, delivery.',
+        },
+        {
+          label: 'OUTPUT',
+          detail:
+            'Manufactured product, completed online order, repaired vehicle, consulting service, delivered meal.',
+        },
+      ],
     },
     {
-      id: 'm16-l2-s8-table',
+      id: 'b16-13',
       type: 'table',
-      headers: ['Quality Assurance (QA)', 'Quality Control (QC)'],
+      headers: ['Stage (Practical example: A bakery)', 'Activity'],
       rows: [
-        ['Process-oriented', 'Output-oriented'],
-        ['Focuses on prevention', 'Focuses on detection'],
-        ['Builds reliable processes', 'Checks actual results'],
-        ['Includes audits and procedures', 'Includes inspections and testing'],
+        ['Input', 'Flour, sugar, employees, ovens and electricity'],
+        ['Process', 'Mixing, baking, quality checking and packaging'],
+        ['Output', 'Fresh packaged bakery products'],
       ],
     },
     {
-      id: 'm16-l2-s8-p2',
+      id: 'b16-14',
       type: 'paragraph',
-      text: 'Both are necessary. Inspection alone cannot replace a properly designed quality system.',
+      text: 'Now think like an operations manager. If the bakery produces poor-quality bread, where could the problem exist? Poor-quality raw materials, incorrect measurements, untrained employees, equipment problems, inconsistent baking temperature, or weak quality inspection. An operations manager does not simply blame the final product — they investigate the entire process.',
+    },
+    {
+      id: 'b16-15',
+      type: 'note',
+      label: 'CORE LESSON',
+      text: '**Core lesson:** Output quality depends heavily on the **quality and control of the processes** that produce it.',
     },
 
-    // 09. Total Quality Management (TQM)
     {
-      id: 'm16-l2-s9-h',
+      id: 'b16-16',
       type: 'heading',
       level: 2,
-      text: "09. Total Quality Management (TQM): Make Quality Everyone's Responsibility",
+      text: '3. Process Design: How Work Should Actually Happen',
     },
     {
-      id: 'm16-l2-s9-p1',
+      id: 'b16-17',
       type: 'paragraph',
-      text: 'Customers do not experience production, packaging, warehousing, and logistics separately—they experience the final result. TQM is an organisational culture built on four principles:',
+      text: 'A process is a sequence of connected activities designed to achieve a specific result. Every business has processes, even when they are not formally documented.',
     },
     {
-      id: 'm16-l2-s9-list',
+      id: 'b16-18',
+      type: 'example',
+      company: 'Online Clothing Business',
+      title: 'Process Example: An Online Clothing Business Order',
+      text: '1. Order is received → 2. Payment is confirmed → 3. Product availability is checked → 4. Product is picked from inventory → 5. Product is inspected → 6. Product is packed → 7. Shipping label is generated → 8. Courier collects the package → 9. Customer receives delivery → 10. Return or complaint is handled if required.',
+    },
+    {
+      id: 'b16-19',
+      type: 'paragraph',
+      text: 'Process mapping means visually representing the steps involved in completing a task. It helps identify unnecessary activities, repeated work, delays, confusing responsibilities, approval bottlenecks, and errors and rework. For example, instead of requiring three manager approvals for routine office supplies, establishing a spending limit reduces delays without removing financial control.',
+    },
+    {
+      id: 'b16-20',
       type: 'list',
       style: 'numbered',
       items: [
-        '**Customer Focus:** Understand what customers actually require and measure whether the business delivers it.',
-        '**Employee Involvement:** Train and encourage employees to identify and improve operational problems.',
-        '**Process Approach:** Manage activities as connected processes rather than isolated tasks.',
-        '**Continuous Improvement:** Regularly identify opportunities to improve quality, speed, cost, and reliability.',
+        'What result should this process achieve?',
+        'Who is responsible for each activity?',
+        'What resources are required?',
+        'Where could errors or delays occur?',
+        'How will we measure the result?',
       ],
     },
-
-    // 10. Six Sigma
     {
-      id: 'm16-l2-s10-h',
+      id: 'b16-21',
+      type: 'paragraph',
+      text: 'A good process should be understandable, repeatable, measurable and adaptable.',
+    },
+
+    {
+      id: 'b16-22',
       type: 'heading',
       level: 2,
-      text: '10. Six Sigma: Reduce Variation and Defects',
+      text: '4. The Theory of Constraints: Find the Biggest Bottleneck',
     },
     {
-      id: 'm16-l2-s10-p1',
+      id: 'b16-23',
       type: 'paragraph',
-      text: 'Six Sigma is a data-driven approach to improving process performance by reducing variation and defects. If a company promises 3-day delivery but actual orders arrive in 2, 3, 8, 4, and 10 days, it has a consistency problem. Six Sigma is often associated with ~3.4 defects per million opportunities (under its traditional long-term convention), though the real lesson for small businesses is simpler: **measure the problem, find its actual cause, improve the process, and ensure it does not return.**',
+      text: "One of the most valuable ideas in operations management comes from Eliyahu M. Goldratt's book **The Goal**. The central idea is that every system has constraints that limit its overall performance. A constraint is anything that restricts the system from achieving more of its goal.",
     },
     {
-      id: 'm16-l2-s10-flow',
+      id: 'b16-24',
+      type: 'table',
+      headers: [
+        'Production stage (Small Furniture Manufacturing)',
+        'Daily capacity',
+      ],
+      rows: [
+        ['Cutting', '100 units'],
+        ['Assembly', '70 units'],
+        ['Painting (Bottleneck)', '40 units'],
+        ['Packaging', '80 units'],
+      ],
+    },
+    {
+      id: 'b16-25',
+      type: 'paragraph',
+      text: 'What is the maximum possible daily output? Not 100 units, not 80 units — approximately 40 units because painting is the bottleneck. Even if cutting and assembly become faster, the entire system cannot consistently deliver more than the painting stage can process.',
+    },
+    {
+      id: 'b16-26',
       type: 'flow',
-      title: 'The DMAIC Improvement Framework',
+      title: 'The Five Focusing Steps',
       steps: [
-        { label: 'D — Define', detail: 'Define the problem, customer requirements & objective (e.g., too many late orders).' },
-        { label: 'M — Measure', detail: 'Collect reliable data (actual delivery times & late-order %).' },
-        { label: 'A — Analyse', detail: 'Identify root causes (warehouse delays, bad inventory, transport scheduling).' },
-        { label: 'I — Improve', detail: 'Implement solutions (better picking processes & dispatch scheduling).' },
-        { label: 'C — Control', detail: 'Monitor weekly on-time delivery so improvements continue.' },
+        {
+          label: 'Step 1 — Identify the constraint',
+          detail: "Find the activity limiting the system's output.",
+        },
+        {
+          label: 'Step 2 — Exploit the constraint',
+          detail:
+            'Use the existing constraint as effectively as possible (e.g., keep painting fed with materials and instructions).',
+        },
+        {
+          label: 'Step 3 — Subordinate other activities',
+          detail:
+            "Align other processes with the constraint's capacity; avoid piling up excess unfinished inventory.",
+        },
+        {
+          label: 'Step 4 — Elevate the constraint',
+          detail:
+            'Increase its capacity through equipment, training, additional shifts or process redesign.',
+        },
+        {
+          label: 'Step 5 — Repeat',
+          detail:
+            'Once improved, another bottleneck may appear — find it and improve again.',
+        },
+      ],
+    },
+    {
+      id: 'b16-27',
+      type: 'paragraph',
+      text: "The founder's lesson: Do not improve every department randomly. Find the factor restricting the overall business and focus your improvement efforts there.",
+    },
+
+    {
+      id: 'b16-28',
+      type: 'heading',
+      level: 2,
+      text: '5. Lean Management: Eliminate Waste, Not Value',
+    },
+    {
+      id: 'b16-29',
+      type: 'paragraph',
+      text: "One of the most influential operations philosophies comes from the Toyota Production System and the books *The Machine That Changed the World* and *Lean Thinking*. Lean management focuses on creating more customer value while reducing activities that consume resources without creating meaningful value. Toyota's production philosophy includes two important pillars: **Just-in-Time** (producing and moving what is needed, when it is needed, in the quantity needed) and **Jidoka** (building quality into the process and responding when abnormalities occur).",
+    },
+    {
+      id: 'b16-30',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Overproduction',
+          description:
+            'Producing more or earlier than customers need (e.g., a bakery prepares 500 extra unsold products).',
+        },
+        {
+          title: '2. Waiting',
+          description:
+            'Employees, machines or customers remain idle because the next activity is not ready.',
+        },
+        {
+          title: '3. Transportation',
+          description:
+            'Unnecessary movement of materials or products between distant storage areas.',
+        },
+        {
+          title: '4. Overprocessing',
+          description:
+            'Performing unnecessary work or adding complexity customers do not value (e.g., multiple approvals for routine low-value tasks).',
+        },
+        {
+          title: '5. Inventory',
+          description:
+            'Holding more raw materials, WIP or finished products than necessary.',
+        },
+        {
+          title: '6. Motion',
+          description:
+            'Unnecessary movement by employees while performing work (e.g., walking across a facility for basic packaging materials).',
+        },
+        {
+          title: '7. Defects',
+          description:
+            'Errors that require correction, replacement or rework. (An 8th modern waste is unused human talent.)',
+        },
+      ],
+    },
+    {
+      id: 'b16-31',
+      type: 'paragraph',
+      text: 'Lean is not simply cost cutting: reducing employee training, maintenance, or customer support damages quality and people. Lean means eliminating unnecessary work while protecting customer value, quality and people.',
+    },
+
+    {
+      id: 'b16-32',
+      type: 'heading',
+      level: 2,
+      text: '6. Quality Management: Build Quality Into the Process',
+    },
+    {
+      id: 'b16-33',
+      type: 'paragraph',
+      text: 'Imagine two companies manufacturing the same product: Company A checks quality only after production is complete; Company B designs its process to prevent defects from occurring in the first place. Company B has the stronger quality system. Quality management is not just about finding defective products — it is about designing processes that consistently meet defined requirements.',
+    },
+    {
+      id: 'b16-34',
+      type: 'cards',
+      items: [
+        {
+          title: 'A. Total Quality Management (TQM)',
+          description:
+            'Organisation-wide approach built on customer focus, leadership commitment, employee participation, process orientation, continuous improvement, evidence-based decisions, and strong supplier relationships.',
+        },
+        {
+          title: 'B. Kaizen — Continuous Improvement',
+          description:
+            'Improve small things consistently instead of waiting for a major crisis. Small improvements repeated hundreds of times create meaningful operational benefits.',
+        },
+        {
+          title: 'C. Six Sigma (DMAIC)',
+          description:
+            'Data-driven approach to reducing variation and defects using DMAIC: Define, Measure, Analyse, Improve, Control.',
+        },
+        {
+          title: 'D. The PDCA Cycle',
+          description:
+            'Plan (design improvement), Do (test it), Check (compare results), Act (standardise or revise). Treat improvement as a continuous cycle.',
+        },
+      ],
+    },
+    {
+      id: 'b16-35',
+      type: 'table',
+      headers: ['DMAIC Stage', 'Meaning'],
+      rows: [
+        ['Define', 'Clearly define the problem'],
+        ['Measure', 'Collect relevant performance data'],
+        ['Analyse', 'Identify root causes'],
+        ['Improve', 'Test and implement solutions'],
+        ['Control', 'Maintain the improvement'],
       ],
     },
 
-    // 11. ISO 9001
     {
-      id: 'm16-l2-s11-h',
+      id: 'b16-36',
       type: 'heading',
       level: 2,
-      text: '11. ISO 9001: Build a Recognised Quality Management System',
+      text: '7. Capacity Planning: Can Your Business Handle More Demand?',
     },
     {
-      id: 'm16-l2-s11-p1',
+      id: 'b16-37',
       type: 'paragraph',
-      text: 'ISO 9001 is an internationally recognised standard for Quality Management Systems (QMS). It helps organisations define processes and responsibilities, understand customer requirements, manage risks and opportunities, control documented information, monitor performance, address nonconformities, and improve operations. Certification alone does not automatically guarantee product quality—nor is it product certification—but effectively implementing a QMS demonstrates operational discipline to large corporate customers.',
-    },
-
-    // 12. Supply Chain Risk & Resilience
-    {
-      id: 'm16-l2-s12-h',
-      type: 'heading',
-      level: 2,
-      text: '12. Supply Chain Risk & Resilience: What Happens When Something Goes Wrong?',
+      text: 'Capacity is the maximum output a business can produce or deliver within a given period under defined conditions (e.g., a restaurant’s tables, kitchen employees, delivery partners and cooking stations).',
     },
     {
-      id: 'm16-l2-s12-p1',
-      type: 'paragraph',
-      text: 'Supply chain resilience is the ability of a supply network to prepare for, respond to, recover from, and adapt to disruptions. Five major risks include: **(1) Supplier Risk** (failure to deliver, financial trouble, poor quality), **(2) Transportation Risk** (accidents, infrastructure, weather), **(3) Demand Risk** (unexpected demand swings), **(4) Geopolitical & Regulatory Risk** (trade restrictions, policy changes, conflict), and **(5) Quality & Product Risk** (defective materials disrupting operations and trust).',
+      id: 'b16-38',
+      type: 'cards',
+      items: [
+        {
+          title: 'Design Capacity',
+          description:
+            'The maximum output a system is designed to achieve under ideal conditions.',
+        },
+        {
+          title: 'Effective Capacity',
+          description:
+            'The output that can realistically be achieved after considering normal operating constraints.',
+        },
+        {
+          title: 'Actual Output',
+          description: 'What the business actually produces.',
+        },
+      ],
     },
     {
-      id: 'm16-l2-s12-p2',
-      type: 'paragraph',
-      text: '**How to Build Resilience:** Identify critical suppliers, maintain qualified alternatives, monitor supplier performance, keep appropriate safety stock for critical items, improve visibility, prepare contingency plans, avoid single-location/single-supplier dependence, and review risks regularly. Balance efficiency (low inventory, few suppliers) with resilience (backup suppliers, strategic buffers).',
-    },
-    {
-      id: 'm16-l2-s12-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Founder Insight',
-      text: '**Do not design your business only for the best possible day.** Design it to continue operating when something unexpected happens.',
-    },
-
-    // 13. Supply Chain Performance KPIs
-    {
-      id: 'm16-l2-s13-h',
-      type: 'heading',
-      level: 2,
-      text: '13. Supply Chain Performance: Measure What Actually Matters',
-    },
-    {
-      id: 'm16-l2-s13-f1',
+      id: 'b16-39',
       type: 'formula',
-      label: 'On-Time Delivery (OTD) Formula',
+      label: 'CAPACITY UTILISATION',
       lines: [
         {
-          label: 'Example: 190 on-time deliveries out of 200 total deliveries',
-          expression: 'OTD = (On-Time Deliveries ÷ Total Deliveries) × 100 = 95%',
+          label: 'Formula',
+          expression:
+            'Capacity Utilisation = (Actual Output ÷ Design Capacity) × 100',
+          tone: 'blue',
+        },
+        {
+          label: 'Example (750 ÷ 1,000 units/day)',
+          expression: 'Capacity Utilisation = 75%',
           tone: 'green',
         },
       ],
     },
     {
-      id: 'm16-l2-s13-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**On-Time Delivery (OTD):** % of deliveries completed by the promised date.',
-        '**Order Fulfilment Rate:** Proportion of customer orders successfully fulfilled.',
-        '**Perfect Order Rate:** Orders delivered accurately, completely, on time, and in acceptable condition.',
-        '**Supplier Defect Rate:** Proportion of received units/deliveries failing quality requirements.',
-        '**Inventory Accuracy:** How closely recorded inventory matches actual physical stock.',
-        '**Lead Time:** Time from a defined start point (e.g., PO placement) to completion (receipt).',
-        '**Cost Per Order:** Operational cost of processing and fulfilling an order.',
-        '**Return Rate:** Proportion of products or orders returned in a period.',
-      ],
-    },
-    {
-      id: 'm16-l2-s13-p1',
+      id: 'b16-40',
       type: 'paragraph',
-      text: 'If sales grow 30% while on-time delivery falls, defects rise, returns increase, and logistics costs climb, the business is growing commercially while weakening operationally. Evaluate both growth and the quality of that growth.',
+      text: 'A higher utilisation rate is not automatically better — operating too close to full capacity can cause longer waiting times, maintenance problems, employee fatigue, delayed deliveries and reduced flexibility during demand spikes. Before expanding capacity, investigate whether demand is consistent, existing processes are efficient, bottlenecks are understood, existing resources can be used better, and the business is financially prepared. Do not expand an inefficient process and expect it to become efficient automatically.',
     },
 
-    // 14. Real-World Supply Chain Lessons
     {
-      id: 'm16-l2-s14-h',
+      id: 'b16-41',
       type: 'heading',
       level: 2,
-      text: '14. Real-World Supply Chain Lessons',
+      text: '8. Inventory Management: Avoid Too Much and Too Little Stock',
     },
     {
-      id: 'm16-l2-s14-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**Toyota — Synchronisation & Built-in Quality:** Just-in-Time (what is needed, when needed, right quantity) and Jidoka (detect abnormalities & stop defects) plus continuous improvement and supplier coordination.',
-        '**Amazon — Fulfilment as a Competitive Capability:** Customer experience depends heavily on inventory, fulfilment centres, tech, transport, and delivery networks customers never see.',
-        '**Zara — Connecting Market Demand with Supply:** Responsive fashion supply chain linking store feedback, product decisions, and distribution tightly to real demand.',
-        '**Walmart — Information & Distribution Coordination:** Connecting retail demand, inventory data, suppliers, distribution centres, and replenishment processes across a vast network.',
-      ],
-    },
-
-    // 15. EPEEX S.U.P.P.L.Y. Framework
-    {
-      id: 'm16-l2-s15-h',
-      type: 'heading',
-      level: 2,
-      text: '15. The EPEEX S.U.P.P.L.Y. Framework',
-    },
-    {
-      id: 'm16-l2-s15-flow',
-      type: 'flow',
-      title: 'Study → Understand → Plan → Protect → Link → Yield',
-      steps: [
-        { label: 'S — Study the Demand', detail: 'Understand customer requirements, sales patterns & expected demand.' },
-        { label: 'U — Understand the Suppliers', detail: 'Identify supplier capabilities, risks, quality & reliability.' },
-        { label: 'P — Plan Procurement', detail: 'Define specifications, quantities, schedules & commercial terms.' },
-        { label: 'P — Protect Product Quality', detail: 'Establish inspection, process controls & quality standards.' },
-        { label: 'L — Link Logistics', detail: 'Coordinate warehousing, transportation, distribution & returns.' },
-        { label: 'Y — Yield Better Performance', detail: 'Measure results, investigate problems & improve continuously.' },
-      ],
-    },
-
-    // Founder's Practical Challenge
-    {
-      id: 'm16-l2-ch-h',
-      type: 'heading',
-      level: 2,
-      text: "Founder's Practical Challenge — Pharmaceutical Distribution Supply Chain",
-    },
-    {
-      id: 'm16-l2-ch-p1',
+      id: 'b16-42',
       type: 'paragraph',
-      text: 'Your pharmaceutical distribution company faces 6 issues: two suppliers frequently delay deliveries, some products approach expiry, warehouse inventory records are inaccurate, customers complain about incomplete orders, transport costs are rising, and there is no formal supplier review. Design a better supply chain:',
+      text: 'Inventory management is the process of planning and controlling the quantity, movement and availability of stock. Too little inventory causes lost sales; too much inventory creates storage expenses, expiry or obsolescence, damage, tied-up cash and increased handling costs.',
     },
     {
-      id: 'm16-l2-ch-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Task 1 — Map the Supply Chain:** Create the flow from manufacturer to final customer, identifying partners and activities.',
-        '**Task 2 — Supplier Evaluation:** Prepare 5 criteria to evaluate suppliers and select reliability over cheapest price.',
-        '**Task 3 — Warehouse Improvement:** Suggest 5 improvements across receiving, storage, picking, packing, and dispatch (including batch & expiry management).',
-        '**Task 4 — Quality Management:** Explain QA vs QC and suggest 3 controls reducing incorrect or damaged deliveries.',
-        '**Task 5 — Risk and Resilience:** Identify 3 major supply chain risks and how to prepare for each.',
-        '**Task 6 — Build Your KPI Dashboard:** Select 5 monthly indicators (OTD, fulfilment rate, supplier defect rate, inventory accuracy, lead time, cost per order, return rate).',
-        '**Final Founder Question:** A financially stable major supplier with occasional delivery delays offers a 12% discount for exclusivity. Would you accept? Explain using TCO, supplier risk, business continuity, and customer commitments.',
-      ],
-    },
-
-    // Closing Message
-    {
-      id: 'm16-l2-final-h',
-      type: 'heading',
-      level: 2,
-      text: 'A Message Before You Move Forward',
-    },
-    {
-      id: 'm16-l2-final-note',
-      type: 'note',
-      variant: 'amber',
-      label: 'Module 16 Lessons Complete · Satyajit Das',
-      text: 'Customers may never meet your supplier, visit your warehouse, or see your logistics system—but they experience the result of all those activities. Never confuse a low purchase price with a good business decision. **A strong business does not just create value. It builds a reliable system to deliver that value.**',
-    },
-  ],
-  summary: [
-    'Supply Chain Management coordinates activities across organisations (Plan → Source → Make → Deliver → Return) so the right product reaches the right customer at the right time, quantity, condition, and cost.',
-    'Strategic procurement goes beyond buying cheaply—evaluating suppliers on Quality, Price, Delivery, Capacity, Financial Stability, and Compliance using weighted scoring and Total Cost of Ownership (TCO).',
-    'Balance Single vs Multiple sourcing based on material criticality and disruption risk, and design warehouse flows with FIFO and FEFO (essential for expiry-sensitive products like medicines).',
-    'Quality Assurance (process-oriented prevention) and Quality Control (output-oriented detection) work together with TQM, Six Sigma (DMAIC), and ISO 9001 QMS systems.',
-    'Build supply chain resilience against Supplier, Transport, Demand, Geopolitical/Regulatory, and Quality risks—design operations to survive disruptions, not just best-case days.',
-    'Track end-to-end KPIs (On-Time Delivery, Fulfilment Rate, Perfect Order Rate, Defect Rate, Inventory Accuracy, Lead Time, Cost/Order, Return Rate) and apply the EPEEX S.U.P.P.L.Y. Framework.',
-  ],
-  references: [],
-};
-
-export const MODULE_16_SMART_REVISION: Partial<Lesson> = {
-  title: 'Smart Revision: Operations Management',
-  description:
-    'Connect Module 16: Input–Transformation–Output, 5 Performance Objectives, Process Design & Productivity, Lean 7 Wastes & TOC, Supply Chain SCOR Stages, Strategic Procurement & TCO, Warehousing (FIFO/FEFO), QA/QC/TQM/Six Sigma/ISO 9001, 10 Operational KPIs, and O.P.E.R.A.T.E. & S.U.P.P.L.Y.',
-  readingTime: 12,
-  contentBlocks: [
-    // Welcome
-    {
-      id: 'm16-sr-intro-h',
-      type: 'heading',
-      level: 2,
-      text: 'Welcome to Module 16 Smart Revision',
-    },
-    {
-      id: 'm16-sr-intro-p1',
-      type: 'paragraph',
-      text: "**Hi Founder! I'm Satyajit Das, and welcome to your Module 16 Smart Revision.** Let's connect both lessons and understand how a business transforms resources into products and services, manages its supply chain, maintains quality and delivers value to customers.",
-    },
-
-    // 1. Understanding Operations Management
-    {
-      id: 'm16-sr-s1-h',
-      type: 'heading',
-      level: 2,
-      text: '01. Understanding Operations Management',
-    },
-    {
-      id: 'm16-sr-s1-p1',
-      type: 'paragraph',
-      text: 'Operations Management is the process of planning, organising and controlling the activities that transform inputs into valuable outputs. Every business has operations—a restaurant transforms ingredients, employees and equipment into meals; a software agency transforms people, technology and information into digital products; a pharmaceutical company transforms raw materials into medicines.',
-    },
-    {
-      id: 'm16-sr-s1-flow',
-      type: 'flow',
-      title: 'INPUT → TRANSFORMATION → OUTPUT',
-      steps: [
-        { label: 'Input', detail: 'People, materials, money, machines and information.' },
-        { label: 'Transformation', detail: 'Activities and processes that create value.' },
-        { label: 'Output', detail: 'Products or services delivered to customers.' },
-      ],
-    },
-    {
-      id: 'm16-sr-s1-p2',
-      type: 'paragraph',
-      text: 'A business needs more than resources. It needs a reliable system to use them.',
-    },
-
-    // 2. Operations Strategy and Performance
-    {
-      id: 'm16-sr-s2-h',
-      type: 'heading',
-      level: 2,
-      text: '02. Operations Strategy and Performance',
-    },
-    {
-      id: 'm16-sr-s2-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Quality:** Does the product or service meet the required standard?',
-        '**Speed:** How quickly can the business deliver?',
-        '**Dependability:** Can customers trust the promised delivery?',
-        '**Flexibility:** Can the business adapt to changing requirements?',
-        '**Cost:** Can the business deliver value without unnecessary expenses?',
-      ],
-    },
-    {
-      id: 'm16-sr-s2-p1',
-      type: 'paragraph',
-      text: 'A company cannot always maximise all five simultaneously. Entrepreneurs must understand which objectives matter most to their customers.',
-    },
-
-    // 3. Process Design and Productivity
-    {
-      id: 'm16-sr-s3-h',
-      type: 'heading',
-      level: 2,
-      text: '03. Process Design and Productivity',
-    },
-    {
-      id: 'm16-sr-s3-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**SOP (Standard Operating Procedure):** Documented instructions for performing a task consistently.',
-        '**Workflow:** The sequence through which work moves.',
-        '**Bottleneck:** The stage that limits the capacity of the entire process.',
-        '**Capacity:** The maximum output a system can produce in a given period.',
-        '**Cycle Time:** Time required to complete one unit of work.',
-        '**Lead Time:** Total time between receiving a request and delivering the result.',
-        '**Throughput:** The rate at which completed work moves through a system.',
-      ],
-    },
-    {
-      id: 'm16-sr-s3-f1',
+      id: 'b16-43',
       type: 'formula',
-      label: 'Productivity Formula',
+      label: 'REORDER POINT (ROP) & ECONOMIC ORDER QUANTITY (EOQ)',
       lines: [
         {
-          label: 'Example: 20 projects completed using 100 working hours',
-          expression: 'Productivity = Output ÷ Input = 20 ÷ 100 = 0.2 projects per working hour',
+          label: 'Reorder Point Formula',
+          expression:
+            'Reorder Point = Demand During Lead Time + Safety Stock',
           tone: 'blue',
+        },
+        {
+          label: 'ROP Example (20/day × 5 days + 30 safety)',
+          expression: 'Reorder Point = 130 units',
+          tone: 'green',
+        },
+        {
+          label: 'EOQ Formula',
+          expression: 'EOQ = √(2DS ÷ H)',
+          tone: 'blue',
+        },
+        {
+          label: 'EOQ Example (D=10,000, S=₹200, H=₹10)',
+          expression: 'EOQ = √4,00,000 ≈ 632 units',
+          tone: 'white',
         },
       ],
     },
     {
-      id: 'm16-sr-s3-p1',
-      type: 'paragraph',
-      text: 'Remember the difference: **Productivity** measures output relative to input; **Efficiency** focuses on using resources with minimal waste; **Effectiveness** focuses on achieving the intended result.',
-    },
-
-    // 4. Lean Operations and Continuous Improvement
-    {
-      id: 'm16-sr-s4-h',
-      type: 'heading',
-      level: 2,
-      text: '04. Lean Operations and Continuous Improvement',
-    },
-    {
-      id: 'm16-sr-s4-p1',
-      type: 'paragraph',
-      text: 'Lean thinking focuses on delivering customer value while reducing activities that do not create value. Seven commonly recognised wastes:',
-    },
-    {
-      id: 'm16-sr-s4-list',
-      type: 'list',
-      style: 'numbered',
+      id: 'b16-44',
+      type: 'cards',
       items: [
-        'Overproduction',
-        'Waiting',
-        'Transportation',
-        'Over-processing',
-        'Excess inventory',
-        'Unnecessary motion',
-        'Defects',
-      ],
-    },
-    {
-      id: 'm16-sr-s4-p2',
-      type: 'paragraph',
-      text: "Toyota's production system helped popularise **Just-in-Time (JIT)** (make or receive what is needed, when needed, in the required quantity) and **Jidoka** (build quality into the process by identifying problems and stopping to address them). The **Theory of Constraints** teaches that improving the system's main bottleneck can improve the entire operation.",
-    },
-
-    // 5. Understanding Supply Chain Management
-    {
-      id: 'm16-sr-s5-h',
-      type: 'heading',
-      level: 2,
-      text: '05. Understanding Supply Chain Management',
-    },
-    {
-      id: 'm16-sr-s5-p1',
-      type: 'paragraph',
-      text: 'Operations Management focuses on how a business performs its work; **Supply Chain Management** connects the wider network involved in sourcing, producing, storing and delivering products (raw material suppliers, component manufacturers, assembly facilities, warehouses, logistics providers, retailers, and final customers). It coordinates organisations, information, materials and money.',
-    },
-    {
-      id: 'm16-sr-s5-flow',
-      type: 'flow',
-      title: 'PLAN → SOURCE → MAKE → DELIVER → RETURN (SCOR-Aligned)',
-      steps: [
-        { label: 'Plan', detail: 'Estimate demand and prepare resources.' },
-        { label: 'Source', detail: 'Select suppliers and procure materials.' },
-        { label: 'Make', detail: 'Produce or assemble the product.' },
-        { label: 'Deliver', detail: 'Store, transport and fulfil orders.' },
-        { label: 'Return', detail: 'Manage returns, repairs and reverse logistics.' },
+        {
+          title: 'Safety Stock',
+          description:
+            'Additional inventory maintained to protect against unexpected demand increases or supply delays (reduces stockouts, though excess raises holding costs).',
+        },
+        {
+          title: 'ABC Analysis',
+          description:
+            'A items (high-value, closer management), B items (medium-value, regular control), C items (lower-value, simpler controls) — adjusted for criticality and expiry.',
+        },
+        {
+          title: 'FIFO — First In, First Out',
+          description:
+            'Older inventory is issued or sold before newer inventory.',
+        },
+        {
+          title: 'FEFO — First Expiry, First Out',
+          description:
+            'Inventory with the earliest expiry date is issued or sold first — especially vital for pharmaceutical and food products.',
+        },
       ],
     },
 
-    // 6. Procurement and Supplier Management
     {
-      id: 'm16-sr-s6-h',
+      id: 'b16-45',
       type: 'heading',
       level: 2,
-      text: '06. Procurement and Supplier Management',
+      text: '9. Procurement and Supplier Management',
     },
     {
-      id: 'm16-sr-s6-p1',
+      id: 'b16-46',
       type: 'paragraph',
-      text: 'Procurement is the broader process of obtaining goods and services; purchasing is one part mainly concerned with buying. A 10-step practical procurement process:',
+      text: 'Operations depend on suppliers. Procurement is the process of obtaining the goods and services a business needs.',
     },
     {
-      id: 'm16-sr-s6-list',
+      id: 'b16-47',
       type: 'list',
       style: 'numbered',
       items: [
         'Identify the requirement.',
         'Prepare specifications.',
-        'Identify potential suppliers.',
-        'Request quotations or proposals.',
-        'Compare suppliers.',
+        'Find potential suppliers.',
+        'Request quotations.',
+        'Evaluate suppliers.',
         'Negotiate terms.',
-        'Issue a purchase order.',
+        'Issue purchase orders.',
         'Receive and inspect goods.',
-        'Verify invoices and payments.',
+        'Process invoices and payments.',
         'Review supplier performance.',
       ],
     },
     {
-      id: 'm16-sr-s6-note',
-      type: 'note',
-      label: 'Total Cost of Ownership (TCO)',
-      text: 'Never select a supplier only because its initial price is lower. Consider purchase price, transportation, installation, maintenance, training, downtime, repairs, and replacement costs. **The best supplier is the one offering the strongest overall value and acceptable risk.**',
+      id: 'b16-48',
+      type: 'chips',
+      label:
+        'Do not select a supplier based only on the lowest price. Evaluate:',
+      items: [
+        'Product quality',
+        'Price and total cost',
+        'Delivery reliability',
+        'Lead time',
+        'Financial and operational stability',
+        'Compliance requirements',
+        'Communication',
+        'After-sales support',
+        'Dependence and concentration risk',
+      ],
+    },
+    {
+      id: 'b16-49',
+      type: 'paragraph',
+      text: 'A strong supplier relationship improves product availability, quality consistency, delivery reliability, cost planning, innovation and problem resolution. However, depending on a single supplier for a critical material can create risk — consider alternative suppliers where practical.',
     },
 
-    // 7. Inventory, Warehousing and Logistics
     {
-      id: 'm16-sr-s7-h',
+      id: 'b16-50',
       type: 'heading',
       level: 2,
-      text: '07. Inventory, Warehousing and Logistics',
+      text: '10. Supply Chain Management: Connect the Entire Business',
     },
     {
-      id: 'm16-sr-s7-compare',
+      id: 'b16-51',
+      type: 'flow',
+      title: 'Example: Packaged Food Supply Chain',
+      steps: [
+        { label: 'FARMERS' },
+        { label: 'RAW MATERIAL SUPPLIERS' },
+        { label: 'MANUFACTURER' },
+        { label: 'WAREHOUSE' },
+        { label: 'DISTRIBUTOR' },
+        { label: 'RETAILER' },
+        { label: 'CUSTOMER' },
+      ],
+    },
+    {
+      id: 'b16-52',
+      type: 'paragraph',
+      text: 'Every stage must coordinate with the others. Supply chain management includes demand forecasting, procurement, production planning, inventory management, warehousing, logistics, distribution, and returns/reverse logistics.',
+    },
+    {
+      id: 'b16-53',
       type: 'compare',
-      leftTitle: 'Inventory Rotation Methods',
+      leftTitle: 'Demand Planning',
+      leftTone: 'blue',
       leftItems: [
-        'FIFO — First In, First Out.',
-        'FEFO — First Expired, First Out (especially important in pharmaceutical businesses because expiry dates matter).',
+        'Estimating what customers are likely to buy and when (e.g., festival season demand increase).',
       ],
-      rightTitle: 'Logistics Components',
+      rightTitle: 'Supply Planning & S&OP',
+      rightTone: 'green',
       rightItems: [
-        'Transportation, Warehousing, Order Fulfilment, Distribution, and Reverse Logistics.',
-        'Balance stock availability against storage costs, expiry, damage and stockout risk.',
+        'Deciding how to obtain, produce and deliver enough supply (raw materials, inventory, shifts, supplier capacity).',
+        'S&OP (Sales & Operations Planning) aligns sales, marketing, operations, procurement and finance around one shared operating plan.',
       ],
     },
 
-    // 8. Quality Management
     {
-      id: 'm16-sr-s8-h',
+      id: 'b16-54',
       type: 'heading',
       level: 2,
-      text: '08. Quality Management',
+      text: '11. Logistics and Fulfilment: Deliver the Promise',
     },
     {
-      id: 'm16-sr-s8-table',
-      type: 'table',
-      headers: ['Concept', 'Meaning'],
-      rows: [
-        ['Quality Planning', 'Establishing quality requirements'],
-        ['Quality Assurance (QA)', 'Designing processes to prevent defects'],
-        ['Quality Control (QC)', 'Inspecting and testing outputs to identify defects'],
-        ['Quality Improvement', 'Continuously improving performance'],
-      ],
-    },
-    {
-      id: 'm16-sr-s8-p1',
+      id: 'b16-55',
       type: 'paragraph',
-      text: '**Total Quality Management (TQM):** Organisation-wide culture focused on customer focus, employee involvement, process thinking, and continuous improvement. **Six Sigma (DMAIC):** Define, Measure, Analyse, Improve, Control to cut process variation and defects. **ISO 9001:** Requirements for a Quality Management System (QMS)—concerns the management system, not a guarantee every product is defect-free.',
-    },
-
-    // 9. Business Examples to Remember
-    {
-      id: 'm16-sr-s9-h',
-      type: 'heading',
-      level: 2,
-      text: '09. Business Examples to Remember',
+      text: 'A product is not valuable to a customer merely because it has been manufactured — it must reach the customer in the expected condition, location and timeframe. Logistics management deals with the movement and storage of goods.',
     },
     {
-      id: 'm16-sr-s9-list',
-      type: 'list',
-      style: 'bullet',
+      id: 'b16-56',
+      type: 'cards',
       items: [
-        '**Toyota:** Lean production, continuous improvement, Just-in-Time and quality built into processes.',
-        '**Amazon:** Large-scale fulfilment, inventory coordination, warehouse operations and delivery systems.',
-        '**Zara:** Supply chain responsiveness and ability to react to changing fashion demand.',
-        '**Walmart:** Supplier coordination, distribution networks and inventory efficiency.',
+        {
+          title: 'Inbound Logistics',
+          description: 'Movement of materials and supplies into the business.',
+        },
+        {
+          title: 'Internal Logistics',
+          description:
+            'Movement of materials and products within the business.',
+        },
+        {
+          title: 'Outbound Logistics',
+          description:
+            'Movement of finished products towards customers or distribution partners.',
+        },
+        {
+          title: 'Warehousing',
+          description: 'Storing and managing inventory.',
+        },
+        {
+          title: 'Order Fulfilment',
+          description: 'Managing an order from placement through delivery.',
+        },
+        {
+          title: 'Reverse Logistics',
+          description:
+            'Handling returns, repairs, recycling or movement of goods back through the supply chain.',
+        },
       ],
     },
     {
-      id: 'm16-sr-s9-p1',
-      type: 'paragraph',
-      text: 'Do not copy these companies blindly—understand the operating principles and adapt them to your business size and customers.',
-    },
-
-    // 10. Important Operational KPIs
-    {
-      id: 'm16-sr-s10-h',
-      type: 'heading',
-      level: 2,
-      text: '10. Important Operational KPIs',
-    },
-    {
-      id: 'm16-sr-s10-table',
-      type: 'table',
-      headers: ['KPI', 'What It Measures'],
-      rows: [
-        ['Productivity', 'Output per unit of input'],
-        ['Capacity Utilisation', 'How much available capacity is being used'],
-        ['Cycle Time', 'Time to complete a unit'],
-        ['Lead Time', 'Total time from request to delivery'],
-        ['On-Time Delivery', 'Orders delivered as promised'],
-        ['Order Fulfilment Rate', 'Orders successfully fulfilled'],
-        ['Inventory Accuracy', 'Difference between recorded and actual stock'],
-        ['Defect Rate', 'Share of outputs with defects'],
-        ['Supplier Lead Time', 'Time taken by a supplier to fulfil an order'],
-        ['Cost per Order', 'Operational cost of fulfilling an order'],
-      ],
-    },
-
-    // 11. The EPEEX Frameworks
-    {
-      id: 'm16-sr-s11-h',
-      type: 'heading',
-      level: 2,
-      text: '11. The EPEEX Frameworks',
-    },
-    {
-      id: 'm16-sr-s11-compare',
-      type: 'compare',
-      leftTitle: 'O.P.E.R.A.T.E. — Operations Management',
-      leftItems: [
-        'O — Observe: Understand the existing process.',
-        'P — Pinpoint: Identify bottlenecks and waste.',
-        'E — Establish: Create clear processes and standards.',
-        'R — Resource: Allocate people, materials and technology.',
-        'A — Align: Connect operations with customer expectations.',
-        'T — Track: Measure performance using KPIs.',
-        'E — Enhance: Improve the process continuously.',
-      ],
-      rightTitle: 'S.U.P.P.L.Y. — Supply Chain Management',
-      rightItems: [
-        'S — Study: Understand demand.',
-        'U — Understand: Evaluate suppliers.',
-        'P — Plan: Organise procurement.',
-        'P — Protect: Maintain product quality.',
-        'L — Link: Coordinate logistics.',
-        'Y — Yield: Improve supply chain performance.',
-      ],
-    },
-
-    // 12. Your Founder's Final Challenge
-    {
-      id: 'm16-sr-s12-h',
-      type: 'heading',
-      level: 2,
-      text: "12. Your Founder's Final Challenge",
-    },
-    {
-      id: 'm16-sr-s12-p1',
-      type: 'paragraph',
-      text: 'Your pharmaceutical distribution business faces delayed suppliers, expiring medicines, inaccurate warehouse records, incomplete orders, and rising transport costs. Prepare an **Operations & Supply Chain Improvement Plan** covering:',
-    },
-    {
-      id: 'm16-sr-s12-list',
-      type: 'list',
-      style: 'numbered',
-      items: [
-        '**Operations:** Map how orders move from customer requests to final delivery.',
-        '**Procurement:** Establish supplier selection and evaluation criteria.',
-        '**Inventory:** Design a stock-control approach using FIFO or FEFO where appropriate.',
-        '**Quality:** Explain how QA and QC will reduce errors.',
-        '**Performance:** Select five KPIs to monitor business performance.',
-      ],
-    },
-    {
-      id: 'm16-sr-s12-p2',
-      type: 'paragraph',
-      text: 'Finally, if a supplier offers a 12% discount but has a history of delayed deliveries, would you accept? Evaluate total cost, customer impact, stock availability and business risk—not just the discount.',
-    },
-
-    // 13. Recommended Books
-    {
-      id: 'm16-sr-s13-h',
-      type: 'heading',
-      level: 2,
-      text: '13. The Books Behind These Concepts',
-    },
-    {
-      id: 'm16-sr-s13-list',
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '*Operations Management* — Nigel Slack, Alistair Brandon-Jones and Nicola Burgess.',
-        '*Operations Management* — Jay Heizer, Barry Render and Chuck Munson.',
-        '*The Goal* — Eliyahu M. Goldratt.',
-        '*The Toyota Way* — Jeffrey K. Liker.',
-        '*Supply Chain Management: Strategy, Planning, and Operation* — Sunil Chopra.',
-        '*The Essentials of Supply Chain Management* — Michael H. Hugos.',
-      ],
-    },
-
-    // A Note From the Founder
-    {
-      id: 'm16-sr-msg-h',
-      type: 'heading',
-      level: 2,
-      text: 'A Note From the Founder',
-    },
-    {
-      id: 'm16-sr-msg-note',
+      id: 'b16-57',
       type: 'note',
-      label: 'Milestone · 16 of 24 Modules Completed',
-      text: '**A great business promise means very little if the business cannot deliver it consistently.** Operations create consistency. Supply chains create availability. Quality creates trust. You have completed **16 of the 24 modules**! Stop looking at a business only as a product or an idea—start looking at it as a complete operating system.',
+      label: 'FOUNDER INSIGHT',
+      text: '**Founder insight:** Delivery is not merely the final step of operations. **It is part of the value the customer purchased.**',
     },
+
+    {
+      id: 'b16-58',
+      type: 'heading',
+      level: 2,
+      text: '12. Standard Operating Procedures (SOPs)',
+    },
+    {
+      id: 'b16-59',
+      type: 'paragraph',
+      text: 'An SOP is a documented set of instructions describing how a specific task should be performed so results remain consistent across employees. A useful SOP contains: Title and purpose, Scope, Responsible person/role, Required tools/materials, Step-by-step instructions, Quality/safety checks, Exception-handling process, Records to be maintained, and Review date/document owner.',
+    },
+    {
+      id: 'b16-60',
+      type: 'flow',
+      title: 'Example: Customer Complaint SOP',
+      steps: [
+        { label: 'Step 1: Receive & record' },
+        { label: 'Step 2: Confirm order details' },
+        { label: 'Step 3: Categorise complaint' },
+        { label: 'Step 4: Assign team' },
+        { label: 'Step 5: Investigate cause' },
+        { label: 'Step 6: Resolve within SLA' },
+        { label: 'Step 7: Inform customer' },
+        { label: 'Step 8: Record & improve' },
+      ],
+    },
+
+    {
+      id: 'b16-61',
+      type: 'heading',
+      level: 2,
+      text: '13. Facility Layout and Workplace Organisation',
+    },
+    {
+      id: 'b16-62',
+      type: 'paragraph',
+      text: 'The physical arrangement of a business influences productivity, safety and service quality. A well-designed layout reduces unnecessary movement and improves workflow.',
+    },
+    {
+      id: 'b16-63',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Product Layout',
+          description:
+            'Resources arranged according to sequence of production (assembly-line manufacturing).',
+        },
+        {
+          title: '2. Process Layout',
+          description:
+            'Similar activities or machines grouped together (varied processing routes).',
+        },
+        {
+          title: '3. Fixed-Position Layout',
+          description:
+            'Product remains in one place while people, equipment and materials move around it (construction, large projects).',
+        },
+        {
+          title: '4. Cellular Layout',
+          description:
+            'Resources arranged into cells that handle groups of similar products or processes.',
+        },
+      ],
+    },
+    {
+      id: 'b16-64',
+      type: 'chips',
+      label: '5S Workplace Organisation:',
+      items: [
+        'Sort — Remove unnecessary items',
+        'Set in Order — Arrange logically',
+        'Shine — Keep clean',
+        'Standardise — Consistent practices',
+        'Sustain — Maintain over time',
+      ],
+    },
+
+    {
+      id: 'b16-65',
+      type: 'heading',
+      level: 2,
+      text: '14. Service Operations: Not Every Business Manufactures Products',
+    },
+    {
+      id: 'b16-66',
+      type: 'paragraph',
+      text: "Operations management is equally important in service businesses (e.g., a diagnostic centre's appointment booking, registration, sample collection, handling, testing, verification, report delivery and support). In service industries, the customer's experience is part of the operation itself.",
+    },
+    {
+      id: 'b16-67',
+      type: 'cards',
+      items: [
+        {
+          title: 'Service Quality',
+          description: 'Is the service accurate and reliable?',
+        },
+        {
+          title: 'Waiting Time',
+          description: 'How long does the customer wait?',
+        },
+        {
+          title: 'Consistency',
+          description:
+            'Does the customer receive a similar standard of service each time?',
+        },
+        {
+          title: 'Capacity & Service Recovery',
+          description:
+            'How many customers can be served, and how does the business respond when something goes wrong?',
+        },
+      ],
+    },
+
+    {
+      id: 'b16-68',
+      type: 'heading',
+      level: 2,
+      text: '15. Performance Measurement: The Operations Dashboard',
+    },
+    {
+      id: 'b16-69',
+      type: 'table',
+      headers: ['KPI', 'What it measures'],
+      rows: [
+        ['Throughput', 'Output produced or processed per unit of time'],
+        ['Cycle Time', 'Time required to complete a process or unit'],
+        ['Lead Time', 'Time between request or order and fulfilment'],
+        [
+          'Defect Rate',
+          'Percentage of output that fails quality requirements',
+        ],
+        [
+          'On-Time Delivery',
+          'Percentage of deliveries completed on schedule',
+        ],
+        ['Inventory Turnover', 'How frequently inventory is sold or used'],
+        [
+          'Capacity Utilisation',
+          'How much of available capacity is being used',
+        ],
+        ['OEE', 'Overall Equipment Effectiveness'],
+        ['Order Accuracy', 'Percentage of orders completed correctly'],
+        ['Customer Complaints', 'Number or rate of operational complaints'],
+      ],
+    },
+    {
+      id: 'b16-70',
+      type: 'formula',
+      label: 'OVERALL EQUIPMENT EFFECTIVENESS (OEE)',
+      lines: [
+        {
+          label: 'Formula',
+          expression: 'OEE = Availability × Performance × Quality',
+          tone: 'blue',
+        },
+        {
+          label: 'Example (90% × 95% × 98%)',
+          expression: 'OEE = 0.90 × 0.95 × 0.98 ≈ 83.79%',
+          tone: 'green',
+        },
+      ],
+    },
+    {
+      id: 'b16-71',
+      type: 'paragraph',
+      text: 'Do not measure everything — a small business does not need 50 KPIs. Choose a few measures that directly connect to customer experience, cost, quality and delivery (for example, a restaurant might monitor average order preparation time, order accuracy, food waste, customer complaints, and table utilisation).',
+    },
+
+    {
+      id: 'b16-72',
+      type: 'heading',
+      level: 2,
+      text: '16. Technology and Automation in Operations',
+    },
+    {
+      id: 'b16-73',
+      type: 'chips',
+      label: 'Operational technologies include:',
+      items: [
+        'ERP Systems',
+        'Inventory Management Software',
+        'CRM Systems',
+        'Warehouse Management Systems',
+        'Barcode and QR Systems',
+        'Automation',
+        'Business Intelligence',
+      ],
+    },
+    {
+      id: 'b16-74',
+      type: 'note',
+      label: 'TECH PRINCIPLE',
+      text: 'But remember: **Technology does not automatically fix a broken process.** If a business automates an inefficient process without redesigning it, it may simply make the inefficiency faster. **First understand the process. Then improve it. Then decide where technology can help.**',
+    },
+
+    {
+      id: 'b16-75',
+      type: 'heading',
+      level: 2,
+      text: '17. Operational Risk and Business Continuity',
+    },
+    {
+      id: 'b16-76',
+      type: 'paragraph',
+      text: 'Operations can be disrupted by unexpected events: supplier failure, equipment breakdown, power interruptions, cyber incidents, transportation delays, labour shortages, natural disasters, or quality failures. A business should not wait for a disruption to begin planning.',
+    },
+    {
+      id: 'b16-77',
+      type: 'cards',
+      items: [
+        {
+          title: '1. Identify Critical Activities',
+          description:
+            'Which processes must continue for the business to function?',
+        },
+        {
+          title: '2. Identify Dependencies',
+          description:
+            'Which suppliers, systems, people and facilities are essential?',
+        },
+        {
+          title: '3. Assess Potential Disruptions',
+          description: 'What could interrupt each critical activity?',
+        },
+        {
+          title: '4. Prepare Alternatives',
+          description:
+            'Can the business use another supplier, location or delivery method?',
+        },
+        {
+          title: '5. Define Responsibilities',
+          description:
+            'Who makes decisions during an operational emergency?',
+        },
+        {
+          title: '6. Test the Plan',
+          description: 'A continuity plan should be tested and updated.',
+        },
+      ],
+    },
+    {
+      id: 'b16-78',
+      type: 'paragraph',
+      text: 'Resilience is not about predicting every problem. It is about preparing the business to respond when problems occur.',
+    },
+
+    {
+      id: 'b16-79',
+      type: 'heading',
+      level: 2,
+      text: '18. Sustainable Operations: Efficiency With Responsibility',
+    },
+    {
+      id: 'b16-80',
+      type: 'paragraph',
+      text: 'Modern operations management must consider more than cost and output — businesses also influence energy consumption, water usage, waste generation, packaging, transportation emissions, working conditions, supplier practices, and product life cycles. Sustainability should be integrated into operational decisions (reducing unnecessary packaging, improving energy efficiency, preventing material waste, optimising transport routes, managing water responsibly, improving repair/recycling, selecting responsible suppliers) rather than treated only as a marketing statement.',
+    },
+
+    {
+      id: 'b16-81',
+      type: 'heading',
+      level: 2,
+      text: '19. Business Cases: Learn From Different Operating Models',
+    },
+    {
+      id: 'b16-82',
+      type: 'example',
+      company: 'Toyota',
+      title: 'Case A — Toyota: Build Quality Into the System',
+      text: "Toyota's Production System is built on Just-in-Time and Jidoka, focusing on reducing waste, improving flow, preventing defects and encouraging continuous improvement. Lesson: Do not depend only on final inspection — design processes that make problems visible and help prevent defects.",
+    },
+    {
+      id: 'b16-83',
+      type: 'example',
+      company: "McDonald's",
+      title: "Case B — McDonald's: Consistency Across Locations",
+      text: 'Delivering a recognisable customer experience across many locations requires standardised procedures, employee training, equipment planning, supplier coordination and quality controls. Lesson: A business can expand more consistently when its core operating processes are documented, trainable and measurable.',
+    },
+    {
+      id: 'b16-84',
+      type: 'example',
+      company: 'Zara',
+      title: 'Case C — Zara: Connecting Market Response With Operations',
+      text: 'Zara is studied for its responsive fashion supply chain and close connection between customer demand, design, production and distribution. Lesson: Operational responsiveness can become a competitive capability.',
+    },
+    {
+      id: 'b16-85',
+      type: 'example',
+      company: 'Amazon',
+      title: 'Case D — Amazon: Fulfilment at Scale',
+      text: 'Large e-commerce operations depend on coordinated inventory, warehousing, technology, order processing and logistics. Lesson: Customer experience is influenced by the complete fulfilment system, not only the website where the order is placed.',
+    },
+    {
+      id: 'b16-86',
+      type: 'example',
+      company: 'Cloud Kitchen',
+      title: 'Case E — A Small Indian Cloud Kitchen',
+      text: 'Initially, the founder personally manages every order. As demand increases, the business introduces a standard menu, recipe specifications, ingredient inventory controls, order preparation targets, packaging checks, delivery coordination, and customer complaint records. Lesson: You do not need a large corporation to start thinking like a professional operations manager.',
+    },
+
+    {
+      id: 'b16-87',
+      type: 'heading',
+      level: 2,
+      text: '20. The EPEEX O.P.E.R.A.T.I.O.N.S. Framework',
+    },
+    {
+      id: 'b16-88',
+      type: 'paragraph',
+      text: 'This is an original EPEEX learning framework designed to help founders review and improve their operating systems.',
+    },
+    {
+      id: 'b16-89',
+      type: 'cards',
+      items: [
+        {
+          title: 'O — Objectives',
+          description:
+            'Define the operational results the business must achieve.',
+        },
+        {
+          title: 'P — Processes',
+          description: 'Map how work moves from beginning to completion.',
+        },
+        {
+          title: 'E — Efficiency',
+          description:
+            'Identify waste, delays, duplication and unnecessary costs.',
+        },
+        {
+          title: 'R — Resources',
+          description:
+            'Manage people, materials, equipment, technology and capacity.',
+        },
+        {
+          title: 'A — Assurance of Quality',
+          description:
+            'Create standards, inspections and continuous improvement systems.',
+        },
+        {
+          title: 'T — Throughput',
+          description:
+            'Understand bottlenecks and improve the flow of work.',
+        },
+        {
+          title: 'I — Inventory and Supply',
+          description:
+            'Coordinate suppliers, stock, demand and fulfilment.',
+        },
+        {
+          title: 'O — Operational Measurement',
+          description: 'Track KPIs and review actual performance.',
+        },
+        {
+          title: 'N — Navigation of Risk',
+          description: 'Prepare for disruptions and operational failures.',
+        },
+        {
+          title: 'S — Sustainability',
+          description:
+            'Build responsible processes that can support long-term performance.',
+        },
+      ],
+    },
+
+    {
+      id: 'b16-90',
+      type: 'heading',
+      level: 2,
+      text: 'FOUNDER CHALLENGE — Build an Operating System',
+    },
+    {
+      id: 'b16-91',
+      type: 'table',
+      headers: [
+        'FreshRoute Kitchen Activity (Task 2)',
+        'Capacity per hour',
+      ],
+      rows: [
+        ['Order confirmation', '100 orders'],
+        ['Food preparation', '60 orders'],
+        ['Cooking', '45 orders'],
+        ['Packaging', '80 orders'],
+        ['Dispatch', '70 orders'],
+      ],
+    },
+    {
+      id: 'b16-92',
+      type: 'callout',
+      variant: 'application',
+      title: 'Founder Challenge — FreshRoute Operating System',
+      text: 'Imagine you are the founder of FreshRoute, a growing Indian food delivery and cloud-kitchen business receiving ~150 orders/day with delayed orders, stockouts, inconsistent quality, unclear responsibilities, rising food waste, and unrecorded complaints.\n\n• Task 1 — Map the Process: Create a complete process map from order placement to delivery and identify at least three failure points.\n• Task 2 — Find the Bottleneck: Using the hourly capacities above (Cooking = 45 orders/hr), identify the bottleneck and explain how you would improve it.\n• Task 3 — Design an Inventory System: Select five ingredients and define daily consumption, supplier lead time, safety stock, and reorder point.\n• Task 4 — Create Three SOPs: Write short procedures for 1. Receiving & checking ingredients, 2. Preparing & packaging an order, and 3. Handling customer complaints.\n• Task 5 — Build an Operations Dashboard: Choose five KPIs for daily/weekly review and explain why each matters.\n• Task 6 — Prepare a 30-Day Improvement Plan: Week 1 (baseline data), Week 2 (redesign & assign roles), Week 3 (SOPs & controls), Week 4 (measure & improve).\n\nFinal deliverable: "FreshRoute — Operations Improvement Plan". Think like an operations manager responsible for delivering the right product, at the right quality, at the right time and with the right use of resources.',
+    },
+
+    {
+      id: 'b16-93',
+      type: 'heading',
+      level: 2,
+      text: 'A FINAL MESSAGE FROM SATYAJIT DAS',
+    },
+    {
+      id: 'b16-94',
+      type: 'paragraph',
+      text: "Founder, let me leave you with one important thought. A business may begin with one person, one product and one customer. But a scalable business needs something more powerful than the founder's personal effort: it needs a system that can deliver quality even when the founder is not personally supervising every activity, identifies problems before they become serious, helps employees understand their responsibilities, and improves with experience, information and feedback.",
+    },
+    {
+      id: 'b16-95',
+      type: 'paragraph',
+      text: 'Remember, growth increases complexity. Without strong operations, that complexity can damage quality, customer satisfaction and profitability. Do not build a business where you have to solve the same problem every day. Build a business that learns how to prevent that problem from happening again.',
+    },
+    {
+      id: 'b16-96',
+      type: 'note',
+      label: "SATYAJIT DAS'S MESSAGE",
+      text: '**Your goal is not simply to work harder. Your goal is to build an operation that works smarter, consistently and responsibly.**',
+    },
+    {
+      id: 'b16-97',
+      type: 'paragraph',
+      text: "I'll see you in the next module, Founder!",
+    },
+  ],
+  summary: [
+    'What operations management means and why every business needs it.',
+    'How inputs are transformed into products and services.',
+    'How to design and map business processes.',
+    'How the Theory of Constraints identifies bottlenecks.',
+    'How Lean Management reduces operational waste.',
+    'How TQM, Kaizen, Six Sigma and PDCA support quality improvement.',
+    'How to plan capacity and measure utilisation.',
+    'How inventory management uses ROP, safety stock, EOQ and ABC analysis.',
+    'How procurement and supplier management work.',
+    'How supply chains connect suppliers, businesses and customers.',
+    'How logistics and order fulfilment affect customer experience.',
+    'Why SOPs create consistency and accountability.',
+    'How facility layout and 5S improve workplace organisation.',
+    'How service operations differ from manufacturing operations.',
+    'How operational KPIs measure performance.',
+    'How technology and automation support business processes.',
+    'How to prepare for operational risks and disruptions.',
+    'Why sustainability belongs in operational decision-making.',
   ],
   references: [],
 };
