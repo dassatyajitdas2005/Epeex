@@ -78,12 +78,12 @@ export const LearnPage: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Charcoal Course Header Card */}
         <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md space-y-3.5">
-          <div className="flex items-center justify-between gap-4">
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+            <h1 className="font-display text-xl sm:text-3xl font-extrabold tracking-tight">
               Learn Entrepreneurship
             </h1>
 
-            <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+            <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap">
               {overallProgress.completedModules}/{publishedModules.length} Modules · {overallProgress.percentage}%
             </span>
           </div>

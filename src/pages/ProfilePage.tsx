@@ -228,7 +228,9 @@ export const ProfilePage: React.FC = () => {
                 <p className="text-xs text-slate-500">
                   {subscription?.status === 'active'
                     ? `Active subscription (${subscription.planId})`
-                    : 'Unlock Modules 03–24 & Business Blueprint for ₹89 / 4 months.'}
+                    : effectiveRole === 'pro' || effectiveRole === 'admin'
+                      ? 'Full access to all 24 modules, Business Blueprint & Dark Mode.'
+                      : 'Unlock Modules 03–24 & Business Blueprint for ₹89 / 4 months.'}
                 </p>
               </div>
             </div>

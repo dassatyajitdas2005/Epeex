@@ -25,7 +25,6 @@ const PRO_BENEFITS = [
 export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
   monthlyPriceInr,
   isPro,
-  subscriptionStatus,
   loading = false,
   onUpgrade,
 }) => {
@@ -48,9 +47,7 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
         </h2>
 
         {isPro && (
-          <Badge variant="green">
-            Active ({subscriptionStatus || 'pro'})
-          </Badge>
+          <Badge variant="green">Active</Badge>
         )}
       </div>
 

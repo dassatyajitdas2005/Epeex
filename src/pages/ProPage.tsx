@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, ExternalLink, Info, Receipt, Send, ShieldCheck, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
 import {
   addDoc,
   collection,
@@ -255,7 +255,7 @@ export const ProPage: React.FC = () => {
       await loadUpiRequests(firebaseUser.uid);
       setStatusMessage({
         type: 'success',
-        text: 'Payment UTR submitted! Your 4-month Epeex Pro access will be activated after verification. For urgent help, email epeexofficial@gmail.com.',
+        text: 'Payment UTR submitted! Once verified, your confirmation email will be sent from epeexofficial@gmail.com (check your Gmail Spam folder too and tap "Report not spam").',
       });
     } catch (err) {
       setStatusMessage({
@@ -535,6 +535,35 @@ export const ProPage: React.FC = () => {
             )}
           </Card>
         )}
+        {/* Payment Help & Gmail Spam Note */}
+        <Card className="p-5 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2">
+            <Mail className="h-4.5 w-4.5 text-[#FF5A5F]" />
+            <h2 className="font-display text-sm sm:text-base font-bold text-[#111827]">
+              Payment Confirmation &amp; Help
+            </h2>
+          </div>
+
+          <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+            <li>
+              After payment verification, check your <strong>Gmail Inbox</strong> or{' '}
+              <strong>Spam</strong> folder for the confirmation email from{' '}
+              <span className="font-semibold text-[#111827]">epeexofficial@gmail.com</span>.
+            </li>
+            <li>
+              If found in Spam, open it and click <strong>&ldquo;Report not spam&rdquo;</strong>.
+            </li>
+            <li>
+              Payment Help:{' '}
+              <a
+                href="mailto:epeexofficial@gmail.com"
+                className="font-semibold text-[#FF5A5F] hover:underline"
+              >
+                epeexofficial@gmail.com
+              </a>
+            </li>
+          </ol>
+        </Card>
       </div>
     </AppShell>
   );

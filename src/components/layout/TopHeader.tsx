@@ -2,6 +2,7 @@ import React from 'react';
 import { LogOut, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface TopHeaderProps {
   title?: string;
@@ -9,6 +10,7 @@ interface TopHeaderProps {
 
 export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
   const { firebaseUser, effectiveRole, logout } = useAuth();
+  const { isDark } = useTheme();
 
   return (
     <div className="fixed -top-px left-0 right-0 lg:left-60 z-30 bg-[#FAF8F5] pt-px">
@@ -21,7 +23,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title }) => {
           <div className="flex items-center gap-2.5 min-w-0">
             <Link to="/" className="flex lg:hidden items-center gap-2 shrink-0">
               <img
-                src="/logo-open-dark.png"
+                src={isDark ? '/logo-open-white.png' : '/logo-open-dark.png'}
                 alt="Epeex"
                 className="h-8 w-auto object-contain"
               />

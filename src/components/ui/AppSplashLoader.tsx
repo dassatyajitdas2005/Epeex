@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export const AppSplashLoader: React.FC = () => {
+  const { isDark } = useTheme();
   const [fading, setFading] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -57,7 +59,7 @@ export const AppSplashLoader: React.FC = () => {
       </svg>
 
       <img
-        src="/logo-open-dark.png"
+        src={isDark ? '/logo-open-white.png' : '/logo-open-dark.png'}
         alt="Epeex"
         className="mt-6 h-10 w-auto object-contain"
       />

@@ -170,3 +170,139 @@ html.dark .sidebar-active-pill::before {
 html.dark .sidebar-active-pill::after {
   background: radial-gradient(circle at 0 22px, transparent 20px, #0B1120 20.5px);
 }
+
+/* Dark Mode: Callouts, Gradients, Highlights & Badges */
+html.dark [class*="bg-gradient-to-"][class*="from-[#FFF"],
+html.dark [class*="via-white"],
+html.dark [class*="to-white"] {
+  background-image: none !important;
+  background-color: #161F30 !important;
+}
+
+html.dark .bg-\[\#FFFBEB\],
+html.dark .bg-\[\#FFF8F8\],
+html.dark .bg-\[\#FFF5F6\],
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-emerald-50\/75 {
+  background-color: #161F30 !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-200 {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+}
+
+html.dark .border-\[\#FDE68A\],
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .border-\[\#FECDD3\] {
+  border-color: rgba(255, 90, 95, 0.35) !important;
+}
+
+html.dark .text-\[\#78350F\],
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FDE68A !important;
+}
+
+html.dark .text-\[\#9F1239\] {
+  color: #FDA4AF !important;
+}
+
+html.dark mark,
+html.dark [class*="bg-[#FEF"],
+html.dark [class*="bg-[#FDE"],
+html.dark [class*="bg-yellow-"] {
+  background-color: rgba(251, 191, 36, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+html.dark [class*="bg-[#FFE"],
+html.dark [class*="bg-rose-100"] {
+  background-color: rgba(255, 90, 95, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+/* Dark Mode: Tables, Binder Spines, Inline Strong Highlights & Formula Text */
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F8FBFF\],
+html.dark .bg-\[\#F2FBF6\],
+html.dark .bg-\[\#F0FDF4\],
+html.dark .bg-\[\#F1F5F9\],
+html.dark .bg-\[\#E5E7EB\],
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-rose-50,
+html.dark .bg-sky-50 {
+  background-color: #161F30 !important;
+}
+
+html.dark .bg-\[\#ECFDF5\],
+html.dark .bg-\[\#DCFCE7\],
+html.dark .bg-\[\#FFE4E6\],
+html.dark .bg-\[\#FFE4E6\]\/80,
+html.dark .bg-\[\#FEF3C7\],
+html.dark .bg-emerald-100 {
+  background-color: #1E293B !important;
+}
+
+html.dark .border-\[\#CBEFD9\],
+html.dark .border-\[\#BBF7D0\],
+html.dark .border-\[\#C9DDFB\],
+html.dark .border-emerald-200 {
+  border-color: #2D3748 !important;
+}
+
+html.dark table th {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+}
+
+html.dark table td {
+  color: #E2E8F0 !important;
+  border-color: #1F2937 !important;
+}
+
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#475569\],
+html.dark .text-emerald-950,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-\[\#92400E\],
+html.dark .text-\[\#B45309\],
+html.dark .text-\[\#BE123C\],
+html.dark code {
+  color: #E2E8F0 !important;
+}
+
+html.dark [class*="[&_strong]:bg-"] strong {
+  background-color: rgba(255, 90, 95, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+/* Dark Mode: Compare Blue/Green/Rose Cards */
+html.dark .bg-\[\#EFF6FF\],
+html.dark .bg-\[\#EEF5FF\] {
+  background-color: #161F30 !important;
+}
+
+html.dark .bg-\[\#DBEAFE\] {
+  background-color: #1E293B !important;
+}
+
+html.dark .border-\[\#BFDBFE\],
+html.dark .divide-\[\#DBEAFE\] > :not(:last-child),
+html.dark .divide-\[\#DCFCE7\] > :not(:last-child),
+html.dark .divide-\[\#FFE4E6\] > :not(:last-child) {
+  border-color: #2D3748 !important;
+}
+
+html.dark .text-\[\#1E3A8A\],
+html.dark .text-\[\#166534\] {
+  color: #F8FAFC !important;
+}

@@ -36,7 +36,23 @@ export const AuthPage: React.FC = () => {
   const redirectTo =
     rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
   const navigate = useNavigate();
-  const { isConfigured, firebaseUser, login, loginWithGoogle, signUp, resetPassword } = useAuth();
+  const {
+    isConfigured,
+    firebaseUser,
+    sessionConflictError,
+    clearSessionConflictError,
+    login,
+    loginWithGoogle,
+    signUp,
+    resetPassword,
+  } = useAuth();
+
+  useEffect(() => {
+    if (sessionConflictError) {
+      setError(sessionConflictError);
+      clearSessionConflictError();
+    }
+  }, [sessionConflictError, clearSessionConflictError]);
 
   useEffect(() => {
     if (firebaseUser) {

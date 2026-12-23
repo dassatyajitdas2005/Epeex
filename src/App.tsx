@@ -22,7 +22,13 @@ import { TermsPage } from '@/pages/TermsPage';
 
 const RootRoute: React.FC = () => {
   const { firebaseUser, loading } = useAuth();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#E5E7EB] border-t-[#FF5A5F]" />
+      </div>
+    );
+  }
   return firebaseUser ? <HomePage /> : <LandingPage />;
 };
 
