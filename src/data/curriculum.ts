@@ -1,4 +1,4 @@
-import type { AppSettings, Chapter, Lesson, Module } from '@/types';
+import type { AppSettings, Chapter, ContentBlock, Lesson, Module } from '@/types';
 import { slugify } from '@/lib/utils';
 import { MODULE_01_CONTENT } from './lessons/module01';
 import { MODULE_02_CONTENT } from './lessons/module02';
@@ -70,6 +70,29 @@ export const INITIAL_CHAPTERS: Chapter[] = INITIAL_MODULES.map((mod) => ({
   status: 'published',
 }));
 
+function countWordsInValue(val: unknown): number {
+  if (typeof val === 'string') {
+    const trimmed = val.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
+  if (Array.isArray(val)) {
+    return val.reduce<number>((sum, item) => sum + countWordsInValue(item), 0);
+  }
+  if (val && typeof val === 'object') {
+    return Object.entries(val).reduce<number>((sum, [k, v]) => {
+      if (k === 'id' || k === 'type' || k === 'variant' || k === 'style') return sum;
+      return sum + countWordsInValue(v);
+    }, 0);
+  }
+  return 0;
+}
+
+function estimateReadingTime(blocks: ContentBlock[]): number {
+  if (blocks.length === 0) return 0;
+  const words = countWordsInValue(blocks);
+  return Math.max(15, Math.round(words / 180));
+}
+
 export const INITIAL_LESSONS: Lesson[] = INITIAL_MODULES.flatMap((mod) => {
   const pad = String(mod.order).padStart(2, '0');
   const chapterId = `ch-${pad}-01`;
@@ -77,6 +100,11 @@ export const INITIAL_LESSONS: Lesson[] = INITIAL_MODULES.flatMap((mod) => {
   return SECTION_TEMPLATES.map((sec) => {
     const lessonId = `les-${pad}-${sec.suffix}`;
     const override = LESSON_OVERRIDES[lessonId];
+    const blocks = override?.contentBlocks ?? [];
+    const readingTime =
+      override?.readingTime && override.readingTime > 0
+        ? override.readingTime
+        : estimateReadingTime(blocks);
     return {
       lessonId,
       moduleId: mod.moduleId,
@@ -84,11 +112,11 @@ export const INITIAL_LESSONS: Lesson[] = INITIAL_MODULES.flatMap((mod) => {
       title: override?.title ?? mod.title,
       slug: slugify(`${mod.moduleId}-${override?.title ?? mod.title}`),
       description: override?.description ?? '',
-      readingTime: override?.readingTime ?? 0,
+      readingTime,
       order: sec.order,
       status: 'published',
       accessTier: mod.accessTier,
-      contentBlocks: override?.contentBlocks ?? [],
+      contentBlocks: blocks,
       summary: override?.summary ?? [],
       quiz: override?.quiz ?? [],
       references: override?.references ?? [],
@@ -107,7 +135,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   },
   accessRules: {
     // Pre-launch: all 24 modules unlocked. Change back to 2 at final launch to lock Modules 3-24 for Pro.
-    freeModuleLimit: 24,
+    freeModuleLimit: 2,
     requireAuthForLessons: false,
   },
   platformConfiguration: {

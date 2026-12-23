@@ -1,19 +1,19 @@
 import React, { useEffect, useRef } from 'react';
-import { BookOpen, Code2, Crown, Home, Star, User } from 'lucide-react';
+import { BookOpen, Crown, Home, Lightbulb, LogOut, Star, User } from 'lucide-react';
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { cn } from '@/lib/utils';
+import { cn, formatReadableDate } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/learn', label: 'Learn', icon: BookOpen, end: false },
-  { to: '/query', label: 'Query', icon: Code2, end: false },
+  { to: '/bi', label: 'BI', icon: Lightbulb, end: false },
   { to: '/pro', label: 'Pro', icon: Star, end: false },
   { to: '/profile', label: 'Profile', icon: User, end: false },
 ];
 
 export const DesktopSidebar: React.FC = () => {
-  const { effectiveRole, profile } = useAuth();
+  const { firebaseUser, effectiveRole, profile, subscription, logout } = useAuth();
   const asideRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export const DesktopSidebar: React.FC = () => {
       </nav>
 
       {/* Bottom Pro / Status Box on Desktop */}
-      <div className="p-3 lg:p-4 border-t border-white/10">
+      <div className="p-3 lg:p-4 border-t border-white/10 space-y-2.5">
         {effectiveRole === 'pro' || effectiveRole === 'admin' ? (
           <div className="rounded-xl bg-white/10 border border-white/15 p-3 hidden lg:block">
             <div className="flex items-center gap-2 text-amber-300">
@@ -96,9 +96,14 @@ export const DesktopSidebar: React.FC = () => {
                 {effectiveRole === 'admin' ? 'Admin' : 'Epeex Pro'}
               </span>
             </div>
-            <p className="mt-1 text-xs text-blue-100 truncate">
-              {profile?.displayName ?? 'Learner'}
+            <p className="mt-1 text-xs text-slate-200 truncate">
+              {profile?.displayName ?? 'Founder'}
             </p>
+            {effectiveRole === 'pro' && subscription?.currentPeriodEnd && (
+              <p className="mt-0.5 text-[10.5px] text-slate-400 truncate">
+                Valid till {formatReadableDate(subscription.currentPeriodEnd)}
+              </p>
+            )}
           </div>
         ) : (
           <Link
@@ -112,9 +117,20 @@ export const DesktopSidebar: React.FC = () => {
               <Star className="h-4 w-4 text-[#FF5A5F]" />
             </div>
             <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-              Unlock all 24 modules for ₹89/month.
+              Unlock all 24 modules for ₹89 / 4 months.
             </p>
           </Link>
+        )}
+
+        {firebaseUser && (
+          <button
+            type="button"
+            onClick={() => void logout()}
+            className="flex w-full items-center justify-center lg:justify-start gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+          >
+            <LogOut className="h-4 w-4 shrink-0 text-[#FF5A5F]" />
+            <span className="hidden lg:inline">Log out</span>
+          </button>
         )}
       </div>
     </aside>

@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_16_CONTENT: Partial<Lesson> = {
   title:
-    'Operations Management: Build Systems. Improve Processes. Deliver Excellence.',
+    'Operations Management',
   contentBlocks: [
     {
       id: 'b16-0',

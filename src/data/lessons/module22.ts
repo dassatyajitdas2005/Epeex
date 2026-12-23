@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_22_CONTENT: Partial<Lesson> = {
   title:
-    'Risk & Resilience: Prepare for Uncertainty. Build a Business That Can Survive, Adapt and Grow.',
+    'Risk & Resilience',
   contentBlocks: [
     {
       id: 'b22-0',

@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_18_CONTENT: Partial<Lesson> = {
   title:
-    'Leadership & People: Building People. Building Teams. Building Organisations.',
+    'Leadership & People',
   contentBlocks: [
     {
       id: 'b18-0',

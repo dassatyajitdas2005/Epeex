@@ -24,6 +24,8 @@ export interface UserProfile {
   email: string;
   photoURL?: string;
   role: UserRole;
+  termsVersion?: string;
+  termsAcceptedAt?: string;
   createdAt: string;
   updatedAt: string;
 }

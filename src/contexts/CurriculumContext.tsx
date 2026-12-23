@@ -161,7 +161,7 @@ export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const canAccessLesson = useCallback(
     (lesson: Lesson) => {
       if (effectiveRole === 'admin' || effectiveRole === 'pro') return true;
-      if (lesson.accessTier === 'free') return true;
+      if (effectiveRole === 'visitor') return false;
       const parentModule = modules.find((m) => m.moduleId === lesson.moduleId);
       if (parentModule && parentModule.order <= settings.accessRules.freeModuleLimit) {
         return true;

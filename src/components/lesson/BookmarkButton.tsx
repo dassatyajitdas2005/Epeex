@@ -29,8 +29,8 @@ export const BookmarkButton: React.FC<BookmarkButtonProps> = ({
             ? 'border-white/30 bg-white text-[#0C1D4A]'
             : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
           : bookmarked
-            ? 'border-[#C9DDFB] bg-[#EEF5FF] text-[#1D6CE0]'
-            : 'border-[#DCE6F2] bg-white text-slate-600 hover:bg-slate-50'
+            ? 'border-[#FFD6D8] bg-[#FFF1F1] text-[#FF5A5F]'
+            : 'border-[#E5E7EB] bg-white text-slate-600 hover:bg-slate-50'
       )}
     >
       <Bookmark
@@ -38,8 +38,8 @@ export const BookmarkButton: React.FC<BookmarkButtonProps> = ({
           'h-3.5 w-3.5',
           bookmarked
             ? darkSurface
-              ? 'fill-[#0C1D4A] text-[#0C1D4A]'
-              : 'fill-[#1D6CE0] text-[#1D6CE0]'
+              ? 'fill-[#FF5A5F] text-[#FF5A5F]'
+              : 'fill-[#FF5A5F] text-[#FF5A5F]'
             : ''
         )}
       />

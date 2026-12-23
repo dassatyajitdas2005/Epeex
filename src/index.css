@@ -97,3 +97,76 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* Dark Mode (Pro-only) */
+html.dark {
+  color-scheme: dark;
+  background-color: #0B1120;
+  color: #F8FAFC;
+}
+
+html.dark body,
+html.dark .bg-\[\#FAF8F5\],
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #0B1120 !important;
+}
+
+html.dark .bg-white {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-slate-50 {
+  background-color: #1E293B !important;
+}
+
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .divide-slate-100 > :not(:last-child) {
+  border-color: #1F2937 !important;
+}
+
+html.dark .text-\[\#111827\],
+html.dark .text-\[\#0F1E3E\],
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+html.dark .bg-\[\#FFF1F1\] {
+  background-color: rgba(255, 90, 95, 0.14) !important;
+}
+
+html.dark .border-\[\#FFD6D8\] {
+  border-color: rgba(255, 90, 95, 0.35) !important;
+}
+
+html.dark input,
+html.dark textarea {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark .sidebar-active-pill {
+  background-color: #0B1120 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .sidebar-active-pill::before {
+  background: radial-gradient(circle at 0 0, transparent 20px, #0B1120 20.5px);
+}
+
+html.dark .sidebar-active-pill::after {
+  background: radial-gradient(circle at 0 22px, transparent 20px, #0B1120 20.5px);
+}

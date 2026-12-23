@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_10_CONTENT: Partial<Lesson> = {
   title:
-    "Competitive Strategy: Don't Just Compete. Build an Advantage That Others Struggle to Copy.",
+    'Competitive Strategy',
   contentBlocks: [
     {
       id: 'b10-1',

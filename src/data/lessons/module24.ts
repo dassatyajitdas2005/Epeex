@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_24_CONTENT: Partial<Lesson> = {
   title:
-    'Governance & Sustainability: Building a Business That Deserves to Last',
+    'Governance & Sustainability',
   contentBlocks: [
     {
       id: 'b24-0',

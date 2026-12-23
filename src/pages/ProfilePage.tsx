@@ -3,20 +3,29 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   Crown,
+  FileText,
+  Lock,
   LogIn,
   LogOut,
+  Mail,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProfileCard } from '@/components/profile/ProfileCard';
+import { SupportFormModal } from '@/components/support/SupportFormModal';
 import { Badge, Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const {
+    firebaseUser,
     profile,
     subscription,
     effectiveRole,
@@ -24,12 +33,14 @@ export const ProfilePage: React.FC = () => {
     updateUserProfile,
   } = useAuth();
   const { lessons, modules, bookmarks, overallProgress } = useCurriculum();
+  const { isDark, canUseDarkMode, toggleTheme } = useTheme();
 
   const [editing, setEditing] = useState(false);
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '');
   const [photoURL, setPhotoURL] = useState(profile?.photoURL ?? '');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [supportOpen, setSupportOpen] = useState(false);
 
   const bookmarkedLessons = bookmarks
     .map((bm) => lessons.find((l) => l.lessonId === bm.lessonId))
@@ -51,17 +62,32 @@ export const ProfilePage: React.FC = () => {
     }
   };
 
+  const effectiveProfile =
+    profile ??
+    (firebaseUser
+      ? {
+          uid: firebaseUser.uid,
+          displayName:
+            firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Founder',
+          email: firebaseUser.email || '',
+          ...(firebaseUser.photoURL ? { photoURL: firebaseUser.photoURL } : {}),
+          role: 'free' as const,
+          createdAt: '',
+          updatedAt: '',
+        }
+      : null);
+
   return (
     <AppShell title="Profile">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         <ProfileCard
-          profile={profile}
-          effectiveRole={effectiveRole}
+          profile={effectiveProfile}
+          effectiveRole={effectiveRole === 'visitor' && firebaseUser ? 'free' : effectiveRole}
           onEditClick={
-            profile
+            effectiveProfile
               ? () => {
-                setDisplayName(profile.displayName);
-                setPhotoURL(profile.photoURL ?? '');
+                setDisplayName(effectiveProfile.displayName);
+                setPhotoURL(effectiveProfile.photoURL ?? '');
                 setEditing((prev) => !prev);
               }
               : undefined
@@ -88,7 +114,7 @@ export const ProfilePage: React.FC = () => {
                   required
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-400 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#FF5A5F] focus:outline-none"
                 />
               </div>
               <div>
@@ -100,7 +126,7 @@ export const ProfilePage: React.FC = () => {
                   value={photoURL}
                   onChange={(e) => setPhotoURL(e.target.value)}
                   placeholder="https://..."
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-400 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#FF5A5F] focus:outline-none"
                 />
               </div>
               <div className="flex items-center gap-2.5">
@@ -190,29 +216,81 @@ export const ProfilePage: React.FC = () => {
             Account & Subscription
           </h3>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#F5F9FE] p-4 border border-[#DCE6F2]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#FAF8F5] p-4 border border-[#E5E7EB]">
             <div className="flex items-center gap-3">
               <Crown className="h-5 w-5 text-[#FF5A5F] shrink-0" />
               <div>
                 <p className="text-sm font-bold text-[#0F1E3E]">
                   {effectiveRole === 'pro' || effectiveRole === 'admin'
                     ? 'Epeex Pro Active'
-                    : 'Free Learner Plan'}
+                    : 'Free Plan (Modules 01–02)'}
                 </p>
                 <p className="text-xs text-slate-500">
                   {subscription?.status === 'active'
                     ? `Active subscription (${subscription.planId})`
-                    : 'Includes Modules 01–02 & Course Overview. Upgrade anytime for ₹89/month.'}
+                    : 'Unlock Modules 03–24 & Business Blueprint for ₹89 / 4 months.'}
                 </p>
               </div>
             </div>
             <Button variant="secondary" size="sm" onClick={() => navigate('/pro')}>
-              {effectiveRole === 'pro' ? 'Manage Plan' : 'Upgrade to Pro'}
+              {effectiveRole === 'pro' ? 'Manage Plan' : 'Epeex Pro'}
             </Button>
           </div>
 
+          {/* Dark Mode (Pro Only) */}
+          <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FAF8F5] p-4 border border-[#E5E7EB]">
+            <div className="flex items-center gap-3">
+              {isDark ? (
+                <Moon className="h-5 w-5 text-[#FF5A5F] shrink-0" />
+              ) : (
+                <Sun className="h-5 w-5 text-[#FF5A5F] shrink-0" />
+              )}
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm font-bold text-[#0F1E3E]">Dark Mode</p>
+                  {!canUseDarkMode && (
+                    <Badge variant="amber" className="py-0 px-2 text-[10px]">
+                      <Lock className="h-2.5 w-2.5" />
+                      Pro
+                    </Badge>
+                  )}
+                </div>
+                <p className="text-xs text-slate-500">
+                  {canUseDarkMode
+                    ? isDark
+                      ? 'Dark theme is active.'
+                      : 'Switch between Light and Dark theme.'
+                    : 'Upgrade to Epeex Pro to unlock Dark Mode.'}
+                </p>
+              </div>
+            </div>
+
+            {canUseDarkMode ? (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                aria-label="Toggle Dark Mode"
+                onClick={toggleTheme}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                  isDark ? 'bg-[#FF5A5F]' : 'bg-slate-300'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4.5 w-4.5 transform rounded-full bg-white shadow-xs transition-transform ${
+                    isDark ? 'translate-x-5.5' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            ) : (
+              <Button variant="outline" size="sm" onClick={() => navigate('/pro')}>
+                Unlock
+              </Button>
+            )}
+          </div>
+
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            {profile ? (
+            {firebaseUser || profile ? (
               <Button variant="outline" size="sm" onClick={() => void logout()}>
                 <LogOut className="h-4 w-4" />
                 Log out
@@ -225,7 +303,62 @@ export const ProfilePage: React.FC = () => {
             )}
           </div>
         </Card>
+
+        {/* Help & Support */}
+        <Card className="p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F1] border border-[#FFD6D8] text-[#FF5A5F]">
+                <Mail className="h-4.5 w-4.5" />
+              </div>
+              <div>
+                <h3 className="font-display text-sm sm:text-base font-bold text-[#111827]">
+                  Support &amp; Help
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Have a question or feedback? Reach out to us anytime.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FF5A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                <span>Send Message</span>
+              </button>
+              <a
+                href="mailto:epeexofficial@gmail.com"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-4 py-2 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
+              >
+                <span>epeexofficial@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <Link
+              to="/terms"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-[#FF5A5F] transition-colors"
+            >
+              <FileText className="h-4 w-4 text-[#FF5A5F]" />
+              <span>Terms &amp; Conditions</span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </Link>
+            <Link
+              to="/privacy"
+              className="text-xs font-semibold text-slate-500 hover:text-[#FF5A5F] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+          </div>
+        </Card>
       </div>
+
+      <SupportFormModal open={supportOpen} onClose={() => setSupportOpen(false)} />
     </AppShell>
   );
 };

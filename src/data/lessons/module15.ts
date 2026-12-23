@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_15_CONTENT: Partial<Lesson> = {
   title:
-    'Financial Management: Learn to Manage Money. Build a Financially Strong Business.',
+    'Financial Management',
   contentBlocks: [
     {
       id: 'b15-0',

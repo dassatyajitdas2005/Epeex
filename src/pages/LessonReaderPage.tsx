@@ -15,7 +15,7 @@ import { useCurriculum } from '@/contexts/CurriculumContext';
 export const LessonReaderPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
-  const { firebaseUser } = useAuth();
+  const { firebaseUser, effectiveRole } = useAuth();
   const {
     modules,
     chapters,
@@ -69,7 +69,7 @@ export const LessonReaderPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#EFF5FB] p-6 max-w-3xl mx-auto">
+      <div className="min-h-screen bg-[#FAF8F5] p-6 max-w-3xl mx-auto">
         <LoadingSkeleton count={4} />
       </div>
     );
@@ -77,7 +77,7 @@ export const LessonReaderPage: React.FC = () => {
 
   if (!lesson) {
     return (
-      <div className="min-h-screen bg-[#EFF5FB] p-6 max-w-3xl mx-auto">
+      <div className="min-h-screen bg-[#FAF8F5] p-6 max-w-3xl mx-auto">
         <EmptyState
           title="Topic not found"
           description="This lesson could not be found or is not published yet."
@@ -140,25 +140,54 @@ export const LessonReaderPage: React.FC = () => {
       <main className="mx-auto max-w-4xl px-4 sm:px-6 pt-5 space-y-5">
         {!hasAccess ? (
           <Card className="p-6 sm:p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1F1] text-[#FF5A5F] border border-[#FFD6D8]">
               <Lock className="h-6 w-6" />
             </div>
-            <h2 className="mt-4 font-display text-xl font-extrabold text-[#0F1E3E]">
-              Pro Topic Locked
-            </h2>
-            <p className="mt-2 max-w-md mx-auto text-sm text-slate-600 leading-relaxed">
-              Modules 1 & 2 are free for everyone. Upgrade to Epeex Pro (₹
-              {settings.pricing.monthlyPriceInr}/month) to unlock all 24 modules, summaries, and practice quizzes.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Button onClick={() => navigate('/pro')}>
-                <Crown className="h-4 w-4" />
-                Upgrade to Pro
-              </Button>
-              <Button variant="outline" onClick={() => navigate('/learn')}>
-                Back to 24 Modules
-              </Button>
-            </div>
+            {effectiveRole === 'visitor' &&
+            module &&
+            module.order <= settings.accessRules.freeModuleLimit ? (
+              <>
+                <h2 className="mt-4 font-display text-xl font-extrabold text-[#0F1E3E]">
+                  Sign In to Read Free Module {module.order}
+                </h2>
+                <p className="mt-2 max-w-md mx-auto text-sm text-slate-600 leading-relaxed">
+                  Modules 01 &amp; 02 are free after login. Sign in or create an account to start
+                  learning and save your progress.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <Button
+                    onClick={() =>
+                      navigate(`/auth?redirect=${encodeURIComponent(window.location.pathname)}`)
+                    }
+                  >
+                    Sign In / Create Account
+                  </Button>
+                  <Button variant="outline" onClick={() => navigate('/learn')}>
+                    Back to 24 Modules
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="mt-4 font-display text-xl font-extrabold text-[#0F1E3E]">
+                  Pro Module Locked
+                </h2>
+                <p className="mt-2 max-w-md mx-auto text-sm text-slate-600 leading-relaxed">
+                  Modules 01 &amp; 02 are free after login. Upgrade to Epeex Pro (₹
+                  {settings.pricing.monthlyPriceInr} for 4 months) to unlock Modules 03–24 and the
+                  Business Blueprint.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <Button onClick={() => navigate('/pro')}>
+                    <Crown className="h-4 w-4" />
+                    Upgrade to Pro · ₹{settings.pricing.monthlyPriceInr}
+                  </Button>
+                  <Button variant="outline" onClick={() => navigate('/learn')}>
+                    Back to 24 Modules
+                  </Button>
+                </div>
+              </>
+            )}
           </Card>
         ) : lesson.contentBlocks.length === 0 ? (
           <EmptyState
@@ -205,7 +234,7 @@ export const LessonReaderPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate(`/learn/lesson/${prevLesson.lessonId}`)}
-              className="rounded-2xl border border-[#DCE6F2] bg-white p-4 text-left hover:border-[#9CC2F6] transition-colors cursor-pointer"
+              className="rounded-2xl border border-[#FF5A5F]/35 bg-white p-4 text-left hover:border-[#FF5A5F] transition-colors cursor-pointer"
             >
               <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -230,9 +259,9 @@ export const LessonReaderPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate(`/learn/lesson/${nextLesson.lessonId}`)}
-              className="rounded-2xl border border-[#DCE6F2] bg-white p-4 text-left sm:text-right hover:border-[#9CC2F6] transition-colors cursor-pointer"
+              className="rounded-2xl border border-[#FF5A5F]/35 bg-white p-4 text-left sm:text-right hover:border-[#FF5A5F] transition-colors cursor-pointer"
             >
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#1D6CE0] sm:justify-end">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F] sm:justify-end">
                 Next Module
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>

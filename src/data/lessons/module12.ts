@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_12_CONTENT: Partial<Lesson> = {
   title:
-    'Marketing & Branding: The Art and Science of Creating Demand, Building Brands and Winning Customer Attention',
+    'Marketing & Branding',
   contentBlocks: [
     {
       id: 'b12-0',

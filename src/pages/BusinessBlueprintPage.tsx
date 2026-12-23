@@ -2,13 +2,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
+  Crown,
   FileText,
+  Lock,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button, Card } from '@/components/ui/Primitives';
+import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 
 interface BlueprintSection {
@@ -53,6 +56,8 @@ const STORAGE_KEY = 'epeex_business_blueprint_v1';
 
 export const BusinessBlueprintPage: React.FC = () => {
   const navigate = useNavigate();
+  const { effectiveRole } = useAuth();
+  const { settings } = useCurriculum();
   const { overallProgress } = useCurriculum();
 
   const [projectTitle, setProjectTitle] = useState<string>('');
@@ -100,6 +105,47 @@ export const BusinessBlueprintPage: React.FC = () => {
     setNotes({});
     localStorage.removeItem(STORAGE_KEY);
   };
+
+  const hasBlueprintAccess = effectiveRole === 'pro' || effectiveRole === 'admin';
+
+  if (!hasBlueprintAccess) {
+    return (
+      <AppShell title="Business Blueprint Project">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+          <button
+            type="button"
+            onClick={() => navigate('/learn')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#FF5A5F] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Back to 12-Week Curriculum
+          </button>
+
+          <Card className="p-6 sm:p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1F1] text-[#FF5A5F] border border-[#FFD6D8]">
+              <Lock className="h-6 w-6" />
+            </div>
+            <h2 className="mt-4 font-display text-xl font-extrabold text-[#0F1E3E]">
+              Business Blueprint Locked
+            </h2>
+            <p className="mt-2 max-w-md mx-auto text-sm text-slate-600 leading-relaxed">
+              The Business Blueprint Capstone Project is included with Epeex Pro (₹
+              {settings.pricing.monthlyPriceInr} for 4 months), along with Modules 03–24.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Button onClick={() => navigate('/pro')}>
+                <Crown className="h-4 w-4" />
+                Upgrade to Pro · ₹{settings.pricing.monthlyPriceInr}
+              </Button>
+              <Button variant="outline" onClick={() => navigate('/learn')}>
+                Back to Modules
+              </Button>
+            </div>
+          </Card>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell title="Business Blueprint Project">

@@ -1,7 +1,7 @@
 import { Lesson } from '../../types';
 
 export const MODULE_09_CONTENT: Partial<Lesson> = {
-  title: 'Product Development: From a Small Idea to a Product People Love',
+  title: 'Product Development',
   contentBlocks: [
     {
       id: 'b9-1',

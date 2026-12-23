@@ -1,9 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  GoogleAuthProvider,
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
   type User,
@@ -20,8 +24,16 @@ interface AuthContextValue {
   effectiveRole: 'visitor' | UserRole;
   loading: boolean;
   isConfigured: boolean;
-  signUp: (params: { displayName: string; email: string; password: string }) => Promise<void>;
+  signUp: (params: {
+    displayName: string;
+    email: string;
+    password: string;
+    termsVersion?: string;
+    termsAcceptedAt?: string;
+  }) => Promise<void>;
+  recordTermsAcceptance: (termsVersion: string) => Promise<void>;
   login: (params: { email: string; password: string }) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   updateUserProfile: (params: { displayName: string; photoURL?: string }) => Promise<void>;
@@ -35,6 +47,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const loadUserProfile = useCallback(async (user: User) => {
     if (!db) return;
@@ -68,9 +82,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
+    void getRedirectResult(auth).catch((err) => {
+      console.error('Google redirect sign-in error:', err);
+    });
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user) {
+        const now = new Date().toISOString();
+        setProfile((prev) =>
+          prev && prev.uid === user.uid
+            ? prev
+            : {
+                uid: user.uid,
+                displayName: user.displayName || user.email?.split('@')[0] || 'Founder',
+                email: user.email || '',
+                ...(user.photoURL ? { photoURL: user.photoURL } : {}),
+                role: 'free',
+                createdAt: now,
+                updatedAt: now,
+              }
+        );
         try {
           await loadUserProfile(user);
         } catch (err) {
@@ -90,10 +122,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     displayName,
     email,
     password,
+    termsVersion,
+    termsAcceptedAt,
   }: {
     displayName: string;
     email: string;
     password: string;
+    termsVersion?: string;
+    termsAcceptedAt?: string;
   }) => {
     if (!auth || !db) {
       throw new Error('Firebase Authentication is not configured in this environment.');
@@ -106,11 +142,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       displayName: displayName.trim(),
       email: email.trim(),
       role: 'free',
+      ...(termsVersion ? { termsVersion } : {}),
+      ...(termsAcceptedAt ? { termsAcceptedAt } : {}),
       createdAt: now,
       updatedAt: now,
     };
     await setDoc(doc(db, 'users', credential.user.uid), newProfile);
     setProfile(newProfile);
+  };
+
+  const recordTermsAcceptance = async (termsVersion: string) => {
+    const acceptedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(
+        'epeex_terms_acceptance_v1',
+        JSON.stringify({ termsVersion, termsAcceptedAt: acceptedAt })
+      );
+    } catch {
+      // ignore storage failure
+    }
+    if (!db || !firebaseUser) return;
+    await setDoc(
+      doc(db, 'users', firebaseUser.uid),
+      { termsVersion, termsAcceptedAt: acceptedAt, updatedAt: acceptedAt },
+      { merge: true }
+    );
+    setProfile((prev) =>
+      prev ? { ...prev, termsVersion, termsAcceptedAt: acceptedAt, updatedAt: acceptedAt } : prev
+    );
   };
 
   const login = async ({ email, password }: { email: string; password: string }) => {
@@ -120,11 +179,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await signInWithEmailAndPassword(auth, email.trim(), password);
   };
 
+  const loginWithGoogle = async () => {
+    if (!auth) {
+      throw new Error('Firebase Authentication is not configured in this environment.');
+    }
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        await signInWithRedirect(auth, provider);
+        return;
+      }
+      throw err;
+    }
+  };
+
   const logout = async () => {
     if (!auth) return;
-    await signOut(auth);
-    setProfile(null);
-    setSubscription(null);
+    setShowLogoutConfirm(true);
+  };
+
+  const confirmLogout = async () => {
+    if (!auth) return;
+    setLoggingOut(true);
+    try {
+      await signOut(auth);
+      setProfile(null);
+      setSubscription(null);
+      setShowLogoutConfirm(false);
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   const resetPassword = async (email: string) => {
@@ -164,11 +257,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await loadUserProfile(firebaseUser);
   };
 
+  const isSubscriptionActive = Boolean(
+    subscription?.status === 'active' &&
+      (!subscription.currentPeriodEnd ||
+        new Date(subscription.currentPeriodEnd).getTime() > Date.now())
+  );
+
   let effectiveRole: 'visitor' | UserRole = 'visitor';
-  if (profile) {
-    if (profile.role === 'admin') {
+  if (profile || firebaseUser) {
+    if (
+      profile?.role === 'admin' ||
+      firebaseUser?.email?.toLowerCase() === 'dassatyajitdas2005@gmail.com'
+    ) {
       effectiveRole = 'admin';
-    } else if (profile.role === 'pro' || subscription?.status === 'active') {
+    } else if (profile?.role === 'pro' || isSubscriptionActive) {
       effectiveRole = 'pro';
     } else {
       effectiveRole = 'free';
@@ -185,7 +287,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loading,
         isConfigured: isFirebaseConfigured,
         signUp,
+        recordTermsAcceptance,
         login,
+        loginWithGoogle,
         logout,
         resetPassword,
         updateUserProfile,
@@ -193,6 +297,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }}
     >
       {children}
+
+      {showLogoutConfirm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="logout-confirm-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+          onClick={() => {
+            if (!loggingOut) setShowLogoutConfirm(false);
+          }}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3
+              id="logout-confirm-title"
+              className="font-display text-lg font-extrabold text-[#111827]"
+            >
+              Log out of Epeex?
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Are you sure you want to log out? Your learning progress is safely saved to your account.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => setShowLogoutConfirm(false)}
+                className="rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => void confirmLogout()}
+                className="rounded-full bg-[#FF5A5F] px-5 py-2 text-xs font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {loggingOut ? 'Logging out...' : 'Log out'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </AuthContext.Provider>
   );
 };

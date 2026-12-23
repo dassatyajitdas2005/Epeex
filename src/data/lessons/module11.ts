@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_11_CONTENT: Partial<Lesson> = {
   title:
-    'Strategic Management: Turning Business Strategy into Organisational Success',
+    'Strategic Management',
   contentBlocks: [
     {
       id: 'b11-0',

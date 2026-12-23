@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Code2, Home, Star, User } from 'lucide-react';
+import { BookOpen, Home, Lightbulb, Star, User } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
@@ -45,11 +45,11 @@ export const BottomNavigation: React.FC = () => {
           )}
         </NavLink>
 
-        {/* Prominent Center Query Tab */}
+        {/* Prominent Center BI Tab */}
         <NavLink
-          to="/query"
+          to="/bi"
           className="flex flex-col items-center justify-center -mt-5"
-          aria-label="Query & Calculators"
+          aria-label="Business Ideas"
         >
           {({ isActive }) => (
             <>
@@ -61,7 +61,7 @@ export const BottomNavigation: React.FC = () => {
                     : 'bg-[#FF5A5F] text-white shadow-rose-500/30'
                 )}
               >
-                <Code2 className="h-5 w-5" strokeWidth={2.2} />
+                <Lightbulb className="h-5 w-5" strokeWidth={2.2} />
               </span>
               <span
                 className={cn(
@@ -69,7 +69,7 @@ export const BottomNavigation: React.FC = () => {
                   isActive ? 'text-[#FF5A5F]' : 'text-slate-600'
                 )}
               >
-                Query
+                BI
               </span>
             </>
           )}

@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_13_CONTENT: Partial<Lesson> = {
   title:
-    'Sales & Acquisition: Building a Revenue Engine: From Finding Customers to Creating Predictable Business Growth',
+    'Sales & Acquisition',
   contentBlocks: [
     {
       id: 'b13-0',

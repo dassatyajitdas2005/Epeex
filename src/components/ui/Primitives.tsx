@@ -100,7 +100,7 @@ export const ProgressBar: React.FC<{
   colorClass?: string;
   heightClass?: string;
   className?: string;
-}> = ({ value, colorClass = 'bg-[#1D6CE0]', heightClass = 'h-2', className }) => {
+}> = ({ value, colorClass = 'bg-[#FF5A5F]', heightClass = 'h-2', className }) => {
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div

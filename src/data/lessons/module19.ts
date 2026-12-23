@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_19_CONTENT: Partial<Lesson> = {
   title:
-    'Business Communication: Communicate Clearly. Influence Professionally. Build Trust.',
+    'Business Communication',
   contentBlocks: [
     {
       id: 'b19-0',

@@ -14,8 +14,8 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
   effectiveRole,
   onEditClick,
 }) => {
-  const displayName = profile?.displayName ?? 'Guest Learner';
-  const email = profile?.email ?? 'Sign in to sync across devices';
+  const displayName = profile?.displayName ?? 'Epeex Founder';
+  const email = profile?.email ?? 'Sign in to save your progress across devices';
   const initials = displayName
     .split(' ')
     .map((p) => p[0])
@@ -51,8 +51,6 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
                   Pro Member
                 </Badge>
               )}
-              {effectiveRole === 'free' && <Badge variant="neutral">Free Plan</Badge>}
-              {effectiveRole === 'visitor' && <Badge variant="amber">Guest</Badge>}
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 truncate">
               <Mail className="h-3.5 w-3.5 shrink-0" />

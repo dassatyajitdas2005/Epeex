@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_20_CONTENT: Partial<Lesson> = {
   title:
-    'Digital Transformation: Transform the Business. Empower Technology. Create the Future.',
+    'Digital Transformation',
   contentBlocks: [
     {
       id: 'b20-0',

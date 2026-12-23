@@ -77,40 +77,22 @@ export const LearnPage: React.FC = () => {
     <AppShell title="Learn">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Charcoal Course Header Card */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                3-Month (12-Week) Completion Strategy · 2 Modules / Week
-              </p>
-              <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Learn Entrepreneurship
-              </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                3 Learning Stages · 24 Structured Modules + Business Blueprint Project
-              </p>
-            </div>
+        <div className="rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white shadow-md space-y-3.5">
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Learn Entrepreneurship
+            </h1>
 
             <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
-              {overallProgress.completedModules}/{publishedModules.length} Modules
+              {overallProgress.completedModules}/{publishedModules.length} Modules · {overallProgress.percentage}%
             </span>
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-300">
-                Overall Course Progress
-              </span>
-              <span className="font-bold text-white">
-                {overallProgress.percentage}%
-              </span>
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
-              <div
-                className="h-full rounded-full bg-[#FF5A5F] transition-all duration-300"
-                style={{ width: `${overallProgress.percentage}%` }}
-              />
-            </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+            <div
+              className="h-full rounded-full bg-[#FF5A5F] transition-all duration-300"
+              style={{ width: `${overallProgress.percentage}%` }}
+            />
           </div>
         </div>
         {/* Course Overview Card */}
@@ -124,15 +106,9 @@ export const LearnPage: React.FC = () => {
               <BookOpen className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
-                12 Weeks Course
-              </span>
               <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
                 Course Overview
               </h2>
-              <p className="text-xs text-slate-500 truncate">
-                Course Participants, Benefits & Career Acceleration Follow-Up
-              </p>
             </div>
           </div>
 
@@ -197,10 +173,10 @@ export const LearnPage: React.FC = () => {
                     const pct = summary?.percentage ?? 0;
                     const isCompleted = summary?.status === 'Completed' && hasContent;
                     const isLocked =
-                      effectiveRole !== 'pro' &&
-                      effectiveRole !== 'admin' &&
-                      mod.accessTier === 'pro' &&
-                      mod.order > settings.accessRules.freeModuleLimit;
+                      effectiveRole === 'visitor' ||
+                      (effectiveRole !== 'pro' &&
+                        effectiveRole !== 'admin' &&
+                        mod.order > settings.accessRules.freeModuleLimit);
 
                     return (
                       <button
@@ -246,13 +222,11 @@ export const LearnPage: React.FC = () => {
                               {mod.title}
                             </h3>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                              <span>
-                                {hasContent && moduleLesson
-                                  ? moduleLesson.readingTime > 0
-                                    ? `${moduleLesson.readingTime} min read`
-                                    : 'Ready to read'
-                                  : 'Content coming soon'}
-                              </span>
+                              {hasContent && moduleLesson && moduleLesson.readingTime > 0 ? (
+                                <span>{moduleLesson.readingTime} min read</span>
+                              ) : !hasContent ? (
+                                <span>Content coming soon</span>
+                              ) : null}
                               {pct > 0 && hasContent && (
                                 <span
                                   className={cn(
@@ -268,7 +242,9 @@ export const LearnPage: React.FC = () => {
                               {isLocked && (
                                 <Badge variant="amber" className="py-0 px-2 text-[10px]">
                                   <Lock className="h-2.5 w-2.5" />
-                                  Pro
+                                  {effectiveRole === 'visitor' && mod.order <= settings.accessRules.freeModuleLimit
+                                    ? 'Login'
+                                    : 'Pro'}
                                 </Badge>
                               )}
                             </div>
@@ -314,8 +290,14 @@ export const LearnPage: React.FC = () => {
                       <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
                         Capstone Project · After Module 24
                       </p>
-                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
-                        Business Blueprint Project
+                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors flex items-center gap-2">
+                        <span>Business Blueprint Project</span>
+                        {effectiveRole !== 'pro' && effectiveRole !== 'admin' && (
+                          <Badge variant="amber" className="py-0 px-2 text-[10px]">
+                            <Lock className="h-2.5 w-2.5" />
+                            Pro
+                          </Badge>
+                        )}
                       </h3>
                       <p className="text-xs text-slate-600 mt-0.5">
                         Synthesise all 24 modules into your complete, execution-ready Business Blueprint.

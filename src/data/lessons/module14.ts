@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_14_CONTENT: Partial<Lesson> = {
   title:
-    'Financial Literacy & Accounting: Learn to Read the Financial Language of Business',
+    'Financial Literacy & Accounting',
   contentBlocks: [
     {
       id: 'b14-0',

@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_21_CONTENT: Partial<Lesson> = {
   title:
-    'Business Analytics: The World Runs on Data. Are You Learning to Read It?',
+    'Business Analytics',
   contentBlocks: [
     {
       id: 'b21-0',

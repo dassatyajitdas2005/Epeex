@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_17_CONTENT: Partial<Lesson> = {
   title:
-    'Business Law & Compliance: Protect Your Business. Understand the Law. Build With Confidence.',
+    'Business Law & Compliance',
   contentBlocks: [
     {
       id: 'b17-0',

@@ -2,7 +2,7 @@ import { Lesson } from '../../types';
 
 export const MODULE_23_CONTENT: Partial<Lesson> = {
   title:
-    'Business Expansion: From Building a Business to Building a Bigger Business',
+    'Business Expansion',
   contentBlocks: [
     {
       id: 'b23-0',
