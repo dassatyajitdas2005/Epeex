@@ -39,20 +39,12 @@ export const AuthPage: React.FC = () => {
   const {
     isConfigured,
     firebaseUser,
-    sessionConflictError,
-    clearSessionConflictError,
+    loading,
     login,
     loginWithGoogle,
     signUp,
     resetPassword,
   } = useAuth();
-
-  useEffect(() => {
-    if (sessionConflictError) {
-      setError(sessionConflictError);
-      clearSessionConflictError();
-    }
-  }, [sessionConflictError, clearSessionConflictError]);
 
   useEffect(() => {
     if (firebaseUser) {
@@ -130,6 +122,15 @@ export const AuthPage: React.FC = () => {
       setSubmitting(false);
     }
   };
+
+  if (loading || firebaseUser) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center gap-3 px-4">
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#E5E7EB] border-t-[#FF5A5F]" />
+        <p className="text-xs font-semibold text-slate-500">Signing you in...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] flex flex-col justify-center px-4 py-10">

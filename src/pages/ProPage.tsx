@@ -25,7 +25,11 @@ import type { PaymentRecord } from '@/types';
 const UPI_ID = 'dassatyajitdas2005-2@okicici';
 const PRO_AMOUNT_INR = 89;
 const PRO_DURATION_MONTHS = 4;
-const UPI_PAY_LINK = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Epeex&am=${PRO_AMOUNT_INR}&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
+const UPI_QUERY = `pa=${encodeURIComponent(UPI_ID)}&pn=Epeex&am=${PRO_AMOUNT_INR}.00&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
+const UPI_PAY_LINK = `upi://pay?${UPI_QUERY}`;
+const GPAY_LINK = `tez://upi/pay?${UPI_QUERY}`;
+const PHONEPE_LINK = `phonepe://pay?${UPI_QUERY}`;
+const PAYTM_LINK = `paytmmp://pay?${UPI_QUERY}`;
 
 interface UpiPaymentRequest {
   id: string;
@@ -359,11 +363,32 @@ export const ProPage: React.FC = () => {
 
               <a
                 href={UPI_PAY_LINK}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-4 py-2 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-4 py-2.5 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Open UPI App
+                Pay ₹{PRO_AMOUNT_INR} via UPI App
               </a>
+
+              <div className="grid grid-cols-3 gap-2">
+                <a
+                  href={GPAY_LINK}
+                  className="rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 text-center text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                >
+                  GPay
+                </a>
+                <a
+                  href={PHONEPE_LINK}
+                  className="rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 text-center text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                >
+                  PhonePe
+                </a>
+                <a
+                  href={PAYTM_LINK}
+                  className="rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 text-center text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                >
+                  Paytm
+                </a>
+              </div>
 
               <form
                 onSubmit={(e) => void handleSubmitUtr(e)}

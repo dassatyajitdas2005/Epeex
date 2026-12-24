@@ -1,10 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   GoogleAuthProvider,
+  browserLocalPersistence,
   createUserWithEmailAndPassword,
   getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
+  setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
@@ -17,25 +19,6 @@ import { auth, db, isFirebaseConfigured } from '@/lib/firebase';
 import { fetchUserSubscription } from '@/services/subscriptionService';
 import type { Subscription, UserProfile, UserRole } from '@/types';
 
-const DEVICE_ID_STORAGE_KEY = 'epeex_device_id_v1';
-const SINGLE_DEVICE_ERROR =
-  'This account is already logged in on another device. Please log out from that device first, then log in here.';
-
-function getDeviceSessionId(): string {
-  try {
-    const existing = localStorage.getItem(DEVICE_ID_STORAGE_KEY);
-    if (existing) return existing;
-    const generated =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : `dev_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(DEVICE_ID_STORAGE_KEY, generated);
-    return generated;
-  } catch {
-    return `dev_${Date.now()}`;
-  }
-}
-
 interface AuthContextValue {
   firebaseUser: User | null;
   profile: UserProfile | null;
@@ -43,8 +26,6 @@ interface AuthContextValue {
   effectiveRole: 'visitor' | UserRole;
   loading: boolean;
   isConfigured: boolean;
-  sessionConflictError: string | null;
-  clearSessionConflictError: () => void;
   signUp: (params: {
     displayName: string;
     email: string;
@@ -70,75 +51,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [sessionConflictError, setSessionConflictError] = useState<string | null>(null);
-
-  const clearSessionConflictError = useCallback(() => {
-    setSessionConflictError(null);
-  }, []);
-
-  const claimSingleDeviceSession = useCallback(async (user: User) => {
-    if (!db || !auth) return;
-    const myDeviceId = getDeviceSessionId();
-    const ref = doc(db, 'users', user.uid);
-    const snap = await getDoc(ref);
-    const now = new Date().toISOString();
-
-    if (snap.exists()) {
-      const data = snap.data() as UserProfile & { activeSessionId?: string | null };
-      if (data.activeSessionId && data.activeSessionId !== myDeviceId) {
-        await signOut(auth);
-        setFirebaseUser(null);
-        setProfile(null);
-        setSubscription(null);
-        throw new Error(SINGLE_DEVICE_ERROR);
-      }
-      await setDoc(ref, { activeSessionId: myDeviceId, updatedAt: now }, { merge: true });
-      setProfile(data);
-    } else {
-      const initialProfile: UserProfile & { activeSessionId: string } = {
-        uid: user.uid,
-        displayName: user.displayName || user.email?.split('@')[0] || 'Founder',
-        email: user.email || '',
-        ...(user.photoURL ? { photoURL: user.photoURL } : {}),
-        role: 'free',
-        activeSessionId: myDeviceId,
-        createdAt: now,
-        updatedAt: now,
-      };
-      await setDoc(ref, initialProfile);
-      setProfile(initialProfile);
-    }
-  }, []);
 
   const loadUserProfile = useCallback(async (user: User) => {
-    if (!db || !auth) return;
-    const myDeviceId = getDeviceSessionId();
+    if (!db) return;
     const ref = doc(db, 'users', user.uid);
     const snap = await getDoc(ref);
     const now = new Date().toISOString();
 
     if (snap.exists()) {
-      const data = snap.data() as UserProfile & { activeSessionId?: string | null };
-      if (data.activeSessionId && data.activeSessionId !== myDeviceId) {
-        setSessionConflictError(SINGLE_DEVICE_ERROR);
-        await signOut(auth);
-        setFirebaseUser(null);
-        setProfile(null);
-        setSubscription(null);
-        return;
-      }
-      if (!data.activeSessionId) {
-        await setDoc(ref, { activeSessionId: myDeviceId, updatedAt: now }, { merge: true });
-      }
-      setProfile(data);
+      setProfile(snap.data() as UserProfile);
     } else {
-      const initialProfile: UserProfile & { activeSessionId: string } = {
+      const initialProfile: UserProfile = {
         uid: user.uid,
         displayName: user.displayName || user.email?.split('@')[0] || 'Founder',
         email: user.email || '',
         ...(user.photoURL ? { photoURL: user.photoURL } : {}),
         role: 'free',
-        activeSessionId: myDeviceId,
         createdAt: now,
         updatedAt: now,
       };
@@ -156,39 +84,63 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
-    void getRedirectResult(auth).catch((err) => {
-      console.error('Google redirect sign-in error:', err);
-    });
+    const firebaseAuth = auth;
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
 
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setFirebaseUser(user);
-      if (user) {
-        const now = new Date().toISOString();
-        setProfile((prev) =>
-          prev && prev.uid === user.uid
-            ? prev
-            : {
-              uid: user.uid,
-              displayName: user.displayName || user.email?.split('@')[0] || 'Founder',
-              email: user.email || '',
-              ...(user.photoURL ? { photoURL: user.photoURL } : {}),
-              role: 'free',
-              createdAt: now,
-              updatedAt: now,
-            }
-        );
-        setLoading(false);
-        void loadUserProfile(user).catch((err) => {
-          console.error('Error loading user profile:', err);
-        });
-      } else {
-        setProfile(null);
-        setSubscription(null);
-        setLoading(false);
+    const initAuth = async () => {
+      try {
+        await setPersistence(firebaseAuth, browserLocalPersistence);
+      } catch {
+        // ignore persistence fallback
       }
-    });
 
-    return () => unsubscribe();
+      try {
+        const redirectResult = await getRedirectResult(firebaseAuth);
+        if (active && redirectResult?.user) {
+          setFirebaseUser(redirectResult.user);
+        }
+      } catch (err) {
+        console.error('Google redirect sign-in error:', err);
+      }
+
+      if (!active) return;
+
+      unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
+        setFirebaseUser(user);
+        if (user) {
+          const now = new Date().toISOString();
+          setProfile((prev) =>
+            prev && prev.uid === user.uid
+              ? prev
+              : {
+                  uid: user.uid,
+                  displayName: user.displayName || user.email?.split('@')[0] || 'Founder',
+                  email: user.email || '',
+                  ...(user.photoURL ? { photoURL: user.photoURL } : {}),
+                  role: 'free',
+                  createdAt: now,
+                  updatedAt: now,
+                }
+          );
+          setLoading(false);
+          void loadUserProfile(user).catch((err) => {
+            console.error('Error loading user profile:', err);
+          });
+        } else {
+          setProfile(null);
+          setSubscription(null);
+          setLoading(false);
+        }
+      });
+    };
+
+    void initAuth();
+
+    return () => {
+      active = false;
+      if (unsubscribe) unsubscribe();
+    };
   }, [loadUserProfile]);
 
   const signUp = async ({
@@ -210,18 +162,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
     await updateProfile(credential.user, { displayName: displayName.trim() });
     const now = new Date().toISOString();
-    const newProfile: UserProfile & { activeSessionId: string } = {
+    const newProfile: UserProfile = {
       uid: credential.user.uid,
       displayName: displayName.trim(),
       email: email.trim(),
       role: 'free',
-      activeSessionId: getDeviceSessionId(),
       ...(termsVersion ? { termsVersion } : {}),
       ...(termsAcceptedAt ? { termsAcceptedAt } : {}),
       createdAt: now,
       updatedAt: now,
     };
     await setDoc(doc(db, 'users', credential.user.uid), newProfile);
+    setFirebaseUser(credential.user);
     setProfile(newProfile);
   };
 
@@ -250,9 +202,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!auth) {
       throw new Error('Firebase Authentication is not configured in this environment.');
     }
-    setSessionConflictError(null);
     const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
-    await claimSingleDeviceSession(credential.user);
     setFirebaseUser(credential.user);
   };
 
@@ -260,11 +210,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!auth) {
       throw new Error('Firebase Authentication is not configured in this environment.');
     }
-    setSessionConflictError(null);
     const provider = new GoogleAuthProvider();
     try {
       const credential = await signInWithPopup(auth, provider);
-      await claimSingleDeviceSession(credential.user);
       setFirebaseUser(credential.user);
     } catch (err: unknown) {
       const code =
@@ -291,14 +239,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!auth) return;
     setLoggingOut(true);
     try {
-      const currentUid = auth.currentUser?.uid || firebaseUser?.uid;
-      if (db && currentUid) {
-        await setDoc(
-          doc(db, 'users', currentUid),
-          { activeSessionId: null, updatedAt: new Date().toISOString() },
-          { merge: true }
-        ).catch(() => undefined);
-      }
       await signOut(auth);
       setProfile(null);
       setSubscription(null);
@@ -374,8 +314,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         effectiveRole,
         loading,
         isConfigured: isFirebaseConfigured,
-        sessionConflictError,
-        clearSessionConflictError,
         signUp,
         recordTermsAcceptance,
         login,
