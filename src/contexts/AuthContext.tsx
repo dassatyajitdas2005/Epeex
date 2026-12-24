@@ -15,6 +15,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { useNavigate } from 'react-router-dom';
 import { auth, db, isFirebaseConfigured } from '@/lib/firebase';
 import { fetchUserSubscription } from '@/services/subscriptionService';
 import type { Subscription, UserProfile, UserRole } from '@/types';
@@ -45,6 +46,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const navigate = useNavigate();
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
@@ -240,9 +242,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoggingOut(true);
     try {
       await signOut(auth);
+      setFirebaseUser(null);
       setProfile(null);
       setSubscription(null);
       setShowLogoutConfirm(false);
+      navigate('/', { replace: true });
     } finally {
       setLoggingOut(false);
     }

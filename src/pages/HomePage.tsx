@@ -3,8 +3,6 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
-  ChevronRight,
-  Flame,
   Layers,
   Quote,
   Target,
@@ -12,40 +10,15 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
+import { WeeklyStudyGraph } from '@/components/home/WeeklyStudyGraph';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton';
 import { Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
-import { getModuleWeekGroup } from '@/lib/utils';
 import { getDailyFounderQuote } from '@/data/founderQuotes';
+import { getWeeklyStudyStats } from '@/lib/studyTime';
 import type { WeekRange } from '@/types';
-
-const WEEK_BLOCKS: Array<{
-  week: WeekRange;
-  phaseLabel: string;
-  rangeLabel: string;
-  summary: string;
-}> = [
-    {
-      week: 'Weeks 1 - 4',
-      phaseLabel: 'Month 1 · Foundation & Business Creation',
-      rangeLabel: 'Modules 01 – 08',
-      summary: 'Mindset, fundamentals, discovery, innovation, market, customers, models & lean design',
-    },
-    {
-      week: 'Weeks 5 - 8',
-      phaseLabel: 'Month 2 · Product, Strategy, Growth & Operations',
-      rangeLabel: 'Modules 09 – 16',
-      summary: 'Product, competitive & strategic management, marketing, sales, finance & operations',
-    },
-    {
-      week: 'Weeks 9 - 12',
-      phaseLabel: 'Month 3 · Management, Technology & Scaling',
-      rangeLabel: 'Modules 17 – 24',
-      summary: 'Business law, leadership, communication, digital, analytics, risk, expansion & ESG',
-    },
-  ];
 
 const WEEK_PROGRESS_CARDS: Array<{
   id: string;
@@ -95,10 +68,9 @@ const WEEK_PROGRESS_CARDS: Array<{
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { profile } = useAuth();
+  const { profile, firebaseUser } = useAuth();
   const {
     modules,
-    progress,
     moduleProgress,
     overallProgress,
     loading,
@@ -133,60 +105,16 @@ export const HomePage: React.FC = () => {
     return { hh, mm, ss, ampm, fullDate };
   }, [now]);
 
-  const streakData = useMemo(() => {
-    const toDateKey = (date: Date) => {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    };
+  const [weeklyStudyStats, setWeeklyStudyStats] = useState(() =>
+    getWeeklyStudyStats(firebaseUser?.uid)
+  );
 
-    const activeDates = new Set<string>();
-    for (const item of progress) {
-      if (item.completedAt) {
-        const dt = new Date(item.completedAt);
-        if (!Number.isNaN(dt.getTime())) activeDates.add(toDateKey(dt));
-      }
-      if (item.lastOpenedAt) {
-        const dt = new Date(item.lastOpenedAt);
-        if (!Number.isNaN(dt.getTime())) activeDates.add(toDateKey(dt));
-      }
-    }
-
-    const today = new Date();
-    const todayKey = toDateKey(today);
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
-    const yesterdayKey = toDateKey(yesterday);
-
-    let currentStreak = 0;
-    if (activeDates.has(todayKey) || activeDates.has(yesterdayKey)) {
-      const cursor = new Date(activeDates.has(todayKey) ? today : yesterday);
-      while (activeDates.has(toDateKey(cursor))) {
-        currentStreak += 1;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-    }
-
-    const dayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-    const last7Days = Array.from({ length: 7 }, (_, idx) => {
-      const dt = new Date(today);
-      dt.setDate(today.getDate() - (6 - idx));
-      const key = toDateKey(dt);
-      return {
-        key,
-        label: dayLabels[dt.getDay()],
-        active: activeDates.has(key),
-        isToday: key === todayKey,
-      };
-    });
-
-    return {
-      currentStreak,
-      studiedToday: activeDates.has(todayKey),
-      last7Days,
-    };
-  }, [progress]);
+  useEffect(() => {
+    const sync = () => setWeeklyStudyStats(getWeeklyStudyStats(firebaseUser?.uid));
+    sync();
+    window.addEventListener('epeex:study-time-updated', sync);
+    return () => window.removeEventListener('epeex:study-time-updated', sync);
+  }, [firebaseUser?.uid]);
 
   const publishedModules = useMemo(
     () => modules.filter((m) => m.status === 'published').sort((a, b) => a.order - b.order),
@@ -374,65 +302,13 @@ export const HomePage: React.FC = () => {
               </Card>
 
               <Card className="p-5 flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1F1] text-[#FF5A5F] border border-[#FFD6D8]">
-                      <Flame className="h-5 w-5 fill-[#FF5A5F]/20" />
-                    </div>
-                    <div>
-                      <h2 className="font-display text-sm font-bold text-[#0F1E3E]">
-                        Learning Streak
-                      </h2>
-                      <p className="text-xs text-slate-500">
-                        {streakData.studiedToday
-                          ? 'Active today — keep it going'
-                          : 'Open a module to light today'}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1F1] border border-[#FFD6D8] px-2.5 py-1 font-display text-sm font-extrabold text-[#FF5A5F]">
-                    {streakData.currentStreak}d
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-1.5">
-                  {streakData.last7Days.map((day) => (
-                    <div key={day.key} className="flex flex-col items-center gap-1 flex-1">
-                      <div
-                        className={
-                          day.active
-                            ? 'flex h-7 w-7 items-center justify-center rounded-full bg-[#FF5A5F] text-white shadow-2xs'
-                            : day.isToday
-                              ? 'flex h-7 w-7 items-center justify-center rounded-full border-2 border-dashed border-[#FF5A5F]/50 bg-[#FFF1F1] text-[#FF5A5F]'
-                              : 'flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-400'
-                        }
-                      >
-                        <Flame className="h-3.5 w-3.5" />
-                      </div>
-                      <span
-                        className={
-                          day.isToday
-                            ? 'text-[10px] font-bold text-[#FF5A5F]'
-                            : 'text-[10px] font-semibold text-slate-400'
-                        }
-                      >
-                        {day.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                <WeeklyStudyGraph stats={weeklyStudyStats} />
               </Card>
             </div>
 
             {/* 12-Week Course Overview Card */}
             <Card className="bg-gradient-to-br from-[#1E293B] to-[#334155] p-5 sm:p-6 text-white border-none shadow-md">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                3-Month (12-Week) Completion Strategy · 2 Modules / Week
-              </span>
-              <h2 className="mt-1.5 font-display text-lg sm:text-xl font-extrabold leading-snug">
-                Course Overview, 24 Modules & Business Blueprint
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base font-semibold text-white leading-relaxed">
                 Designed for Students, Working Professionals, and Entrepreneurs.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -445,62 +321,8 @@ export const HomePage: React.FC = () => {
                   Course Overview
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => navigate('/learn')}
-                  className="bg-white/10 text-white hover:bg-white/20 border border-white/15 shadow-none"
-                >
-                  Open 24 Modules
-                </Button>
               </div>
             </Card>
-
-            {/* 12-Week Roadmap Blocks */}
-            <section className="space-y-2.5">
-              <h2 className="font-display text-sm font-bold uppercase tracking-wider text-slate-500">
-                12-Week Syllabus
-              </h2>
-              <div className="space-y-2.5">
-                {WEEK_BLOCKS.map(({ week, phaseLabel, rangeLabel, summary }) => {
-                  const count = publishedModules.filter(
-                    (m) => getModuleWeekGroup(m) === week
-                  ).length;
-
-                  return (
-                    <button
-                      key={week}
-                      type="button"
-                      onClick={() => navigate(`/learn?week=${encodeURIComponent(week)}`)}
-                      className="w-full rounded-2xl border border-[#E5E7EB] bg-white p-4 text-left hover:border-[#FF5A5F]/50 transition-all flex items-center justify-between gap-3 cursor-pointer"
-                    >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F1] text-[#FF5A5F]">
-                          <Calendar className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-sm font-extrabold text-[#111827]">
-                              {week}
-                            </span>
-                            <span className="rounded-full bg-[#FFF1F1] px-2 py-0.5 text-[11px] font-bold text-[#FF5A5F]">
-                              {rangeLabel} ({count})
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-xs font-semibold text-[#1E293B]">
-                            {phaseLabel}
-                          </p>
-                          <p className="mt-0.5 text-xs text-slate-500 line-clamp-2">{summary}</p>
-                        </div>
-                      </div>
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F]">
-                        <ChevronRight className="h-4 w-4" />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
           </>
         )}
       </div>

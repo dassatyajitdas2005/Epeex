@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight,
-  CheckCircle2,
-  Flame,
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Compass,
+  GraduationCap,
+  Lightbulb,
+  Mail,
+  Megaphone,
   Menu,
-  Moon,
-  Sparkles,
+  MessageCircleHeart,
+  Rocket,
+  Scale,
+  Star,
+  Users,
   X,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -13,11 +22,17 @@ import { Link, useNavigate } from 'react-router-dom';
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [quickEmail, setQuickEmail] = useState('');
+
+  const handleQuickStart = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate('/auth?mode=signup');
+  };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] flex flex-col overflow-x-clip">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-xs">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#111827] flex flex-col overflow-x-clip">
+      {/* Clean Top Navbar */}
+      <header className="sticky top-0 z-40 border-b border-[#E5E7EB]/80 bg-[#FAF8F5]/95 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             <img
@@ -25,43 +40,40 @@ export const LandingPage: React.FC = () => {
               alt="Epeex"
               className="h-8 w-auto object-contain"
             />
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#0F1E3E]">
+            <span className="font-display text-lg font-extrabold tracking-tight text-[#111827]">
               Epeex
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-            <a href="#screens" className="hover:text-[#FF5A5F] transition-colors">
-              Every Screen
-            </a>
-            <a href="#workflow" className="hover:text-[#FF5A5F] transition-colors">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+            <a href="#curriculum" className="hover:text-[#FF5A5F] transition-colors">
               Curriculum
             </a>
-            <a href="#stories" className="hover:text-[#FF5A5F] transition-colors">
-              Case Studies
+            <a href="#categories" className="hover:text-[#FF5A5F] transition-colors">
+              Categories
             </a>
-            <a href="#blueprint" className="hover:text-[#FF5A5F] transition-colors">
-              Blueprint
+            <a href="#how-it-works" className="hover:text-[#FF5A5F] transition-colors">
+              Roadmap
             </a>
-            <Link to="/terms" className="hover:text-[#FF5A5F] transition-colors">
-              Terms
-            </Link>
+            <a href="#pricing" className="hover:text-[#FF5A5F] transition-colors">
+              Pro Plan
+            </a>
           </nav>
 
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => navigate('/auth')}
-              className="rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-[#0F1E3E] hover:bg-slate-100 transition-colors cursor-pointer"
+              onClick={() => navigate('/auth?mode=signup')}
+              className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#111827] hover:border-[#111827] transition-colors cursor-pointer"
             >
-              Sign In
+              Sign up
             </button>
             <button
               type="button"
-              onClick={() => navigate('/auth?mode=signup')}
-              className="rounded-full bg-[#FF5A5F] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#E0484D] transition-colors cursor-pointer"
+              onClick={() => navigate('/auth')}
+              className="rounded-xl border border-[#111827] bg-[#FF5A5F] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-[0_2px_0_#111827] hover:bg-[#E0484D] transition-colors cursor-pointer"
             >
-              Sign Up
+              Login
             </button>
           </div>
 
@@ -69,7 +81,7 @@ export const LandingPage: React.FC = () => {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="flex sm:hidden h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] text-slate-700"
+            className="flex sm:hidden h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-slate-700"
           >
             {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -78,437 +90,683 @@ export const LandingPage: React.FC = () => {
         {mobileMenuOpen && (
           <div className="sm:hidden border-t border-[#E5E7EB] bg-white px-4 py-4 space-y-3">
             <div className="flex flex-col gap-2 text-sm font-semibold text-slate-700">
-              <a href="#screens" onClick={() => setMobileMenuOpen(false)}>
-                Every Screen
-              </a>
-              <a href="#workflow" onClick={() => setMobileMenuOpen(false)}>
+              <a href="#curriculum" onClick={() => setMobileMenuOpen(false)}>
                 Curriculum
               </a>
-              <a href="#stories" onClick={() => setMobileMenuOpen(false)}>
-                Case Studies
+              <a href="#categories" onClick={() => setMobileMenuOpen(false)}>
+                Categories
               </a>
-              <a href="#blueprint" onClick={() => setMobileMenuOpen(false)}>
-                Blueprint
+              <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
+                Roadmap
+              </a>
+              <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>
+                Pro Plan
               </a>
             </div>
             <div className="flex items-center gap-2.5 pt-2 border-t border-slate-100">
               <button
                 type="button"
-                onClick={() => navigate('/auth')}
-                className="flex-1 rounded-full border border-[#E5E7EB] py-2 text-xs font-bold text-[#0F1E3E]"
+                onClick={() => navigate('/auth?mode=signup')}
+                className="flex-1 rounded-xl border border-[#E5E7EB] py-2 text-xs font-bold text-[#111827]"
               >
-                Sign In
+                Sign up
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/auth?mode=signup')}
-                className="flex-1 rounded-full bg-[#FF5A5F] py-2 text-xs font-bold text-white"
+                onClick={() => navigate('/auth')}
+                className="flex-1 rounded-xl border border-[#111827] bg-[#FF5A5F] py-2 text-xs font-bold text-white"
               >
-                Sign Up
+                Login
               </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* SECTION 1 (Flutter.dev Screenshot 5): Multi-Card Hero Collage */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#334155] text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#FF5A5F]/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#FF5A5F]/15 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Side: Hero Copy */}
-            <div className="lg:col-span-5 text-center lg:text-left space-y-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                <Sparkles className="h-3.5 w-3.5" />
-                EPEEX · 12-Week Entrepreneurship Platform
-              </span>
-              <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-                Build a real business from anywhere
+      {/* SECTION 1 (Learnify-style Editorial Illustrated Hero) */}
+      <section className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Copy + CTA + 3 Stat Cards */}
+            <div className="lg:col-span-7 space-y-6">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#111827] leading-[1.06]">
+                Find the right{' '}
+                <span className="text-[#FF5A5F]">business</span> path for you
               </h1>
-              <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                24 structured modules, Indian startup case studies, and your Business Blueprint —
-                Modules 01–02 free after sign up, Pro for ₹89 / 4 months.
+
+              <p className="text-sm sm:text-base text-slate-600 max-w-lg leading-relaxed">
+                Structured entrepreneurship learning built for Indian founders — 24 practical
+                modules, real startup case studies, and your own Business Blueprint.
               </p>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+
+              <div className="flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => navigate('/auth?mode=signup')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF5A5F] px-7 py-3 text-xs sm:text-sm font-bold text-white shadow-lg hover:bg-[#E0484D] transition-colors cursor-pointer"
+                  className="rounded-xl border border-[#111827] bg-[#FF5A5F] px-6 py-3 text-sm font-bold text-white shadow-[0_3px_0_#111827] hover:bg-[#E0484D] transition-all cursor-pointer"
                 >
-                  Get Started Free
-                  <ArrowRight className="h-4 w-4" />
+                  Start learning
                 </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/auth')}
-                  className="rounded-full border border-white/25 bg-white/10 px-7 py-3 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                <a
+                  href="#categories"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#FF5A5F] hover:underline"
                 >
-                  Sign In
-                </button>
+                  Explore curriculum
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* 3 Learnify-style Stat Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 max-w-xl">
+                <div className="rounded-2xl border border-[#111827] bg-white p-4 shadow-[0_3px_0_#111827]">
+                  <span className="inline-block rounded-full border border-[#111827]/20 bg-[#EDE9FE] px-2.5 py-0.5 text-[10px] font-bold text-[#4C1D95]">
+                    Education
+                  </span>
+                  <p className="mt-2.5 text-xs text-slate-500 font-medium">modules</p>
+                  <p className="font-display text-2xl font-extrabold text-[#111827]">+24</p>
+                </div>
+
+                <div className="rounded-2xl border border-[#111827] bg-[#DDD6FE] p-4 shadow-[0_3px_0_#111827]">
+                  <span className="inline-block rounded-full border border-[#111827]/20 bg-[#FDE047] px-2.5 py-0.5 text-[10px] font-bold text-[#111827]">
+                    Roadmap
+                  </span>
+                  <p className="mt-2.5 text-xs text-slate-700 font-medium">structured</p>
+                  <p className="font-display text-2xl font-extrabold text-[#111827]">12 Weeks</p>
+                </div>
+
+                <div className="rounded-2xl border border-[#111827] bg-[#FCD34D] p-4 shadow-[0_3px_0_#111827]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#111827]/20 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#111827]">
+                    <Star className="h-3 w-3 text-[#FF5A5F]" fill="currentColor" />
+                    Pro · 4m
+                  </span>
+                  <p className="mt-2.5 text-xs text-slate-800 font-medium">full access</p>
+                  <p className="font-display text-2xl font-extrabold text-[#111827]">₹89</p>
+                </div>
               </div>
             </div>
 
-            {/* Right Side: Phone + Floating EPEEX Cards Collage */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-              {/* Center Hero Phone Mockup */}
-              <div className="sm:col-span-6 flex justify-center">
-                <div className="w-full max-w-[270px] rounded-[30px] border-4 border-slate-700 bg-[#0B1120] p-4 shadow-2xl">
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pb-2 border-b border-white/10">
-                    <span className="font-bold text-white">9:41</span>
-                    <span className="font-bold text-[#FF5A5F]">EPEEX PRO</span>
-                  </div>
-
-                  <div className="mt-3 rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] p-3.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                      12-Week Roadmap
-                    </p>
-                    <p className="mt-1 font-display text-base font-extrabold text-white leading-tight">
-                      ALL GOOD.
-                      <br />
-                      24 MODULES
-                    </p>
-                    <div className="mt-2.5 h-2 w-full rounded-full bg-white/15 overflow-hidden">
-                      <div className="h-full w-2/3 rounded-full bg-[#FF5A5F]" />
-                    </div>
-                  </div>
-
-                  <div className="mt-2.5 grid grid-cols-2 gap-2">
-                    <div className="rounded-xl border border-white/10 bg-[#111827] p-2.5">
-                      <Flame className="h-3.5 w-3.5 text-[#FF5A5F]" />
-                      <p className="mt-1 text-[11px] font-bold text-white">Daily Streak</p>
-                      <p className="text-[9.5px] text-slate-400">Active learning</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#111827] p-2.5">
-                      <Moon className="h-3.5 w-3.5 text-amber-400" />
-                      <p className="mt-1 text-[11px] font-bold text-white">Dark Mode</p>
-                      <p className="text-[9.5px] text-slate-400">Included in Pro</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-2.5 rounded-xl border border-[#FF5A5F]/40 bg-[#161F30] p-2.5 flex items-center justify-between">
-                    <div>
-                      <p className="text-[9.5px] font-bold text-[#FF5A5F]">CAPSTONE</p>
-                      <p className="text-[11px] font-extrabold text-white">Business Blueprint</p>
-                    </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#FF5A5F]" />
-                  </div>
+            {/* Right Side: Founder Badge + Custom Pencil Illustration */}
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-between gap-6">
+              <div className="text-center lg:text-right space-y-2">
+                <p className="text-xs font-bold text-slate-700">Modules 01–02 free after login</p>
+                <div className="inline-flex items-center -space-x-2">
+                  {['SD', 'AK', 'RP', 'NK'].map((init, idx) => (
+                    <span
+                      key={init}
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#111827] font-display text-xs font-extrabold ${
+                        idx === 0
+                          ? 'bg-[#FF5A5F] text-white'
+                          : idx === 1
+                            ? 'bg-[#FCD34D] text-[#111827]'
+                            : idx === 2
+                              ? 'bg-[#DDD6FE] text-[#111827]'
+                              : 'bg-[#A7F3D0] text-[#111827]'
+                      }`}
+                    >
+                      {init}
+                    </span>
+                  ))}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#111827] bg-[#FCD34D] font-display text-xs font-extrabold text-[#111827]">
+                    24+
+                  </span>
                 </div>
               </div>
 
-              {/* Right Stacked EPEEX Cards */}
-              <div className="sm:col-span-6 flex flex-col gap-3">
-                <div className="rounded-2xl border border-[#FF5A5F]/50 bg-[#161F30] p-4 shadow-xl">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                    Real-World Example · Darwinbox
-                  </p>
-                  <p className="mt-1 font-hand text-base font-bold text-white">
-                    Case Study: Darwinbox → Organisational Problem
-                  </p>
-                  <p className="mt-1 text-xs text-slate-300">
-                    Enterprise HR platform solving payroll &amp; B2B coordination.
-                  </p>
-                </div>
+              {/* Hand-drawn Style SVG Illustration (Founder riding pencil with stars) */}
+              <svg
+                viewBox="0 0 360 270"
+                className="w-full max-w-sm h-auto"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                {/* Sparkle Stars */}
+                <path
+                  d="M68 42 L73 56 L88 56 L76 65 L80 79 L68 70 L56 79 L60 65 L48 56 L63 56 Z"
+                  fill="#FBBF24"
+                />
+                <path
+                  d="M312 68 L315 76 L323 76 L317 81 L319 89 L312 84 L305 89 L307 81 L301 76 L309 76 Z"
+                  fill="#FBBF24"
+                />
+                {/* Cloud */}
+                <path
+                  d="M262 172 H326 C334 172 340 166 340 158 C340 150 333 144 325 145 C322 134 311 127 299 129 C291 130 284 136 282 144 C272 144 264 152 262 162 Z"
+                  fill="#FFFFFF"
+                  stroke="#111827"
+                  strokeWidth="2.5"
+                />
+                {/* Giant Tilted Pencil */}
+                <g transform="rotate(14 195 190)">
+                  <rect
+                    x="85"
+                    y="168"
+                    width="220"
+                    height="36"
+                    rx="10"
+                    fill="#FF5A5F"
+                    stroke="#111827"
+                    strokeWidth="3"
+                  />
+                  <polygon
+                    points="85,168 45,186 85,204"
+                    fill="#FFFFFF"
+                    stroke="#111827"
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                  <polygon points="58,180 45,186 58,192" fill="#111827" />
+                </g>
+                {/* Founder Character */}
+                <circle
+                  cx="188"
+                  cy="66"
+                  r="17"
+                  fill="#FFFFFF"
+                  stroke="#111827"
+                  strokeWidth="3"
+                />
+                <path
+                  d="M174 58 C178 46 198 44 205 56 C209 64 208 75 204 82"
+                  stroke="#111827"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <circle cx="184" cy="66" r="2" fill="#111827" />
+                <path
+                  d="M182 73 Q188 77 193 73"
+                  stroke="#111827"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                {/* Torso & Arms */}
+                <path
+                  d="M175 84 L160 124 L204 128 L200 84 Z"
+                  fill="#FFFFFF"
+                  stroke="#111827"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M200 94 L242 114 L256 112"
+                  stroke="#111827"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                {/* Legs standing on pencil */}
+                <path
+                  d="M168 124 L152 162 L166 164"
+                  stroke="#111827"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M192 126 L218 166 L232 164"
+                  stroke="#111827"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+      </section>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-2xl bg-[#FF5A5F] p-3.5 text-white shadow-lg">
-                    <p className="text-[10px] font-bold uppercase opacity-90">Month 1</p>
-                    <p className="mt-0.5 font-display text-sm font-extrabold">Foundation</p>
-                    <p className="mt-1.5 text-[10px] opacity-90">Modules 01–08</p>
-                  </div>
-                  <div className="rounded-2xl bg-[#10B981] p-3.5 text-white shadow-lg">
-                    <p className="text-[10px] font-bold uppercase opacity-90">Month 3</p>
-                    <p className="mt-0.5 font-display text-sm font-extrabold">Scaling &amp; Law</p>
-                    <p className="mt-1.5 text-[10px] opacity-90">Modules 17–24</p>
-                  </div>
-                </div>
+      {/* SECTION 2 (Oxzon-style Categories Grid) */}
+      <section id="categories" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-2 flex items-center justify-center rounded-2xl bg-[#FFF1F1] border border-[#FFD6D8] py-4 px-3">
+              <span className="font-display text-lg font-extrabold text-[#FF5A5F] lg:-rotate-90 whitespace-nowrap">
+                Categories
+              </span>
+            </div>
 
-                <div className="rounded-2xl border border-white/15 bg-white text-[#111827] p-3.5 shadow-xl flex items-center justify-between gap-3">
+            <div className="lg:col-span-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                {
+                  icon: Briefcase,
+                  title: 'Business & Models',
+                  desc: 'Mindset, opportunity discovery, Lean design, and value creation frameworks.',
+                  bg: 'bg-[#EDE9FE]',
+                  iconBg: 'bg-white text-[#5B21B6]',
+                },
+                {
+                  icon: BarChart3,
+                  title: 'Finance & Accounting',
+                  desc: 'Read financial statements, manage working capital, cash flow, and unit economics.',
+                  bg: 'bg-[#D1FAE5]',
+                  iconBg: 'bg-white text-[#047857]',
+                },
+                {
+                  icon: Megaphone,
+                  title: 'Marketing & Sales',
+                  desc: 'Brand positioning, customer acquisition funnels, negotiation, and closing deals.',
+                  bg: 'bg-[#FEF3C7]',
+                  iconBg: 'bg-white text-[#B45309]',
+                },
+                {
+                  icon: Scale,
+                  title: 'Indian Law & Scaling',
+                  desc: 'Company registration, GST, contracts, IP protection, leadership, and governance.',
+                  bg: 'bg-[#FFE4E6]',
+                  iconBg: 'bg-white text-[#BE123C]',
+                },
+              ].map((cat) => (
+                <div
+                  key={cat.title}
+                  className={`rounded-2xl border border-[#111827]/15 ${cat.bg} p-5 flex items-start gap-4`}
+                >
+                  <div
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#111827]/15 shadow-xs ${cat.iconBg}`}
+                  >
+                    <cat.icon className="h-6 w-6" />
+                  </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-[#FF5A5F]">Epeex Pro</p>
-                    <p className="font-display text-lg font-extrabold">
-                      ₹89 <span className="text-xs font-medium text-slate-500">/ 4 months</span>
+                    <h2 className="font-display text-base font-extrabold text-[#111827]">
+                      {cat.title}
+                    </h2>
+                    <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {cat.desc}
                     </p>
                   </div>
-                  <span className="rounded-full bg-[#FFF1F1] px-3 py-1 text-xs font-bold text-[#FF5A5F]">
-                    24 Modules
+                </div>
+              ))}
+            </div>
+          </div>
+      </section>
+
+      {/* SECTION 3 (Taskit / Azuran-style Stacked Pills + 3-Step Roadmap) */}
+      <section id="how-it-works" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Stacked Colorful Pill Blocks */}
+            <div className="lg:col-span-6 flex flex-col items-center justify-center space-y-4">
+              <div className="w-full max-w-sm space-y-3">
+                <div className="-rotate-3 rounded-full border-2 border-[#111827] bg-[#FCD34D] px-6 py-4 text-center font-display text-lg font-extrabold text-[#111827] shadow-[0_4px_0_#111827]">
+                  1. Discover &amp; Validate
+                </div>
+                <div className="rotate-2 rounded-full border-2 border-[#111827] bg-[#FF5A5F] px-6 py-4 text-center font-display text-lg font-extrabold text-white shadow-[0_4px_0_#111827]">
+                  2. Build &amp; Strategise
+                </div>
+                <div className="-rotate-1 rounded-2xl border-2 border-[#111827] bg-[#4ADE80] px-6 py-4 text-center font-display text-lg font-extrabold text-[#111827] shadow-[0_4px_0_#111827]">
+                  3. Execute &amp; Scale
+                </div>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-2 pt-3 max-w-md">
+                {[
+                  { label: 'MINDSET', color: 'bg-[#10B981] text-white' },
+                  { label: 'BUSINESS MODELS', color: 'bg-[#FBBF24] text-[#111827]' },
+                  { label: 'FINANCE', color: 'bg-[#FF5A5F] text-white' },
+                  { label: 'INDIAN LAW', color: 'bg-[#6366F1] text-white' },
+                  { label: 'BLUEPRINT', color: 'bg-[#111827] text-white' },
+                ].map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold tracking-wide ${pill.color}`}
+                  >
+                    {pill.label}
                   </span>
-                </div>
+                ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* SECTION 2 (Flutter.dev Screenshot 4): "Reach users on every screen" -> "Learn on every screen" */}
-      <section id="screens" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 space-y-5">
-            <p className="font-display text-sm font-extrabold text-[#FF5A5F]">
-              Every Device
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827] leading-[1.08]">
-              Learn on every screen
-            </h2>
-            <p className="text-base text-slate-600 leading-relaxed">
-              Study from a single synced account across mobile, tablet, and desktop — with your
-              module completion, bookmarks, and Business Blueprint always saved.
-            </p>
-            <button
-              type="button"
-              onClick={() => navigate('/auth?mode=signup')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#FF5A5F] px-6 py-2.5 text-sm font-bold text-[#FF5A5F] hover:bg-[#FFF1F1] transition-colors cursor-pointer"
-            >
-              Start learning free
-            </button>
-          </div>
-
-          <div className="lg:col-span-7 relative">
-            {/* Diagonal coral triangle accent (like Flutter.dev blue triangle) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-8 -top-6 h-80 w-80 bg-gradient-to-br from-[#FF5A5F]/20 to-[#FF5A5F]/45 rotate-12 rounded-3xl"
-            />
-            <div className="relative grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-              {/* Laptop Frame */}
-              <div className="sm:col-span-8 rounded-2xl border-4 border-[#1E293B] bg-[#0B1120] p-4 text-white shadow-xl">
-                <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-                  <span className="text-[11px] font-bold text-white">Learn Entrepreneurship</span>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold">
-                    24 Modules
-                  </span>
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  <div className="rounded-lg bg-[#FF5A5F] p-2.5 text-[10px] font-bold">
-                    01–08
-                    <span className="block font-normal opacity-90">Foundation</span>
-                  </div>
-                  <div className="rounded-lg bg-[#334155] p-2.5 text-[10px] font-bold">
-                    09–16
-                    <span className="block font-normal opacity-90">Strategy</span>
-                  </div>
-                  <div className="rounded-lg bg-[#10B981] p-2.5 text-[10px] font-bold">
-                    17–24
-                    <span className="block font-normal opacity-90">Scaling</span>
-                  </div>
-                </div>
-                <div className="mt-3 rounded-lg bg-[#161F30] p-2.5 text-[11px] text-slate-300 flex items-center justify-between">
-                  <span>Course Overview &amp; Roadmap</span>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                </div>
-              </div>
-
-              {/* Mobile Frame */}
-              <div className="sm:col-span-4 rounded-2xl border-4 border-[#1E293B] bg-white p-3.5 shadow-xl">
-                <p className="text-[10px] font-bold uppercase text-[#FF5A5F]">Mobile App</p>
-                <p className="mt-1 font-display text-lg font-extrabold text-[#111827]">₹89</p>
-                <p className="text-[11px] text-slate-500">4 Months Pro Access</p>
-                <div className="mt-3 space-y-1.5 text-[10px] text-slate-600">
-                  <div className="rounded-lg bg-[#FAF8F5] px-2.5 py-1.5 font-semibold">
-                    ✓ All 24 Modules
-                  </div>
-                  <div className="rounded-lg bg-[#FAF8F5] px-2.5 py-1.5 font-semibold">
-                    ✓ Business Blueprint
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3 (Flutter.dev Screenshot 3): "Transform your workflow" -> "Transform your thinking" */}
-      <section id="workflow" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Phone + Overlapping Dark Framework Box */}
-          <div className="lg:col-span-6 relative flex justify-center lg:justify-start">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-10 -top-6 h-56 w-56 rounded-full bg-[#FFF1F1]"
-            />
-            <div className="relative w-72 rounded-[28px] border-4 border-[#FF5A5F] bg-white p-5 shadow-xl">
-              <p className="text-[10px] font-bold uppercase text-slate-400">Module 03 · Lesson</p>
-              <h3 className="mt-1 font-display text-lg font-extrabold text-[#0F1E3E]">
-                Opportunity Discovery
-              </h3>
-              <div className="mt-4 mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#FF5A5F]/30">
-                <div className="text-center">
-                  <p className="font-display text-2xl font-extrabold text-[#FF5A5F]">24</p>
-                  <p className="text-[10px] font-semibold text-slate-500">Modules</p>
-                </div>
-              </div>
-              <p className="mt-4 text-center text-xs text-slate-500">
-                Problem → Idea → Opportunity
-              </p>
-            </div>
-
-            {/* Overlapping Dark Card (like Flutter's Dart code overlay) */}
-            <div className="hidden sm:block absolute -bottom-6 right-0 lg:right-4 w-72 rounded-2xl bg-[#0F172A] p-4 text-xs text-slate-200 shadow-2xl border border-slate-700 font-mono">
-              <p className="text-[#FF5A5F] font-bold">// EPEEX Execution Loop</p>
-              <p className="mt-1.5">
-                <span className="text-emerald-400">1.</span> Listen → Customer pain
-              </p>
-              <p>
-                <span className="text-emerald-400">2.</span> Locate → Root cause
-              </p>
-              <p>
-                <span className="text-emerald-400">3.</span> Link → Value model
-              </p>
-              <p>
-                <span className="text-emerald-400">4.</span> Prove → Real traction
-              </p>
-            </div>
-          </div>
-
-          {/* Right Copy */}
-          <div className="lg:col-span-6 space-y-5">
-            <p className="font-display text-sm font-extrabold text-[#10B981]">
-              Founder Experience
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827] leading-[1.08]">
-              Transform your thinking
-            </h2>
-            <p className="text-base text-slate-600 leading-relaxed max-w-lg">
-              Move beyond guesswork with structured frameworks, real Indian compliance lessons,
-              financial literacy, and lesson summaries built for practical execution.
-            </p>
-            <button
-              type="button"
-              onClick={() => navigate('/auth?mode=signup')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#FF5A5F] px-6 py-2.5 text-sm font-bold text-[#FF5A5F] hover:bg-[#FFF1F1] transition-colors cursor-pointer"
-            >
-              Epeex for founders
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4 (Flutter.dev Screenshot 2): Coral-to-Cream Gradient Card with Pop-Out Phone */}
-      <section id="stories" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div className="relative rounded-3xl bg-gradient-to-r from-[#FF5A5F] via-[#FF8A8E] to-[#FFF3D6] px-6 py-10 sm:px-12 sm:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 text-[#111827]">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0F1E3E]">
-                Real-World Case Studies
-              </p>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
-                See how top Indian &amp; global startups solve real problems
+            {/* Right Copy + Email Get Started Pill */}
+            <div className="lg:col-span-6 space-y-5">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-tight">
+                Unlock the power of structured learning
               </h2>
-              <button
-                type="button"
-                onClick={() => navigate('/auth?mode=signup')}
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-[#111827] hover:translate-x-1 transition-transform cursor-pointer"
-              >
-                Explore case studies
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Start with Modules 01 &amp; 02 free after sign up. Upgrade anytime via UPI QR for
+                ₹89 / 4 months to unlock all 24 modules, Business Blueprint, and Dark Mode.
+              </p>
 
-            {/* Pop-out Phone Frame */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-64 rounded-[28px] border-4 border-[#111827] bg-white p-4 shadow-2xl lg:-my-16">
-                <div className="flex items-center justify-between text-[10px] text-slate-400">
-                  <span>10:00</span>
-                  <span className="font-bold text-[#FF5A5F]">EPEEX PRO</span>
+              <form
+                onSubmit={handleQuickStart}
+                className="flex items-center rounded-full border-2 border-[#111827] bg-white p-1.5 max-w-md shadow-[0_3px_0_#111827]"
+              >
+                <input
+                  type="email"
+                  value={quickEmail}
+                  onChange={(e) => setQuickEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="flex-1 bg-transparent px-4 py-2 text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FF5A5F] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer shrink-0"
+                >
+                  Get started
+                </button>
+              </form>
+
+              <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#E5E7EB] p-3">
+                  <p className="font-extrabold text-[#111827]">Free Login</p>
+                  <p className="text-slate-500 mt-0.5">Modules 01–02</p>
                 </div>
-                <div className="mt-4 text-center">
-                  <p className="text-[11px] font-semibold text-slate-500">4-Month Access</p>
-                  <p className="font-display text-3xl font-extrabold text-[#111827]">₹89</p>
-                  <span className="mt-1 inline-block rounded-full bg-[#FAF8F5] border border-[#E5E7EB] px-3 py-1 text-[10px] font-semibold text-slate-600">
-                    All 24 Modules + Blueprint
-                  </span>
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#E5E7EB] p-3">
+                  <p className="font-extrabold text-[#111827]">₹89 / 4m Pro</p>
+                  <p className="text-slate-500 mt-0.5">All 24 Modules</p>
                 </div>
-                <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-700">Darwinbox Case</span>
-                    <span className="text-emerald-600 font-bold">Included</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-700">SpaceX &amp; Zerodha</span>
-                    <span className="text-emerald-600 font-bold">Included</span>
-                  </div>
+                <div className="rounded-xl bg-[#FAF8F5] border border-[#E5E7EB] p-3">
+                  <p className="font-extrabold text-[#111827]">Blueprint</p>
+                  <p className="text-slate-500 mt-0.5">Capstone Project</p>
                 </div>
               </div>
             </div>
           </div>
+      </section>
+
+      {/* SECTION 4 (Claud-style 3-Step Bento Strip) */}
+      <section id="curriculum" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-2 pb-10">
+        <div id="pricing" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-2xl border-2 border-[#111827] bg-[#DDD6FE] p-6 shadow-[0_4px_0_#111827]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">
+              1
+            </span>
+            <h3 className="mt-3 font-display text-lg font-extrabold text-[#111827]">
+              Create your founder account
+            </h3>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-700">
+              Sign up with Google or Email and start Module 01 &amp; 02 immediately for free.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border-2 border-[#111827] bg-white p-6 shadow-[0_4px_0_#111827]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">
+              2
+            </span>
+            <h3 className="mt-3 font-display text-lg font-extrabold text-[#111827]">
+              Learn at your own pace
+            </h3>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+              Track your 12-week progress, save key frameworks, and switch devices anytime.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border-2 border-[#111827] bg-[#FCD34D] p-6 shadow-[0_4px_0_#111827]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111827] text-xs font-extrabold text-white">
+              3
+            </span>
+            <h3 className="mt-3 font-display text-lg font-extrabold text-[#111827]">
+              Unlock Pro for ₹89 / 4m
+            </h3>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-800">
+              Pay via any UPI app, unlock Modules 03–24, Business Blueprint, and Dark Mode.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 5 (Flutter.dev Screenshot 1): Soft Gradient Card with Geometric Wing */}
-      <section id="blueprint" className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 pb-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FFE4E6] via-[#FFF1F1] to-[#FAF8F5] px-6 py-10 sm:px-12 sm:py-14">
-          {/* Geometric folded wing on the right (EPEEX coral + navy, matching Dart wing) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute -right-12 -top-10 h-80 w-80 rotate-45 bg-[#FF5A5F] rounded-3xl opacity-90"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute right-10 top-12 h-64 w-64 rotate-12 bg-[#1E293B] rounded-2xl opacity-95"
-          />
-
-          <div className="relative z-10 max-w-xl space-y-5">
-            <p className="font-display text-sm font-extrabold text-[#111827]">
-              Business Blueprint
+      {/* SECTION 5: 1-to-1 Personal Feel, Real Case Studies & Weekly Business Ideas */}
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {/* 1-to-1 Personal Interaction Feel */}
+          <div className="rounded-3xl border-2 border-[#111827] bg-white p-6 shadow-[0_4px_0_#111827] space-y-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#111827]/15 bg-[#FFF1F1] text-[#FF5A5F]">
+              <MessageCircleHeart className="h-5 w-5" />
+            </div>
+            <span className="inline-block rounded-full bg-[#FFF1F1] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
+              Personal 1-to-1 Feel
+            </span>
+            <h3 className="font-display text-xl font-extrabold text-[#111827]">
+              Simple, Direct &amp; Personal Learning
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every module is written like a 1-to-1 mentor conversation — simple language, clear
+              examples, and practical questions so you actually understand how business works.
             </p>
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#111827] leading-tight">
-              EPEEX is powered by a 12-week roadmap built for founders
-            </h2>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button
-                type="button"
-                onClick={() => navigate('/auth?mode=signup')}
-                className="rounded-full border border-[#111827] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#111827] hover:bg-[#111827] hover:text-white transition-colors cursor-pointer"
+          </div>
+
+          {/* Real Case Study in Every Module */}
+          <div className="rounded-3xl border-2 border-[#111827] bg-[#D1FAE5] p-6 shadow-[0_4px_0_#111827] space-y-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#111827]/15 bg-white text-[#047857]">
+              <Compass className="h-5 w-5" />
+            </div>
+            <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#047857]">
+              Every Module
+            </span>
+            <h3 className="font-display text-xl font-extrabold text-[#111827]">
+              Real Case Studies for Real Capability
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Each module includes real-world company case studies (like Darwinbox, Zerodha, Amul,
+              and SpaceX) so you build true business capability, not just textbook theory.
+            </p>
+          </div>
+
+          {/* Weekly Business Ideas (BI) */}
+          <div className="rounded-3xl border-2 border-[#111827] bg-[#FFE4E6] p-6 shadow-[0_4px_0_#111827] space-y-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#111827]/15 bg-white text-[#FF5A5F]">
+              <Lightbulb className="h-5 w-5" />
+            </div>
+            <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#BE123C]">
+              BI · Weekly Ideas
+            </span>
+            <h3 className="font-display text-xl font-extrabold text-[#111827]">
+              New Business Idea Every Week
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Inside the app&apos;s Business Ideas (BI) section, get a new business idea every week
+              with a complete start-to-grow plan, investment breakdown, and references.
+            </p>
+          </div>
+        </div>
+
+        {/* Who This Course Is Designed For */}
+        <div className="rounded-3xl border-2 border-[#111827] bg-white p-6 sm:p-10 shadow-[0_4px_0_#111827]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
+                Built For Everyone Curious About Business
+              </span>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#111827]">
+                Who is EPEEX designed for?
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/auth?mode=signup')}
+              className="self-start md:self-auto rounded-xl border border-[#111827] bg-[#FF5A5F] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_2px_0_#111827] hover:bg-[#E0484D] transition-colors cursor-pointer"
+            >
+              Join Free Today
+            </button>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: GraduationCap,
+                title: 'Students',
+                desc: 'College & school students interested in learning how real businesses are built.',
+                bg: 'bg-[#EDE9FE]',
+              },
+              {
+                icon: Rocket,
+                title: 'New Entrepreneurs',
+                desc: 'First-time founders turning a raw idea into a structured, launch-ready venture.',
+                bg: 'bg-[#FEF3C7]',
+              },
+              {
+                icon: Briefcase,
+                title: 'Working Professionals',
+                desc: 'Professionals planning a side venture or wanting sharp business & finance skills.',
+                bg: 'bg-[#D1FAE5]',
+              },
+              {
+                icon: Users,
+                title: 'Business Enthusiasts',
+                desc: 'Anyone interested in strategy, Indian compliance, marketing, and business growth.',
+                bg: 'bg-[#FFF1F1]',
+              },
+            ].map((person) => (
+              <div
+                key={person.title}
+                className={`rounded-2xl border border-[#111827]/15 ${person.bg} p-4 space-y-2`}
               >
-                Create Free Account
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/auth')}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#111827] hover:text-[#FF5A5F] transition-colors cursor-pointer"
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white border border-[#111827]/10 text-[#111827]">
+                  <person.icon className="h-4.5 w-4.5" />
+                </div>
+                <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827]">
+                  {person.title}
+                </h3>
+                <p className="text-xs text-slate-700 leading-relaxed">{person.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: MERO-style Clean Footer (Rounded Top + Curriculum: 24 Modules & Business Blueprint) */}
+      <footer className="mt-auto rounded-t-3xl border-t border-x border-[#E5E7EB] bg-white text-[#111827]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
+            {/* Brand Column */}
+            <div className="lg:col-span-4 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/logo-open-dark.png"
+                  alt="Epeex"
+                  className="h-8 w-auto object-contain"
+                />
+                <span className="font-display text-lg font-extrabold text-[#111827]">
+                  EPEEX
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xs">
+                Empowering aspiring Indian founders with a structured 24-module entrepreneurship
+                curriculum, real case studies, and execution blueprints.
+              </p>
+            </div>
+
+            {/* Curriculum Links */}
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-display text-sm font-extrabold text-[#111827]">Curriculum</h4>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-500">
+                <li>
+                  <a href="#categories" className="hover:text-[#FF5A5F] transition-colors">
+                    24 Modules
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="hover:text-[#FF5A5F] transition-colors">
+                    Business Blueprint
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Company Links */}
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-display text-sm font-extrabold text-[#111827]">Company</h4>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-500">
+                <li>
+                  <Link to="/auth" className="hover:text-[#FF5A5F] transition-colors">
+                    Sign In
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/auth?mode=signup" className="hover:text-[#FF5A5F] transition-colors">
+                    Sign Up
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="mailto:epeexofficial@gmail.com"
+                    className="hover:text-[#FF5A5F] transition-colors"
+                  >
+                    Support
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Stay Up to Date */}
+            <div className="lg:col-span-4 space-y-2.5">
+              <h4 className="font-display text-sm font-extrabold text-[#111827]">
+                Stay up to date
+              </h4>
+              <form
+                onSubmit={handleQuickStart}
+                className="flex items-center rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] p-1"
               >
-                Sign in
-                <ArrowRight className="h-4 w-4" />
-              </button>
+                <input
+                  type="email"
+                  value={quickEmail}
+                  onChange={(e) => setQuickEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-[#FF5A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer shrink-0"
+                >
+                  Start Free
+                </button>
+              </form>
+              <p className="text-[11px] text-slate-400">
+                Join EPEEX to get started with Modules 01 &amp; 02 free.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="mt-auto bg-[#0F172A] text-slate-300">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-7">
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo-open-white.png"
-              alt="Epeex"
-              className="h-7 w-auto object-contain"
-            />
-            <span className="text-xs text-slate-400">
-              © {new Date().getFullYear()} EPEEX · Learn. Plan. Execute. Grow.
-            </span>
-          </div>
+          {/* Bottom Bar with Larger Social Icons */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} EPEEX. Built for Indian founders.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium">
-            <Link to="/terms" className="hover:text-[#FF5A5F] transition-colors">
-              Terms &amp; Conditions
-            </Link>
-            <Link to="/privacy" className="hover:text-[#FF5A5F] transition-colors">
-              Privacy Policy
-            </Link>
-            <a
-              href="mailto:epeexofficial@gmail.com"
-              className="hover:text-[#FF5A5F] transition-colors"
-            >
-              epeexofficial@gmail.com
-            </a>
+            <div className="flex items-center gap-3">
+              <a
+                href="mailto:epeexofficial@gmail.com"
+                aria-label="Email Support"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+              >
+                <Mail className="h-5 w-5" />
+              </a>
+              <Link
+                to="/learn"
+                aria-label="EPEEX Curriculum"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+              >
+                <BookOpen className="h-5 w-5" />
+              </Link>
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.58 7.19C21.35 6.33 20.67 5.65 19.81 5.42C18.25 5 12 5 12 5C12 5 5.75 5 4.19 5.42C3.33 5.65 2.65 6.33 2.42 7.19C2 8.75 2 12 2 12C2 12 2 15.25 2.42 16.81C2.65 17.67 3.33 18.35 4.19 18.58C5.75 19 12 19 12 19C12 19 18.25 19 19.81 18.58C20.67 18.35 21.35 17.67 21.58 16.81C22 15.25 22 12 22 12C22 12 22 8.75 21.58 7.19ZM10 15V9L15.2 12L10 15Z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </footer>

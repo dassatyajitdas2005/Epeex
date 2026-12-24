@@ -81,17 +81,18 @@
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #1E293B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #64748B;
   border-radius: 9999px;
+  border: 2px solid #1E293B;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -280,9 +281,43 @@ html.dark code {
   color: #E2E8F0 !important;
 }
 
+html.dark [class*="[&_strong]:bg-"] {
+  background-color: #131B2E !important;
+  border-color: #263248 !important;
+  border-left-color: #FF5A5F !important;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
 html.dark [class*="[&_strong]:bg-"] strong {
-  background-color: rgba(255, 90, 95, 0.22) !important;
-  color: #F8FAFC !important;
+  background-color: transparent !important;
+  color: #FDA4AF !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 90, 95, 0.45);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* Dark Mode: Course Overview & Translucent White Surfaces */
+html.dark .bg-\[\#F7FAFE\] {
+  background-color: #111827 !important;
+}
+
+html.dark .border-\[\#DCE6F2\] {
+  border-color: #263248 !important;
+}
+
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .bg-white\/80 {
+  background-color: #161F30 !important;
+}
+
+html.dark .border-\[\#FDE68A\] {
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+
+html.dark .text-\[\#78350F\] {
+  color: #FDE68A !important;
 }
 
 /* Dark Mode: Compare Blue/Green/Rose Cards */
