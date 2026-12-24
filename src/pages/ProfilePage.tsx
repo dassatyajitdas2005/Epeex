@@ -12,6 +12,7 @@ import {
   Mail,
   Moon,
   Sun,
+  UserPlus,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
@@ -304,6 +305,30 @@ export const ProfilePage: React.FC = () => {
               </Button>
             )}
           </div>
+        </Card>
+
+        {/* Refer / Invite a Friend via WhatsApp */}
+        <Card className="p-5 sm:p-6 space-y-3.5">
+          <div>
+            <h3 className="font-display text-sm sm:text-base font-bold text-[#111827]">
+              India Needs More Business Builders
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              India&apos;s future depends on creators, problem-solvers, and entrepreneurs. Invite a friend who dreams of building a real business.
+            </p>
+          </div>
+
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `India needs builders and business creators! 🚀\n\nI'm learning practical entrepreneurship, business models, and Indian business compliance on EPEEX — 24 structured modules & Business Blueprint starting at just ₹89.\n\nStart your business journey on EPEEX: ${typeof window !== 'undefined' ? window.location.origin : 'https://epeex.in'}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#FF5A5F] px-5 py-3.5 font-display text-sm sm:text-base font-bold text-white shadow-sm hover:bg-[#E0484D] active:scale-[0.99] transition-all"
+          >
+            <UserPlus className="h-5 w-5" />
+            <span>Invite a friend</span>
+          </a>
         </Card>
 
         {/* Help & Support */}

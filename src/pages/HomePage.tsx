@@ -231,9 +231,6 @@ export const HomePage: React.FC = () => {
                     <p className="mt-3 font-display text-sm font-bold leading-snug">
                       {card.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-semibold text-white/95 truncate">
-                      {card.phaseTag}
-                    </p>
                     <p className="mt-0.5 text-[11px] font-medium text-white/80">
                       {card.moduleRange} · {card.completedModules}/{card.moduleCount} done
                     </p>

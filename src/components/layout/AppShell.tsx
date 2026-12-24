@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { addStudySeconds } from '@/lib/studyTime';
+import { PromoOfferModal } from '@/components/pro/PromoOfferModal';
 import { BottomNavigation } from './BottomNavigation';
 import { DesktopSidebar } from './DesktopSidebar';
 import { TopHeader } from './TopHeader';
@@ -46,6 +47,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </div>
 
       <BottomNavigation />
+      <PromoOfferModal />
     </div>
   );
 };
