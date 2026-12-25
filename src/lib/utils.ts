@@ -127,3 +127,82 @@ export function parseInlineFormatting(
 
   return tokens.length > 0 ? tokens : [{ text }];
 }
+
+export function getFriendlyErrorMessage(
+  err: unknown,
+  fallback = 'Something went wrong. Please try again.'
+): string {
+  const rawCode =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code)
+      : '';
+  const rawMessage = err instanceof Error ? err.message : '';
+  const combined = `${rawCode} ${rawMessage}`.toLowerCase();
+
+  if (
+    combined.includes('network-request-failed') ||
+    combined.includes('failed to fetch') ||
+    combined.includes('unavailable') ||
+    combined.includes('offline')
+  ) {
+    return 'Network connection looks slow or offline. Please check your internet and try again.';
+  }
+
+  if (
+    combined.includes('invalid-credential') ||
+    combined.includes('wrong-password') ||
+    combined.includes('user-not-found')
+  ) {
+    return "Incorrect email or password. If you signed up with Google, use 'Continue with Google' or tap 'Forgot password?'.";
+  }
+
+  if (combined.includes('email-already-in-use')) {
+    return 'An account with this email already exists. Please sign in instead.';
+  }
+
+  if (combined.includes('invalid-email')) {
+    return 'Please enter a valid email address.';
+  }
+
+  if (combined.includes('weak-password')) {
+    return 'Password must be at least 6 characters.';
+  }
+
+  if (combined.includes('too-many-requests')) {
+    return 'Too many attempts. Please wait a minute and try again.';
+  }
+
+  if (
+    combined.includes('popup-closed-by-user') ||
+    combined.includes('cancelled-popup-request')
+  ) {
+    return 'Sign-in was cancelled. Please try again when ready.';
+  }
+
+  if (combined.includes('popup-blocked')) {
+    return 'Sign-in popup was blocked by your browser. Please allow popups and try again.';
+  }
+
+  if (combined.includes('user-disabled')) {
+    return 'This account has been disabled. Please contact epeexofficial@gmail.com.';
+  }
+
+  if (combined.includes('requires-recent-login')) {
+    return 'For security, please log out and sign in again to continue.';
+  }
+
+  if (combined.includes('permission-denied')) {
+    return 'You do not have permission to perform this action.';
+  }
+
+  // Never expose raw Firebase or internal SDK error strings to users
+  if (
+    !rawMessage ||
+    rawMessage.toLowerCase().includes('firebase') ||
+    /\(auth\/|\(firestore\//i.test(rawMessage)
+  ) {
+    return fallback;
+  }
+
+  return rawMessage;
+}

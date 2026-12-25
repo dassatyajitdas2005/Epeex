@@ -1,116 +1,162 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
-  CheckCircle2,
   ChevronLeft,
   Crown,
-  FileText,
+  Download,
   Lock,
-  RotateCcw,
-  Sparkles,
+  Printer,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
+import { useTheme } from '@/contexts/ThemeContext';
+import { CONSUMER_BRAND_BLUEPRINT_CONTENT } from '@/data/consumerBrandBlueprint';
 
-interface BlueprintSection {
-  id: string;
-  monthLabel: string;
-  title: string;
-  prompt: string;
-  placeholder: string;
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-bold text-[#111827] dark-inline-strong">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
 }
 
-const BLUEPRINT_SECTIONS: BlueprintSection[] = [
-  {
-    id: 'foundation',
-    monthLabel: 'Month 1 · Foundation & Business Creation (Modules 01–08)',
-    title: '1. Problem, Customer & Business Model',
-    prompt:
-      'Define the real customer problem you discovered, your Ideal Customer Profile (ICP), core value proposition, and how your business creates, delivers, and captures value.',
-    placeholder:
-      'e.g. Target customer, core problem, Business Model Canvas summary, and key MVP assumption...',
-  },
-  {
-    id: 'product-strategy',
-    monthLabel: 'Month 2 · Product, Strategy, Growth & Operations (Modules 09–16)',
-    title: '2. Product Architecture, Competitive Moat & Go-To-Market',
-    prompt:
-      'Outline your V1 product scope (MoSCoW), your competitive positioning & economic moat, marketing/sales acquisition funnel, and unit economics / break-even plan.',
-    placeholder:
-      'e.g. V1 core features, differentiation/moat, acquisition channel, pricing & cash-flow plan...',
-  },
-  {
-    id: 'operations-scaling',
-    monthLabel: 'Month 3 · Management, Technology & Scaling (Modules 17–24)',
-    title: '3. Legal, Leadership, Tech Stack, Risk & Scaling Roadmap',
-    prompt:
-      'Detail your legal & compliance structure, team & leadership plan, digital tools & analytics KPIs, top business risks, and 12-month expansion & sustainability plan.',
-    placeholder:
-      'e.g. Legal structure, key roles, KPIs, top 3 risks & mitigations, and Year 1 scaling milestones...',
-  },
-];
+type Block =
+  | { type: 'h1'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'hr' }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] }
+  | { type: 'table'; headers: string[]; rows: string[][] }
+  | { type: 'p'; text: string };
 
-const STORAGE_KEY = 'epeex_business_blueprint_v1';
+function parseBlueprintMarkdown(md: string): Block[] {
+  const lines = md.split('\n');
+  const blocks: Block[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const raw = lines[i];
+    const line = raw.trim();
+
+    if (!line) {
+      i += 1;
+      continue;
+    }
+
+    if (line === '---') {
+      blocks.push({ type: 'hr' });
+      i += 1;
+      continue;
+    }
+
+    if (line.startsWith('# ')) {
+      blocks.push({ type: 'h1', text: line.slice(2).trim() });
+      i += 1;
+      continue;
+    }
+
+    if (line.startsWith('## ')) {
+      blocks.push({ type: 'h2', text: line.slice(3).trim() });
+      i += 1;
+      continue;
+    }
+
+    if (line.startsWith('### ')) {
+      blocks.push({ type: 'h3', text: line.slice(4).trim() });
+      i += 1;
+      continue;
+    }
+
+    // Markdown table
+    if (line.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) {
+      const parseCells = (row: string) =>
+        row
+          .trim()
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map((c) => c.trim());
+
+      const headers = parseCells(line);
+      i += 2; // skip separator row
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(parseCells(lines[i]));
+        i += 1;
+      }
+      blocks.push({ type: 'table', headers, rows });
+      continue;
+    }
+
+    // Bullet list
+    if (line.startsWith('- ')) {
+      const items: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('- ')) {
+        items.push(lines[i].trim().slice(2).trim());
+        i += 1;
+      }
+      blocks.push({ type: 'ul', items });
+      continue;
+    }
+
+    // Numbered list
+    if (/^\d+\.\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
+        i += 1;
+      }
+      blocks.push({ type: 'ol', items });
+      continue;
+    }
+
+    blocks.push({ type: 'p', text: line });
+    i += 1;
+  }
+
+  return blocks;
+}
 
 export const BusinessBlueprintPage: React.FC = () => {
   const navigate = useNavigate();
   const { effectiveRole } = useAuth();
   const { settings } = useCurriculum();
-  const { overallProgress } = useCurriculum();
-
-  const [projectTitle, setProjectTitle] = useState<string>('');
-  const [notes, setNotes] = useState<Record<string, string>>({});
-  const [savedNotice, setSavedNotice] = useState(false);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as {
-          projectTitle?: string;
-          notes?: Record<string, string>;
-        };
-        if (parsed.projectTitle) setProjectTitle(parsed.projectTitle);
-        if (parsed.notes) setNotes(parsed.notes);
-      }
-    } catch {
-      // Ignore malformed local storage
-    }
-  }, []);
-
-  const completedSections = useMemo(
-    () =>
-      BLUEPRINT_SECTIONS.filter((s) => (notes[s.id] ?? '').trim().length >= 20)
-        .length,
-    [notes]
-  );
-
-  const blueprintPercent = Math.round(
-    (completedSections / BLUEPRINT_SECTIONS.length) * 100
-  );
-
-  const handleSave = () => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ projectTitle, notes, updatedAt: new Date().toISOString() })
-    );
-    setSavedNotice(true);
-    window.setTimeout(() => setSavedNotice(false), 2500);
-  };
-
-  const handleReset = () => {
-    setProjectTitle('');
-    setNotes({});
-    localStorage.removeItem(STORAGE_KEY);
-  };
+  const { isDark } = useTheme();
 
   const hasBlueprintAccess = effectiveRole === 'pro' || effectiveRole === 'admin';
+  const blocks = useMemo(() => parseBlueprintMarkdown(CONSUMER_BRAND_BLUEPRINT_CONTENT), []);
+
+  const handleDownloadMarkdown = () => {
+    const blob = new Blob([CONSUMER_BRAND_BLUEPRINT_CONTENT], {
+      type: 'text/markdown;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Epeex-Consumer-Brand-Blueprint.md';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   if (!hasBlueprintAccess) {
     return (
-      <AppShell title="Business Blueprint Project">
+      <AppShell title="Epeex Blue Print">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-5">
           <button
             type="button"
@@ -118,18 +164,18 @@ export const BusinessBlueprintPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#FF5A5F] transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
-            Back to 12-Week Curriculum
+            Back to Learn
           </button>
 
           <Card className="p-6 sm:p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1F1] text-[#FF5A5F] border border-[#FFD6D8]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0F1E3E] to-[#2B1D36] text-[#FBBF24] border border-[#FF5A5F]/40">
               <Lock className="h-6 w-6" />
             </div>
             <h2 className="mt-4 font-display text-xl font-extrabold text-[#0F1E3E]">
-              Business Blueprint Locked
+              Epeex Blue Print Locked
             </h2>
             <p className="mt-2 max-w-md mx-auto text-sm text-slate-600 leading-relaxed">
-              The Business Blueprint Capstone Project is included with Epeex Pro (₹
+              The Complete Consumer Brand Blueprint is included with Epeex Pro (₹
               {settings.pricing.monthlyPriceInr} for 4 months), along with Modules 03–24.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -148,138 +194,229 @@ export const BusinessBlueprintPage: React.FC = () => {
   }
 
   return (
-    <AppShell title="Business Blueprint Project">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-        <button
-          type="button"
-          onClick={() => navigate('/learn')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#FF5A5F] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Back to 12-Week Curriculum
-        </button>
+    <AppShell title="Epeex Blue Print">
+      {/* Subtle Print-Only EPEEX Watermark */}
+      <div
+        aria-hidden="true"
+        className="hidden print:flex fixed inset-0 items-center justify-center pointer-events-none select-none z-0"
+      >
+        <span className="font-display text-[110px] font-black tracking-[0.22em] text-slate-900/[0.045] -rotate-[28deg]">
+          EPEEX
+        </span>
+      </div>
 
-        {/* Capstone Header Card */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#0F1E3E] to-[#1E293B] p-6 text-white shadow-md">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-            <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A5F]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Final Capstone · After Module 24
-              </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Business Blueprint Project
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Bring together everything from your 3-Month (12-Week) EPEEX journey
-                into one complete, investor- and execution-ready Business Blueprint.
-              </p>
-            </div>
-
-            <div className="shrink-0 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-left sm:text-right">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                Course Progress
-              </p>
-              <p className="font-display text-lg font-extrabold text-white">
-                {overallProgress.completedModules} / {overallProgress.totalModules} Modules
-              </p>
-              <p className="text-[11px] text-emerald-300 font-semibold">
-                Blueprint {blueprintPercent}% Complete
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Venture Name */}
-        <Card className="p-5 space-y-2 border-[#E5E7EB]">
-          <label
-            htmlFor="blueprint-title"
-            className="block font-display text-sm font-bold text-[#111827]"
-          >
-            Venture / Business Name
-          </label>
-          <input
-            id="blueprint-title"
-            type="text"
-            value={projectTitle}
-            onChange={(e) => setProjectTitle(e.target.value)}
-            placeholder="Enter your startup or business name..."
-            className="w-full rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#FF5A5F] focus:bg-white focus:outline-none transition-colors"
-          />
-        </Card>
-
-        {/* 3-Stage Blueprint Sections */}
-        <div className="space-y-4">
-          {BLUEPRINT_SECTIONS.map((section) => {
-            const val = notes[section.id] ?? '';
-            const isDone = val.trim().length >= 20;
-
-            return (
-              <Card key={section.id} className="p-5 space-y-3 border-[#E5E7EB]">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5A5F]">
-                      {section.monthLabel}
-                    </p>
-                    <h2 className="mt-0.5 font-display text-base sm:text-lg font-extrabold text-[#111827]">
-                      {section.title}
-                    </h2>
-                    <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                      {section.prompt}
-                    </p>
-                  </div>
-                  {isDone && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      Drafted
-                    </span>
-                  )}
-                </div>
-
-                <textarea
-                  rows={5}
-                  value={val}
-                  onChange={(e) =>
-                    setNotes((prev) => ({ ...prev, [section.id]: e.target.value }))
-                  }
-                  placeholder={section.placeholder}
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-slate-50/70 p-3.5 text-sm text-[#111827] focus:border-[#FF5A5F] focus:bg-white focus:outline-none transition-colors leading-relaxed"
-                />
-              </Card>
-            );
-          })}
-        </div>
-
-        {/* Save / Reset Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <Button
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5 print:max-w-none print:px-0 print:py-0">
+        {/* Top Controls (hidden when printing) */}
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
+          <button
             type="button"
-            variant="secondary"
-            size="sm"
-            onClick={handleReset}
-            className="text-slate-600"
+            onClick={() => navigate('/learn')}
+            className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              isDark
+                ? 'text-slate-300 hover:text-[#FF5A5F]'
+                : 'text-slate-500 hover:text-[#FF5A5F]'
+            }`}
           >
-            <RotateCcw className="h-4 w-4" />
-            Clear Draft
-          </Button>
+            <ChevronLeft className="h-4 w-4" />
+            Back to Learn
+          </button>
 
-          <div className="flex items-center gap-3">
-            {savedNotice && (
-              <span className="text-xs font-bold text-emerald-600">
-                Blueprint saved locally!
-              </span>
-            )}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleDownloadMarkdown}
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download
+            </Button>
             <Button
               type="button"
               size="sm"
-              onClick={handleSave}
-              className="bg-[#FF5A5F] text-white hover:bg-[#E0484D]"
+              onClick={() => window.print()}
             >
-              <FileText className="h-4 w-4" />
-              Save Business Blueprint
+              <Printer className="h-3.5 w-3.5" />
+              Print / Save PDF
             </Button>
           </div>
         </div>
+
+        {/* Ultra-Premium Pro Executive Cover */}
+        <div className="relative overflow-hidden rounded-3xl border border-[#FF5A5F]/40 bg-gradient-to-br from-[#0B1120] via-[#192848] to-[#2B1D36] p-6 sm:p-8 text-white shadow-xl print:border print:border-slate-300 print:bg-white print:text-[#111827] print:shadow-none">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBBF24]/15 border border-[#FBBF24]/40 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#FDE68A] print:text-[#111827] print:border-slate-300">
+              <Crown className="h-3.5 w-3.5" />
+              Epeex Pro · Executive Edition
+            </span>
+            <span className="text-[11px] font-semibold text-slate-300 print:text-slate-600">
+              EPEEX
+            </span>
+          </div>
+
+          <h1 className="mt-4 font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Epeex Blue Print
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl print:text-slate-700">
+            The Complete Consumer Brand Blueprint — From Finding a Market Opportunity to
+            Building, Funding and Scaling a Powerful Consumer Brand.
+          </p>
+        </div>
+
+        {/* Premium Editorial Document Body */}
+        <Card
+          className={`p-6 sm:p-10 space-y-4 leading-relaxed print:border-none print:shadow-none print:p-0 ${
+            isDark
+              ? 'border-[#263248] bg-[#0E1525] text-slate-200'
+              : 'border-[#E5E7EB] bg-white text-[#1F2937]'
+          }`}
+        >
+          {blocks.map((block, idx) => {
+            if (block.type === 'hr') {
+              return (
+                <hr
+                  key={idx}
+                  className={`my-6 ${
+                    isDark ? 'border-slate-800' : 'border-slate-200'
+                  } print:border-slate-300`}
+                />
+              );
+            }
+
+            if (block.type === 'h1') {
+              if (idx === 0) return null; // Covered by executive banner
+              return (
+                <h2
+                  key={idx}
+                  className={`pt-4 font-display text-xl sm:text-2xl font-extrabold tracking-tight border-b pb-2 ${
+                    isDark
+                      ? 'text-white border-slate-800'
+                      : 'text-[#0F1E3E] border-slate-200'
+                  } print:text-[#111827] print:border-slate-300`}
+                >
+                  {block.text}
+                </h2>
+              );
+            }
+
+            if (block.type === 'h2') {
+              if (idx === 1) return null; // Subtitle covered by executive banner
+              return (
+                <h3
+                  key={idx}
+                  className={`pt-3 font-display text-base sm:text-lg font-bold ${
+                    isDark ? 'text-[#FDA4AF]' : 'text-[#FF5A5F]'
+                  } print:text-[#111827]`}
+                >
+                  {block.text}
+                </h3>
+              );
+            }
+
+            if (block.type === 'h3') {
+              return (
+                <h4
+                  key={idx}
+                  className={`pt-2 font-display text-sm sm:text-base font-bold ${
+                    isDark ? 'text-slate-100' : 'text-[#111827]'
+                  }`}
+                >
+                  {block.text}
+                </h4>
+              );
+            }
+
+            if (block.type === 'ul') {
+              return (
+                <ul
+                  key={idx}
+                  className={`list-disc pl-5 space-y-1.5 text-sm sm:text-[15px] ${
+                    isDark ? 'text-slate-300' : 'text-slate-700'
+                  } print:text-[#1F2937]`}
+                >
+                  {block.items.map((item, j) => (
+                    <li key={j}>{renderInlineBold(item)}</li>
+                  ))}
+                </ul>
+              );
+            }
+
+            if (block.type === 'ol') {
+              return (
+                <ol
+                  key={idx}
+                  className={`list-decimal pl-5 space-y-1.5 text-sm sm:text-[15px] ${
+                    isDark ? 'text-slate-300' : 'text-slate-700'
+                  } print:text-[#1F2937]`}
+                >
+                  {block.items.map((item, j) => (
+                    <li key={j}>{renderInlineBold(item)}</li>
+                  ))}
+                </ol>
+              );
+            }
+
+            if (block.type === 'table') {
+              return (
+                <div
+                  key={idx}
+                  className={`my-3 overflow-x-auto rounded-xl border ${
+                    isDark ? 'border-slate-800' : 'border-slate-200'
+                  } print:border-slate-300`}
+                >
+                  <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                    <thead>
+                      <tr
+                        className={
+                          isDark
+                            ? 'bg-slate-800/80 text-white'
+                            : 'bg-[#FAF8F5] text-[#111827]'
+                        }
+                      >
+                        {block.headers.map((h, hi) => (
+                          <th key={hi} className="px-3.5 py-2.5 font-bold">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody
+                      className={`divide-y ${
+                        isDark ? 'divide-slate-800' : 'divide-slate-100'
+                      }`}
+                    >
+                      {block.rows.map((row, ri) => (
+                        <tr key={ri}>
+                          {row.map((cell, ci) => (
+                            <td
+                              key={ci}
+                              className={`px-3.5 py-2.5 ${
+                                ci === 0 ? 'font-semibold' : ''
+                              }`}
+                            >
+                              {renderInlineBold(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+
+            return (
+              <p
+                key={idx}
+                className={`text-sm sm:text-[15.5px] leading-[1.75] ${
+                  isDark ? 'text-slate-200' : 'text-slate-700'
+                } print:text-[#1F2937]`}
+              >
+                {renderInlineBold(block.text)}
+              </p>
+            );
+          })}
+        </Card>
       </div>
     </AppShell>
   );

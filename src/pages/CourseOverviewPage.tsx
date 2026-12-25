@@ -3,6 +3,7 @@ import { ArrowRight, ChevronLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button, Card } from '@/components/ui/Primitives';
+import { useTheme } from '@/contexts/ThemeContext';
 
 const MODULE_PHASES = [
   {
@@ -118,6 +119,7 @@ function StarPointDoodle({ className }: { className?: string }) {
 
 export const CourseOverviewPage: React.FC = () => {
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   return (
     <AppShell title="Course Overview">
@@ -135,14 +137,11 @@ export const CourseOverviewPage: React.FC = () => {
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5A5F]">
-                  Course Overview
-                </p>
-                <h1 className="font-display text-lg sm:text-2xl font-extrabold leading-tight mt-0.5">
-                  BEFORE YOU BEGIN, LET ME TELL YOU SOMETHING.
+                <h1 className="font-display text-lg sm:text-2xl font-extrabold leading-tight">
+                  WELCOME TO EPEEX
                 </h1>
                 <p className="mt-1.5 text-xs sm:text-sm font-semibold text-amber-200">
-                  A Personal Message from the Founder of EPEEX
+                  A Personal Message from Satyajit
                 </p>
               </div>
             </div>
@@ -333,6 +332,180 @@ export const CourseOverviewPage: React.FC = () => {
           </p>
         </Card>
 
+        {/* Explore the EPEEX Business Dictionary */}
+        <Card className="p-5 sm:p-6 space-y-3.5 text-[15.5px] leading-[1.7] text-slate-700">
+          <div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+              Explore the EPEEX Business Dictionary
+            </h2>
+            <BrushUnderline color="#FF5A5F" />
+          </div>
+          <p>
+            While learning business, you will frequently encounter terms such as Revenue, Profit,
+            Cash Flow, ROI, CAC, LTV, Gross Margin and many others.
+          </p>
+          <p>
+            Sometimes, understanding these terms is just as important as understanding the main
+            concept.
+          </p>
+          <p>
+            That&apos;s why EPEEX includes a <strong className="text-[#0F1E3E]">Business Dictionary</strong> — a dedicated
+            reference library to help you understand the language of business.
+          </p>
+          <p className="font-semibold text-[#0F1E3E]">What will you find in the Dictionary?</p>
+          <ul className="space-y-2 text-[15px]">
+            {[
+              { label: 'Business Terms:', text: 'Important terminology used in entrepreneurship and management.' },
+              { label: 'Meaning:', text: 'Simple and clear definitions of each term.' },
+              { label: 'Detailed Explanation:', text: 'Understand what a term actually means and why it matters.' },
+              { label: 'Real-World Examples:', text: 'Connect terminology with actual business situations.' },
+              { label: 'Business Applications:', text: 'Understand how companies and founders use these concepts.' },
+              { label: 'Related Terms:', text: 'Discover other concepts connected to what you are learning.' },
+            ].map((item) => (
+              <li key={item.label} className="flex items-start gap-2.5">
+                <StarPointDoodle className="mt-1" />
+                <span>
+                  <strong className="text-[#0F1E3E]">{item.label}</strong> {item.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="font-semibold text-[#0F1E3E]">How should you use it?</p>
+          <p>
+            Whenever you encounter an unfamiliar business term in a module, explore it in the
+            Dictionary. You can also use it for revision, improving your business vocabulary and
+            understanding professional business conversations.
+          </p>
+          <p>
+            For example, if you are learning Marketing and come across Customer Acquisition Cost
+            (CAC), you can explore its meaning, calculation and practical importance in the
+            Dictionary.
+          </p>
+          <p>
+            Think of it as your personal business reference library. You don&apos;t need to
+            complete it separately; use it whenever you need clarity.
+          </p>
+        </Card>
+
+        {/* Discover EPEEX Business Blueprints */}
+        <Card className="p-5 sm:p-6 space-y-3.5 text-[15.5px] leading-[1.7] text-slate-700">
+          <div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+              Discover EPEEX Business Blueprints
+            </h2>
+            <BrushUnderline color="#FF5A5F" />
+          </div>
+          <p>
+            Learning individual business concepts is important. But understanding how multiple
+            concepts connect and work together in a real business is even more valuable.
+          </p>
+          <p>
+            That&apos;s where <strong className="text-[#0F1E3E]">EPEEX Business Blueprints</strong> come in.
+          </p>
+          <p>
+            A Blueprint is a detailed learning resource focused on a particular business subject,
+            industry or process. It takes you beyond basic definitions and helps you understand the
+            bigger picture.
+          </p>
+          <p className="font-semibold text-[#0F1E3E]">What can a Blueprint include?</p>
+          <ul className="space-y-2 text-[15px]">
+            {[
+              'Introduction and fundamentals.',
+              'Important business terminology.',
+              'Core concepts and detailed explanations.',
+              'Step-by-step processes.',
+              'Business frameworks and strategic models.',
+              'Real company examples and case studies.',
+              'Financial calculations and practical methods.',
+              'Common mistakes and business challenges.',
+              'Practical applications for founders.',
+              'Key takeaways and learning points.',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <StarPointDoodle className="mt-1" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="font-semibold text-[#0F1E3E]">For example: Consumer Brand Blueprint</p>
+          <p>
+            Instead of learning branding, marketing, pricing and distribution as completely separate
+            topics, this Blueprint connects them to explain how a consumer brand is built and
+            scaled.
+          </p>
+          <p>
+            You can explore market opportunities, customer behaviour, product positioning, brand
+            differentiation, customer acquisition, distribution, unit economics, profitability and
+            business expansion together.
+          </p>
+          <p className="font-semibold text-[#0F1E3E]">How should you use Blueprints?</p>
+          <p>
+            Choose a subject you want to explore more deeply. Start with its fundamentals,
+            understand the terminology, study the frameworks and real company examples, and then
+            connect the learning with practical business situations.
+          </p>
+          <p>
+            Blueprints are designed for deeper exploration. They are not simply fill-in-the-blank
+            business plan templates or replacements for the 24 core modules.
+          </p>
+        </Card>
+
+        {/* How These Three Learning Resources Work Together */}
+        <Card className="p-5 sm:p-6 space-y-4 text-[15.5px] leading-[1.7] text-slate-700">
+          <div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+              How These Three Learning Resources Work Together
+            </h2>
+            <BrushUnderline color="#FF5A5F" />
+          </div>
+          <p>EPEEX brings three complementary learning resources together:</p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              {
+                num: '1',
+                title: 'Core Modules — Learn the Business',
+                desc: 'Your structured learning journey through 24 essential areas of entrepreneurship.',
+              },
+              {
+                num: '2',
+                title: 'Business Dictionary — Understand the Language of Business',
+                desc: 'Your reference library for learning business terminology and concepts.',
+              },
+              {
+                num: '3',
+                title: 'Business Blueprints — Explore Business in Depth',
+                desc: 'Detailed learning resources that connect multiple concepts, frameworks and real-world applications.',
+              },
+            ].map((res) => (
+              <div
+                key={res.num}
+                className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 space-y-1.5"
+              >
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FFE4E6] text-xs font-extrabold text-[#BE123C]">
+                  {res.num}
+                </span>
+                <p className="font-display text-sm font-extrabold text-[#0F1E3E]">
+                  {res.num}. {res.title}
+                </p>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                  {res.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p>
+            For example, while studying Marketing &amp; Branding, you can use the Dictionary to
+            understand marketing terminology and explore a relevant Blueprint to understand how
+            branding, positioning, customer acquisition and business growth connect.
+          </p>
+          <p>
+            Together, these resources help you move from understanding individual concepts to seeing
+            how businesses actually work.
+          </p>
+        </Card>
+
         {/* One Thing I Want You to Understand */}
         <Card className="p-5 sm:p-6 space-y-3.5 text-[15.5px] leading-[1.7] text-slate-700">
           <div>
@@ -457,9 +630,17 @@ export const CourseOverviewPage: React.FC = () => {
         </Card>
 
         {/* A Final Message From Me */}
-        <Card className="bg-gradient-to-br from-[#FFFBEB] via-white to-[#ECFDF5] border-[#FDE68A] p-5 sm:p-6 space-y-3.5 text-[15.5px] leading-[1.7] text-slate-700">
+        <Card
+          className={`p-5 sm:p-6 space-y-3.5 text-[15.5px] leading-[1.7] ${isDark
+            ? 'bg-gradient-to-br from-[#2B2310] via-[#161923] to-[#10231E] border-[#F59E0B]/45 text-slate-200'
+            : 'bg-gradient-to-br from-[#FFFBEB] via-white to-[#ECFDF5] border-[#FDE68A] text-slate-700'
+            }`}
+        >
           <div>
-            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0F1E3E] leading-snug">
+            <h2
+              className={`font-display text-lg sm:text-xl font-extrabold leading-snug ${isDark ? 'text-[#FEF3C7]' : 'text-[#0F1E3E]'
+                }`}
+            >
               A Final Message From Me
             </h2>
             <BrushUnderline color="#FF5A5F" />
@@ -482,17 +663,31 @@ export const CourseOverviewPage: React.FC = () => {
             you once considered simple is actually much more complex.
           </p>
           <p>That&apos;s how learning should feel.</p>
-          <div className="rounded-xl border border-[#FDE68A] bg-white/90 px-4 py-3 text-[14.5px] font-bold text-[#0F1E3E]">
+          <div
+            className={`rounded-xl border px-4 py-3 text-[14.5px] font-bold ${isDark
+              ? 'border-[#F59E0B]/45 bg-[#241D0D]/90 text-[#FEF3C7]'
+              : 'border-[#FDE68A] bg-white/90 text-[#0F1E3E]'
+              }`}
+          >
             You don&apos;t need to become a billionaire to prove that this journey was worthwhile.
             You need to become someone who can identify problems, think independently, make informed
             decisions and create meaningful value.
           </div>
           <p>So, Founder, are you ready to begin?</p>
           <p>Let&apos;s build your understanding of business, one lesson at a time.</p>
-          <p className="font-extrabold text-[#0F1E3E]">Welcome to EPEEX.</p>
-          <div className="pt-2 border-t border-amber-200/70 text-sm text-[#0F1E3E]">
+          <p className={`font-extrabold ${isDark ? 'text-[#FDE68A]' : 'text-[#0F1E3E]'}`}>
+            Welcome to EPEEX.
+          </p>
+          <div
+            className={`pt-2 border-t text-sm ${isDark
+              ? 'border-amber-500/25 text-[#FEF3C7]'
+              : 'border-amber-200/70 text-[#0F1E3E]'
+              }`}
+          >
             <p className="italic font-semibold">— Satyajit Das</p>
-            <p className="italic text-slate-600">Founder, EPEEX</p>
+            <p className={`italic ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              Founder, EPEEX
+            </p>
           </div>
         </Card>
 

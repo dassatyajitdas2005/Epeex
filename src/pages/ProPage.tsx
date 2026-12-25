@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Clock, Copy, ExternalLink, FileText, Info, Mail, Printer, Receipt, Send, ShieldCheck, X } from 'lucide-react';
+import { Check, Clock, Copy, Download, ExternalLink, FileText, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
   addDoc,
@@ -18,7 +18,7 @@ import { Badge, Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { db } from '@/lib/firebase';
-import { formatCurrencyInr, formatReadableDate } from '@/lib/utils';
+import { formatCurrencyInr, formatReadableDate, getFriendlyErrorMessage } from '@/lib/utils';
 import { TERMS_VERSION } from '@/pages/TermsPage';
 import { fetchUserPayments } from '@/services/subscriptionService';
 import type { PaymentRecord } from '@/types';
@@ -208,7 +208,7 @@ export const ProPage: React.FC = () => {
     } catch (err) {
       setStatusMessage({
         type: 'error',
-        text: err instanceof Error ? err.message : 'Unable to update payment request.',
+        text: getFriendlyErrorMessage(err, 'Unable to update payment request.'),
       });
     } finally {
       setProcessingRequestId(null);
@@ -365,10 +365,10 @@ export const ProPage: React.FC = () => {
     } catch (err) {
       setStatusMessage({
         type: 'error',
-        text:
-          err instanceof Error
-            ? err.message
-            : 'Unable to submit payment reference. Please try again or email epeexofficial@gmail.com.',
+        text: getFriendlyErrorMessage(
+          err,
+          'Unable to submit payment reference. Please try again or email epeexofficial@gmail.com.'
+        ),
       });
     } finally {
       setSubmittingUtr(false);
@@ -486,9 +486,9 @@ export const ProPage: React.FC = () => {
               <div className="grid grid-cols-3 gap-2">
                 <a
                   href={GPAY_LINK}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
-                  <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
                     <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
                     <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
@@ -498,37 +498,53 @@ export const ProPage: React.FC = () => {
                 </a>
                 <a
                   href={PHONEPE_LINK}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
-                  <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="11" fill="#5F259F" />
-                    <path
+                    <text
+                      x="12"
+                      y="16.2"
+                      textAnchor="middle"
                       fill="#FFFFFF"
-                      d="M14.8 7.5H9.4v1.6h2.2c.9 0 1.5.5 1.6 1.3H9.4v1.5h3.7c-.2.8-.9 1.3-1.8 1.3H9.4v1.6l3.4 3.7h2.3l-3.1-3.3c1.6-.3 2.7-1.4 2.9-3.3h1.3v-1.5h-1.3c-.1-.5-.2-.9-.4-1.3h1.7V7.5Z"
-                    />
+                      fontSize="13.5"
+                      fontWeight="800"
+                      fontFamily="sans-serif"
+                    >
+                      पे
+                    </text>
                   </svg>
                   <span>PhonePe</span>
                 </a>
                 <a
                   href={PAYTM_LINK}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-1.5 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
-                  <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="1" y="4" width="22" height="16" rx="4" fill="#002970" />
-                    <path fill="#00BAF2" d="M12 4h7a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7V4Z" />
+                  <svg className="h-4 w-11 shrink-0" viewBox="0 0 64 20" aria-hidden="true">
                     <text
-                      x="12"
-                      y="15"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="9"
-                      fontWeight="800"
+                      x="4"
+                      y="14"
+                      fill={isDark ? '#FFFFFF' : '#002970'}
+                      fontSize="14"
+                      fontWeight="900"
                       fontFamily="sans-serif"
+                      letterSpacing="-0.5"
                     >
-                      ₹
+                      Pay
                     </text>
+                    <text
+                      x="30"
+                      y="14"
+                      fill="#00BAF2"
+                      fontSize="14"
+                      fontWeight="900"
+                      fontFamily="sans-serif"
+                      letterSpacing="-0.5"
+                    >
+                      tm
+                    </text>
+                    <rect x="4" y="17" width="46" height="2.2" rx="1.1" fill="#00BAF2" />
                   </svg>
-                  <span>Paytm</span>
                 </a>
               </div>
 
@@ -1214,10 +1230,69 @@ export const ProPage: React.FC = () => {
                   <Button
                     type="button"
                     size="sm"
-                    onClick={() => window.print()}
+                    onClick={() => {
+                      const inv = selectedInvoice;
+                      const dateStr = formatReadableDate(inv.dateIso);
+                      const timeStr = formatStepTime(inv.dateIso);
+                      const statusText =
+                        inv.status === 'paid'
+                          ? 'PAID · VERIFIED'
+                          : inv.status === 'rejected'
+                            ? 'REJECTED'
+                            : 'PENDING VERIFICATION';
+                      const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EPEEX Invoice #${inv.invoiceNo}</title>
+<style>
+  body { font-family: Inter, Segoe UI, Arial, sans-serif; background: #FAF8F5; color: #111827; padding: 32px 16px; margin: 0; }
+  .card { max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden; }
+  .head { padding: 20px 24px; background: #FFF8F8; border-bottom: 1px solid #F1F5F9; }
+  .brand { font-size: 20px; font-weight: 800; color: #FF5A5F; margin: 0; }
+  .sub { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #64748B; text-transform: uppercase; margin: 4px 0 0; }
+  .body { padding: 24px; font-size: 13px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .box { background: #FAF8F5; border: 1px solid #F1F5F9; border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; margin-bottom: 18px; }
+  .label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748B; margin: 0 0 4px; }
+  .total { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <p class="brand">EPEEX</p>
+      <p class="sub">Official Payment Receipt</p>
+    </div>
+    <div class="body">
+      <div class="row">
+        <div><p class="label">Invoice No.</p><strong>#${inv.invoiceNo}</strong></div>
+        <span class="badge">${statusText}</span>
+      </div>
+      <div class="box">
+        <div><p class="label">Billed To</p><strong>${inv.customerName}</strong><br/><span style="color:#64748B">${inv.customerEmail}</span></div>
+        <div style="text-align:right"><p class="label">Date &amp; Time</p><strong>${dateStr}</strong><br/><span style="color:#64748B">${timeStr}</span></div>
+      </div>
+      <div class="row" style="border-bottom:1px solid #E5E7EB;padding-bottom:8px;margin-bottom:8px;"><span class="label">Description</span><span class="label">Amount</span></div>
+      <div class="row"><div><strong>${inv.title}</strong><br/><span style="color:#64748B;font-family:monospace">UTR / Ref: ${inv.utrOrId}</span></div><strong>${formatCurrencyInr(inv.amount)}.00</strong></div>
+      <div class="total"><strong style="font-size:12px">TOTAL PAID (UPI)</strong><strong style="font-size:18px;color:#059669">${formatCurrencyInr(inv.amount)}.00</strong></div>
+      <p style="margin-top:18px;font-size:11px;color:#64748B;text-align:center">Support: epeexofficial@gmail.com</p>
+    </div>
+  </div>
+</body>
+</html>`;
+                      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = `EPEEX-Invoice-${inv.invoiceNo}.html`;
+                      a.click();
+                      URL.revokeObjectURL(url);
+                    }}
                   >
-                    <Printer className="h-3.5 w-3.5" />
-                    Print / Save PDF
+                    <Download className="h-3.5 w-3.5" />
+                    Download
                   </Button>
                 </div>
               </div>

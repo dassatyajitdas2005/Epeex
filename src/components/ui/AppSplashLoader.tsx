@@ -1,25 +1,38 @@
 import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 
 export const AppSplashLoader: React.FC = () => {
+  const { loading: authLoading } = useAuth();
   const { isDark } = useTheme();
+  const [minDelayDone, setMinDelayDone] = useState(false);
   const [fading, setFading] = useState(false);
   const [hidden, setHidden] = useState(false);
 
+  // Short crisp splash (850ms), then wait until auth finishes (or max 4.5s) so there is no second loader
   useEffect(() => {
-    const fadeTimer = window.setTimeout(() => {
+    const minTimer = window.setTimeout(() => {
+      setMinDelayDone(true);
+    }, 850);
+    const maxTimer = window.setTimeout(() => {
       setFading(true);
-    }, 2700);
-
-    const hideTimer = window.setTimeout(() => {
-      setHidden(true);
-    }, 3000);
+      window.setTimeout(() => setHidden(true), 260);
+    }, 4500);
 
     return () => {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(hideTimer);
+      window.clearTimeout(minTimer);
+      window.clearTimeout(maxTimer);
     };
   }, []);
+
+  useEffect(() => {
+    if (!minDelayDone || authLoading) return;
+    setFading(true);
+    const hideTimer = window.setTimeout(() => {
+      setHidden(true);
+    }, 260);
+    return () => window.clearTimeout(hideTimer);
+  }, [minDelayDone, authLoading]);
 
   if (hidden) return null;
 
@@ -27,11 +40,11 @@ export const AppSplashLoader: React.FC = () => {
     <div
       role="status"
       aria-label="Loading Epeex"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF8F5] transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF8F5] transition-opacity duration-250 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* 4-dot coral comet orbital loader matching user reference */}
+      {/* 4-dot coral comet orbital loader */}
       <svg
         className="h-24 w-24 animate-spin"
         style={{ animationDuration: '1.15s' }}
@@ -47,12 +60,10 @@ export const AppSplashLoader: React.FC = () => {
         </defs>
         {[0, 90, 180, 270].map((deg) => (
           <g key={deg} transform={`rotate(${deg} 60 60)`}>
-            {/* Tapered curved comet tail */}
             <path
               d="M 24 44 A 38 38 0 0 1 56 20 L 58 26 A 32 32 0 0 0 26 45 Z"
               fill="url(#cometTail)"
             />
-            {/* Coral dot head */}
             <circle cx="58" cy="23" r="6.5" fill="#FF5A5F" />
           </g>
         ))}

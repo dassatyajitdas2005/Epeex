@@ -128,8 +128,14 @@ export const LearnPage: React.FC = () => {
               <BookA className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
-                EPEEX Business Dictionary
+              <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors flex items-center gap-2">
+                <span>EPEEX Business Dictionary</span>
+                {effectiveRole !== 'pro' && effectiveRole !== 'admin' && (
+                  <Badge variant="amber" className="py-0 px-2 text-[10px]">
+                    <Lock className="h-2.5 w-2.5" />
+                    Pro
+                  </Badge>
+                )}
               </h2>
             </div>
           </div>
@@ -290,30 +296,21 @@ export const LearnPage: React.FC = () => {
               </section>
             ))}
 
-            {/* Business Blueprint Project — placed after the last module (Module 24) */}
+            {/* Epeex Blue Print — placed after the last module (Module 24) */}
             {(selectedWeek === 'All' || selectedWeek === 'Weeks 9 - 12') && (
-              <section className="pt-2 space-y-3">
-                <div className="flex justify-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5A5F]/30 bg-[#FFF1F1] px-3.5 py-1 text-xs font-bold text-[#FF5A5F]">
-                    Final Capstone · After Module 24
-                  </span>
-                </div>
-
+              <section className="pt-2">
                 <button
                   type="button"
                   onClick={() => navigate('/learn/blueprint')}
-                  className="w-full text-left rounded-2xl border-2 border-[#FF5A5F]/30 bg-gradient-to-br from-[#FFF8F8] to-white p-4 sm:p-5 shadow-[0_4px_14px_-2px_rgba(255,90,95,0.12)] hover:border-[#FF5A5F] transition-all flex items-center justify-between gap-3 cursor-pointer group"
+                  className="relative w-full overflow-hidden text-left rounded-2xl border border-[#FF5A5F]/40 bg-gradient-to-br from-[#0F1E3E] via-[#192848] to-[#2B1D36] p-5 sm:p-6 text-white shadow-lg hover:border-[#FF5A5F] hover:shadow-xl transition-all flex items-center justify-between gap-4 cursor-pointer group"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF5A5F] text-white">
-                      <FileText className="h-5 w-5" />
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5A5F] to-[#F59E0B] text-white shadow-md">
+                      <FileText className="h-5.5 w-5.5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A5F]">
-                        Capstone Project · After Module 24
-                      </p>
-                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors flex items-center gap-2">
-                        <span>Business Blueprint Project</span>
+                      <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+                        <span>Epeex Blue Print</span>
                         {effectiveRole !== 'pro' && effectiveRole !== 'admin' && (
                           <Badge variant="amber" className="py-0 px-2 text-[10px]">
                             <Lock className="h-2.5 w-2.5" />
@@ -321,12 +318,12 @@ export const LearnPage: React.FC = () => {
                           </Badge>
                         )}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        Synthesise all 24 modules into your complete, execution-ready Business Blueprint.
+                      <p className="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
+                        The Complete Consumer Brand Blueprint · Printable Pro Edition
                       </p>
                     </div>
                   </div>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F] group-hover:bg-[#FF5A5F] group-hover:text-white transition-colors">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white group-hover:bg-[#FF5A5F] transition-colors">
                     <ChevronRight className="h-4 w-4" />
                   </div>
                 </button>

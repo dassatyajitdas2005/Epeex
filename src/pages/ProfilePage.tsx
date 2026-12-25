@@ -22,6 +22,7 @@ import { Badge, Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { useTheme } from '@/contexts/ThemeContext';
+import { getFriendlyErrorMessage } from '@/lib/utils';
 
 export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
@@ -57,7 +58,7 @@ export const ProfilePage: React.FC = () => {
       setEditing(false);
       setFeedback('Profile updated.');
     } catch (err) {
-      setFeedback(err instanceof Error ? err.message : 'Unable to update profile.');
+      setFeedback(getFriendlyErrorMessage(err, 'Unable to update profile.'));
     } finally {
       setSaving(false);
     }
@@ -307,15 +308,26 @@ export const ProfilePage: React.FC = () => {
           </div>
         </Card>
 
-        {/* Refer / Invite a Friend via WhatsApp */}
-        <Card className="p-5 sm:p-6 space-y-3.5">
-          <div>
-            <h3 className="font-display text-sm sm:text-base font-bold text-[#111827]">
-              India Needs More Business Builders
-            </h3>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              India&apos;s future depends on creators, problem-solvers, and entrepreneurs. Invite a friend who dreams of building a real business.
-            </p>
+        {/* Refer / Invite a Friend via WhatsApp (Premium Share Card) */}
+        <Card className="relative overflow-hidden border border-[#FF5A5F]/35 bg-gradient-to-br from-[#0F1E3E] via-[#192848] to-[#132A2E] p-5 sm:p-6 text-white shadow-lg space-y-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#FF5A5F]/20 blur-2xl"
+          />
+
+          <div className="relative flex items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-white">
+                India Needs More Business Builders
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                India&apos;s future depends on creators, problem-solvers, and entrepreneurs. Invite a friend who dreams of building a real business.
+              </p>
+            </div>
+
+            <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 text-[#FF5A5F]">
+              <UserPlus className="h-5 w-5" />
+            </div>
           </div>
 
           <a
@@ -324,9 +336,27 @@ export const ProfilePage: React.FC = () => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#FF5A5F] px-5 py-3.5 font-display text-sm sm:text-base font-bold text-white shadow-sm hover:bg-[#E0484D] active:scale-[0.99] transition-all"
+            className="relative inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FF5A5F] to-[#F43F5E] px-5 py-3.5 font-display text-sm sm:text-base font-bold text-white shadow-md hover:brightness-105 active:scale-[0.99] transition-all"
           >
-            <UserPlus className="h-5 w-5" />
+            <svg
+              className="h-6 w-6 shrink-0 drop-shadow-xs"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                fill="#FFFFFF"
+                d="M16 3C8.82 3 3 8.82 3 16c0 2.48.7 4.88 2.02 6.96L3.3 28.7l5.9-1.66A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Z"
+              />
+              <path
+                fill="#25D366"
+                d="M16 5.2c-5.96 0-10.8 4.84-10.8 10.8 0 2.18.65 4.28 1.88 6.08l-.96 3.5 3.6-.98A10.74 10.74 0 0 0 16 26.8c5.96 0 10.8-4.84 10.8-10.8S21.96 5.2 16 5.2Z"
+              />
+              <path
+                fill="#FFFFFF"
+                d="M21.48 18.64c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+              />
+            </svg>
             <span>Invite a friend</span>
           </a>
         </Card>

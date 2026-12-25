@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_APP_SETTINGS } from '@/data/curriculum';
+import { getFriendlyErrorMessage } from '@/lib/utils';
 import { fetchCurriculumSnapshot } from '@/services/curriculumService';
 import {
   computeChapterProgress,
@@ -80,7 +81,7 @@ export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         setDataSource(snapshot.source);
         setIsFirestoreSeeded(snapshot.isFirestoreSeeded);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load curriculum.');
+        setError(getFriendlyErrorMessage(err, 'Unable to load curriculum. Please check your connection.'));
       } finally {
         setLoading(false);
       }

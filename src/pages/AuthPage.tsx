@@ -3,31 +3,13 @@ import { ArrowLeft, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
+import { getFriendlyErrorMessage } from '@/lib/utils';
 import { TERMS_VERSION } from '@/pages/TermsPage';
 
 type AuthMode = 'login' | 'signup' | 'forgot';
 
 function formatAuthError(err: unknown): string {
-  const code =
-    typeof err === 'object' && err !== null && 'code' in err
-      ? String((err as { code?: unknown }).code)
-      : '';
-  switch (code) {
-    case 'auth/invalid-credential':
-    case 'auth/wrong-password':
-    case 'auth/user-not-found':
-      return "Invalid email or password. If you created your account with Google, use 'Continue with Google' or click 'Forgot password?' to set a password.";
-    case 'auth/email-already-in-use':
-      return 'An account with this email already exists. Please sign in instead.';
-    case 'auth/invalid-email':
-      return 'Please enter a valid email address.';
-    case 'auth/weak-password':
-      return 'Password must be at least 6 characters.';
-    case 'auth/too-many-requests':
-      return 'Too many failed attempts. Please wait a moment and try again.';
-    default:
-      return err instanceof Error ? err.message : 'Authentication failed.';
-  }
+  return getFriendlyErrorMessage(err, 'Unable to sign in right now. Please try again.');
 }
 
 export const AuthPage: React.FC = () => {

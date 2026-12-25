@@ -398,3 +398,32 @@ html.dark .text-\[\#166534\] {
 .animate-pro-confetti {
   animation: proConfettiPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  main {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    padding: 14mm 16mm !important;
+  }
+}
