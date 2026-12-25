@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, ChevronRight, FileText, Lock } from 'lucide-react';
+import { BookA, BookOpen, ChevronRight, FileText, Lock } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -108,6 +108,28 @@ export const LearnPage: React.FC = () => {
             <div className="min-w-0">
               <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
                 Course Overview
+              </h2>
+            </div>
+          </div>
+
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF1F1] text-[#FF5A5F] group-hover:bg-[#FF5A5F] group-hover:text-white transition-colors">
+            <ChevronRight className="h-4 w-4" />
+          </div>
+        </button>
+
+        {/* EPEEX Business Dictionary Card (Below Course Overview) */}
+        <button
+          type="button"
+          onClick={() => navigate('/learn/dictionary')}
+          className="w-full text-left rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-5 shadow-[0_2px_10px_-2px_rgba(17,24,39,0.06)] hover:border-[#FF5A5F]/50 transition-all flex items-center justify-between gap-3 cursor-pointer group"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F1] text-[#FF5A5F] border border-[#FFD6D8]">
+              <BookA className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display text-base font-extrabold text-[#111827] group-hover:text-[#FF5A5F] transition-colors">
+                EPEEX Business Dictionary
               </h2>
             </div>
           </div>

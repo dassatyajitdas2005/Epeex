@@ -6,6 +6,7 @@ import { CurriculumProvider } from '@/contexts/CurriculumContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthPage } from '@/pages/AuthPage';
 import { BusinessBlueprintPage } from '@/pages/BusinessBlueprintPage';
+import { BusinessDictionaryPage } from '@/pages/BusinessDictionaryPage';
 import { BusinessIdeaDetailPage } from '@/pages/BusinessIdeaDetailPage';
 import { BusinessIdeasPage } from '@/pages/BusinessIdeasPage';
 import { ChapterDetailPage } from '@/pages/ChapterDetailPage';
@@ -43,6 +44,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<RootRoute />} />
             <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn/dictionary" element={<BusinessDictionaryPage />} />
             <Route path="/learn/overview" element={<CourseOverviewPage />} />
             <Route path="/learn/blueprint" element={<BusinessBlueprintPage />} />
             <Route path="/learn/module/:moduleId" element={<ModuleDetailPage />} />

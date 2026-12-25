@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Clock, Copy, ExternalLink, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
+import { Check, Clock, Copy, ExternalLink, FileText, Info, Mail, Printer, Receipt, Send, ShieldCheck, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
   addDoc,
@@ -24,6 +24,7 @@ import { fetchUserPayments } from '@/services/subscriptionService';
 import type { PaymentRecord } from '@/types';
 
 const UPI_ID = 'dassatyajitdas2005-2@okicici';
+const ADMIN_WHATSAPP_NUMBER = '917872624993';
 const PRO_AMOUNT_INR = 89;
 const PRO_DURATION_MONTHS = 4;
 const UPI_QUERY = `pa=${encodeURIComponent(UPI_ID)}&pn=Epeex&am=${PRO_AMOUNT_INR}.00&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
@@ -79,7 +80,20 @@ export const ProPage: React.FC = () => {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [upiRequests, setUpiRequests] = useState<UpiPaymentRequest[]>([]);
   const [adminRequests, setAdminRequests] = useState<UpiPaymentRequest[]>([]);
+  const [adminTab, setAdminTab] = useState<'pending' | 'approved'>('pending');
   const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
+  const [lastSubmittedWaLink, setLastSubmittedWaLink] = useState<string | null>(null);
+  const [selectedInvoice, setSelectedInvoice] = useState<{
+    invoiceNo: string;
+    title: string;
+    customerName: string;
+    customerEmail: string;
+    utrOrId: string;
+    amount: number;
+    durationLabel: string;
+    dateIso: string;
+    status: 'paid' | 'pending' | 'rejected';
+  } | null>(null);
 
   const isAdmin = effectiveRole === 'admin';
   const isPro = effectiveRole === 'pro' || isAdmin;
@@ -253,27 +267,100 @@ export const ProPage: React.FC = () => {
     }
 
     setSubmittingUtr(true);
+    setLastSubmittedWaLink(null);
     try {
+      const createdAt = new Date().toISOString();
+      const payerName =
+        profile?.displayName ||
+        firebaseUser.displayName ||
+        firebaseUser.email?.split('@')[0] ||
+        'Founder';
+      const payerEmail = profile?.email || firebaseUser.email || '';
+
       await addDoc(collection(db, 'paymentRequests'), {
         uid: firebaseUser.uid,
-        email: profile?.email || firebaseUser.email || '',
-        displayName:
-          profile?.displayName ||
-          firebaseUser.displayName ||
-          firebaseUser.email?.split('@')[0] ||
-          'Founder',
+        email: payerEmail,
+        displayName: payerName,
         utr: cleanedUtr,
         amount: PRO_AMOUNT_INR,
         durationMonths: PRO_DURATION_MONTHS,
         status: 'pending',
-        createdAt: new Date().toISOString(),
+        createdAt,
       });
+
+      const istDateTime = new Date(createdAt).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+
+      // Notify Admin Email (epeexofficial@gmail.com) immediately
+      let serverEmailSent = false;
+      try {
+        const idToken = await firebaseUser.getIdToken();
+        const notifyRes = await fetch('/api/notify-admin-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({
+            displayName: payerName,
+            email: payerEmail,
+            utr: cleanedUtr,
+            amount: PRO_AMOUNT_INR,
+            durationMonths: PRO_DURATION_MONTHS,
+            createdAt,
+          }),
+        });
+        if (notifyRes.ok) {
+          const data = (await notifyRes.json()) as { emailSent?: boolean };
+          serverEmailSent = Boolean(data.emailSent);
+        }
+      } catch {
+        // fallback below
+      }
+
+      if (!serverEmailSent) {
+        const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+        if (web3Key) {
+          void fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: web3Key,
+              subject: `New EPEEX Pro Payment: ₹${PRO_AMOUNT_INR} from ${payerName} (UTR: ${cleanedUtr})`,
+              from_name: 'EPEEX Payment Alert',
+              name: payerName,
+              email: payerEmail || 'noreply@epeex.in',
+              message: `New EPEEX Pro Payment!\nName: ${payerName}\nEmail: ${payerEmail}\nAmount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)\nUTR: ${cleanedUtr}\nDate & Time: ${istDateTime}`,
+            }),
+          }).catch(() => undefined);
+        }
+      }
+
+      const waText = [
+        `New EPEEX Pro Payment!`,
+        `Name: ${payerName}`,
+        `Email: ${payerEmail}`,
+        `Amount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)`,
+        `UTR: ${cleanedUtr}`,
+        `Date & Time: ${istDateTime}`,
+      ].join('\n');
+      setLastSubmittedWaLink(
+        `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`
+      );
+
       setUtrInput('');
       setShowQrCheckout(false);
       await loadUpiRequests(firebaseUser.uid);
       setStatusMessage({
         type: 'success',
-        text: 'Payment UTR submitted! Once verified, your confirmation email will be sent from epeexofficial@gmail.com (check your Gmail Spam folder too and tap "Report not spam").',
+        text: 'Payment UTR submitted & admin notified via email! Tap below to also send details on WhatsApp for fastest approval.',
       });
     } catch (err) {
       setStatusMessage({
@@ -293,16 +380,28 @@ export const ProPage: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {statusMessage && (
           <Card
-            className={`p-4 text-sm flex items-start gap-2.5 ${
-              statusMessage.type === 'success'
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                : statusMessage.type === 'error'
-                  ? 'border-rose-200 bg-rose-50 text-rose-900'
-                  : 'border-sky-200 bg-sky-50 text-sky-900'
-            }`}
+            className={`p-4 text-sm flex items-start gap-2.5 ${statusMessage.type === 'success'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : statusMessage.type === 'error'
+                ? 'border-rose-200 bg-rose-50 text-rose-900'
+                : 'border-sky-200 bg-sky-50 text-sky-900'
+              }`}
           >
             <Info className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-            <span>{statusMessage.text}</span>
+            <div className="space-y-2.5 flex-1">
+              <p>{statusMessage.text}</p>
+              {statusMessage.type === 'success' && lastSubmittedWaLink && (
+                <a
+                  href={lastSubmittedWaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-colors"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Send Details on WhatsApp (Fast Approval)
+                </a>
+              )}
+            </div>
           </Card>
         )}
 
@@ -463,75 +562,168 @@ export const ProPage: React.FC = () => {
           </div>
         )}
 
-        {/* Admin 1-Click UPI Approvals */}
-        {isAdmin && (
-          <Card className="p-5 sm:p-6 border-[#FFD6D8] space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#FF5A5F]" />
-                <h2 className="font-display text-base font-extrabold text-[#111827]">
-                  Admin · UPI Payment Approvals
-                </h2>
-              </div>
-              <Badge variant="neutral">
-                {adminRequests.filter((r) => r.status === 'pending').length} Pending
-              </Badge>
-            </div>
+        {/* Admin 1-Click UPI Approvals & Approved History */}
+        {isAdmin && (() => {
+          const pendingList = adminRequests.filter((r) => r.status === 'pending');
+          const approvedList = adminRequests
+            .filter((r) => r.status === 'approved')
+            .sort((a, b) => (b.reviewedAt || b.createdAt).localeCompare(a.reviewedAt || a.createdAt));
+          const totalApprovedAmount = approvedList.reduce((sum, r) => sum + (r.amount || 0), 0);
+          const visibleList = adminTab === 'pending' ? pendingList : approvedList;
 
-            {adminRequests.length === 0 ? (
-              <p className="text-xs text-slate-500">No UPI payment requests submitted yet.</p>
-            ) : (
-              <div className="divide-y divide-slate-100">
-                {adminRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          return (
+            <Card className="p-5 sm:p-6 border-[#FFD6D8] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-5 w-5 text-[#FF5A5F]" />
+                  <h2 className="font-display text-base font-extrabold text-[#111827]">
+                    Admin · UPI Payment Panel
+                  </h2>
+                </div>
+                <Badge variant="green">
+                  {approvedList.length} Confirmed · {formatCurrencyInr(totalApprovedAmount)}
+                </Badge>
+              </div>
+
+              {/* Two Admin Filter Buttons: Pending Approvals & Approved History */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAdminTab('pending')}
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${adminTab === 'pending'
+                    ? 'border-[#FF5A5F] bg-[#FF5A5F] text-white shadow-xs'
+                    : isDark
+                      ? 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-[#FF5A5F]/50'
+                      : 'border-[#E5E7EB] bg-[#FAF8F5] text-slate-700 hover:border-[#FF5A5F]/50'
+                    }`}
+                >
+                  <span>Pending Approvals</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${adminTab === 'pending'
+                      ? 'bg-white/20 text-white'
+                      : isDark
+                        ? 'bg-slate-700 text-slate-200'
+                        : 'bg-white text-[#111827] border border-slate-200'
+                      }`}
                   >
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#111827] truncate">
-                        {req.displayName} · <span className="font-normal text-slate-600">{req.email}</span>
-                      </p>
-                      <p className="mt-0.5 font-mono text-xs text-slate-700">
-                        UTR: <strong>{req.utr}</strong> · ₹{req.amount} ({req.durationMonths}m)
-                      </p>
-                      <p className="text-[11px] text-slate-400">
-                        {formatReadableDate(req.createdAt)}
-                      </p>
-                    </div>
+                    {pendingList.length}
+                  </span>
+                </button>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      {req.status === 'pending' ? (
-                        <>
-                          <Button
-                            type="button"
-                            size="sm"
-                            disabled={processingRequestId === req.id}
-                            onClick={() => void handleAdminDecision(req, 'approved')}
-                          >
-                            Approve (4m Pro)
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            disabled={processingRequestId === req.id}
-                            onClick={() => void handleAdminDecision(req, 'rejected')}
-                          >
-                            Reject
-                          </Button>
-                        </>
-                      ) : (
-                        <Badge variant={req.status === 'approved' ? 'green' : 'amber'}>
-                          {req.status === 'approved' ? 'Approved' : 'Rejected'}
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setAdminTab('approved')}
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${adminTab === 'approved'
+                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+                    : isDark
+                      ? 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-emerald-500/50'
+                      : 'border-[#E5E7EB] bg-[#FAF8F5] text-slate-700 hover:border-emerald-500/50'
+                    }`}
+                >
+                  <span>Approved</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${adminTab === 'approved'
+                      ? 'bg-white/20 text-white'
+                      : isDark
+                        ? 'bg-slate-700 text-slate-200'
+                        : 'bg-white text-[#111827] border border-slate-200'
+                      }`}
+                  >
+                    {approvedList.length}
+                  </span>
+                </button>
               </div>
-            )}
-          </Card>
-        )}
+
+              {visibleList.length === 0 ? (
+                <p className="text-xs text-slate-500 py-2">
+                  {adminTab === 'pending'
+                    ? 'No pending UPI payment approvals right now.'
+                    : 'No approved payments confirmed yet.'}
+                </p>
+              ) : (
+                <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+                  <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        <th className="px-3 py-2.5 w-14">Sl No.</th>
+                        <th className="px-3 py-2.5">User Name</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Amount</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Date</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Time</th>
+                        <th className="px-3 py-2.5 text-right whitespace-nowrap">
+                          {adminTab === 'pending' ? 'Action' : 'Status'}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {visibleList.map((req, index) => {
+                        const dateSource =
+                          req.status === 'approved' && req.reviewedAt
+                            ? req.reviewedAt
+                            : req.createdAt;
+                        return (
+                          <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
+                            <td className="px-3 py-3 font-semibold text-slate-500 tabular-nums">
+                              {index + 1}
+                            </td>
+                            <td className="px-3 py-3 min-w-[180px]">
+                              <p className="font-bold text-[#111827] truncate max-w-[220px]">
+                                {req.displayName}
+                              </p>
+                              <p className="text-[11px] text-slate-500 truncate max-w-[220px]">
+                                {req.email}
+                              </p>
+                              <p className="mt-0.5 font-mono text-[11px] text-slate-600">
+                                UTR: {req.utr}
+                              </p>
+                            </td>
+                            <td className="px-3 py-3 font-bold text-[#111827] whitespace-nowrap">
+                              {formatCurrencyInr(req.amount)}
+                              <span className="block text-[11px] font-normal text-slate-500">
+                                {req.durationMonths} Months
+                              </span>
+                            </td>
+                            <td className="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">
+                              {formatReadableDate(dateSource)}
+                            </td>
+                            <td className="px-3 py-3 text-xs font-medium text-slate-600 whitespace-nowrap tabular-nums">
+                              {formatStepTime(dateSource) || '—'}
+                            </td>
+                            <td className="px-3 py-3 text-right whitespace-nowrap">
+                              {req.status === 'pending' ? (
+                                <div className="inline-flex items-center gap-1.5">
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    disabled={processingRequestId === req.id}
+                                    onClick={() => void handleAdminDecision(req, 'approved')}
+                                  >
+                                    Approve
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    disabled={processingRequestId === req.id}
+                                    onClick={() => void handleAdminDecision(req, 'rejected')}
+                                  >
+                                    Reject
+                                  </Button>
+                                </div>
+                              ) : (
+                                <Badge variant="green">Confirmed</Badge>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </Card>
+          );
+        })()}
 
         {/* Payment Process Tracker */}
         {(() => {
@@ -546,59 +738,59 @@ export const ProPage: React.FC = () => {
             time: string;
             state: 'done' | 'active' | 'rejected' | 'pending';
           }> = [
-            {
-              title: 'Payment Initiated',
-              description: `Scan UPI QR or open any UPI app to pay ₹${PRO_AMOUNT_INR} for 4 months Pro.`,
-              time: latestReq ? formatStepTime(latestReq.createdAt) : '',
-              state: hasSubmitted ? 'done' : 'active',
-            },
-            {
-              title: 'UTR Submitted',
-              description: latestReq
-                ? `UTR ${latestReq.utr} submitted for ₹${latestReq.amount}.`
-                : 'Enter your UTR / Transaction ID after completing payment.',
-              time: latestReq ? formatStepTime(latestReq.createdAt) : '',
-              state: hasSubmitted ? 'done' : 'pending',
-            },
-            {
-              title: isRejected
-                ? 'Verification Failed'
-                : isApproved
-                  ? 'Confirmed'
-                  : 'Pending Verification',
-              description: isRejected
-                ? 'UTR could not be verified. Please re-check or email epeexofficial@gmail.com.'
-                : isApproved
-                  ? 'Your payment is confirmed and verified.'
-                  : latestReq
-                    ? 'Your payment is pending confirmation. Usually verified within 5–30 minutes.'
-                    : 'Admin verifies your UTR against UPI receipt.',
-              time: isApproved
-                ? formatStepTime(latestReq?.reviewedAt || subscription?.currentPeriodStart)
-                : isRejected
-                  ? formatStepTime(latestReq?.reviewedAt)
-                  : latestReq
-                    ? formatStepTime(latestReq.createdAt)
-                    : '',
-              state: isRejected
-                ? 'rejected'
-                : isApproved
-                  ? 'done'
-                  : latestReq
-                    ? 'active'
-                    : 'pending',
-            },
-            {
-              title: 'Pro Access Activated',
-              description: isApproved
-                ? 'All 24 modules, Business Blueprint & Dark Mode are unlocked.'
-                : 'All 24 modules & Dark Mode will unlock automatically once confirmed.',
-              time: isApproved
-                ? formatStepTime(latestReq?.reviewedAt || subscription?.currentPeriodStart)
-                : '',
-              state: isApproved ? 'done' : 'pending',
-            },
-          ];
+              {
+                title: 'Payment Initiated',
+                description: `Scan UPI QR or open any UPI app to pay ₹${PRO_AMOUNT_INR} for 4 months Pro.`,
+                time: latestReq ? formatStepTime(latestReq.createdAt) : '',
+                state: hasSubmitted ? 'done' : 'active',
+              },
+              {
+                title: 'UTR Submitted',
+                description: latestReq
+                  ? `UTR ${latestReq.utr} submitted for ₹${latestReq.amount}.`
+                  : 'Enter your UTR / Transaction ID after completing payment.',
+                time: latestReq ? formatStepTime(latestReq.createdAt) : '',
+                state: hasSubmitted ? 'done' : 'pending',
+              },
+              {
+                title: isRejected
+                  ? 'Verification Failed'
+                  : isApproved
+                    ? 'Confirmed'
+                    : 'Pending Verification',
+                description: isRejected
+                  ? 'UTR could not be verified. Please re-check or email epeexofficial@gmail.com.'
+                  : isApproved
+                    ? 'Your payment is confirmed and verified.'
+                    : latestReq
+                      ? 'Your payment is pending confirmation. Usually verified within 5–30 minutes.'
+                      : 'Admin verifies your UTR against UPI receipt.',
+                time: isApproved
+                  ? formatStepTime(latestReq?.reviewedAt || subscription?.currentPeriodStart)
+                  : isRejected
+                    ? formatStepTime(latestReq?.reviewedAt)
+                    : latestReq
+                      ? formatStepTime(latestReq.createdAt)
+                      : '',
+                state: isRejected
+                  ? 'rejected'
+                  : isApproved
+                    ? 'done'
+                    : latestReq
+                      ? 'active'
+                      : 'pending',
+              },
+              {
+                title: 'Pro Access Activated',
+                description: isApproved
+                  ? 'All 24 modules, Business Blueprint & Dark Mode are unlocked.'
+                  : 'All 24 modules & Dark Mode will unlock automatically once confirmed.',
+                time: isApproved
+                  ? formatStepTime(latestReq?.reviewedAt || subscription?.currentPeriodStart)
+                  : '',
+                state: isApproved ? 'done' : 'pending',
+              },
+            ];
 
           return (
             <Card className="p-5 sm:p-6">
@@ -606,9 +798,8 @@ export const ProPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Clock className="h-4.5 w-4.5 text-[#10B981]" />
                   <h2
-                    className={`font-display text-base font-bold ${
-                      isDark ? 'text-slate-100' : 'text-[#111827]'
-                    }`}
+                    className={`font-display text-base font-bold ${isDark ? 'text-slate-100' : 'text-[#111827]'
+                      }`}
                   >
                     Payment Process
                   </h2>
@@ -642,9 +833,8 @@ export const ProPage: React.FC = () => {
                       {/* Left Timestamp */}
                       <div className="w-16 shrink-0 pt-1 text-right">
                         <span
-                          className={`text-[11px] font-semibold tabular-nums ${
-                            isDark ? 'text-slate-400' : 'text-slate-500'
-                          }`}
+                          className={`text-[11px] font-semibold tabular-nums ${isDark ? 'text-slate-400' : 'text-slate-500'
+                            }`}
                         >
                           {step.time || '—'}
                         </span>
@@ -653,17 +843,16 @@ export const ProPage: React.FC = () => {
                       {/* Center Circle + Vertical Line */}
                       <div className="flex flex-col items-center">
                         <div
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
-                            step.state === 'done'
-                              ? 'bg-[#10B981] text-white shadow-xs'
-                              : step.state === 'active'
-                                ? 'bg-[#10B981]/15 text-[#10B981] ring-2 ring-[#10B981]'
-                                : step.state === 'rejected'
-                                  ? 'bg-rose-500 text-white'
-                                  : isDark
-                                    ? 'bg-slate-800 text-slate-500'
-                                    : 'bg-slate-200 text-slate-400'
-                          }`}
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${step.state === 'done'
+                            ? 'bg-[#10B981] text-white shadow-xs'
+                            : step.state === 'active'
+                              ? 'bg-[#10B981]/15 text-[#10B981] ring-2 ring-[#10B981]'
+                              : step.state === 'rejected'
+                                ? 'bg-rose-500 text-white'
+                                : isDark
+                                  ? 'bg-slate-800 text-slate-500'
+                                  : 'bg-slate-200 text-slate-400'
+                            }`}
                         >
                           {step.state === 'done' ? (
                             <Check className="h-3.5 w-3.5 stroke-[3]" />
@@ -676,13 +865,12 @@ export const ProPage: React.FC = () => {
 
                         {!isLast && (
                           <div
-                            className={`my-1 w-[2px] flex-1 min-h-[26px] ${
-                              step.state === 'done'
-                                ? 'bg-[#10B981]/60'
-                                : isDark
-                                  ? 'bg-slate-700'
-                                  : 'bg-slate-200'
-                            }`}
+                            className={`my-1 w-[2px] flex-1 min-h-[26px] ${step.state === 'done'
+                              ? 'bg-[#10B981]/60'
+                              : isDark
+                                ? 'bg-slate-700'
+                                : 'bg-slate-200'
+                              }`}
                           />
                         )}
                       </div>
@@ -690,22 +878,20 @@ export const ProPage: React.FC = () => {
                       {/* Right Content */}
                       <div className={`min-w-0 flex-1 ${isLast ? 'pb-0' : 'pb-5'}`}>
                         <p
-                          className={`text-sm font-bold leading-tight pt-1 ${
-                            step.state === 'pending'
-                              ? isDark
-                                ? 'text-slate-400'
-                                : 'text-slate-500'
-                              : isDark
-                                ? 'text-slate-100'
-                                : 'text-[#111827]'
-                          }`}
+                          className={`text-sm font-bold leading-tight pt-1 ${step.state === 'pending'
+                            ? isDark
+                              ? 'text-slate-400'
+                              : 'text-slate-500'
+                            : isDark
+                              ? 'text-slate-100'
+                              : 'text-[#111827]'
+                            }`}
                         >
                           {step.title}
                         </p>
                         <p
-                          className={`mt-1 text-xs leading-relaxed ${
-                            isDark ? 'text-slate-400' : 'text-slate-500'
-                          }`}
+                          className={`mt-1 text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'
+                            }`}
                         >
                           {step.description}
                         </p>
@@ -718,14 +904,21 @@ export const ProPage: React.FC = () => {
           );
         })()}
 
-        {/* Payment History */}
+        {/* Payment History (Professional Invoices) */}
         {firebaseUser && (
           <Card className="p-5 sm:p-6">
-            <div className="flex items-center gap-2">
-              <Receipt className="h-4.5 w-4.5 text-[#FF5A5F]" />
-              <h2 className="font-display text-base font-bold text-slate-900">
-                Payment History
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Receipt className="h-4.5 w-4.5 text-[#FF5A5F]" />
+                <h2 className="font-display text-base font-bold text-slate-900">
+                  Payment History &amp; Invoices
+                </h2>
+              </div>
+              {(upiRequests.length > 0 || payments.length > 0) && (
+                <span className="text-xs font-semibold text-slate-500">
+                  {upiRequests.length + payments.length} Receipt{upiRequests.length + payments.length > 1 ? 's' : ''}
+                </span>
+              )}
             </div>
 
             {upiRequests.length === 0 && payments.length === 0 ? (
@@ -733,96 +926,334 @@ export const ProPage: React.FC = () => {
                 No payment records on this account yet.
               </p>
             ) : (
-              <div className="mt-4 divide-y divide-slate-100 text-sm">
-                {upiRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="py-3 flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <div>
-                      <p className="font-mono text-xs font-bold text-[#111827]">
-                        UTR: {req.utr}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {formatCurrencyInr(req.amount)} · {req.durationMonths} Months ·{' '}
-                        {formatReadableDate(req.createdAt)}
-                      </p>
-                    </div>
-                    <Badge
-                      variant={
-                        req.status === 'approved'
-                          ? 'green'
-                          : req.status === 'rejected'
-                            ? 'amber'
-                            : 'neutral'
-                      }
+              <div className="mt-4 space-y-3 text-sm">
+                {upiRequests.map((req) => {
+                  const invoiceNo = `INV-${req.utr.slice(-6).toUpperCase()}`;
+                  const displayDate =
+                    req.status === 'approved' && req.reviewedAt
+                      ? req.reviewedAt
+                      : req.createdAt;
+                  return (
+                    <div
+                      key={req.id}
+                      className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isDark
+                        ? 'border-slate-800 bg-[#0B1120]/70'
+                        : 'border-[#E5E7EB] bg-[#FAF8F5]'
+                        }`}
                     >
-                      {req.status === 'pending'
-                        ? 'Pending Verification'
-                        : req.status === 'approved'
-                          ? 'Approved'
-                          : 'Rejected'}
-                    </Badge>
-                  </div>
-                ))}
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-extrabold text-[#FF5A5F]">
+                            #{invoiceNo}
+                          </span>
+                          <Badge
+                            variant={
+                              req.status === 'approved'
+                                ? 'green'
+                                : req.status === 'rejected'
+                                  ? 'amber'
+                                  : 'neutral'
+                            }
+                          >
+                            {req.status === 'pending'
+                              ? 'Pending Verification'
+                              : req.status === 'approved'
+                                ? 'Paid · Verified'
+                                : 'Rejected'}
+                          </Badge>
+                        </div>
 
-                {payments.map((pay) => (
-                  <div
-                    key={pay.paymentId}
-                    className="py-3 flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <div>
-                      <p className="font-mono text-xs font-bold text-[#111827]">
-                        ID: {pay.paymentId}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {formatCurrencyInr(pay.amount)} · {formatReadableDate(pay.createdAt)}
-                      </p>
+                        <p className="font-display text-sm font-bold text-[#111827]">
+                          Epeex Pro Membership ({req.durationMonths} Months)
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {formatReadableDate(displayDate)} · {formatStepTime(displayDate)} ·{' '}
+                          <span className="font-mono">UTR: {req.utr}</span>
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70">
+                        <div className="text-left sm:text-right">
+                          <p className="font-display text-base font-extrabold text-[#111827]">
+                            {formatCurrencyInr(req.amount)}
+                          </p>
+                          <p className="text-[11px] text-slate-500">via UPI</p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedInvoice({
+                              invoiceNo,
+                              title: `Epeex Pro Membership (${req.durationMonths} Months)`,
+                              customerName:
+                                req.displayName ||
+                                profile?.displayName ||
+                                firebaseUser.displayName ||
+                                'Founder',
+                              customerEmail: req.email || firebaseUser.email || '',
+                              utrOrId: req.utr,
+                              amount: req.amount,
+                              durationLabel: `${req.durationMonths} Months`,
+                              dateIso: displayDate,
+                              status:
+                                req.status === 'approved'
+                                  ? 'paid'
+                                  : req.status === 'rejected'
+                                    ? 'rejected'
+                                    : 'pending',
+                            })
+                          }
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${isDark
+                            ? 'border-slate-700 bg-slate-800 text-slate-100 hover:border-[#FF5A5F]'
+                            : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#FF5A5F] hover:text-[#FF5A5F]'
+                            }`}
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>Invoice</span>
+                        </button>
+                      </div>
                     </div>
-                    <Badge variant={pay.status === 'captured' ? 'green' : 'neutral'}>
-                      {pay.status}
-                    </Badge>
-                  </div>
-                ))}
+                  );
+                })}
+
+                {payments.map((pay) => {
+                  const invoiceNo = `INV-${pay.paymentId.slice(-6).toUpperCase()}`;
+                  return (
+                    <div
+                      key={pay.paymentId}
+                      className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isDark
+                        ? 'border-slate-800 bg-[#0B1120]/70'
+                        : 'border-[#E5E7EB] bg-[#FAF8F5]'
+                        }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-extrabold text-[#FF5A5F]">
+                            #{invoiceNo}
+                          </span>
+                          <Badge variant={pay.status === 'captured' ? 'green' : 'neutral'}>
+                            {pay.status === 'captured' ? 'Paid' : pay.status}
+                          </Badge>
+                        </div>
+                        <p className="font-display text-sm font-bold text-[#111827]">
+                          Epeex Pro Membership
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {formatReadableDate(pay.createdAt)} ·{' '}
+                          <span className="font-mono">Ref: {pay.paymentId}</span>
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                        <p className="font-display text-base font-extrabold text-[#111827]">
+                          {formatCurrencyInr(pay.amount)}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedInvoice({
+                              invoiceNo,
+                              title: 'Epeex Pro Membership',
+                              customerName:
+                                profile?.displayName || firebaseUser.displayName || 'Founder',
+                              customerEmail: firebaseUser.email || '',
+                              utrOrId: pay.paymentId,
+                              amount: pay.amount,
+                              durationLabel: 'Pro Access',
+                              dateIso: pay.createdAt,
+                              status: pay.status === 'captured' ? 'paid' : 'pending',
+                            })
+                          }
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${isDark
+                            ? 'border-slate-700 bg-slate-800 text-slate-100 hover:border-[#FF5A5F]'
+                            : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#FF5A5F] hover:text-[#FF5A5F]'
+                            }`}
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>Invoice</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </Card>
         )}
+
+        {/* Official Invoice Receipt Modal */}
+        {selectedInvoice && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="invoice-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-xs px-4 py-6"
+            onClick={() => setSelectedInvoice(null)}
+          >
+            <div
+              className={`w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl ${isDark
+                ? 'border-slate-700 bg-[#111827] text-slate-100'
+                : 'border-[#E5E7EB] bg-white text-[#111827]'
+                }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Invoice Header */}
+              <div
+                className={`flex items-start justify-between gap-3 border-b px-6 py-5 ${isDark
+                  ? 'border-slate-800 bg-[#161F30]'
+                  : 'border-slate-100 bg-gradient-to-r from-[#FFF8F8] to-white'
+                  }`}
+              >
+                <div>
+                  <p className="font-display text-lg font-extrabold tracking-tight text-[#FF5A5F]">
+                    EPEEX
+                  </p>
+                  <h3 id="invoice-modal-title" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Official Payment Receipt
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedInvoice(null)}
+                  aria-label="Close invoice"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/40 hover:text-slate-600 transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Invoice Body */}
+              <div className="p-6 space-y-5 text-xs sm:text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider text-slate-500">
+                      Invoice No.
+                    </p>
+                    <p className="font-mono font-bold">#{selectedInvoice.invoiceNo}</p>
+                  </div>
+                  <Badge
+                    variant={
+                      selectedInvoice.status === 'paid'
+                        ? 'green'
+                        : selectedInvoice.status === 'rejected'
+                          ? 'amber'
+                          : 'neutral'
+                    }
+                  >
+                    {selectedInvoice.status === 'paid'
+                      ? 'PAID · VERIFIED'
+                      : selectedInvoice.status === 'rejected'
+                        ? 'REJECTED'
+                        : 'PENDING'}
+                  </Badge>
+                </div>
+
+                <div
+                  className={`grid grid-cols-2 gap-3 rounded-xl border p-3.5 text-xs ${isDark ? 'border-slate-800 bg-[#0B1120]' : 'border-slate-100 bg-[#FAF8F5]'
+                    }`}
+                >
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Billed To
+                    </p>
+                    <p className="mt-0.5 font-bold truncate">{selectedInvoice.customerName}</p>
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {selectedInvoice.customerEmail}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Date &amp; Time
+                    </p>
+                    <p className="mt-0.5 font-semibold">
+                      {formatReadableDate(selectedInvoice.dateIso)}
+                    </p>
+                    <p className="text-[11px] text-slate-500 tabular-nums">
+                      {formatStepTime(selectedInvoice.dateIso)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between border-b border-slate-200/70 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <span>Description</span>
+                    <span>Amount</span>
+                  </div>
+                  <div className="flex items-start justify-between gap-2 py-1">
+                    <div>
+                      <p className="font-bold">{selectedInvoice.title}</p>
+                      <p className="text-[11px] text-slate-500 font-mono">
+                        UTR / Ref: {selectedInvoice.utrOrId}
+                      </p>
+                    </div>
+                    <p className="font-bold tabular-nums">
+                      {formatCurrencyInr(selectedInvoice.amount)}.00
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${isDark
+                    ? 'border-emerald-500/30 bg-emerald-500/10'
+                    : 'border-emerald-200 bg-emerald-50'
+                    }`}
+                >
+                  <span className="font-bold text-xs uppercase tracking-wider">
+                    Total Paid (UPI)
+                  </span>
+                  <span className="font-display text-lg font-extrabold text-emerald-600 tabular-nums">
+                    {formatCurrencyInr(selectedInvoice.amount)}.00
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <p className="text-[11px] text-slate-500">
+                    Support: epeexofficial@gmail.com
+                  </p>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => window.print()}
+                  >
+                    <Printer className="h-3.5 w-3.5" />
+                    Print / Save PDF
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         {/* Payment Help & Gmail Spam Note */}
         <Card
-          className={`overflow-hidden border p-0 ${
-            isDark ? 'border-[#263248] bg-[#111827]' : 'border-[#E5E7EB] bg-white'
-          }`}
+          className={`overflow-hidden border p-0 ${isDark ? 'border-[#263248] bg-[#111827]' : 'border-[#E5E7EB] bg-white'
+            }`}
         >
           <div
-            className={`flex items-center justify-between gap-3 border-b px-5 py-4 sm:px-6 ${
-              isDark
-                ? 'border-[#1F2937] bg-[#161F30]'
-                : 'border-slate-100 bg-gradient-to-r from-[#FFF8F8] to-white'
-            }`}
+            className={`flex items-center justify-between gap-3 border-b px-5 py-4 sm:px-6 ${isDark
+              ? 'border-[#1F2937] bg-[#161F30]'
+              : 'border-slate-100 bg-gradient-to-r from-[#FFF8F8] to-white'
+              }`}
           >
             <div className="flex items-center gap-3">
               <div
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                  isDark
-                    ? 'bg-[#FF5A5F]/15 text-[#FDA4AF]'
-                    : 'bg-[#FFF1F1] text-[#FF5A5F]'
-                }`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isDark
+                  ? 'bg-[#FF5A5F]/15 text-[#FDA4AF]'
+                  : 'bg-[#FFF1F1] text-[#FF5A5F]'
+                  }`}
               >
                 <Mail className="h-4.5 w-4.5" />
               </div>
               <div>
                 <h2
-                  className={`font-display text-sm sm:text-base font-bold ${
-                    isDark ? 'text-slate-100' : 'text-[#111827]'
-                  }`}
+                  className={`font-display text-sm sm:text-base font-bold ${isDark ? 'text-slate-100' : 'text-[#111827]'
+                    }`}
                 >
                   Payment Confirmation &amp; Help
                 </h2>
                 <p
-                  className={`text-[11px] sm:text-xs ${
-                    isDark ? 'text-slate-400' : 'text-slate-500'
-                  }`}
+                  className={`text-[11px] sm:text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'
+                    }`}
                 >
                   Email receipt &amp; dedicated support
                 </p>
@@ -832,25 +1263,22 @@ export const ProPage: React.FC = () => {
 
           <div className="p-5 sm:p-6 space-y-3">
             <div
-              className={`flex items-start gap-3 rounded-xl border p-3.5 ${
-                isDark
-                  ? 'border-[#1F2937] bg-[#161F30]/60'
-                  : 'border-slate-100 bg-[#FAF8F5]'
-              }`}
+              className={`flex items-start gap-3 rounded-xl border p-3.5 ${isDark
+                ? 'border-[#1F2937] bg-[#161F30]/60'
+                : 'border-slate-100 bg-[#FAF8F5]'
+                }`}
             >
               <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
-                  isDark
-                    ? 'bg-[#FF5A5F]/20 text-[#FDA4AF]'
-                    : 'bg-[#FFE4E6] text-[#BE123C]'
-                }`}
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${isDark
+                  ? 'bg-[#FF5A5F]/20 text-[#FDA4AF]'
+                  : 'bg-[#FFE4E6] text-[#BE123C]'
+                  }`}
               >
                 1
               </span>
               <p
-                className={`text-xs sm:text-sm leading-relaxed ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
-                }`}
+                className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'
+                  }`}
               >
                 After payment verification, check your{' '}
                 <strong className={isDark ? 'text-white' : 'text-[#111827]'}>
@@ -862,9 +1290,8 @@ export const ProPage: React.FC = () => {
                 </strong>{' '}
                 folder for your confirmation email from{' '}
                 <span
-                  className={`font-semibold ${
-                    isDark ? 'text-[#FDA4AF]' : 'text-[#111827]'
-                  }`}
+                  className={`font-semibold ${isDark ? 'text-[#FDA4AF]' : 'text-[#111827]'
+                    }`}
                 >
                   epeexofficial@gmail.com
                 </span>
@@ -873,25 +1300,22 @@ export const ProPage: React.FC = () => {
             </div>
 
             <div
-              className={`flex items-start gap-3 rounded-xl border p-3.5 ${
-                isDark
-                  ? 'border-[#1F2937] bg-[#161F30]/60'
-                  : 'border-slate-100 bg-[#FAF8F5]'
-              }`}
+              className={`flex items-start gap-3 rounded-xl border p-3.5 ${isDark
+                ? 'border-[#1F2937] bg-[#161F30]/60'
+                : 'border-slate-100 bg-[#FAF8F5]'
+                }`}
             >
               <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
-                  isDark
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-emerald-100 text-emerald-700'
-                }`}
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${isDark
+                  ? 'bg-emerald-500/20 text-emerald-300'
+                  : 'bg-emerald-100 text-emerald-700'
+                  }`}
               >
                 2
               </span>
               <p
-                className={`text-xs sm:text-sm leading-relaxed ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
-                }`}
+                className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'
+                  }`}
               >
                 If found in Spam, open it and tap{' '}
                 <strong className={isDark ? 'text-white' : 'text-[#111827]'}>
@@ -902,34 +1326,30 @@ export const ProPage: React.FC = () => {
             </div>
 
             <div
-              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3.5 ${
-                isDark
-                  ? 'border-[#263248] bg-[#131B2E]'
-                  : 'border-[#FFD6D8] bg-[#FFF8F8]'
-              }`}
+              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3.5 ${isDark
+                ? 'border-[#263248] bg-[#131B2E]'
+                : 'border-[#FFD6D8] bg-[#FFF8F8]'
+                }`}
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
-                    isDark
-                      ? 'bg-white/10 text-slate-200'
-                      : 'bg-white text-[#FF5A5F] border border-[#FFD6D8]'
-                  }`}
+                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${isDark
+                    ? 'bg-white/10 text-slate-200'
+                    : 'bg-white text-[#FF5A5F] border border-[#FFD6D8]'
+                    }`}
                 >
                   3
                 </span>
                 <div>
                   <p
-                    className={`text-xs font-bold ${
-                      isDark ? 'text-slate-200' : 'text-[#111827]'
-                    }`}
+                    className={`text-xs font-bold ${isDark ? 'text-slate-200' : 'text-[#111827]'
+                      }`}
                   >
                     Need Payment Help?
                   </p>
                   <p
-                    className={`text-xs ${
-                      isDark ? 'text-slate-400' : 'text-slate-500'
-                    }`}
+                    className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'
+                      }`}
                   >
                     epeexofficial@gmail.com
                   </p>
