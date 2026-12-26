@@ -57,7 +57,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Name, valid email, and message are required.' });
   }
 
-  const appPassword = process.env.GMAIL_APP_PASSWORD;
+  const appPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (appPassword) {
     try {
       const transporter = nodemailer.createTransport({
@@ -94,7 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
-  const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
+  const web3Key = process.env.WEB3FORMS_ACCESS_KEY || process.env.VITE_WEB3FORMS_ACCESS_KEY;
   if (web3Key) {
     try {
       const w3Res = await fetch('https://api.web3forms.com/submit', {

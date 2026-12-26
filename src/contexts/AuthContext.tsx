@@ -14,7 +14,7 @@ import {
   updateProfile,
   type User,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 import { auth, db, isFirebaseConfigured } from '@/lib/firebase';
 import { fetchUserSubscription } from '@/services/subscriptionService';
@@ -288,6 +288,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!firebaseUser) return;
     await loadUserProfile(firebaseUser);
   };
+
+  // Real-time subscription listener so Pro activates immediately without page refresh
+  useEffect(() => {
+    if (!firebaseUser || !db) return;
+    const subRef = doc(db, 'subscriptions', firebaseUser.uid);
+    const unsubscribe = onSnapshot(
+      subRef,
+      (snap) => {
+        if (snap.exists()) {
+          setSubscription(snap.data() as Subscription);
+        }
+      },
+      () => undefined
+    );
+    return () => unsubscribe();
+  }, [firebaseUser]);
 
   useEffect(() => {
     if (!firebaseUser || !db || !subscription?.currentPeriodEnd) return;

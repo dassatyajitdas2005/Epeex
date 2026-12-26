@@ -119,7 +119,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let whatsappSent = false;
 
   // 1. Send instant email to epeexofficial@gmail.com
-  const appPassword = process.env.GMAIL_APP_PASSWORD;
+  const appPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (appPassword) {
     try {
       const transporter = nodemailer.createTransport({
@@ -164,13 +164,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         `,
       });
       emailSent = true;
-    } catch {
+    } catch (err) {
+      console.error('notify-admin-payment nodemailer error:', err);
       emailSent = false;
     }
   }
 
-  // Server-only fallback via Web3Forms if GMAIL_APP_PASSWORD is not configured
-  const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
+  // Server-only fallback via Web3Forms if GMAIL_APP_PASSWORD is not configured or failed
+  const web3Key = process.env.WEB3FORMS_ACCESS_KEY || process.env.VITE_WEB3FORMS_ACCESS_KEY;
   if (!emailSent && web3Key) {
     try {
       const w3Res = await fetch('https://api.web3forms.com/submit', {
@@ -182,11 +183,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           from_name: 'EPEEX Payment Alert',
           name: safeName,
           email: safeEmail || 'noreply@epeex.in',
-          message: shortText,
+          message: `${shortText}\n\nOpen Admin Panel: ${adminPanelUrl}`,
         }),
       });
       emailSent = w3Res.ok;
-    } catch {
+    } catch (err) {
+      console.error('notify-admin-payment web3forms error:', err);
       emailSent = false;
     }
   }

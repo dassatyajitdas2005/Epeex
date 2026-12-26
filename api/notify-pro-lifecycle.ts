@@ -76,7 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ ok: true, deduplicated: true });
   }
 
-  const appPassword = process.env.GMAIL_APP_PASSWORD;
+  const appPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (!appPassword) {
     return res.status(200).json({ ok: true, emailSent: false });
   }

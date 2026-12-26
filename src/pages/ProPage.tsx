@@ -8,6 +8,7 @@ import {
   collection,
   doc,
   getDocs,
+  onSnapshot,
   query,
   runTransaction,
   where,
@@ -80,6 +81,10 @@ export const ProPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [adminTab, setAdminTab] = useState<'pending' | 'approved'>('pending');
   const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
+  const [pendingDecision, setPendingDecision] = useState<{
+    req: UpiPaymentRequest;
+    decision: 'approved' | 'rejected';
+  } | null>(null);
   const [lastSubmittedWaLink, setLastSubmittedWaLink] = useState<string | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<{
     invoiceNo: string;
@@ -131,6 +136,41 @@ export const ProPage: React.FC = () => {
     },
     enabled: Boolean(isAdmin && db),
   });
+
+  useEffect(() => {
+    if (!db || !firebaseUser?.uid) return;
+    const q = query(collection(db, 'paymentRequests'), where('uid', '==', firebaseUser.uid));
+    const unsubscribe = onSnapshot(
+      q,
+      (snap) => {
+        const nextList = snap.docs
+          .map((d) => ({ id: d.id, ...(d.data() as Omit<UpiPaymentRequest, 'id'>) }))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        queryClient.setQueryData(['user-upi-requests', firebaseUser.uid], nextList);
+      },
+      () => undefined
+    );
+    return () => unsubscribe();
+  }, [firebaseUser?.uid, queryClient]);
+
+  useEffect(() => {
+    if (!db || !isAdmin) return;
+    const unsubscribe = onSnapshot(
+      collection(db, 'paymentRequests'),
+      (snap) => {
+        const nextList = snap.docs
+          .map((d) => ({ id: d.id, ...(d.data() as Omit<UpiPaymentRequest, 'id'>) }))
+          .sort((a, b) => {
+            if (a.status === 'pending' && b.status !== 'pending') return -1;
+            if (a.status !== 'pending' && b.status === 'pending') return 1;
+            return b.createdAt.localeCompare(a.createdAt);
+          });
+        queryClient.setQueryData(['admin-upi-requests'], nextList);
+      },
+      () => undefined
+    );
+    return () => unsubscribe();
+  }, [isAdmin, queryClient]);
 
   useEffect(() => {
     void QRCode.toDataURL(UPI_PAY_LINK, {
@@ -398,9 +438,10 @@ export const ProPage: React.FC = () => {
       });
 
       // Notify Admin Email (epeexofficial@gmail.com) immediately via secure backend API
+      let emailNotified = false;
       try {
         const idToken = await firebaseUser.getIdToken();
-        await fetch('/api/notify-admin-payment', {
+        const notifyRes = await fetch('/api/notify-admin-payment', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -415,6 +456,10 @@ export const ProPage: React.FC = () => {
             createdAt,
           }),
         });
+        if (notifyRes.ok) {
+          const notifyData = (await notifyRes.json()) as { emailSent?: boolean };
+          emailNotified = Boolean(notifyData.emailSent);
+        }
       } catch {
         // Admin notification is best-effort; UTR is saved in Firestore
       }
@@ -438,7 +483,9 @@ export const ProPage: React.FC = () => {
       await queryClient.invalidateQueries({ queryKey: ['admin-upi-requests'] });
       setStatusMessage({
         type: 'success',
-        text: 'Payment UTR submitted & admin notified via email! Tap below to also send details on WhatsApp for fastest approval.',
+        text: emailNotified
+          ? 'Payment UTR submitted & admin notified via email! Tap below to also send details on WhatsApp for fastest approval.'
+          : 'Payment UTR submitted! Tap below to send details on WhatsApp for fastest approval.',
       });
     } catch (err) {
       setStatusMessage({
@@ -798,7 +845,7 @@ export const ProPage: React.FC = () => {
                                     type="button"
                                     size="sm"
                                     disabled={processingRequestId === req.id}
-                                    onClick={() => void handleAdminDecision(req, 'approved')}
+                                    onClick={() => setPendingDecision({ req, decision: 'approved' })}
                                   >
                                     Approve
                                   </Button>
@@ -807,7 +854,7 @@ export const ProPage: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     disabled={processingRequestId === req.id}
-                                    onClick={() => void handleAdminDecision(req, 'rejected')}
+                                    onClick={() => setPendingDecision({ req, decision: 'rejected' })}
                                   >
                                     Reject
                                   </Button>
@@ -1535,6 +1582,109 @@ export const ProPage: React.FC = () => {
           </div>
         </Card>
       </div>
+
+      {pendingDecision && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-admin-decision-title"
+        >
+          <Card
+            className={`w-full max-w-md p-5 sm:p-6 space-y-4 ${
+              isDark ? 'bg-[#0F172A] border-[#1F2937]' : 'bg-white'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3
+                  id="confirm-admin-decision-title"
+                  className={`font-display text-base sm:text-lg font-extrabold ${
+                    pendingDecision.decision === 'approved'
+                      ? 'text-emerald-600'
+                      : 'text-rose-600'
+                  }`}
+                >
+                  {pendingDecision.decision === 'approved'
+                    ? 'Confirm Approve Payment'
+                    : 'Confirm Reject Payment'}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {pendingDecision.decision === 'approved'
+                    ? 'This will activate 4-Month EPEEX Pro and send confirmation emails.'
+                    : 'This will mark the UTR request as rejected.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close confirmation"
+                onClick={() => setPendingDecision(null)}
+                className="rounded-lg p-1 text-slate-400 hover:text-slate-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div
+              className={`rounded-xl border p-3.5 space-y-1.5 text-xs ${
+                isDark
+                  ? 'border-[#1F2937] bg-[#111827] text-slate-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-700'
+              }`}
+            >
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Name</span>
+                <span className="font-bold">{pendingDecision.req.displayName}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Email</span>
+                <span className="font-semibold break-all">{pendingDecision.req.email}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Amount</span>
+                <span className="font-bold text-emerald-600">
+                  {formatCurrencyInr(pendingDecision.req.amount)}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">UTR / Ref</span>
+                <span className="font-mono font-bold">{pendingDecision.req.utr}</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={processingRequestId === pendingDecision.req.id}
+                onClick={() => setPendingDecision(null)}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={processingRequestId === pendingDecision.req.id}
+                className={
+                  pendingDecision.decision === 'approved'
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-rose-600 hover:bg-rose-700 text-white'
+                }
+                onClick={() => {
+                  const target = pendingDecision;
+                  setPendingDecision(null);
+                  void handleAdminDecision(target.req, target.decision);
+                }}
+              >
+                {pendingDecision.decision === 'approved'
+                  ? 'Confirm Approve'
+                  : 'Confirm Reject'}
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
     </AppShell>
   );
 };
