@@ -226,7 +226,8 @@ export type SubscriptionStatus =
   | 'pending'
   | 'halted'
   | 'cancelled'
-  | 'completed';
+  | 'completed'
+  | 'expired';
 
 export interface Subscription {
   uid: string;
@@ -236,6 +237,11 @@ export interface Subscription {
   status: SubscriptionStatus;
   currentPeriodStart?: string;
   currentPeriodEnd?: string;
+  expiryWarningSentFor?: string;
+  expiredNoticeSentFor?: string;
+  lastApprovedRequestId?: string;
+  lastApprovedUtr?: string;
+  renewedAt?: string;
   updatedAt: string;
 }
 

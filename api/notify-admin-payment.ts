@@ -4,22 +4,17 @@ import {
   applyApiSecurityHeaders,
   assertAllowedOrigin,
   checkRateLimit,
+  claimIdempotencyKey,
+  escapeHtml,
   getClientIp,
   isValidUtr,
+  requireJsonContentType,
   sanitizeInput,
   verifyFirebaseCaller,
 } from './_lib/security';
 
 const OFFICIAL_EMAIL = process.env.GMAIL_USER || 'epeexofficial@gmail.com';
 const ADMIN_WHATSAPP_PHONE = '917872624993';
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   applyApiSecurityHeaders(res);
@@ -30,6 +25,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!assertAllowedOrigin(req)) {
     return res.status(403).json({ error: 'Forbidden origin' });
+  }
+
+  if (!requireJsonContentType(req)) {
+    return res.status(415).json({ error: 'Content-Type must be application/json' });
   }
 
   const ip = getClientIp(req);
@@ -44,10 +43,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(authCheck.status).json({ error: authCheck.error });
   }
 
-  const uidRate = checkRateLimit(`notify_uid:${authCheck.caller.uid}`, 5, 60_000);
-  if (!uidRate.allowed) {
-    res.setHeader('Retry-After', String(uidRate.retryAfterSec));
+  const uidMinuteRate = checkRateLimit(`notify_uid_min:${authCheck.caller.uid}`, 3, 60_000);
+  if (!uidMinuteRate.allowed) {
+    res.setHeader('Retry-After', String(uidMinuteRate.retryAfterSec));
     return res.status(429).json({ error: 'Too many payment alerts. Please wait a minute.' });
+  }
+
+  const uidHourRate = checkRateLimit(`notify_uid_hr:${authCheck.caller.uid}`, 10, 60 * 60_000);
+  if (!uidHourRate.allowed) {
+    res.setHeader('Retry-After', String(uidHourRate.retryAfterSec));
+    return res.status(429).json({ error: 'Hourly payment submission limit reached. Please try later.' });
   }
 
   const { displayName, email, utr, amount, durationMonths, createdAt } = (req.body ?? {}) as {
@@ -64,11 +69,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Invalid UTR format' });
   }
 
+  if (amount !== 89 || durationMonths !== 4) {
+    return res.status(400).json({ error: 'Invalid plan amount or duration' });
+  }
+
+  // Prevent replay / duplicate API spam for the same UTR
+  if (!claimIdempotencyKey(`notify_utr:${safeUtr.toLowerCase()}`, 15 * 60_000)) {
+    return res.status(409).json({ error: 'Payment alert for this UTR was already submitted.' });
+  }
+
   const safeName = sanitizeInput(displayName, 80) || 'Founder';
-  const safeEmail = sanitizeInput(email, 160) || authCheck.caller.email;
-  const safeAmount = amount === 89 ? 89 : 89;
-  const safeMonths = durationMonths === 4 ? 4 : 4;
-  const timestamp = createdAt ? new Date(createdAt) : new Date();
+  // Always prefer verified Firebase caller email to prevent email spoofing
+  const safeEmail = authCheck.caller.email || sanitizeInput(email, 160);
+  const safeAmount = 89;
+  const safeMonths = 4;
+  const parsedCreatedAt = createdAt ? new Date(createdAt) : new Date();
+  const timestamp = Number.isNaN(parsedCreatedAt.getTime()) ? new Date() : parsedCreatedAt;
 
   const istDateTime = timestamp.toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
@@ -148,6 +164,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         `,
       });
       emailSent = true;
+    } catch {
+      emailSent = false;
+    }
+  }
+
+  // Server-only fallback via Web3Forms if GMAIL_APP_PASSWORD is not configured
+  const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
+  if (!emailSent && web3Key) {
+    try {
+      const w3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: `New EPEEX Pro Payment: ₹${safeAmount} from ${safeName} (UTR: ${safeUtr})`,
+          from_name: 'EPEEX Payment Alert',
+          name: safeName,
+          email: safeEmail || 'noreply@epeex.in',
+          message: shortText,
+        }),
+      });
+      emailSent = w3Res.ok;
     } catch {
       emailSent = false;
     }

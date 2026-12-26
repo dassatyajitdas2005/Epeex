@@ -289,6 +289,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await loadUserProfile(firebaseUser);
   };
 
+  useEffect(() => {
+    if (!firebaseUser || !db || !subscription?.currentPeriodEnd) return;
+    if (subscription.status !== 'active') return;
+
+    const endMs = new Date(subscription.currentPeriodEnd).getTime();
+    if (!Number.isFinite(endMs)) return;
+
+    const nowMs = Date.now();
+    const daysLeft = Math.ceil((endMs - nowMs) / (1000 * 60 * 60 * 24));
+    const periodEnd = subscription.currentPeriodEnd;
+    const firestore = db;
+
+    const triggerLifecycleEmail = async (eventType: 'expiring_soon' | 'expired') => {
+      const nowIso = new Date().toISOString();
+      const fieldUpdate =
+        eventType === 'expired'
+          ? { status: 'expired' as const, expiredNoticeSentFor: periodEnd, updatedAt: nowIso }
+          : { expiryWarningSentFor: periodEnd, updatedAt: nowIso };
+
+      try {
+        await setDoc(doc(firestore, 'subscriptions', firebaseUser.uid), fieldUpdate, { merge: true });
+        setSubscription((prev) => (prev ? { ...prev, ...fieldUpdate } : prev));
+
+        const idToken = await firebaseUser.getIdToken();
+        await fetch('/api/notify-pro-lifecycle', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({
+            eventType,
+            displayName: profile?.displayName || firebaseUser.displayName || 'Founder',
+            email: profile?.email || firebaseUser.email || '',
+            activatedAt: subscription.currentPeriodStart || subscription.updatedAt,
+            validTill: periodEnd,
+          }),
+        });
+      } catch {
+        // Non-blocking lifecycle check
+      }
+    };
+
+    if (endMs <= nowMs && subscription.expiredNoticeSentFor !== periodEnd) {
+      void triggerLifecycleEmail('expired');
+    } else if (daysLeft > 0 && daysLeft <= 7 && subscription.expiryWarningSentFor !== periodEnd) {
+      void triggerLifecycleEmail('expiring_soon');
+    }
+  }, [firebaseUser, profile?.displayName, profile?.email, subscription]);
+
   const isSubscriptionActive = Boolean(
     subscription?.status === 'active' &&
     (!subscription.currentPeriodEnd ||

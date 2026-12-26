@@ -34,43 +34,32 @@ export const SupportFormModal: React.FC<SupportFormModalProps> = ({
 
   if (!open) return null;
 
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus(null);
 
     if (botcheck) return;
 
-    if (!accessKey) {
-      setStatus({
-        type: 'error',
-        text: 'Web3Forms access key is not configured yet. Please email epeexofficial@gmail.com directly.',
-      });
-      return;
-    }
-
     setSubmitting(true);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('/api/support', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          from_name: 'EPEEX Support',
           name: name.trim(),
           email: email.trim(),
           subject: subject.trim() || 'EPEEX Support Request',
           message: message.trim(),
+          botcheck,
         }),
       });
 
-      const data = (await res.json()) as { success?: boolean; message?: string };
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Unable to send message right now.');
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Unable to send message right now.');
       }
 
       setMessage('');

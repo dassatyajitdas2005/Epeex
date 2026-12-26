@@ -137,6 +137,54 @@ export function sanitizeInput(value: unknown, maxLen = 120): string {
   return value.replace(/[\r\n\t\0<>]/g, ' ').trim().slice(0, maxLen);
 }
 
+export function sanitizeMultiline(value: unknown, maxLen = 2000): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[\0<>]/g, '').trim().slice(0, maxLen);
+}
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function formatIstDate(iso?: string): string {
+  if (!iso) return 'N/A';
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return 'N/A';
+  return parsed.toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+export function requireJsonContentType(req: VercelRequest): boolean {
+  const ct = String(req.headers['content-type'] || '').toLowerCase();
+  return ct.includes('application/json');
+}
+
+const cooldownMap = new Map<string, number>();
+
+export function claimIdempotencyKey(key: string, ttlMs = 10 * 60_000): boolean {
+  const now = Date.now();
+  // Prune expired entries occasionally
+  if (cooldownMap.size > 500) {
+    for (const [k, expiresAt] of cooldownMap.entries()) {
+      if (expiresAt <= now) cooldownMap.delete(k);
+    }
+  }
+  const existing = cooldownMap.get(key);
+  if (existing && existing > now) {
+    return false;
+  }
+  cooldownMap.set(key, now + ttlMs);
+  return true;
+}
+
 export function isValidUtr(utr: string): boolean {
   return /^[A-Za-z0-9_-]{8,40}$/.test(utr);
 }

@@ -9,8 +9,7 @@ import {
   doc,
   getDocs,
   query,
-  setDoc,
-  updateDoc,
+  runTransaction,
   where,
 } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
@@ -148,28 +147,116 @@ export const ProPage: React.FC = () => {
     decision: 'approved' | 'rejected'
   ) => {
     if (!db) return;
+    if (req.status !== 'pending') {
+      setStatusMessage({
+        type: 'info',
+        text: `This payment request (${req.utr}) has already been ${req.status}.`,
+      });
+      return;
+    }
+
     setProcessingRequestId(req.id);
     setStatusMessage(null);
     try {
+      const firestore = db;
       const now = new Date();
       const nowIso = now.toISOString();
       let emailNotice = '';
-      if (decision === 'approved') {
-        const end = new Date(now);
-        end.setMonth(end.getMonth() + (req.durationMonths || PRO_DURATION_MONTHS));
-        await setDoc(
-          doc(db, 'subscriptions', req.uid),
-          {
-            uid: req.uid,
-            status: 'active',
-            planId: 'upi_4m_89',
-            currentPeriodStart: nowIso,
-            currentPeriodEnd: end.toISOString(),
-            updatedAt: nowIso,
-          },
-          { merge: true }
-        );
+      let activatedAtIso = nowIso;
+      let validTillIso = nowIso;
+      let isRenewal = false;
 
+      if (decision === 'approved') {
+        const existingUtrSnap = await getDocs(
+          query(
+            collection(firestore, 'paymentRequests'),
+            where('utr', '==', req.utr),
+            where('status', '==', 'approved')
+          )
+        );
+        const alreadyApprovedOther = existingUtrSnap.docs.some((d) => d.id !== req.id);
+        if (alreadyApprovedOther) {
+          throw new Error(`Duplicate UTR: ${req.utr} has already been approved.`);
+        }
+      }
+
+      await runTransaction(firestore, async (tx) => {
+        const reqRef = doc(firestore, 'paymentRequests', req.id);
+        const reqSnap = await tx.get(reqRef);
+        if (!reqSnap.exists()) {
+          throw new Error('Payment request no longer exists.');
+        }
+        const currentStatus = (reqSnap.data() as { status?: string }).status;
+        if (currentStatus !== 'pending') {
+          throw new Error(`This payment request was already ${currentStatus}.`);
+        }
+
+        if (decision === 'approved') {
+          const subRef = doc(firestore, 'subscriptions', req.uid);
+          const subSnap = await tx.get(subRef);
+          const existingSub = subSnap.exists()
+            ? (subSnap.data() as {
+                status?: string;
+                currentPeriodStart?: string;
+                currentPeriodEnd?: string;
+                lastApprovedRequestId?: string;
+                lastApprovedUtr?: string;
+              })
+            : null;
+
+          if (
+            existingSub?.lastApprovedRequestId === req.id ||
+            (existingSub?.lastApprovedUtr &&
+              existingSub.lastApprovedUtr.toLowerCase() === req.utr.toLowerCase())
+          ) {
+            throw new Error(`Duplicate approval blocked for UTR ${req.utr}.`);
+          }
+
+          const existingEndMs = existingSub?.currentPeriodEnd
+            ? new Date(existingSub.currentPeriodEnd).getTime()
+            : 0;
+          const hasActivePeriod =
+            existingSub?.status === 'active' &&
+            Number.isFinite(existingEndMs) &&
+            existingEndMs > now.getTime();
+
+          const baseDate = hasActivePeriod ? new Date(existingEndMs) : new Date(now);
+          const end = new Date(baseDate);
+          end.setMonth(end.getMonth() + (req.durationMonths || PRO_DURATION_MONTHS));
+
+          isRenewal = Boolean(existingSub?.currentPeriodStart);
+          activatedAtIso = hasActivePeriod && existingSub?.currentPeriodStart
+            ? existingSub.currentPeriodStart
+            : nowIso;
+          validTillIso = end.toISOString();
+
+          tx.set(
+            subRef,
+            {
+              uid: req.uid,
+              status: 'active',
+              planId: 'upi_4m_89',
+              currentPeriodStart: activatedAtIso,
+              currentPeriodEnd: validTillIso,
+              lastApprovedRequestId: req.id,
+              lastApprovedUtr: req.utr,
+              expiryWarningSentFor: '',
+              expiredNoticeSentFor: '',
+              ...(isRenewal ? { renewedAt: nowIso } : {}),
+              updatedAt: nowIso,
+            },
+            { merge: true }
+          );
+        }
+
+        tx.update(reqRef, {
+          status: decision,
+          reviewedAt: nowIso,
+          reviewedBy: firebaseUser?.email || 'admin',
+        });
+      });
+
+      if (decision === 'approved') {
         try {
           const idToken = await firebaseUser?.getIdToken();
           if (idToken && req.email) {
@@ -183,28 +270,27 @@ export const ProPage: React.FC = () => {
                 toEmail: req.email,
                 displayName: req.displayName,
                 utr: req.utr,
-                validTill: end.toISOString(),
+                activatedAt: activatedAtIso,
+                validTill: validTillIso,
+                isRenewal,
               }),
             });
             emailNotice = emailRes.ok
-              ? ' Confirmation email sent!'
+              ? ' Confirmation email sent to user & admin!'
               : ' (Email not sent — configure GMAIL_APP_PASSWORD on Vercel.)';
           }
         } catch {
           emailNotice = ' (Email not sent — server unreachable.)';
         }
       }
-      await updateDoc(doc(db, 'paymentRequests', req.id), {
-        status: decision,
-        reviewedAt: nowIso,
-      });
+
       await queryClient.invalidateQueries({ queryKey: ['admin-upi-requests'] });
       await queryClient.invalidateQueries({ queryKey: ['user-upi-requests', req.uid] });
       setStatusMessage({
         type: 'success',
         text:
           decision === 'approved'
-            ? `Approved 4-month Pro access for ${req.email || req.displayName}!${emailNotice}`
+            ? `${isRenewal ? 'Renewed' : 'Approved'} 4-month Pro access for ${req.email || req.displayName}!${emailNotice}`
             : `Marked request ${req.utr} as rejected.`,
       });
     } catch (err) {
@@ -263,6 +349,21 @@ export const ProPage: React.FC = () => {
     setSubmittingUtr(true);
     setLastSubmittedWaLink(null);
     try {
+      const existingUtrSnap = await getDocs(
+        query(collection(db, 'paymentRequests'), where('utr', '==', cleanedUtr))
+      );
+      const hasExistingActiveUtr = existingUtrSnap.docs.some(
+        (d) => (d.data() as { status?: string }).status !== 'rejected'
+      );
+      if (hasExistingActiveUtr) {
+        setStatusMessage({
+          type: 'info',
+          text: 'This UTR has already been submitted and cannot be reused.',
+        });
+        setSubmittingUtr(false);
+        return;
+      }
+
       const createdAt = new Date().toISOString();
       const payerName =
         profile?.displayName ||
@@ -292,11 +393,10 @@ export const ProPage: React.FC = () => {
         hour12: true,
       });
 
-      // Notify Admin Email (epeexofficial@gmail.com) immediately
-      let serverEmailSent = false;
+      // Notify Admin Email (epeexofficial@gmail.com) immediately via secure backend API
       try {
         const idToken = await firebaseUser.getIdToken();
-        const notifyRes = await fetch('/api/notify-admin-payment', {
+        await fetch('/api/notify-admin-payment', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -311,12 +411,8 @@ export const ProPage: React.FC = () => {
             createdAt,
           }),
         });
-        if (notifyRes.ok) {
-          const data = (await notifyRes.json()) as { emailSent?: boolean };
-          serverEmailSent = Boolean(data.emailSent);
-        }
       } catch {
-        // fallback below
+        // Admin notification is best-effort; UTR is saved in Firestore
       }
 
       const liveOrigin =
@@ -324,24 +420,6 @@ export const ProPage: React.FC = () => {
           ? 'https://epeex.vercel.app'
           : window.location.origin;
       const adminPanelUrl = `${liveOrigin}/pro#admin-panel`;
-
-      if (!serverEmailSent) {
-        const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-        if (web3Key) {
-          void fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              access_key: web3Key,
-              subject: `New EPEEX Pro Payment: ₹${PRO_AMOUNT_INR} from ${payerName} (UTR: ${cleanedUtr})`,
-              from_name: 'EPEEX Payment Alert',
-              name: payerName,
-              email: payerEmail || 'noreply@epeex.in',
-              message: `New EPEEX Pro Payment!\nName: ${payerName}\nEmail: ${payerEmail}\nAmount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)\nUTR: ${cleanedUtr}\nDate & Time: ${istDateTime}\n\nOpen Admin Panel: ${adminPanelUrl}`,
-            }),
-          }).catch(() => undefined);
-        }
-      }
 
       const waText = [
         `New EPEEX Pro Payment!`,
