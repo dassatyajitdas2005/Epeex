@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppSplashLoader } from '@/components/ui/AppSplashLoader';
 import { InstallAppBanner } from '@/components/ui/InstallAppBanner';
@@ -25,39 +25,8 @@ import { TermsPage } from '@/pages/TermsPage';
 
 const RootRoute: React.FC = () => {
   const { firebaseUser, loading } = useAuth();
-  const [takingLong, setTakingLong] = useState(false);
-
-  useEffect(() => {
-    if (!loading) {
-      setTakingLong(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setTakingLong(true), 5000);
-    return () => window.clearTimeout(timer);
-  }, [loading]);
-
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center px-6 text-center gap-4">
-        {takingLong && (
-          <div className="max-w-sm space-y-2.5">
-            <p className="text-sm font-bold text-[#111827]">
-              Slow network or connection issue
-            </p>
-            <p className="text-xs text-slate-500">
-              Please turn on internet on your device or check your network connection.
-            </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center rounded-full bg-[#FF5A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer"
-            >
-              Retry
-            </button>
-          </div>
-        )}
-      </div>
-    );
+    return <div className="min-h-screen bg-[#FAF8F5]" />;
   }
   return firebaseUser ? <HomePage /> : <LandingPage />;
 };

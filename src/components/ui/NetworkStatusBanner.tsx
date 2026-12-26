@@ -1,166 +1,170 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshCw, Wifi, X } from 'lucide-react';
-
-interface NetworkInformationLike {
-  effectiveType?: string;
-  downlink?: number;
-  addEventListener?: (type: string, listener: () => void) => void;
-  removeEventListener?: (type: string, listener: () => void) => void;
-}
-
-function checkIsSlowConnection(): boolean {
-  const nav = navigator as Navigator & { connection?: NetworkInformationLike };
-  const conn = nav.connection;
-  if (!conn) return false;
-  if (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') return true;
-  if (typeof conn.downlink === 'number' && conn.downlink > 0 && conn.downlink < 0.6) {
-    return true;
-  }
-  return false;
-}
+import { RefreshCw } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export const NetworkStatusBanner: React.FC = () => {
+  const { isDark } = useTheme();
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
-  const [isSlow, setIsSlow] = useState<boolean>(() =>
-    typeof navigator !== 'undefined' ? checkIsSlowConnection() : false
-  );
-  const [dismissedSlow, setDismissedSlow] = useState(false);
 
   useEffect(() => {
-    const handleOnline = () => {
-      setIsOnline(true);
-      setIsSlow(checkIsSlowConnection());
-    };
-    const handleOffline = () => {
-      setIsOnline(false);
-    };
-    const handleConnectionChange = () => {
-      const slow = checkIsSlowConnection();
-      setIsSlow(slow);
-      if (!slow) setDismissedSlow(false);
-    };
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    const nav = navigator as Navigator & { connection?: NetworkInformationLike };
-    nav.connection?.addEventListener?.('change', handleConnectionChange);
-
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
-      nav.connection?.removeEventListener?.('change', handleConnectionChange);
     };
   }, []);
 
-  if (!isOnline) {
-    return (
+  if (isOnline) return null;
+
+  return (
+    <div
+      role="alert"
+      className={`fixed inset-0 z-[110] flex items-center justify-center px-5 py-8 print:hidden ${
+        isDark ? 'bg-[#070B14]' : 'bg-[#FAF8F5]'
+      }`}
+    >
       <div
-        role="alert"
-        className="fixed inset-0 z-[110] flex items-center justify-center bg-[#FAF8F5] px-5 py-8 print:hidden"
+        className={`w-full max-w-sm sm:max-w-md rounded-3xl border p-7 sm:p-8 text-center shadow-2xl space-y-5 ${
+          isDark
+            ? 'border-slate-800 bg-[#0E1525] text-white'
+            : 'border-[#E5E7EB] bg-white text-[#111827]'
+        }`}
       >
-        <div className="w-full max-w-sm rounded-3xl border border-[#E5E7EB] bg-white p-7 text-center shadow-xl space-y-5">
-          {/* Meaningful Connection Error Graphic with Pulsing Rings */}
-          <div className="relative mx-auto flex h-28 w-28 items-center justify-center">
-            <span className="absolute inset-0 rounded-full bg-[#FF5A5F]/10 animate-ping" />
-            <span className="absolute inset-3 rounded-full bg-[#FF5A5F]/15" />
-            <svg
-              viewBox="0 0 96 96"
-              className="relative h-20 w-20"
-              fill="none"
-              aria-hidden="true"
-            >
-              {/* Cloud + Disconnected Signal */}
-              <path
-                d="M28 62h40a12 12 0 0 0 2.2-23.8A18 18 0 0 0 35.4 33 14 14 0 0 0 28 62Z"
-                fill="#FFF1F1"
-                stroke="#0F1E3E"
-                strokeWidth="3"
-                strokeLinejoin="round"
-              />
-              {/* Broken Wi-Fi / Slash */}
-              <path
-                d="M39 48a13 13 0 0 1 18 0M43.5 53a6.5 6.5 0 0 1 9 0"
-                stroke="#94A3B8"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-              <circle cx="48" cy="57.5" r="2" fill="#94A3B8" />
-              {/* Coral Alert Badge */}
-              <circle cx="67" cy="29" r="11" fill="#FF5A5F" />
-              <path
-                d="M67 24v6M67 33.5h.01"
-                stroke="#FFFFFF"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-
-          <div className="space-y-2">
-            <h2 className="font-display text-xl font-extrabold text-[#111827]">
-              No Internet Connection
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Your device is currently offline. Please turn on{' '}
-              <strong className="text-[#111827]">Wi-Fi</strong> or{' '}
-              <strong className="text-[#111827]">Mobile Data</strong> to open EPEEX.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (navigator.onLine) {
-                setIsOnline(true);
-                window.location.reload();
-              }
-            }}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF5A5F] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#E0484D] active:scale-[0.99] transition-all cursor-pointer"
+        {/* Fox & Unplugged Cable Illustration */}
+        <div className="mx-auto w-48 sm:w-56">
+          <svg
+            viewBox="0 0 260 210"
+            className="w-full h-auto"
+            fill="none"
+            aria-hidden="true"
           >
-            <RefreshCw className="h-4 w-4" />
-            Try Again
-          </button>
-        </div>
-      </div>
-    );
-  }
+            <defs>
+              <linearGradient id="foxFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FF7A18" />
+                <stop offset="65%" stopColor="#FF5A5F" />
+                <stop offset="100%" stopColor="#E11D48" />
+              </linearGradient>
+              <linearGradient id="foxTail" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FDE047" />
+                <stop offset="55%" stopColor="#FF7A18" />
+                <stop offset="100%" stopColor="#F43F5E" />
+              </linearGradient>
+              <linearGradient id="plugCord" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7C3AED" />
+                <stop offset="100%" stopColor="#4F46E5" />
+              </linearGradient>
+            </defs>
 
-  if (isSlow && !dismissedSlow) {
-    return (
-      <div
-        role="status"
-        className="fixed inset-x-0 top-0 z-[90] px-3 pt-3 sm:px-6 print:hidden"
-      >
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl border border-amber-400/40 bg-[#0F1E3E] px-4 py-3 text-white shadow-xl">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400">
-              <span className="absolute inset-0 rounded-xl bg-amber-400/20 animate-ping" />
-              <Wifi className="relative h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-amber-200 truncate">
-                Slow Internet Connection
-              </p>
-              <p className="text-[11px] text-slate-300 truncate">
-                Network is weak — pages may take a few extra seconds to load.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setDismissedSlow(true)}
-            aria-label="Dismiss slow network notice"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer"
+            {/* Left & Right Unplugged Cords */}
+            <path
+              d="M90 156 C50 176, 16 164, 24 140 C30 124, 58 128, 72 142"
+              stroke="url(#plugCord)"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M170 156 C210 176, 244 164, 236 140 C230 124, 202 128, 188 142"
+              stroke="url(#plugCord)"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+
+            {/* Fluffy Fox Tail */}
+            <path
+              d="M104 152 C68 156, 48 130, 56 96 C62 76, 74 66, 78 58 C84 74, 96 86, 102 108 Z"
+              fill="url(#foxTail)"
+            />
+            <path
+              d="M78 58 C70 72, 64 88, 72 102 C78 92, 84 82, 84 70 Z"
+              fill="#FEF08A"
+              opacity="0.85"
+            />
+
+            {/* Fox Body & Legs */}
+            <path
+              d="M106 104 C98 126, 98 148, 102 166 L116 166 L118 140 L125 166 L136 166 L142 140 L144 166 L158 166 C162 148, 162 126, 154 104 Z"
+              fill="url(#foxFur)"
+            />
+            {/* Cream Chest */}
+            <ellipse cx="130" cy="128" rx="11" ry="19" fill="#FDE68A" opacity="0.92" />
+
+            {/* Fox Head & Ears */}
+            <path
+              d="M108 66 L114 34 L128 52 L144 32 L152 64 C162 72, 164 88, 152 98 C142 106, 118 106, 108 98 C96 88, 98 74, 108 66 Z"
+              fill="url(#foxFur)"
+            />
+            {/* Cheek Fluff */}
+            <path
+              d="M102 86 C108 98, 122 104, 130 104 C138 104, 152 98, 158 86 C152 82, 144 82, 130 82 C116 82, 108 82, 102 86 Z"
+              fill="#FDE68A"
+            />
+            {/* Eyes */}
+            <circle cx="119" cy="76" r="4" fill="#1E1B4B" />
+            <circle cx="141" cy="74" r="4" fill="#1E1B4B" />
+            <circle cx="120.5" cy="74.5" r="1.4" fill="#FFFFFF" />
+            <circle cx="142.5" cy="72.5" r="1.4" fill="#FFFFFF" />
+            {/* Cute Surprised Nose/Mouth */}
+            <ellipse cx="131" cy="88" rx="4.2" ry="3.4" fill="#1E1B4B" />
+
+            {/* Left Socket Plug */}
+            <g transform="translate(74 134) rotate(-14)">
+              <rect x="0" y="6" width="26" height="22" rx="8" fill="#7C3AED" />
+              <rect x="22" y="4" width="12" height="26" rx="4" fill="#A78BFA" />
+              <rect x="26" y="9" width="4" height="6" rx="1" fill="#1E1B4B" />
+              <rect x="26" y="19" width="4" height="6" rx="1" fill="#1E1B4B" />
+            </g>
+
+            {/* Right Prong Plug */}
+            <g transform="translate(152 132) rotate(14)">
+              <rect x="10" y="6" width="26" height="22" rx="8" fill="#6D28D9" />
+              <rect x="4" y="4" width="10" height="26" rx="4" fill="#8B5CF6" />
+              <rect x="-4" y="10" width="9" height="4" rx="1.5" fill="#C4B5FD" />
+              <rect x="-4" y="20" width="9" height="4" rx="1.5" fill="#C4B5FD" />
+            </g>
+          </svg>
+        </div>
+
+        <div className="space-y-2">
+          <h2
+            className={`font-display text-xl sm:text-2xl font-extrabold ${
+              isDark ? 'text-white' : 'text-[#111827]'
+            }`}
           >
-            <X className="h-3.5 w-3.5" />
-          </button>
+            No Internet Connection
+          </h2>
+          <p
+            className={`text-xs sm:text-sm leading-relaxed ${
+              isDark ? 'text-slate-300' : 'text-slate-600'
+            }`}
+          >
+            Your device is offline. Please turn on{' '}
+            <strong className={isDark ? 'text-white' : 'text-[#111827]'}>Wi-Fi</strong> or{' '}
+            <strong className={isDark ? 'text-white' : 'text-[#111827]'}>Mobile Data</strong> to
+            continue using EPEEX.
+          </p>
         </div>
-      </div>
-    );
-  }
 
-  return null;
+        <button
+          type="button"
+          onClick={() => {
+            if (navigator.onLine) {
+              setIsOnline(true);
+              window.location.reload();
+            }
+          }}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF5A5F] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#E0484D] active:scale-[0.99] transition-all cursor-pointer"
+        >
+          <RefreshCw className="h-4 w-4" />
+          Try Again
+        </button>
+      </div>
+    </div>
+  );
 };
