@@ -42,24 +42,52 @@ export const SupportFormModal: React.FC<SupportFormModalProps> = ({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/support', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          subject: subject.trim() || 'EPEEX Support Request',
-          message: message.trim(),
-          botcheck,
-        }),
-      });
+      let sent = false;
+      try {
+        const res = await fetch('/api/support', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            subject: subject.trim() || 'EPEEX Support Request',
+            message: message.trim(),
+            botcheck,
+          }),
+        });
+        const data = (await res.json()) as { ok?: boolean };
+        sent = Boolean(res.ok && data.ok);
+      } catch {
+        sent = false;
+      }
 
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Unable to send message right now.');
+      if (!sent) {
+        const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+        if (!web3Key) {
+          throw new Error('Unable to send message right now. Please email epeexofficial@gmail.com directly.');
+        }
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            from_name: 'EPEEX Support',
+            name: name.trim(),
+            email: email.trim(),
+            subject: subject.trim() || 'EPEEX Support Request',
+            message: message.trim(),
+          }),
+        });
+        const w3Data = (await w3Res.json()) as { success?: boolean; message?: string };
+        if (!w3Res.ok || !w3Data.success) {
+          throw new Error(w3Data.message || 'Unable to send message right now.');
+        }
       }
 
       setMessage('');

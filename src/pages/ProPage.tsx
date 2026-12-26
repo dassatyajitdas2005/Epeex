@@ -437,7 +437,7 @@ export const ProPage: React.FC = () => {
         hour12: true,
       });
 
-      // Notify Admin Email (epeexofficial@gmail.com) immediately via secure backend API
+      // Notify Admin Email (epeexofficial@gmail.com) via backend API, with Web3Forms browser fallback
       let emailNotified = false;
       try {
         const idToken = await firebaseUser.getIdToken();
@@ -461,7 +461,35 @@ export const ProPage: React.FC = () => {
           emailNotified = Boolean(notifyData.emailSent);
         }
       } catch {
-        // Admin notification is best-effort; UTR is saved in Firestore
+        // fallback below
+      }
+
+      if (!emailNotified) {
+        const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+        if (web3Key) {
+          const liveOrigin =
+            window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+              ? 'https://epeex.vercel.app'
+              : window.location.origin;
+          const adminPanelUrl = `${liveOrigin}/pro#admin-panel`;
+          try {
+            const w3Res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: web3Key,
+                subject: `New EPEEX Pro Payment: ₹${PRO_AMOUNT_INR} from ${payerName} (UTR: ${cleanedUtr})`,
+                from_name: 'EPEEX Payment Alert',
+                name: payerName,
+                email: payerEmail || 'noreply@epeex.in',
+                message: `New EPEEX Pro Payment!\nName: ${payerName}\nEmail: ${payerEmail}\nAmount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)\nUTR: ${cleanedUtr}\nDate & Time: ${istDateTime}\n\nOpen Admin Approvals: ${adminPanelUrl}`,
+              }),
+            });
+            emailNotified = w3Res.ok;
+          } catch {
+            // Admin notification is best-effort; UTR is saved in Firestore
+          }
+        }
       }
 
       const waText = [
