@@ -350,7 +350,11 @@ export const ProPage: React.FC = () => {
     setLastSubmittedWaLink(null);
     try {
       const existingUtrSnap = await getDocs(
-        query(collection(db, 'paymentRequests'), where('utr', '==', cleanedUtr))
+        query(
+          collection(db, 'paymentRequests'),
+          where('uid', '==', firebaseUser.uid),
+          where('utr', '==', cleanedUtr)
+        )
       );
       const hasExistingActiveUtr = existingUtrSnap.docs.some(
         (d) => (d.data() as { status?: string }).status !== 'rejected'
@@ -415,12 +419,6 @@ export const ProPage: React.FC = () => {
         // Admin notification is best-effort; UTR is saved in Firestore
       }
 
-      const liveOrigin =
-        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-          ? 'https://epeex.vercel.app'
-          : window.location.origin;
-      const adminPanelUrl = `${liveOrigin}/pro#admin-panel`;
-
       const waText = [
         `New EPEEX Pro Payment!`,
         `Name: ${payerName}`,
@@ -428,7 +426,6 @@ export const ProPage: React.FC = () => {
         `Amount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)`,
         `UTR: ${cleanedUtr}`,
         `Date & Time: ${istDateTime}`,
-        `Admin Panel: ${adminPanelUrl}`,
       ].join('\n');
       setLastSubmittedWaLink(
         `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`

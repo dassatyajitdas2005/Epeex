@@ -106,13 +106,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const adminPanelUrl = `${safeOrigin}/pro#admin-panel`;
 
   const shortText = [
-    `New EPEEX Pro Payment Alert!`,
+    `New EPEEX Pro Payment!`,
     `Name: ${safeName}`,
     `Email: ${safeEmail}`,
     `Amount: ₹${safeAmount} (${safeMonths} Months)`,
     `UTR: ${safeUtr}`,
     `Date & Time: ${istDateTime}`,
-    `Admin Panel: ${adminPanelUrl}`,
   ].join('\n');
 
   let emailSent = false;

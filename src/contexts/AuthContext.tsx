@@ -302,6 +302,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const firestore = db;
 
     const triggerLifecycleEmail = async (eventType: 'expiring_soon' | 'expired') => {
+      const storageKey = `epeex_lifecycle_${firebaseUser.uid}_${eventType}_${periodEnd}`;
+      try {
+        if (window.localStorage.getItem(storageKey)) return;
+        window.localStorage.setItem(storageKey, '1');
+      } catch {
+        // ignore storage errors
+      }
+
       const nowIso = new Date().toISOString();
       const fieldUpdate =
         eventType === 'expired'
@@ -309,7 +317,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           : { expiryWarningSentFor: periodEnd, updatedAt: nowIso };
 
       try {
-        await setDoc(doc(firestore, 'subscriptions', firebaseUser.uid), fieldUpdate, { merge: true });
+        if (
+          profile?.role === 'admin' ||
+          firebaseUser.email?.toLowerCase() === 'dassatyajitdas2005@gmail.com'
+        ) {
+          await setDoc(doc(firestore, 'subscriptions', firebaseUser.uid), fieldUpdate, {
+            merge: true,
+          });
+        }
         setSubscription((prev) => (prev ? { ...prev, ...fieldUpdate } : prev));
 
         const idToken = await firebaseUser.getIdToken();
