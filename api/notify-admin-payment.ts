@@ -112,6 +112,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     `Amount: ₹${safeAmount} (${safeMonths} Months)`,
     `UTR: ${safeUtr}`,
     `Date & Time: ${istDateTime}`,
+    `App : epeex.vercel.app`,
   ].join('\n');
 
   let emailSent = false;
@@ -153,7 +154,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 <tr>
                   <td align="center" bgcolor="#FF5A5F" style="border-radius:999px;background-color:#FF5A5F;">
                     <a href="${adminPanelUrl}" target="_blank" style="display:inline-block;padding:13px 28px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-decoration:none;border-radius:999px;">
-                      Approve in Admin Panel &rarr;
+                      Open Admin Approvals
                     </a>
                   </td>
                 </tr>

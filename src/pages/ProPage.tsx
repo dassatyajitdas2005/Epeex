@@ -426,6 +426,7 @@ export const ProPage: React.FC = () => {
         `Amount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)`,
         `UTR: ${cleanedUtr}`,
         `Date & Time: ${istDateTime}`,
+        `App : epeex.vercel.app`,
       ].join('\n');
       setLastSubmittedWaLink(
         `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`
