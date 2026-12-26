@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { DEFAULT_APP_SETTINGS } from '@/data/curriculum';
 import { getFriendlyErrorMessage } from '@/lib/utils';
 import { fetchCurriculumSnapshot } from '@/services/curriculumService';
@@ -55,57 +56,42 @@ const CurriculumContext = createContext<CurriculumContextValue | null>(null);
 
 export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { firebaseUser, effectiveRole } = useAuth();
-  const [modules, setModules] = useState<Module[]>([]);
-  const [chapters, setChapters] = useState<Chapter[]>([]);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [settings, setSettings] = useState<AppSettings>(DEFAULT_APP_SETTINGS);
-  const [dataSource, setDataSource] = useState<'firestore' | 'local-fallback'>('local-fallback');
-  const [isFirestoreSeeded, setIsFirestoreSeeded] = useState(false);
-  const [progress, setProgress] = useState<UserProgress[]>([]);
-  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+  const queryClient = useQueryClient();
   const isAdmin = effectiveRole === 'admin';
+  const uidKey = firebaseUser?.uid ?? 'guest';
+
+  const curriculumQuery = useQuery({
+    queryKey: ['curriculum', isAdmin],
+    queryFn: () => fetchCurriculumSnapshot(isAdmin),
+  });
+
+  const userProgressQuery = useQuery({
+    queryKey: ['user-progress', uidKey],
+    queryFn: () => fetchUserProgressAndBookmarks(firebaseUser?.uid),
+  });
+
+  const modules = curriculumQuery.data?.modules ?? [];
+  const chapters = curriculumQuery.data?.chapters ?? [];
+  const lessons = curriculumQuery.data?.lessons ?? [];
+  const settings = curriculumQuery.data?.settings ?? DEFAULT_APP_SETTINGS;
+  const dataSource = curriculumQuery.data?.source ?? 'local-fallback';
+  const isFirestoreSeeded = curriculumQuery.data?.isFirestoreSeeded ?? false;
+  const progress = userProgressQuery.data?.progress ?? [];
+  const bookmarks = userProgressQuery.data?.bookmarks ?? [];
+  const loading = curriculumQuery.isLoading;
+  const error = curriculumQuery.error
+    ? getFriendlyErrorMessage(
+        curriculumQuery.error,
+        'Unable to load curriculum. Please check your connection.'
+      )
+    : null;
 
   const refreshCurriculum = useCallback(
     async (includeDrafts = isAdmin) => {
-      setLoading(true);
-      setError(null);
-      try {
-        const snapshot = await fetchCurriculumSnapshot(includeDrafts);
-        setModules(snapshot.modules);
-        setChapters(snapshot.chapters);
-        setLessons(snapshot.lessons);
-        setSettings(snapshot.settings);
-        setDataSource(snapshot.source);
-        setIsFirestoreSeeded(snapshot.isFirestoreSeeded);
-      } catch (err) {
-        setError(getFriendlyErrorMessage(err, 'Unable to load curriculum. Please check your connection.'));
-      } finally {
-        setLoading(false);
-      }
+      await queryClient.invalidateQueries({ queryKey: ['curriculum', includeDrafts] });
     },
-    [isAdmin]
+    [isAdmin, queryClient]
   );
-
-  const refreshUserState = useCallback(async () => {
-    try {
-      const data = await fetchUserProgressAndBookmarks(firebaseUser?.uid);
-      setProgress(data.progress);
-      setBookmarks(data.bookmarks);
-    } catch (err) {
-      console.error('Failed to fetch user progress:', err);
-    }
-  }, [firebaseUser?.uid]);
-
-  useEffect(() => {
-    void refreshCurriculum(isAdmin);
-  }, [refreshCurriculum, isAdmin]);
-
-  useEffect(() => {
-    void refreshUserState();
-  }, [refreshUserState]);
 
   const publishedModules = useMemo(
     () => modules.filter((m) => m.status === 'published'),
@@ -180,12 +166,18 @@ export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         lesson,
         existing,
       });
-      setProgress((prev) => [
-        ...prev.filter((p) => p.lessonId !== lesson.lessonId),
-        updated,
-      ]);
+      queryClient.setQueryData<{ progress: UserProgress[]; bookmarks: Bookmark[] }>(
+        ['user-progress', uidKey],
+        (prev) => ({
+          progress: [
+            ...(prev?.progress ?? []).filter((p) => p.lessonId !== lesson.lessonId),
+            updated,
+          ],
+          bookmarks: prev?.bookmarks ?? [],
+        })
+      );
     },
-    [firebaseUser?.uid, progress]
+    [firebaseUser?.uid, progress, queryClient, uidKey]
   );
 
   const toggleLessonCompletion = useCallback(
@@ -197,12 +189,18 @@ export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         lesson,
         completed: targetState,
       });
-      setProgress((prev) => [
-        ...prev.filter((p) => p.lessonId !== lesson.lessonId),
-        updated,
-      ]);
+      queryClient.setQueryData<{ progress: UserProgress[]; bookmarks: Bookmark[] }>(
+        ['user-progress', uidKey],
+        (prev) => ({
+          progress: [
+            ...(prev?.progress ?? []).filter((p) => p.lessonId !== lesson.lessonId),
+            updated,
+          ],
+          bookmarks: prev?.bookmarks ?? [],
+        })
+      );
     },
-    [completedLessonIds, firebaseUser?.uid]
+    [completedLessonIds, firebaseUser?.uid, queryClient, uidKey]
   );
 
   const toggleBookmark = useCallback(
@@ -213,16 +211,17 @@ export const CurriculumProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         lessonId,
         currentlyBookmarked,
       });
-      if (result) {
-        setBookmarks((prev) => [
-          ...prev.filter((b) => b.lessonId !== lessonId),
-          result,
-        ]);
-      } else {
-        setBookmarks((prev) => prev.filter((b) => b.lessonId !== lessonId));
-      }
+      queryClient.setQueryData<{ progress: UserProgress[]; bookmarks: Bookmark[] }>(
+        ['user-progress', uidKey],
+        (prev) => ({
+          progress: prev?.progress ?? [],
+          bookmarks: result
+            ? [...(prev?.bookmarks ?? []).filter((b) => b.lessonId !== lessonId), result]
+            : (prev?.bookmarks ?? []).filter((b) => b.lessonId !== lessonId),
+        })
+      );
     },
-    [bookmarkedLessonIds, firebaseUser?.uid]
+    [bookmarkedLessonIds, firebaseUser?.uid, queryClient, uidKey]
   );
 
   return (

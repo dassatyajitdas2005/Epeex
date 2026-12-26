@@ -319,7 +319,7 @@ export const LearnPage: React.FC = () => {
                         )}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
-                        The Complete Consumer Brand Blueprint · Printable Pro Edition
+                        The Complete Consumer Brand Blueprint
                       </p>
                     </div>
                   </div>

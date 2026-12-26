@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Clock, Download, ExternalLink, FileText, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
 import QRCode from 'qrcode';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -22,7 +23,6 @@ import { db } from '@/lib/firebase';
 import { formatCurrencyInr, formatReadableDate, getFriendlyErrorMessage } from '@/lib/utils';
 import { TERMS_VERSION } from '@/pages/TermsPage';
 import { fetchUserPayments } from '@/services/subscriptionService';
-import type { PaymentRecord } from '@/types';
 
 const UPI_ID = '7872624993@okbizaxis';
 const ADMIN_WHATSAPP_NUMBER = '917872624993';
@@ -78,9 +78,7 @@ export const ProPage: React.FC = () => {
     type: 'success' | 'error' | 'info';
     text: string;
   } | null>(null);
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
-  const [upiRequests, setUpiRequests] = useState<UpiPaymentRequest[]>([]);
-  const [adminRequests, setAdminRequests] = useState<UpiPaymentRequest[]>([]);
+  const queryClient = useQueryClient();
   const [adminTab, setAdminTab] = useState<'pending' | 'approved'>('pending');
   const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
   const [lastSubmittedWaLink, setLastSubmittedWaLink] = useState<string | null>(null);
@@ -99,37 +97,41 @@ export const ProPage: React.FC = () => {
   const isAdmin = effectiveRole === 'admin';
   const isPro = effectiveRole === 'pro' || isAdmin;
 
-  const loadAdminRequests = useCallback(async () => {
-    if (!db) return;
-    try {
+  const { data: payments = [] } = useQuery({
+    queryKey: ['user-payments', firebaseUser?.uid],
+    queryFn: () => fetchUserPayments(firebaseUser!.uid),
+    enabled: Boolean(firebaseUser?.uid),
+  });
+
+  const { data: upiRequests = [] } = useQuery({
+    queryKey: ['user-upi-requests', firebaseUser?.uid],
+    queryFn: async () => {
+      if (!db || !firebaseUser?.uid) return [];
+      const snap = await getDocs(
+        query(collection(db, 'paymentRequests'), where('uid', '==', firebaseUser.uid))
+      );
+      return snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() as Omit<UpiPaymentRequest, 'id'>) }))
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    enabled: Boolean(firebaseUser?.uid && db),
+  });
+
+  const { data: adminRequests = [] } = useQuery({
+    queryKey: ['admin-upi-requests'],
+    queryFn: async () => {
+      if (!db) return [];
       const snap = await getDocs(collection(db, 'paymentRequests'));
-      const list = snap.docs
+      return snap.docs
         .map((d) => ({ id: d.id, ...(d.data() as Omit<UpiPaymentRequest, 'id'>) }))
         .sort((a, b) => {
           if (a.status === 'pending' && b.status !== 'pending') return -1;
           if (a.status !== 'pending' && b.status === 'pending') return 1;
           return b.createdAt.localeCompare(a.createdAt);
         });
-      setAdminRequests(list);
-    } catch {
-      setAdminRequests([]);
-    }
-  }, []);
-
-  const loadUpiRequests = useCallback(async (uid: string) => {
-    if (!db) return;
-    try {
-      const snap = await getDocs(
-        query(collection(db, 'paymentRequests'), where('uid', '==', uid))
-      );
-      const list = snap.docs
-        .map((d) => ({ id: d.id, ...(d.data() as Omit<UpiPaymentRequest, 'id'>) }))
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      setUpiRequests(list);
-    } catch {
-      setUpiRequests([]);
-    }
-  }, []);
+    },
+    enabled: Boolean(isAdmin && db),
+  });
 
   useEffect(() => {
     void QRCode.toDataURL(UPI_PAY_LINK, {
@@ -140,18 +142,6 @@ export const ProPage: React.FC = () => {
       .then(setQrDataUrl)
       .catch(() => undefined);
   }, []);
-
-  useEffect(() => {
-    if (firebaseUser?.uid) {
-      void fetchUserPayments(firebaseUser.uid)
-        .then(setPayments)
-        .catch(() => setPayments([]));
-      void loadUpiRequests(firebaseUser.uid);
-    }
-    if (isAdmin) {
-      void loadAdminRequests();
-    }
-  }, [firebaseUser?.uid, isAdmin, loadUpiRequests, loadAdminRequests]);
 
   const handleAdminDecision = async (
     req: UpiPaymentRequest,
@@ -208,7 +198,8 @@ export const ProPage: React.FC = () => {
         status: decision,
         reviewedAt: nowIso,
       });
-      await loadAdminRequests();
+      await queryClient.invalidateQueries({ queryKey: ['admin-upi-requests'] });
+      await queryClient.invalidateQueries({ queryKey: ['user-upi-requests', req.uid] });
       setStatusMessage({
         type: 'success',
         text:
@@ -367,7 +358,8 @@ export const ProPage: React.FC = () => {
 
       setUtrInput('');
       setShowQrCheckout(false);
-      await loadUpiRequests(firebaseUser.uid);
+      await queryClient.invalidateQueries({ queryKey: ['user-upi-requests', firebaseUser.uid] });
+      await queryClient.invalidateQueries({ queryKey: ['admin-upi-requests'] });
       setStatusMessage({
         type: 'success',
         text: 'Payment UTR submitted & admin notified via email! Tap below to also send details on WhatsApp for fastest approval.',
