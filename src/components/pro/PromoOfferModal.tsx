@@ -10,17 +10,24 @@ const DISCOUNT_PERCENT = Math.round(((ORIGINAL_PRICE - EPEEX_PRICE) / ORIGINAL_P
 export const PromoOfferModal: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { firebaseUser, effectiveRole, loading } = useAuth();
+  const { firebaseUser, profile, subscription, effectiveRole, loading } = useAuth();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (loading || !firebaseUser) {
+    // Wait until auth AND Firestore profile/subscription have finished loading for this exact user
+    if (loading || !firebaseUser || !profile || profile.uid !== firebaseUser.uid) {
       setOpen(false);
       return;
     }
 
-    // Only show to free users, and never while already on /pro
-    if (effectiveRole !== 'free' || location.pathname === '/pro') {
+    const hasActiveSub = Boolean(
+      subscription?.status === 'active' &&
+        (!subscription.currentPeriodEnd ||
+          new Date(subscription.currentPeriodEnd).getTime() > Date.now())
+    );
+
+    // Only show to free users without Pro/Admin access, and never while already on /pro
+    if (effectiveRole !== 'free' || hasActiveSub || location.pathname === '/pro') {
       setOpen(false);
       return;
     }
@@ -36,10 +43,10 @@ export const PromoOfferModal: React.FC = () => {
 
     const timer = window.setTimeout(() => {
       setOpen(true);
-    }, 450);
+    }, 650);
 
     return () => window.clearTimeout(timer);
-  }, [firebaseUser, effectiveRole, loading, location.pathname]);
+  }, [firebaseUser, profile, subscription, effectiveRole, loading, location.pathname]);
 
   const dismiss = () => {
     setOpen(false);
