@@ -11,7 +11,7 @@ import {
 } from './_lib/security';
 
 const OFFICIAL_EMAIL = process.env.GMAIL_USER || 'epeexofficial@gmail.com';
-const ADMIN_WHATSAPP_PHONE = '919641049148';
+const ADMIN_WHATSAPP_PHONE = '917872624993';
 
 function escapeHtml(value: string): string {
   return value
@@ -80,6 +80,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     hour12: true,
   });
 
+  const rawOrigin =
+    (typeof req.headers.origin === 'string' && req.headers.origin) ||
+    (req.headers.host ? `https://${req.headers.host}` : 'https://epeex.vercel.app');
+  const safeOrigin =
+    rawOrigin.includes('localhost') || rawOrigin.includes('127.0.0.1')
+      ? 'https://epeex.vercel.app'
+      : rawOrigin.replace(/\/+$/, '');
+  const adminPanelUrl = `${safeOrigin}/pro#admin-panel`;
+
   const shortText = [
     `New EPEEX Pro Payment Alert!`,
     `Name: ${safeName}`,
@@ -87,6 +96,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     `Amount: ₹${safeAmount} (${safeMonths} Months)`,
     `UTR: ${safeUtr}`,
     `Date & Time: ${istDateTime}`,
+    `Admin Panel: ${adminPanelUrl}`,
   ].join('\n');
 
   let emailSent = false;
@@ -109,7 +119,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         to: OFFICIAL_EMAIL,
         replyTo: safeEmail || OFFICIAL_EMAIL,
         subject: `New EPEEX Pro Payment: ₹${safeAmount} from ${safeName} (UTR: ${safeUtr})`,
-        text: `${shortText}\n\nOpen Admin Panel to approve: https://epeex.vercel.app/pro`,
+        text: `${shortText}\n\nOpen Admin Panel: ${adminPanelUrl}`,
         html: `
           <div style="font-family:Inter,Segoe UI,Arial,sans-serif;max-width:520px;margin:0 auto;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;background:#FFFFFF;">
             <div style="background:#0F1E3E;padding:18px 22px;color:#FFFFFF;">
@@ -124,11 +134,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 <tr><td style="padding:6px 0;color:#64748B;">UTR / Ref</td><td style="padding:6px 0;font-family:monospace;font-weight:800;text-align:right;">${escapeHtml(safeUtr)}</td></tr>
                 <tr><td style="padding:6px 0;color:#64748B;">Date &amp; Time</td><td style="padding:6px 0;font-weight:600;text-align:right;">${escapeHtml(istDateTime)}</td></tr>
               </table>
-              <div style="margin-top:18px;text-align:center;">
-                <a href="https://epeex.vercel.app/pro" style="display:inline-block;background:#FF5A5F;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:13px;padding:10px 20px;border-radius:999px;">
-                  Open Admin Approvals
-                </a>
-              </div>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto 6px;">
+                <tr>
+                  <td align="center" bgcolor="#FF5A5F" style="border-radius:999px;background-color:#FF5A5F;">
+                    <a href="${adminPanelUrl}" target="_blank" style="display:inline-block;padding:13px 28px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-decoration:none;border-radius:999px;">
+                      Approve in Admin Panel &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
             </div>
           </div>
         `,

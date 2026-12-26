@@ -25,7 +25,7 @@ import { fetchUserPayments } from '@/services/subscriptionService';
 import type { PaymentRecord } from '@/types';
 
 const UPI_ID = '7872624993@okbizaxis';
-const ADMIN_WHATSAPP_NUMBER = '919641049148';
+const ADMIN_WHATSAPP_NUMBER = '917872624993';
 const PRO_AMOUNT_INR = 89;
 const PRO_DURATION_MONTHS = 4;
 const UPI_QUERY = `pa=${encodeURIComponent(UPI_ID)}&pn=EPEEX&am=${PRO_AMOUNT_INR}.00&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
@@ -328,6 +328,12 @@ export const ProPage: React.FC = () => {
         // fallback below
       }
 
+      const liveOrigin =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+          ? 'https://epeex.vercel.app'
+          : window.location.origin;
+      const adminPanelUrl = `${liveOrigin}/pro#admin-panel`;
+
       if (!serverEmailSent) {
         const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
         if (web3Key) {
@@ -340,7 +346,7 @@ export const ProPage: React.FC = () => {
               from_name: 'EPEEX Payment Alert',
               name: payerName,
               email: payerEmail || 'noreply@epeex.in',
-              message: `New EPEEX Pro Payment!\nName: ${payerName}\nEmail: ${payerEmail}\nAmount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)\nUTR: ${cleanedUtr}\nDate & Time: ${istDateTime}`,
+              message: `New EPEEX Pro Payment!\nName: ${payerName}\nEmail: ${payerEmail}\nAmount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)\nUTR: ${cleanedUtr}\nDate & Time: ${istDateTime}\n\nOpen Admin Panel: ${adminPanelUrl}`,
             }),
           }).catch(() => undefined);
         }
@@ -353,6 +359,7 @@ export const ProPage: React.FC = () => {
         `Amount: ₹${PRO_AMOUNT_INR} (${PRO_DURATION_MONTHS} Months)`,
         `UTR: ${cleanedUtr}`,
         `Date & Time: ${istDateTime}`,
+        `Admin Panel: ${adminPanelUrl}`,
       ].join('\n');
       setLastSubmittedWaLink(
         `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`
@@ -599,7 +606,7 @@ export const ProPage: React.FC = () => {
           const visibleList = adminTab === 'pending' ? pendingList : approvedList;
 
           return (
-            <Card className="p-5 sm:p-6 border-[#FFD6D8] space-y-4">
+            <Card id="admin-panel" className="p-5 sm:p-6 border-[#FFD6D8] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-[#FF5A5F]" />
