@@ -1,45 +1,41 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import nodemailer from 'nodemailer';
+import {
+  applyApiSecurityHeaders,
+  assertAllowedOrigin,
+  checkRateLimit,
+  getClientIp,
+  isValidEmail,
+  sanitizeInput,
+  verifyFirebaseCaller,
+} from './_lib/security';
 
-const ADMIN_EMAIL = 'dassatyajitdas2005@gmail.com';
 const SENDER_EMAIL = process.env.GMAIL_USER || 'epeexofficial@gmail.com';
 
-async function verifyAdminIdToken(idToken: string): Promise<string | null> {
-  const apiKey = process.env.VITE_FIREBASE_API_KEY;
-  if (!apiKey) return null;
-
-  const res = await fetch(
-    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken }),
-    }
-  );
-  if (!res.ok) return null;
-
-  const data = (await res.json()) as {
-    users?: Array<{ email?: string; emailVerified?: boolean }>;
-  };
-  const user = data.users?.[0];
-  if (!user?.email) return null;
-  if (user.email.toLowerCase() !== ADMIN_EMAIL) return null;
-  return user.email;
-}
-
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  applyApiSecurityHeaders(res);
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const authHeader = req.headers.authorization || '';
-  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  if (!idToken) {
-    return res.status(401).json({ error: 'Missing Authorization token' });
+  if (!assertAllowedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
   }
 
-  const adminEmail = await verifyAdminIdToken(idToken);
-  if (!adminEmail) {
+  const ip = getClientIp(req);
+  const ipRate = checkRateLimit(`confirm_ip:${ip}`, 20, 60_000);
+  if (!ipRate.allowed) {
+    res.setHeader('Retry-After', String(ipRate.retryAfterSec));
+    return res.status(429).json({ error: 'Too many requests.' });
+  }
+
+  const authCheck = await verifyFirebaseCaller(req);
+  if (!authCheck.ok) {
+    return res.status(authCheck.status).json({ error: authCheck.error });
+  }
+
+  if (!authCheck.caller.isAdmin) {
     return res.status(403).json({ error: 'Forbidden: Admin access required' });
   }
 
@@ -57,12 +53,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     validTill?: string;
   };
 
-  if (!toEmail || !toEmail.includes('@')) {
+  const safeToEmail = sanitizeInput(toEmail, 160);
+  if (!isValidEmail(safeToEmail)) {
     return res.status(400).json({ error: 'Valid recipient email is required.' });
   }
 
-  const safeName = (displayName || 'Founder').replace(/[<>]/g, '');
-  const safeUtr = (utr || 'Verified').replace(/[<>]/g, '');
+  const safeName = sanitizeInput(displayName, 80) || 'Founder';
+  const safeUtr = sanitizeInput(utr, 40) || 'Verified';
   const formattedValidTill = validTill
     ? new Date(validTill).toLocaleDateString('en-IN', {
         day: 'numeric',
@@ -82,7 +79,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     await transporter.sendMail({
       from: `EPEEX <${SENDER_EMAIL}>`,
-      to: toEmail,
+      to: safeToEmail,
       subject: 'Thank you for purchasing the EPEEX Entrepreneurship Course (4 Months Pro)',
       text: [
         `Hi ${safeName},`,

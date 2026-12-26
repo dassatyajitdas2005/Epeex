@@ -62,20 +62,23 @@
 - **Circular Overall Progress Ring:** Real-time module completion tracker (`X / 24 Modules`).
 - **Weekly Learning Time Graph (`Mon–Sun`):** Smooth interactive SVG spline chart tracking active weekly study time (`"Your time is your future"`) with `Mon–Sun` breakdown and compact hour/minute totals.
 
-### 2. Interactive 24-Module Curriculum (`/learn`)
-- **Course Overview (`/learn/overview`):** Full roadmap breakdown, learning approach, and expectations.
+### 2. Interactive 24-Module Curriculum, Dictionary & Blueprint (`/learn`)
+- **Course Overview (`/learn/overview`):** Founder message, roadmap breakdown, learning approach, and resource guide.
+- **EPEEX Business Dictionary (`/learn/dictionary`):** Pro-gated 100-term reference library (`001–100`) across 5 business sections with search and completion tracking.
+- **Epeex Blue Print (`/learn/blueprint`):** Pro-gated *Complete Consumer Brand Blueprint* in an executive printable edition (`EPEEX` watermark, Download & Save PDF).
 - **Lesson Reader (`/learn/:moduleId`):** Rich structured lessons featuring founder callouts, key takeaways, comparison tables, real-world case studies, and bookmarking.
 - **Cross-Device Sync:** Lesson progress and bookmarks persist in Cloud Firestore across sessions and devices.
 
 ### 3. Business Ideas (`/bi`)
 - Dedicated **BI (Business Ideas)** section previewing upcoming curated execution blueprints.
 
-### 4. EPEEX Pro & UPI Payment Workflow (`/pro`)
-- **Smart Pro Membership Card:** Celebratory curved gradient header with confetti burst and founder illustration when Pro is active, displaying plan validity date.
-- **Simple UPI QR & Deep Links:** Built-in UPI QR checkout with one-tap deep links for **GPay**, **PhonePe**, **Paytm**, or any UPI app (`₹89` for 4 months).
+### 4. EPEEX Pro, Auto-₹89 UPI QR & Invoices (`/pro`)
+- **Smart Pro Membership Card:** Celebratory curved gradient header with confetti burst, founder illustration, and plan validity date when Pro is active.
+- **Auto-₹89 Merchant UPI QR & Deep Links:** Client-generated `₹89.00` Merchant UPI QR with **Download QR** and one-tap deep links for **GPay**, **PhonePe**, **Paytm**, or any UPI app.
 - **Live Payment Process Tracker:** 4-step vertical timeline (`Payment Initiated` → `UTR Submitted` → `Pending Verification / Confirmed` → `Pro Access Activated`) with timestamps.
-- **Admin Verification & Automated Email Receipt:** 1-click admin approval updates Firestore subscriptions and dispatches a confirmation email via Vercel serverless API (`/api/send-pro-confirmation`).
-- **98% Discount Promo Ticket:** Zomato/JioMart-style voucher modal (`₹89` vs `₹4,999+`) shown after sign-in for free-tier users.
+- **Official Paper Invoices:** Clean white-paper receipt modal with itemized table, `PAID · VERIFIED` stamp, and downloadable HTML receipt.
+- **Admin Payment Panel & Instant Alerts:** Pending/Approved tabular dashboard with 1-click approval, instant admin email/WhatsApp alert (`/api/notify-admin-payment`), and automated user confirmation email (`/api/send-pro-confirmation`).
+- **98% Discount Promo Ticket:** Zomato/JioMart-style voucher modal (`₹89` vs `₹4,999+`) shown after sign-in strictly to free-tier users.
 
 ### 5. Ultra-Premium Pro Dark Mode
 - Unlocked exclusively for **EPEEX Pro** members from the Profile section.
@@ -119,6 +122,10 @@
 ```text
 Epeex/
 ├── api/
+│   ├── _lib/
+│   │   ├── firebaseAdmin.ts       # Firebase Admin helper
+│   │   └── security.ts            # Origin guard, rate limiter, token & input validation
+│   ├── notify-admin-payment.ts    # Instant admin email & optional WhatsApp payment alert
 │   └── send-pro-confirmation.ts   # Serverless email confirmation endpoint (Admin-verified)
 ├── public/                        # Static assets, logos, QR image, icons
 ├── src/
@@ -232,6 +239,7 @@ npm run build
 | :--- | :--- |
 | `GMAIL_USER` | Official sender email address for Pro confirmation receipts |
 | `GMAIL_APP_PASSWORD` | 16-character Gmail App Password for SMTP delivery |
+| `CALLMEBOT_API_KEY` | Optional CallMeBot API key for background WhatsApp payment alerts |
 | `FIREBASE_SERVICE_ACCOUNT_KEY` | Optional Firebase Admin JSON (if verifying tokens with Admin SDK) |
 
 ---
@@ -247,9 +255,10 @@ npm run build
 
 ## Security Practices
 
-- **No Hardcoded Secrets:** All Firebase client configs and server SMTP credentials are loaded strictly via environment variables.
-- **Firestore Security Rules:** `firestore.rules` enforces per-user ownership for profiles, progress, and bookmarks, and restricts subscription writes and payment approvals to authenticated admins.
-- **Server-Side Token Verification:** `/api/send-pro-confirmation` validates the caller's Firebase ID token and verifies admin authorization before sending emails.
+- **No Hardcoded Secrets:** All Firebase client configs, SMTP credentials, and API keys are loaded strictly via environment variables.
+- **Backend API Security Middleware:** `api/_lib/security.ts` enforces strict origin checks, sliding-window rate limiting (`429`), Firebase ID token verification, `emailVerified` admin checks, and strict UTR/email input sanitization.
+- **Firestore Security Rules:** `firestore.rules` enforces per-user ownership, prevents role/payment tampering, restricts admin mutations to verified admin tokens, and applies a default-deny catch-all rule.
+- **HTTP Security Headers:** `vercel.json` enforces HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Cross-Origin-Opener-Policy`.
 
 ---
 

@@ -1,30 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import nodemailer from 'nodemailer';
+import {
+  applyApiSecurityHeaders,
+  assertAllowedOrigin,
+  checkRateLimit,
+  getClientIp,
+  isValidUtr,
+  sanitizeInput,
+  verifyFirebaseCaller,
+} from './_lib/security';
 
 const OFFICIAL_EMAIL = process.env.GMAIL_USER || 'epeexofficial@gmail.com';
-const ADMIN_WHATSAPP_PHONE = '917872624993';
-
-async function verifyUserIdToken(idToken: string): Promise<{ uid?: string; email?: string } | null> {
-  const apiKey = process.env.VITE_FIREBASE_API_KEY;
-  if (!apiKey) return null;
-
-  const res = await fetch(
-    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken }),
-    }
-  );
-  if (!res.ok) return null;
-
-  const data = (await res.json()) as {
-    users?: Array<{ localId?: string; email?: string }>;
-  };
-  const user = data.users?.[0];
-  if (!user?.localId) return null;
-  return { uid: user.localId, email: user.email };
-}
+const ADMIN_WHATSAPP_PHONE = '919641049148';
 
 function escapeHtml(value: string): string {
   return value
@@ -35,19 +22,32 @@ function escapeHtml(value: string): string {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  applyApiSecurityHeaders(res);
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const authHeader = req.headers.authorization || '';
-  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  if (!idToken) {
-    return res.status(401).json({ error: 'Missing Authorization token' });
+  if (!assertAllowedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
   }
 
-  const verifiedUser = await verifyUserIdToken(idToken);
-  if (!verifiedUser) {
-    return res.status(403).json({ error: 'Invalid user token' });
+  const ip = getClientIp(req);
+  const ipRate = checkRateLimit(`notify_ip:${ip}`, 8, 60_000);
+  if (!ipRate.allowed) {
+    res.setHeader('Retry-After', String(ipRate.retryAfterSec));
+    return res.status(429).json({ error: 'Too many requests. Please wait a moment.' });
+  }
+
+  const authCheck = await verifyFirebaseCaller(req);
+  if (!authCheck.ok) {
+    return res.status(authCheck.status).json({ error: authCheck.error });
+  }
+
+  const uidRate = checkRateLimit(`notify_uid:${authCheck.caller.uid}`, 5, 60_000);
+  if (!uidRate.allowed) {
+    res.setHeader('Retry-After', String(uidRate.retryAfterSec));
+    return res.status(429).json({ error: 'Too many payment alerts. Please wait a minute.' });
   }
 
   const { displayName, email, utr, amount, durationMonths, createdAt } = (req.body ?? {}) as {
@@ -59,15 +59,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     createdAt?: string;
   };
 
-  if (!utr || !utr.trim()) {
-    return res.status(400).json({ error: 'Missing UTR' });
+  const safeUtr = sanitizeInput(utr, 40);
+  if (!isValidUtr(safeUtr)) {
+    return res.status(400).json({ error: 'Invalid UTR format' });
   }
 
-  const safeName = (displayName || 'Founder').trim();
-  const safeEmail = (email || verifiedUser.email || '').trim();
-  const safeUtr = utr.trim();
-  const safeAmount = amount || 89;
-  const safeMonths = durationMonths || 4;
+  const safeName = sanitizeInput(displayName, 80) || 'Founder';
+  const safeEmail = sanitizeInput(email, 160) || authCheck.caller.email;
+  const safeAmount = amount === 89 ? 89 : 89;
+  const safeMonths = durationMonths === 4 ? 4 : 4;
   const timestamp = createdAt ? new Date(createdAt) : new Date();
 
   const istDateTime = timestamp.toLocaleString('en-IN', {

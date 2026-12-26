@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Clock, Copy, Download, ExternalLink, FileText, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
+import { Check, Clock, Download, ExternalLink, FileText, Info, Mail, Receipt, Send, ShieldCheck, X } from 'lucide-react';
+import QRCode from 'qrcode';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
   addDoc,
@@ -23,11 +24,11 @@ import { TERMS_VERSION } from '@/pages/TermsPage';
 import { fetchUserPayments } from '@/services/subscriptionService';
 import type { PaymentRecord } from '@/types';
 
-const UPI_ID = 'dassatyajitdas2005-2@okicici';
-const ADMIN_WHATSAPP_NUMBER = '917872624993';
+const UPI_ID = '7872624993@okbizaxis';
+const ADMIN_WHATSAPP_NUMBER = '919641049148';
 const PRO_AMOUNT_INR = 89;
 const PRO_DURATION_MONTHS = 4;
-const UPI_QUERY = `pa=${encodeURIComponent(UPI_ID)}&pn=Epeex&am=${PRO_AMOUNT_INR}.00&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
+const UPI_QUERY = `pa=${encodeURIComponent(UPI_ID)}&pn=EPEEX&am=${PRO_AMOUNT_INR}.00&cu=INR&tn=${encodeURIComponent('Epeex Pro 4 Months')}`;
 const UPI_PAY_LINK = `upi://pay?${UPI_QUERY}`;
 const GPAY_LINK = `tez://upi/pay?${UPI_QUERY}`;
 const PHONEPE_LINK = `phonepe://pay?${UPI_QUERY}`;
@@ -70,7 +71,7 @@ export const ProPage: React.FC = () => {
   const { isDark } = useTheme();
 
   const [showQrCheckout, setShowQrCheckout] = useState(false);
-  const [copiedUpi, setCopiedUpi] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [utrInput, setUtrInput] = useState('');
   const [submittingUtr, setSubmittingUtr] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
@@ -128,6 +129,16 @@ export const ProPage: React.FC = () => {
     } catch {
       setUpiRequests([]);
     }
+  }, []);
+
+  useEffect(() => {
+    void QRCode.toDataURL(UPI_PAY_LINK, {
+      width: 512,
+      margin: 2,
+      color: { dark: '#111827', light: '#FFFFFF' },
+    })
+      .then(setQrDataUrl)
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -215,26 +226,18 @@ export const ProPage: React.FC = () => {
     }
   };
 
-  const handleUpgrade = async () => {
+  const handleUpgrade = () => {
     setStatusMessage(null);
-    await recordTermsAcceptance(TERMS_VERSION).catch(() => undefined);
 
     if (!firebaseUser) {
+      void recordTermsAcceptance(TERMS_VERSION).catch(() => undefined);
       navigate('/auth?redirect=/pro');
       return;
     }
 
+    // Open QR checkout instantly; record terms acceptance in the background
     setShowQrCheckout(true);
-  };
-
-  const handleCopyUpi = async () => {
-    try {
-      await navigator.clipboard.writeText(UPI_ID);
-      setCopiedUpi(true);
-      setTimeout(() => setCopiedUpi(false), 2000);
-    } catch {
-      // ignore clipboard errors
-    }
+    void recordTermsAcceptance(TERMS_VERSION).catch(() => undefined);
   };
 
   const handleSubmitUtr = async (e: React.FormEvent) => {
@@ -444,43 +447,51 @@ export const ProPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-col items-center rounded-xl border border-[#E5E7EB] bg-white p-4">
+              <div className="flex flex-col items-center rounded-xl border border-[#E5E7EB] bg-white p-3.5 gap-2.5">
                 <img
-                  src="/upi-qr-89.png"
-                  alt="Epeex UPI QR Code"
+                  src={qrDataUrl || '/upi-qr-epeex.png'}
+                  alt="EPEEX Merchant UPI QR Code (₹89)"
                   className="w-48 h-48 object-contain"
                 />
-              </div>
-
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF8F5] border border-[#E5E7EB] px-3 py-2">
-                <span className="font-mono text-xs font-semibold text-[#111827] truncate">
-                  {UPI_ID}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyUpi()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors shrink-0 cursor-pointer"
+                <a
+                  href={qrDataUrl || '/upi-qr-epeex.png'}
+                  download="EPEEX-UPI-QR-89.png"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#FAF8F5] px-3.5 py-1.5 text-[11px] font-bold text-[#111827] hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
-                  {copiedUpi ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                  <Download className="h-3.5 w-3.5" />
+                  Download QR
+                </a>
               </div>
 
               <a
                 href={UPI_PAY_LINK}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-4 py-2.5 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#FFD6D8] bg-[#FFF1F1] px-4 py-2.5 text-xs font-bold text-[#FF5A5F] hover:bg-[#FFE4E5] transition-colors"
               >
-                <ExternalLink className="h-3.5 w-3.5" />
-                Pay ₹{PRO_AMOUNT_INR} via Any UPI App
+                {/* Overlapping UPI App Icons */}
+                <span className="flex items-center -space-x-1.5 shrink-0" aria-hidden="true">
+                  {/* Google G Icon */}
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white ring-2 ring-[#FFF1F1] shadow-2xs">
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                    </svg>
+                  </span>
+                  {/* PhonePe */}
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#5F259F] ring-2 ring-[#FFF1F1] text-[10px] font-extrabold text-white shadow-2xs">
+                    पे
+                  </span>
+                  {/* Paytm */}
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#002970] ring-2 ring-[#FFF1F1] text-[7px] font-black tracking-tighter text-[#00BAF2] shadow-2xs">
+                    pay
+                  </span>
+                  {/* BHIM UPI */}
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F97316] ring-2 ring-[#FFF1F1] text-[10px] font-extrabold text-white shadow-2xs">
+                    ₹
+                  </span>
+                </span>
+                <span>Pay ₹{PRO_AMOUNT_INR} via Any UPI App</span>
               </a>
 
               <div className="grid grid-cols-3 gap-2">
@@ -488,13 +499,14 @@ export const ProPage: React.FC = () => {
                   href={GPAY_LINK}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
+                  {/* Google G + Pay */}
                   <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
                     <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
                     <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
                     <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
                   </svg>
-                  <span>GPay</span>
+                  <span className="font-semibold text-[#5F6368]">Pay</span>
                 </a>
                 <a
                   href={PHONEPE_LINK}
@@ -518,32 +530,31 @@ export const ProPage: React.FC = () => {
                 </a>
                 <a
                   href={PAYTM_LINK}
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  className="inline-flex items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] py-2 px-2 text-[11px] font-bold text-slate-700 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                 >
-                  <svg className="h-4 w-11 shrink-0" viewBox="0 0 64 20" aria-hidden="true">
+                  <svg className="h-4 w-12 shrink-0" viewBox="0 0 64 20" aria-hidden="true">
                     <text
                       x="4"
-                      y="14"
+                      y="15"
                       fill={isDark ? '#FFFFFF' : '#002970'}
-                      fontSize="14"
+                      fontSize="16"
                       fontWeight="900"
                       fontFamily="sans-serif"
-                      letterSpacing="-0.5"
+                      letterSpacing="-0.7"
                     >
-                      Pay
+                      pay
                     </text>
                     <text
-                      x="30"
-                      y="14"
+                      x="32"
+                      y="15"
                       fill="#00BAF2"
-                      fontSize="14"
+                      fontSize="16"
                       fontWeight="900"
                       fontFamily="sans-serif"
-                      letterSpacing="-0.5"
+                      letterSpacing="-0.7"
                     >
                       tm
                     </text>
-                    <rect x="4" y="17" width="46" height="2.2" rx="1.1" fill="#00BAF2" />
                   </svg>
                 </a>
               </div>
@@ -1098,134 +1109,141 @@ export const ProPage: React.FC = () => {
           </Card>
         )}
 
-        {/* Official Invoice Receipt Modal */}
+        {/* Official Paper Document Invoice Modal */}
         {selectedInvoice && (
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="invoice-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-xs px-4 py-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs px-4 py-6 overflow-y-auto"
             onClick={() => setSelectedInvoice(null)}
           >
             <div
-              className={`w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl ${isDark
-                ? 'border-slate-700 bg-[#111827] text-slate-100'
-                : 'border-[#E5E7EB] bg-white text-[#111827]'
-                }`}
+              style={{ backgroundColor: '#FFFFFF', color: '#111827' }}
+              className="relative w-full max-w-lg rounded-md border border-neutral-300 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] overflow-hidden my-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Invoice Header */}
-              <div
-                className={`flex items-start justify-between gap-3 border-b px-6 py-5 ${isDark
-                  ? 'border-slate-800 bg-[#161F30]'
-                  : 'border-slate-100 bg-gradient-to-r from-[#FFF8F8] to-white'
-                  }`}
-              >
+              {/* Top Paper Accent Bar */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#0F1E3E] via-[#FF5A5F] to-[#0F1E3E]" />
+
+              {/* Paper Document Header */}
+              <div className="flex items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5 sm:px-8">
                 <div>
-                  <p className="font-display text-lg font-extrabold tracking-tight text-[#FF5A5F]">
+                  <p className="font-display text-xl font-black tracking-tight text-[#FF5A5F]">
                     EPEEX
                   </p>
-                  <h3 id="invoice-modal-title" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Official Payment Receipt
-                  </h3>
+                  <p className="text-[11px] font-medium text-neutral-500">
+                    Learn. Plan. Execute. Grow.
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedInvoice(null)}
-                  aria-label="Close invoice"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/40 hover:text-slate-600 transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+
+                <div className="flex items-start gap-3">
+                  <div className="text-right">
+                    <h3
+                      id="invoice-modal-title"
+                      className="font-display text-lg font-extrabold tracking-widest text-neutral-900"
+                    >
+                      INVOICE
+                    </h3>
+                    <p className="font-mono text-xs font-bold text-neutral-600">
+                      #{selectedInvoice.invoiceNo}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedInvoice(null)}
+                    aria-label="Close invoice"
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 transition-colors cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* Invoice Body */}
-              <div className="p-6 space-y-5 text-xs sm:text-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-500">
-                      Invoice No.
-                    </p>
-                    <p className="font-mono font-bold">#{selectedInvoice.invoiceNo}</p>
-                  </div>
-                  <Badge
-                    variant={
-                      selectedInvoice.status === 'paid'
-                        ? 'green'
-                        : selectedInvoice.status === 'rejected'
-                          ? 'amber'
-                          : 'neutral'
-                    }
-                  >
-                    {selectedInvoice.status === 'paid'
-                      ? 'PAID · VERIFIED'
-                      : selectedInvoice.status === 'rejected'
-                        ? 'REJECTED'
-                        : 'PENDING'}
-                  </Badge>
-                </div>
-
-                <div
-                  className={`grid grid-cols-2 gap-3 rounded-xl border p-3.5 text-xs ${isDark ? 'border-slate-800 bg-[#0B1120]' : 'border-slate-100 bg-[#FAF8F5]'
-                    }`}
-                >
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              {/* Paper Document Body */}
+              <div className="px-6 py-6 sm:px-8 space-y-6 text-xs sm:text-sm">
+                {/* Billed To & Invoice Metadata */}
+                <div className="grid grid-cols-2 gap-4 pb-4 border-b border-dashed border-neutral-200">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">
                       Billed To
                     </p>
-                    <p className="mt-0.5 font-bold truncate">{selectedInvoice.customerName}</p>
-                    <p className="text-[11px] text-slate-500 truncate">
+                    <p className="font-bold text-neutral-900 truncate">
+                      {selectedInvoice.customerName}
+                    </p>
+                    <p className="text-xs text-neutral-600 truncate">
                       {selectedInvoice.customerEmail}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                      Date &amp; Time
+
+                  <div className="text-right space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                      Receipt Details
                     </p>
-                    <p className="mt-0.5 font-semibold">
+                    <p className="font-semibold text-neutral-900">
                       {formatReadableDate(selectedInvoice.dateIso)}
                     </p>
-                    <p className="text-[11px] text-slate-500 tabular-nums">
-                      {formatStepTime(selectedInvoice.dateIso)}
+                    <p className="text-xs text-neutral-500 tabular-nums">
+                      {formatStepTime(selectedInvoice.dateIso)} · UPI
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between border-b border-slate-200/70 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <span>Description</span>
-                    <span>Amount</span>
+                {/* Itemized Table */}
+                <div className="border border-neutral-200 rounded-sm overflow-hidden">
+                  <div className="grid grid-cols-12 bg-neutral-100 px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-neutral-600 border-b border-neutral-200">
+                    <span className="col-span-8">Description</span>
+                    <span className="col-span-4 text-right">Amount</span>
                   </div>
-                  <div className="flex items-start justify-between gap-2 py-1">
-                    <div>
-                      <p className="font-bold">{selectedInvoice.title}</p>
-                      <p className="text-[11px] text-slate-500 font-mono">
+                  <div className="grid grid-cols-12 items-start px-3.5 py-3 gap-2">
+                    <div className="col-span-8 space-y-0.5">
+                      <p className="font-bold text-neutral-900">{selectedInvoice.title}</p>
+                      <p className="text-[11px] font-mono text-neutral-500">
                         UTR / Ref: {selectedInvoice.utrOrId}
                       </p>
+                      <p className="text-[11px] text-neutral-500">
+                        Validity: {selectedInvoice.durationLabel}
+                      </p>
                     </div>
-                    <p className="font-bold tabular-nums">
+                    <div className="col-span-4 text-right font-bold text-neutral-900 tabular-nums">
+                      {formatCurrencyInr(selectedInvoice.amount)}.00
+                    </div>
+                  </div>
+                </div>
+
+                {/* Total + Stamp Row */}
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <div>
+                    <span
+                      className={`inline-block rounded-sm border-2 px-2.5 py-1 font-display text-[11px] font-black uppercase tracking-widest -rotate-2 ${selectedInvoice.status === 'paid'
+                        ? 'border-emerald-600 text-emerald-700'
+                        : selectedInvoice.status === 'rejected'
+                          ? 'border-rose-600 text-rose-700'
+                          : 'border-amber-500 text-amber-700'
+                        }`}
+                    >
+                      {selectedInvoice.status === 'paid'
+                        ? 'PAID · VERIFIED'
+                        : selectedInvoice.status === 'rejected'
+                          ? 'REJECTED'
+                          : 'PENDING'}
+                    </span>
+                  </div>
+
+                  <div className="text-right">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                      Total Paid (INR)
+                    </p>
+                    <p className="font-display text-2xl font-black text-neutral-900 tabular-nums">
                       {formatCurrencyInr(selectedInvoice.amount)}.00
                     </p>
                   </div>
                 </div>
 
-                <div
-                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${isDark
-                    ? 'border-emerald-500/30 bg-emerald-500/10'
-                    : 'border-emerald-200 bg-emerald-50'
-                    }`}
-                >
-                  <span className="font-bold text-xs uppercase tracking-wider">
-                    Total Paid (UPI)
-                  </span>
-                  <span className="font-display text-lg font-extrabold text-emerald-600 tabular-nums">
-                    {formatCurrencyInr(selectedInvoice.amount)}.00
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <p className="text-[11px] text-slate-500">
-                    Support: epeexofficial@gmail.com
+                {/* Paper Footer + Download */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-200">
+                  <p className="text-[11px] text-neutral-500">
+                    Official Receipt · epeexofficial@gmail.com
                   </p>
                   <Button
                     type="button"
