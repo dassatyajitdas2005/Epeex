@@ -45,6 +45,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+const inFlightSignupAlerts = new Set<string>();
+
 async function notifyNewUserSignup(params: {
   uid: string;
   displayName: string;
@@ -52,55 +54,75 @@ async function notifyNewUserSignup(params: {
   method: 'Email & Password' | 'Google Sign-In';
   createdAt: string;
 }) {
-  if (!params.email) return;
+  if (!params.email || inFlightSignupAlerts.has(params.uid)) return;
   const storageKey = `epeex_new_user_notified_${params.uid}`;
   try {
     if (window.localStorage.getItem(storageKey)) return;
-    window.localStorage.setItem(storageKey, '1');
   } catch {
     // ignore storage errors
   }
 
-  let emailSent = false;
+  inFlightSignupAlerts.add(params.uid);
   try {
-    const res = await fetch('/api/notify-new-user', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(params),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { emailSent?: boolean };
-      emailSent = Boolean(data.emailSent);
-    }
-  } catch {
-    // fallback below
-  }
-
-  if (!emailSent) {
-    const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-    if (web3Key) {
-      const istDateTime = new Date(params.createdAt).toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true,
-      });
-      void fetch('https://api.web3forms.com/submit', {
+    let emailSent = false;
+    try {
+      const res = await fetch('/api/notify-new-user', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: web3Key,
-          subject: `New EPEEX User: ${params.displayName} (${params.email})`,
-          from_name: 'EPEEX New User',
-          name: params.displayName,
-          email: params.email,
-          message: `New User Signed Up on EPEEX!\nName: ${params.displayName}\nEmail: ${params.email}\nMethod: ${params.method}\nDate & Time: ${istDateTime}`,
-        }),
-      }).catch(() => undefined);
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { emailSent?: boolean };
+        emailSent = Boolean(data.emailSent);
+      }
+    } catch {
+      // fallback below
     }
+
+    if (!emailSent) {
+      const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+      if (web3Key) {
+        const istDateTime = new Date(params.createdAt).toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        });
+        try {
+          const w3Res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: web3Key,
+              subject: `New EPEEX User: ${params.displayName} (${params.email})`,
+              from_name: 'EPEEX New User',
+              name: params.displayName,
+              email: params.email,
+              message: `New User Signed Up on EPEEX!\nName: ${params.displayName}\nEmail: ${params.email}\nMethod: ${params.method}\nDate & Time: ${istDateTime}`,
+            }),
+          });
+          if (w3Res.ok) {
+            const w3Data = (await w3Res.json()) as { success?: boolean };
+            emailSent = Boolean(w3Data.success);
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    if (emailSent) {
+      try {
+        window.localStorage.setItem(storageKey, '1');
+      } catch {
+        // ignore storage errors
+      }
+    }
+  } finally {
+    inFlightSignupAlerts.delete(params.uid);
   }
 }
 
@@ -133,13 +155,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
       await setDoc(ref, initialProfile);
       setProfile(initialProfile);
-      void notifyNewUserSignup({
-        uid: initialProfile.uid,
-        displayName: initialProfile.displayName,
-        email: initialProfile.email,
-        method: 'Google Sign-In',
-        createdAt: now,
-      });
+      const isGoogle = user.providerData.some((p) => p.providerId === 'google.com');
+      if (isGoogle) {
+        void notifyNewUserSignup({
+          uid: initialProfile.uid,
+          displayName: initialProfile.displayName,
+          email: initialProfile.email,
+          method: 'Google Sign-In',
+          createdAt: now,
+        });
+      }
     }
 
     const sub = await fetchUserSubscription(user.uid);

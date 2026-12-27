@@ -73,6 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ].join('\n');
 
   let emailSent = false;
+  let emailError: string | undefined;
   const appPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (appPassword) {
     try {
@@ -111,8 +112,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     } catch (err) {
       console.error('notify-new-user nodemailer error:', err);
       emailSent = false;
+      emailError = err instanceof Error ? err.message : 'SMTP error';
     }
+  } else {
+    emailError = 'GMAIL_APP_PASSWORD not set';
   }
 
-  return res.status(200).json({ ok: true, emailSent });
+  return res.status(200).json({ ok: true, emailSent, ...(emailError ? { emailError } : {}) });
 }
