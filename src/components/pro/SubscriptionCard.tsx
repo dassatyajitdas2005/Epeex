@@ -18,7 +18,7 @@ interface SubscriptionCardProps {
 const PRO_BENEFITS = [
   'Full access to all 24 entrepreneurship modules.',
   'EPEEX Business Dictionary (100+ essential business terms).',
-  'Epeex Blue Print (Complete Consumer Brand Blueprint & PDF).',
+  'Epeex Blue Print (Complete Consumer Brand Blueprint).',
   'Complete 12-week learning roadmap.',
   'Lesson summaries.',
   'Progress tracking and bookmarks.',
