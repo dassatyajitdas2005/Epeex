@@ -8,19 +8,16 @@ import {
   Lightbulb,
   Mail,
   Megaphone,
-  Menu,
   MessageCircleHeart,
   Rocket,
   Scale,
   Star,
   Users,
-  X,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickEmail, setQuickEmail] = useState('');
 
   const handleQuickStart = (e: React.FormEvent) => {
@@ -59,67 +56,23 @@ export const LandingPage: React.FC = () => {
             </a>
           </nav>
 
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/auth?mode=signup')}
-              className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#111827] hover:border-[#111827] transition-colors cursor-pointer"
+              className="rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-[#111827] hover:border-[#111827] transition-colors cursor-pointer"
             >
               Sign up
             </button>
             <button
               type="button"
               onClick={() => navigate('/auth')}
-              className="rounded-xl border border-[#111827] bg-[#FF5A5F] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-[0_2px_0_#111827] hover:bg-[#E0484D] transition-colors cursor-pointer"
+              className="rounded-xl border border-[#111827] bg-[#FF5A5F] px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-white shadow-[0_2px_0_#111827] hover:bg-[#E0484D] transition-colors cursor-pointer"
             >
               Login
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-            className="flex sm:hidden h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-slate-700"
-          >
-            {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
-          </button>
         </div>
-
-        {mobileMenuOpen && (
-          <div className="sm:hidden border-t border-[#E5E7EB] bg-white px-4 py-4 space-y-3">
-            <div className="flex flex-col gap-2 text-sm font-semibold text-slate-700">
-              <a href="#curriculum" onClick={() => setMobileMenuOpen(false)}>
-                Curriculum
-              </a>
-              <a href="#categories" onClick={() => setMobileMenuOpen(false)}>
-                Categories
-              </a>
-              <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
-                Roadmap
-              </a>
-              <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>
-                Pro Plan
-              </a>
-            </div>
-            <div className="flex items-center gap-2.5 pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => navigate('/auth?mode=signup')}
-                className="flex-1 rounded-xl border border-[#E5E7EB] py-2 text-xs font-bold text-[#111827]"
-              >
-                Sign up
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/auth')}
-                className="flex-1 rounded-xl border border-[#111827] bg-[#FF5A5F] py-2 text-xs font-bold text-white"
-              >
-                Login
-              </button>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* SECTION 1 (Learnify-style Editorial Illustrated Hero) */}
@@ -616,138 +569,128 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 6: MERO-style Clean Footer (Rounded Top + Curriculum: 24 Modules & Business Blueprint) */}
-      <footer className="mt-auto rounded-t-3xl border-t border-x border-[#E5E7EB] bg-white text-[#111827]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-200">
-            {/* Brand Column */}
-            <div className="lg:col-span-4 space-y-3">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src="/logo-open-dark.png"
-                  alt="Epeex"
-                  className="h-8 w-auto object-contain"
-                />
-                <span className="font-display text-lg font-extrabold text-[#111827]">
-                  EPEEX
+      {/* SECTION 6: Editorial Dark Footer */}
+      <footer className="mt-auto rounded-t-3xl bg-[#050507] text-[#FAF8F5] border-t border-white/10 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 pb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
+            {/* Left Bold Headline */}
+            <div className="lg:col-span-6 space-y-4">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-black uppercase tracking-tight leading-[0.94]">
+                <span className="block text-[#FAF8F5]">YOUR NEXT BIG</span>
+                <span className="block">
+                  <span className="text-[#FAF8F5]">IDEA </span>
+                  <span className="text-[#FF5A5F]">STARTS HERE</span>
                 </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xs">
-                Empowering aspiring Indian founders with a structured 24-module entrepreneurship
-                curriculum, real case studies, and execution blueprints.
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
+                We&apos;re ready to help you turn ideas into real businesses. Start learning today!
               </p>
             </div>
 
-            {/* Curriculum Links */}
-            <div className="lg:col-span-2 space-y-2.5">
-              <h4 className="font-display text-sm font-extrabold text-[#111827]">Curriculum</h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-500">
-                <li>
-                  <a href="#categories" className="hover:text-[#FF5A5F] transition-colors">
-                    24 Modules
-                  </a>
-                </li>
-                <li>
-                  <a href="#how-it-works" className="hover:text-[#FF5A5F] transition-colors">
-                    Business Blueprint
-                  </a>
-                </li>
-              </ul>
-            </div>
+            {/* Right Columns */}
+            <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              {/* Curriculum */}
+              <div className="space-y-3">
+                <h4 className="font-display text-sm font-bold text-[#FAF8F5]">Curriculum</h4>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
+                  <li>
+                    <a href="#categories" className="hover:text-[#FF5A5F] transition-colors">
+                      24 Modules
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#how-it-works" className="hover:text-[#FF5A5F] transition-colors">
+                      Business Blueprint
+                    </a>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Company Links */}
-            <div className="lg:col-span-2 space-y-2.5">
-              <h4 className="font-display text-sm font-extrabold text-[#111827]">Company</h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-500">
-                <li>
-                  <Link to="/auth" className="hover:text-[#FF5A5F] transition-colors">
-                    Sign In
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/auth?mode=signup" className="hover:text-[#FF5A5F] transition-colors">
-                    Sign Up
-                  </Link>
-                </li>
-                <li>
+              {/* Pages */}
+              <div className="space-y-3">
+                <h4 className="font-display text-sm font-bold text-[#FAF8F5]">Pages</h4>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
+                  <li>
+                    <Link to="/auth" className="hover:text-[#FF5A5F] transition-colors">
+                      Sign In
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/auth?mode=signup" className="hover:text-[#FF5A5F] transition-colors">
+                      Sign Up
+                    </Link>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:epeexofficial@gmail.com"
+                      className="hover:text-[#FF5A5F] transition-colors"
+                    >
+                      Support
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Information & Social */}
+              <div className="col-span-2 sm:col-span-1 space-y-3">
+                <h4 className="font-display text-sm font-bold text-[#FAF8F5]">Information</h4>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Built for aspiring Indian founders. 24-module entrepreneurship curriculum.
+                </p>
+                <a
+                  href="mailto:epeexofficial@gmail.com"
+                  className="block text-xs sm:text-sm text-slate-300 hover:text-[#FF5A5F] transition-colors break-all"
+                >
+                  epeexofficial@gmail.com
+                </a>
+
+                <div className="pt-2 flex items-center gap-2.5">
                   <a
                     href="mailto:epeexofficial@gmail.com"
-                    className="hover:text-[#FF5A5F] transition-colors"
+                    aria-label="Email Support"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
                   >
-                    Support
+                    <Mail className="h-4 w-4" />
                   </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Stay Up to Date */}
-            <div className="lg:col-span-4 space-y-2.5">
-              <h4 className="font-display text-sm font-extrabold text-[#111827]">
-                Stay up to date
-              </h4>
-              <form
-                onSubmit={handleQuickStart}
-                className="flex items-center rounded-xl border border-[#E5E7EB] bg-[#FAF8F5] p-1"
-              >
-                <input
-                  type="email"
-                  value={quickEmail}
-                  onChange={(e) => setQuickEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-lg bg-[#FF5A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#E0484D] transition-colors cursor-pointer shrink-0"
-                >
-                  Start Free
-                </button>
-              </form>
-              <p className="text-[11px] text-slate-400">
-                Join EPEEX to get started with Modules 01 &amp; 02 free.
-              </p>
+                  <a
+                    href="https://www.instagram.com/epeex_official/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/epeex/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Bottom Bar with Larger Social Icons */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} EPEEX. Built for Indian founders.
+          {/* Giant Metallic Watermark Wordmark */}
+          <div className="pt-2 pb-3 select-none pointer-events-none overflow-hidden">
+            <p className="font-display text-[22vw] sm:text-[18vw] lg:text-[15.5vw] font-black uppercase leading-[0.82] tracking-[-0.04em] text-center bg-gradient-to-b from-white/18 via-white/[0.06] to-transparent bg-clip-text text-transparent">
+              EPEEX
             </p>
+          </div>
 
-            <div className="flex items-center gap-3">
-              <a
-                href="mailto:epeexofficial@gmail.com"
-                aria-label="Email Support"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
-              >
-                <Mail className="h-5 w-5" />
-              </a>
-              <a
-                href="https://www.instagram.com/epeex_official/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-                </svg>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/epeex/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAF8F5] text-slate-600 hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
-                </svg>
-              </a>
-            </div>
+          <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+            <p>© {new Date().getFullYear()} EPEEX. Built for Indian founders.</p>
+            <p>Entrepreneurship · Strategy · Execution</p>
           </div>
         </div>
       </footer>

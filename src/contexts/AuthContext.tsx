@@ -45,6 +45,65 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+async function notifyNewUserSignup(params: {
+  uid: string;
+  displayName: string;
+  email: string;
+  method: 'Email & Password' | 'Google Sign-In';
+  createdAt: string;
+}) {
+  if (!params.email) return;
+  const storageKey = `epeex_new_user_notified_${params.uid}`;
+  try {
+    if (window.localStorage.getItem(storageKey)) return;
+    window.localStorage.setItem(storageKey, '1');
+  } catch {
+    // ignore storage errors
+  }
+
+  let emailSent = false;
+  try {
+    const res = await fetch('/api/notify-new-user', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { emailSent?: boolean };
+      emailSent = Boolean(data.emailSent);
+    }
+  } catch {
+    // fallback below
+  }
+
+  if (!emailSent) {
+    const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+    if (web3Key) {
+      const istDateTime = new Date(params.createdAt).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+      void fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: `New EPEEX User: ${params.displayName} (${params.email})`,
+          from_name: 'EPEEX New User',
+          name: params.displayName,
+          email: params.email,
+          message: `New User Signed Up on EPEEX!\nName: ${params.displayName}\nEmail: ${params.email}\nMethod: ${params.method}\nDate & Time: ${istDateTime}`,
+        }),
+      }).catch(() => undefined);
+    }
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -74,6 +133,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
       await setDoc(ref, initialProfile);
       setProfile(initialProfile);
+      void notifyNewUserSignup({
+        uid: initialProfile.uid,
+        displayName: initialProfile.displayName,
+        email: initialProfile.email,
+        method: 'Google Sign-In',
+        createdAt: now,
+      });
     }
 
     const sub = await fetchUserSubscription(user.uid);
@@ -177,6 +243,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await setDoc(doc(db, 'users', credential.user.uid), newProfile);
     setFirebaseUser(credential.user);
     setProfile(newProfile);
+    void notifyNewUserSignup({
+      uid: newProfile.uid,
+      displayName: newProfile.displayName,
+      email: newProfile.email,
+      method: 'Email & Password',
+      createdAt: now,
+    });
   };
 
   const recordTermsAcceptance = async (termsVersion: string) => {
