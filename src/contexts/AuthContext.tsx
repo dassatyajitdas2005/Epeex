@@ -252,13 +252,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!auth || !db) {
       throw new Error('Firebase Authentication is not configured in this environment.');
     }
-    const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    const rawEmail = email.trim();
+    if (/[A-Z]/.test(rawEmail)) {
+      throw new Error('Only lowercase letters are allowed in email addresses.');
+    }
+    const normalizedEmail = rawEmail.toLowerCase();
+    const credential = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
     await updateProfile(credential.user, { displayName: displayName.trim() });
     const now = new Date().toISOString();
     const newProfile: UserProfile = {
       uid: credential.user.uid,
       displayName: displayName.trim(),
-      email: email.trim(),
+      email: normalizedEmail,
       role: 'free',
       ...(termsVersion ? { termsVersion } : {}),
       ...(termsAcceptedAt ? { termsAcceptedAt } : {}),
@@ -268,13 +273,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await setDoc(doc(db, 'users', credential.user.uid), newProfile);
     setFirebaseUser(credential.user);
     setProfile(newProfile);
-    void notifyNewUserSignup({
-      uid: newProfile.uid,
-      displayName: newProfile.displayName,
-      email: newProfile.email,
-      method: 'Email & Password',
-      createdAt: now,
-    });
+    await Promise.race([
+      notifyNewUserSignup({
+        uid: newProfile.uid,
+        displayName: newProfile.displayName,
+        email: newProfile.email,
+        method: 'Email & Password',
+        createdAt: now,
+      }),
+      new Promise((resolve) => setTimeout(resolve, 3500)),
+    ]);
   };
 
   const recordTermsAcceptance = async (termsVersion: string) => {

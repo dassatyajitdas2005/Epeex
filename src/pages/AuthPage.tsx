@@ -57,6 +57,9 @@ export const AuthPage: React.FC = () => {
         await login({ email, password });
         navigate(redirectTo, { replace: true });
       } else if (mode === 'signup') {
+        if (/[A-Z]/.test(email.trim())) {
+          throw new Error('Only lowercase letters are allowed in email addresses.');
+        }
         if (password.length < 6) {
           throw new Error('Password must be at least 6 characters.');
         }
@@ -184,10 +187,13 @@ export const AuthPage: React.FC = () => {
                 <input
                   type="email"
                   required
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => setEmail(e.target.value.toLowerCase())}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-slate-200 pl-10 pr-3.5 py-2.5 text-sm focus:border-[#FF5A5F] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 pl-10 pr-3.5 py-2.5 text-sm lowercase focus:border-[#FF5A5F] focus:outline-none"
                 />
               </div>
             </div>
