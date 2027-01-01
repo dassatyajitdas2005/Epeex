@@ -1,4 +1,6 @@
 import React from 'react';
+import { useTheme } from '@/contexts/ThemeContext';
+import { renderHighlightedPlainText, type HighlightState } from '@/lib/highlightText';
 import { cn, parseInlineFormatting } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -135,12 +137,19 @@ const SmoothInlineArrow: React.FC = () => (
   </svg>
 );
 
-function renderSmoothDashes(text: string): React.ReactNode {
-  if (!text.includes(' — ')) return text;
+function renderSmoothDashes(
+  text: string,
+  isDark: boolean,
+  highlightState?: HighlightState
+): React.ReactNode {
+  const renderPart = (segment: string) =>
+    highlightState ? renderHighlightedPlainText(segment, highlightState, isDark, 3, 3) : segment;
+
+  if (!text.includes(' — ')) return renderPart(text);
   const parts = text.split(' — ');
   return parts.map((part, idx) => (
     <React.Fragment key={idx}>
-      {part}
+      {renderPart(part)}
       {idx < parts.length - 1 && <SmoothInlineArrow />}
     </React.Fragment>
   ));
@@ -173,26 +182,44 @@ export const HandDrawnTickDoodle: React.FC<{ className?: string }> = ({ classNam
   </svg>
 );
 
-export const InlineRichText: React.FC<{ text: string }> = ({ text }) => {
+export const InlineRichText: React.FC<{ text: string; highlight?: boolean }> = ({
+  text,
+  highlight = true,
+}) => {
+  const { isDark } = useTheme();
   const tokens = parseInlineFormatting(text);
+  const highlightState: HighlightState | undefined = highlight
+    ? { pillCount: 0, boldCount: 0, seen: new Set<string>() }
+    : undefined;
+
   return (
     <>
       {tokens.map((token, i) => {
         if (token.bold) {
           return (
-            <strong key={i} className="font-semibold text-[#0F1E3E]">
-              {renderSmoothDashes(token.text)}
+            <strong
+              key={i}
+              className={isDark ? 'font-bold text-white' : 'font-bold text-[#0F1E3E]'}
+            >
+              {renderSmoothDashes(token.text, isDark)}
             </strong>
           );
         }
         if (token.italic) {
           return (
-            <em key={i} className="italic text-slate-700">
-              {renderSmoothDashes(token.text)}
+            <em
+              key={i}
+              className={isDark ? 'italic text-slate-300' : 'italic text-slate-700'}
+            >
+              {renderSmoothDashes(token.text, isDark)}
             </em>
           );
         }
-        return <React.Fragment key={i}>{renderSmoothDashes(token.text)}</React.Fragment>;
+        return (
+          <React.Fragment key={i}>
+            {renderSmoothDashes(token.text, isDark, highlightState)}
+          </React.Fragment>
+        );
       })}
     </>
   );

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { ChevronLeft, Crown, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
-import { Button, Card } from '@/components/ui/Primitives';
+import { Button, Card, InlineRichText } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -49,27 +49,6 @@ function Quote66Doodle({ className }: { className?: string }) {
       />
     </svg>
   );
-}
-
-function renderInlineBold(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return (
-        <strong key={idx} className="font-bold text-[#0F1E3E]">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return (
-        <em key={idx} className="italic">
-          {part.slice(1, -1)}
-        </em>
-      );
-    }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
-  });
 }
 
 type Block =
@@ -328,7 +307,9 @@ export const BusinessBlueprintPage: React.FC = () => {
                       className="relative mt-3 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#FF5A5F] bg-[#F8FAFC] px-5 pt-5 pb-4 text-[14.5px] leading-relaxed text-[#0F1E3E]"
                     >
                       <Quote66Doodle className="absolute -top-3.5 left-4" />
-                      <p className="font-semibold">{renderInlineBold(block.text)}</p>
+                      <p className="font-semibold">
+                        <InlineRichText text={block.text} />
+                      </p>
                     </div>
                   );
                 }
@@ -339,7 +320,9 @@ export const BusinessBlueprintPage: React.FC = () => {
                       {block.items.map((item, j) => (
                         <li key={j} className="flex items-start gap-2.5">
                           <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#FF5A5F] shrink-0" />
-                          <span>{renderInlineBold(item)}</span>
+                          <span>
+                            <InlineRichText text={item} />
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -360,7 +343,9 @@ export const BusinessBlueprintPage: React.FC = () => {
                           >
                             {j + 1}
                           </span>
-                          <span>{renderInlineBold(item)}</span>
+                          <span>
+                            <InlineRichText text={item} />
+                          </span>
                         </li>
                       ))}
                     </ol>
@@ -391,7 +376,7 @@ export const BusinessBlueprintPage: React.FC = () => {
                                   key={ci}
                                   className={`px-3.5 py-2.5 ${ci === 0 ? 'font-semibold' : ''}`}
                                 >
-                                  {renderInlineBold(cell)}
+                                  <InlineRichText text={cell} />
                                 </td>
                               ))}
                             </tr>
@@ -402,7 +387,11 @@ export const BusinessBlueprintPage: React.FC = () => {
                   );
                 }
 
-                return <p key={bIdx}>{renderInlineBold(block.text)}</p>;
+                return (
+                  <p key={bIdx}>
+                    <InlineRichText text={block.text} />
+                  </p>
+                );
               })}
             </Card>
           ))}

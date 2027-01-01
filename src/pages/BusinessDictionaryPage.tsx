@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Crown, Lock, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
-import { Button, Card } from '@/components/ui/Primitives';
+import { Button, Card, InlineRichText } from '@/components/ui/Primitives';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCurriculum } from '@/contexts/CurriculumContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -279,14 +279,14 @@ export const BusinessDictionaryPage: React.FC = () => {
                               <strong className={isDark ? 'text-white' : 'text-[#111827]'}>
                                 Meaning:{' '}
                               </strong>
-                              {entry.meaning}
+                              <InlineRichText text={entry.meaning} />
                             </p>
 
                             <p>
                               <strong className={isDark ? 'text-white' : 'text-[#111827]'}>
                                 Example:{' '}
                               </strong>
-                              {entry.example}
+                              <InlineRichText text={entry.example} />
                             </p>
 
                             {entry.formula && (
@@ -308,7 +308,7 @@ export const BusinessDictionaryPage: React.FC = () => {
                               <strong className={isDark ? 'text-white' : 'text-[#111827]'}>
                                 Business Application:{' '}
                               </strong>
-                              {entry.application}
+                              <InlineRichText text={entry.application} />
                             </p>
                           </div>
                         )}
