@@ -182,11 +182,13 @@ export const HandDrawnTickDoodle: React.FC<{ className?: string }> = ({ classNam
   </svg>
 );
 
-export const InlineRichText: React.FC<{ text: string; highlight?: boolean }> = ({
-  text,
-  highlight = true,
-}) => {
+export const InlineRichText: React.FC<{
+  text: string;
+  highlight?: boolean;
+  onDarkSurface?: boolean;
+}> = ({ text, highlight = true, onDarkSurface = false }) => {
   const { isDark } = useTheme();
+  const useDarkText = isDark || onDarkSurface;
   const tokens = parseInlineFormatting(text);
   const highlightState: HighlightState | undefined = highlight
     ? { pillCount: 0, boldCount: 0, seen: new Set<string>() }
@@ -199,9 +201,15 @@ export const InlineRichText: React.FC<{ text: string; highlight?: boolean }> = (
           return (
             <strong
               key={i}
-              className={isDark ? 'font-bold text-white' : 'font-bold text-[#0F1E3E]'}
+              className={
+                onDarkSurface
+                  ? 'font-medium text-white'
+                  : useDarkText
+                    ? 'font-bold text-white'
+                    : 'font-bold text-[#0F1E3E]'
+              }
             >
-              {renderSmoothDashes(token.text, isDark)}
+              {renderSmoothDashes(token.text, useDarkText)}
             </strong>
           );
         }
@@ -209,15 +217,15 @@ export const InlineRichText: React.FC<{ text: string; highlight?: boolean }> = (
           return (
             <em
               key={i}
-              className={isDark ? 'italic text-slate-300' : 'italic text-slate-700'}
+              className={useDarkText ? 'italic text-slate-300' : 'italic text-slate-700'}
             >
-              {renderSmoothDashes(token.text, isDark)}
+              {renderSmoothDashes(token.text, useDarkText)}
             </em>
           );
         }
         return (
           <React.Fragment key={i}>
-            {renderSmoothDashes(token.text, isDark, highlightState)}
+            {renderSmoothDashes(token.text, useDarkText, highlightState)}
           </React.Fragment>
         );
       })}

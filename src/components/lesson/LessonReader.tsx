@@ -1729,7 +1729,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
                 className="flex items-start gap-2.5 py-2.5 first:pt-1 last:pb-0 text-sm leading-relaxed text-slate-100"
               >
                 <StarPointDoodle className="mt-1" />
-                <span><InlineRichText text={point} /></span>
+                <span><InlineRichText text={point} highlight={false} onDarkSurface /></span>
               </li>
             ))}
           </ul>
